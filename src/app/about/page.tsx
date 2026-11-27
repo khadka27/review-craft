@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { ShieldCheck, Target, Sparkles, BookOpen, Layers } from "lucide-react";
+import AdUnit from "@/components/AdUnit";
 
 export const metadata: Metadata = {
   title: "About ReviewCraft — Prototyping Mission & Visual Tool Standards",
@@ -34,6 +35,9 @@ export default function AboutPage() {
             Empowering designers, developers, and educators with realistic, non-deceptive review interface mockups and social proof prototypes.
           </p>
         </div>
+
+        {/* Adsterra 468x60 Banner */}
+        <AdUnit variant="banner" />
 
         {/* Main Card */}
         <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 sm:p-10 mb-8 space-y-10">
@@ -158,6 +162,9 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
+
+        {/* Adsterra 4:1 Native Banner */}
+        <AdUnit variant="native" className="mt-8" />
       </div>
     </div>
   );

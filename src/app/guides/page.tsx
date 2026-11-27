@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { GUIDES } from "@/lib/guides-data";
 import { BookOpen, Clock, ArrowRight, ShieldCheck, Sparkles, Layout, Code2, Users, Eye } from "lucide-react";
+import AdUnit from "@/components/AdUnit";
 
 export const metadata: Metadata = {
   title: "UI Design Guides — Review Mockups & Social Proof Frameworks",
@@ -45,6 +46,9 @@ export default function GuidesHubPage() {
           </p>
         </div>
 
+        {/* Adsterra 468x60 Banner */}
+        <AdUnit variant="banner" />
+
         {/* Guides Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {GUIDES.map((guide) => (
@@ -87,6 +91,9 @@ export default function GuidesHubPage() {
             </article>
           ))}
         </div>
+
+        {/* Adsterra 4:1 Native Banner */}
+        <AdUnit variant="native" className="mt-12" />
 
         {/* Prototyping Disclaimer Box */}
         <div className="mt-16 bg-white rounded-2xl border border-indigo-100 p-6 sm:p-8 shadow-sm text-center max-w-3xl mx-auto">

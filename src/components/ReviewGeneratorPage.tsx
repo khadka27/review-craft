@@ -8,6 +8,7 @@ import { ReviewPreview } from "@/components/ReviewPreview";
 import { Shield, Download } from "lucide-react";
 import { trackPageView, trackPlatformSwitch } from "@/utils/analytics";
 import { downloadComponentAsImage } from "@/utils/export";
+import AdUnit from "@/components/AdUnit";
 
 interface ReviewGeneratorPageProps {
   initialPlatform?: Platform;
@@ -124,6 +125,9 @@ export function ReviewGeneratorPage({
           </div>
         </div>
 
+        {/* Adsterra 468x60 Banner */}
+        <AdUnit variant="banner" />
+
         <div className="space-y-4 sm:space-y-6 lg:space-y-8">
           <div className="w-full">
             <div className="bg-white rounded-lg sm:rounded-xl shadow-sm border border-gray-200 p-3 sm:p-4 lg:p-6">
@@ -233,6 +237,9 @@ export function ReviewGeneratorPage({
             </div>
           </div>
         </div>
+
+        {/* Adsterra 4:1 Native Banner */}
+        <AdUnit variant="native" className="mt-8" />
 
         <div
           className={`mt-8 sm:mt-10 lg:mt-12 ${activeTheme.disclaimerCard} rounded-lg sm:rounded-lg p-3 sm:p-4 lg:p-6`}

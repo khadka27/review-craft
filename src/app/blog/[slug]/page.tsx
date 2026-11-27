@@ -15,6 +15,7 @@ import {
   ArrowLeft,
   Tag,
 } from "lucide-react";
+import AdUnit from "@/components/AdUnit";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -302,6 +303,9 @@ export default async function BlogPostPage({ params }: Props) {
 
         {/* Main Content Area */}
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+          {/* Adsterra 468x60 Banner */}
+          <AdUnit variant="banner" className="mt-0 mb-10" />
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
 
             {/* LEFT: Main Article */}
@@ -436,6 +440,9 @@ export default async function BlogPostPage({ params }: Props) {
               </div>
             </aside>
           </div>
+
+          {/* Adsterra 4:1 Native Banner */}
+          <AdUnit variant="native" className="mt-12" />
 
           {/* Related Articles */}
           <section className="mt-16 pt-10 border-t border-gray-200">

@@ -3,6 +3,7 @@ import React from "react";
 import Link from "next/link";
 import { getPlatformIcon } from "@/components/SocialMediaIcons";
 import { Sparkles, CreditCard, ChevronRight, Globe } from "lucide-react";
+import AdUnit from "@/components/AdUnit";
 
 export const metadata: Metadata = {
   title: "Payment Receipt Generator — PayPal, Venmo, Zelle, Swish, BLIK & 25+ Apps",
@@ -366,6 +367,9 @@ export default function PaymentPlatformsPage() {
           </div>
         </div>
 
+        {/* Adsterra 468x60 Banner */}
+        <AdUnit variant="banner" />
+
         {/* Platforms Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 mb-16">
           {PAYMENT_PLATFORMS.map((platform) => (
@@ -481,6 +485,9 @@ export default function PaymentPlatformsPage() {
             </table>
           </div>
         </div>
+
+        {/* Adsterra 4:1 Native Banner */}
+        <AdUnit variant="native" surface="card" className="mb-12" />
 
         {/* Disclaimer */}
         <div className="bg-[#111827] border border-yellow-500/10 rounded-2xl p-6">

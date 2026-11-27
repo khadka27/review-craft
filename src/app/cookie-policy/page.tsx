@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import AdUnit from "@/components/AdUnit";
 
 export const metadata: Metadata = {
   title: "Cookie Policy — Tracking Technologies & Ad Choices",
   description:
-    "ReviewCraft Cookie Policy outlining essential session storage, Google AdSense DoubleClick cookies, web analytics, and your opt-out preferences.",
+    "ReviewCraft Cookie Policy outlining essential session storage, third-party advertising cookies, web analytics, and your opt-out preferences.",
   openGraph: {
     title: "Cookie Policy — Tracking Technologies & Ad Choices | ReviewCraft",
     description:
-      "ReviewCraft Cookie Policy outlining essential session storage, Google AdSense DoubleClick cookies, web analytics, and your opt-out preferences.",
+      "ReviewCraft Cookie Policy outlining essential session storage, third-party advertising cookies, web analytics, and your opt-out preferences.",
     url: "/cookie-policy",
     type: "website",
   },
@@ -26,6 +27,9 @@ export default function CookiePolicyPage() {
           </h1>
           <p className="text-lg text-gray-600">Last updated: 06/14/2026</p>
         </div>
+
+        {/* Adsterra 468x60 Banner */}
+        <AdUnit variant="banner" />
 
         <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-8">
           <div className="space-y-8 text-gray-700 leading-7">
@@ -51,12 +55,11 @@ export default function CookiePolicyPage() {
                   be switched off in our system.
                 </li>
                 <li>
-                  <strong>Advertising cookies:</strong> We use Google AdSense to
-                  display advertisements. Google uses the DoubleClick cookie and
-                  other identifiers to serve personalised ads based on your previous
-                  visits to our Site and other websites. This may involve profiling.
-                  Google may also use cookies to limit the number of times you see
-                  an ad and measure ad effectiveness.
+                  <strong>Advertising cookies:</strong> We use Adsterra and
+                  third-party advertising partners to display advertisements.
+                  These partners may use cookies and similar identifiers to
+                  serve relevant ads, cap ad frequency, and measure ad
+                  effectiveness.
                 </li>
                 <li>
                   <strong>Analytics cookies:</strong> We may use Google Analytics
@@ -71,16 +74,16 @@ export default function CookiePolicyPage() {
                 Third-Party Cookies
               </h2>
               <p>
-                Our advertising partners, primarily Google, may set their own
+                Our advertising partners, such as Adsterra, may set their own
                 cookies through our Site. We do not control these cookies. For
-                detailed information on how Google uses data, visit{" "}
+                detailed information on how Adsterra handles data, visit{" "}
                 <a
-                  href="https://policies.google.com/privacy"
+                  href="https://adsterra.com/privacy-policy/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-blue-600 hover:underline"
                 >
-                  Google’s Privacy & Terms
+                  Adsterra’s Privacy Policy
                 </a>
                 .
               </p>
@@ -109,17 +112,6 @@ export default function CookiePolicyPage() {
                 <li>
                   <strong>Opt-out of Personalised Ads:</strong>
                   <ul className="list-disc pl-6 mt-2 space-y-1">
-                    <li>
-                      Google Ads Settings:{" "}
-                      <a
-                        href="https://adssettings.google.com"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-blue-600 hover:underline break-all"
-                      >
-                        https://adssettings.google.com
-                      </a>
-                    </li>
                     <li>
                       Network Advertising Initiative (for US):{" "}
                       <a
@@ -163,6 +155,9 @@ export default function CookiePolicyPage() {
             </section>
           </div>
         </div>
+
+        {/* Adsterra 4:1 Native Banner */}
+        <AdUnit variant="native" className="mt-8" />
       </div>
     </div>
   );

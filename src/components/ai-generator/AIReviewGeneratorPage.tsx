@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import LottiePlayer from "@/components/ui/LottiePlayer";
+import AdUnit from "@/components/AdUnit";
 import ISO6391 from "iso-639-1";
 import { 
   Trash2, 
@@ -472,6 +473,9 @@ export default function AIReviewGeneratorPage() {
             Generate highly realistic, platform-agnostic feedback mockups and content variations
           </p>
         </div>
+
+        {/* Adsterra 468x60 Banner */}
+        <AdUnit variant="banner" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
@@ -1029,6 +1033,9 @@ export default function AIReviewGeneratorPage() {
             )}
           </div>
         </div>
+
+        {/* Adsterra 4:1 Native Banner */}
+        <AdUnit variant="native" surface="card" className="mt-10" />
       </div>
     </div>
   );

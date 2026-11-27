@@ -15,6 +15,7 @@ const exportFormatOptions: DropdownOption[] = [
   { value: "pdf", label: "PDF Document", badge: "Doc" },
 ];
 import { useToast } from "@/components/ui/Toast";
+import AdUnit from "@/components/AdUnit";
 
 interface PaymentGeneratorPageProps {
   initialPlatform?: PaymentPlatform;
@@ -229,6 +230,9 @@ export function PaymentGeneratorPage({
           </div>
         </div>
 
+        {/* Adsterra 468x60 Banner */}
+        <AdUnit variant="banner" />
+
         {/* ──────────── 2-Column Layout ──────────── */}
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 items-start">
 
@@ -389,6 +393,9 @@ export function PaymentGeneratorPage({
             </div>
           </div>
         </div>
+
+        {/* Adsterra 4:1 Native Banner */}
+        <AdUnit variant="native" surface="card" className="mt-10" />
 
         {/* ──────────── Disclaimer ──────────── */}
         <div

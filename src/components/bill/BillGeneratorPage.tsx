@@ -15,6 +15,7 @@ const exportFormatOptions: DropdownOption[] = [
   { value: "pdf", label: "PDF Document", badge: "Doc" },
 ];
 import { useToast } from "@/components/ui/Toast";
+import AdUnit from "@/components/AdUnit";
 
 interface BillGeneratorPageProps {
   initialPlatform?: BillPlatform;
@@ -349,6 +350,9 @@ export function BillGeneratorPage({
           </div>
         </div>
 
+        {/* Adsterra 468x60 Banner */}
+        <AdUnit variant="banner" />
+
         {/* ──────────── 2-Column Grid Layout ──────────── */}
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
           
@@ -480,6 +484,9 @@ export function BillGeneratorPage({
             </div>
           </div>
         </div>
+
+        {/* Adsterra 4:1 Native Banner */}
+        <AdUnit variant="native" surface="card" className="mt-10" />
 
         {/* ──────────── Educational Notice ──────────── */}
         <div

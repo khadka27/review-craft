@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Mail, MessageSquare, Clock } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
+import AdUnit from "@/components/AdUnit";
 
 export const metadata: Metadata = {
   title: "Contact Support & Inquiries — Help Desk & Feedback",
@@ -41,6 +42,9 @@ export default function ContactPage() {
           </p>
         </div>
 
+        {/* Adsterra 468x60 Banner */}
+        <AdUnit variant="banner" />
+
         <div className="max-w-4xl mx-auto space-y-8">
           
           {/* Contact Form Card */}
@@ -76,6 +80,9 @@ export default function ContactPage() {
               </div>
             </div>
           </div>
+
+          {/* Adsterra 4:1 Native Banner */}
+          <AdUnit variant="native" />
         </div>
       </div>
     </div>

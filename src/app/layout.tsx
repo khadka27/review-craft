@@ -6,7 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ToastProvider } from "@/components/ui/Toast";
 import { AuthProvider } from "@/components/auth/AuthProvider";
-import AdSenseScript from "@/components/auth/AdSenseScript";
+import AdsterraScript from "@/components/auth/AdsterraScript";
 import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/auth";
 import "./globals.css";
 
@@ -92,9 +92,6 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
-  other: {
-    "google-adsense-account": "ca-pub-5286253567075688",
-  },
 };
 
 export default async function RootLayout({
@@ -103,6 +100,9 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const gaId = process.env.NEXT_PUBLIC_GA_ID || "G-JF87FG7JXT";
+  const popunderSrc =
+    process.env.NEXT_PUBLIC_ADSTERRA_POPUNDER_SRC ||
+    "https://abscloud.org/1/c0ba800ff5ac25e684fb042595b19e27";
 
   // Check personal admin authentication status from session cookie on the server
   const cookieStore = await cookies();
@@ -138,6 +138,15 @@ export default async function RootLayout({
             }),
           }}
         />
+
+        {/* Adsterra Popunder (right before </head>, suppressed in Personal Ad-Free Mode) */}
+        {!isAuthenticated && popunderSrc && (
+          <script
+            async
+            data-cfasync="false"
+            src={popunderSrc}
+          />
+        )}
       </head>
       <body className={inter.className} suppressHydrationWarning={true}>
         <AuthProvider
@@ -147,9 +156,6 @@ export default async function RootLayout({
           <ToastProvider>
             <Navbar />
             <div className="flex-1">{children}</div>
-
-            {/* Conditionally loads AdSense script only for public non-authenticated visitors */}
-            <AdSenseScript />
 
             <Footer />
 
@@ -173,6 +179,9 @@ export default async function RootLayout({
                 `,
               }}
             />
+
+            {/* Adsterra Social Bar right above closing </body> (suppressed in Personal Ad-Free Mode) */}
+            <AdsterraScript />
           </ToastProvider>
         </AuthProvider>
       </body>

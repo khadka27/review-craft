@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { BLOG_POSTS } from "@/lib/blog-data";
 import BlogClientList from "./BlogClientList";
 import { BookOpen, Sparkles, Layers } from "lucide-react";
+import AdUnit from "@/components/AdUnit";
 
 export const metadata: Metadata = {
   title: "UI Design & Social Proof Blog — CRO Insights & Component Anatomy",
@@ -36,8 +37,14 @@ export default function BlogPage() {
           </p>
         </header>
 
+        {/* Adsterra 468x60 Banner */}
+        <AdUnit variant="banner" />
+
         {/* Interactive Client Article List */}
         <BlogClientList posts={BLOG_POSTS} />
+
+        {/* Adsterra 4:1 Native Banner */}
+        <AdUnit variant="native" className="mt-12" />
       </div>
     </div>
   );

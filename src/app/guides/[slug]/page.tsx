@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { GUIDES } from "@/lib/guides-data";
 import { Clock, ArrowLeft, BookOpen, ShieldCheck, UserCheck } from "lucide-react";
+import AdUnit from "@/components/AdUnit";
 
 interface GuidePageProps {
   params: Promise<{ slug: string }>;
@@ -96,6 +97,9 @@ export default async function GuideSinglePage({ params }: GuidePageProps) {
           </div>
         </header>
 
+        {/* Adsterra 468x60 Banner */}
+        <AdUnit variant="banner" />
+
         {/* Responsible Design Callout */}
         <div className="mb-10 bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs sm:text-sm text-amber-900 flex items-start gap-3">
           <ShieldCheck className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
@@ -110,6 +114,9 @@ export default async function GuideSinglePage({ params }: GuidePageProps) {
             {guide.content}
           </div>
         </main>
+
+        {/* Adsterra 4:1 Native Banner */}
+        <AdUnit variant="native" className="mt-12" />
 
         {/* CTA Section */}
         <div className="mt-16 bg-slate-900 text-white rounded-2xl p-8 text-center shadow-xl">

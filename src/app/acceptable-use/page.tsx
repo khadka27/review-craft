@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AdUnit from "@/components/AdUnit";
 
 export const metadata: Metadata = {
   title: "Acceptable Use Policy — Prohibited Uses & Ethics Standards",
@@ -26,6 +27,9 @@ export default function AcceptableUsePage() {
           </h1>
           <p className="text-lg text-gray-600">Last updated: {new Date().getFullYear()}-{String(new Date().getMonth() + 1).padStart(2, '0')}-{String(new Date().getDate()).padStart(2, '0')}</p>
         </div>
+
+        {/* Adsterra 468x60 Banner */}
+        <AdUnit variant="banner" />
 
         <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-8">
           <div className="space-y-6 text-gray-700 leading-7">
@@ -77,6 +81,9 @@ export default function AcceptableUsePage() {
             </section>
           </div>
         </div>
+
+        {/* Adsterra 4:1 Native Banner */}
+        <AdUnit variant="native" className="mt-8" />
       </div>
     </div>
   );

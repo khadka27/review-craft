@@ -8,6 +8,7 @@ import { Shield, Download, Copy, Loader2 } from "lucide-react";
 import { downloadComponentAsImage, copyComponentToClipboard } from "@/utils/export";
 import { CustomDropdown, DropdownOption } from "@/components/ui/CustomDropdown";
 import { useToast } from "@/components/ui/Toast";
+import AdUnit from "@/components/AdUnit";
 
 const exportFormatOptions: DropdownOption[] = [
   { value: "png", label: "PNG Image", badge: "HD" },
@@ -131,6 +132,9 @@ export function ChatGeneratorPage({
           </div>
         </div>
 
+        {/* Adsterra 468x60 Banner */}
+        <AdUnit variant="banner" />
+
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 items-start">
           {/* Left: Form */}
           <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
@@ -197,6 +201,9 @@ export function ChatGeneratorPage({
              </div>
           </div>
         </div>
+
+        {/* Adsterra 4:1 Native Banner */}
+        <AdUnit variant="native" className="mt-10" />
 
         {/* Disclaimer */}
         <div className="mt-12 bg-yellow-50 border border-yellow-200 rounded-xl p-6">

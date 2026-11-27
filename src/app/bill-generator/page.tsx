@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import React from "react";
 import Link from "next/link";
 import { Sparkles, FileText, ChevronRight, Check } from "lucide-react";
+import AdUnit from "@/components/AdUnit";
 
 export const metadata: Metadata = {
   title: "E-Commerce Invoice & Bill Generator — Amazon, Walmart & Store Receipts",
@@ -101,6 +102,9 @@ export default function BillPlatformsPage() {
           </p>
         </div>
 
+        {/* Adsterra 468x60 Banner */}
+        <AdUnit variant="banner" />
+
         {/* Platforms Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {BILL_PLATFORMS.map((platform) => (
@@ -153,6 +157,9 @@ export default function BillPlatformsPage() {
             </Link>
           ))}
         </div>
+
+        {/* Adsterra 4:1 Native Banner */}
+        <AdUnit variant="native" surface="card" className="mt-12" />
 
         {/* Responsible Disclaimer Section */}
         <div className="mt-16 bg-[#111827] border border-yellow-500/10 rounded-2xl p-6">

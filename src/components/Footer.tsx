@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { AdsterraSmartlink } from "@/components/AdUnit";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -250,7 +251,8 @@ const Footer = () => {
                 v2.0
               </span>
             </div>
-            <div className="text-xs sm:text-sm text-gray-400 text-center sm:text-right">
+            <div className="flex flex-col sm:flex-row items-center gap-3 text-xs sm:text-sm text-gray-400 text-center sm:text-right">
+              <AdsterraSmartlink />
               <span>
                 All generated content is simulated for educational purposes only
               </span>

@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import AdUnit from "@/components/AdUnit";
 
 export const metadata: Metadata = {
   title: "Terms of Service — User Agreement & Usage Conditions",
@@ -29,6 +30,9 @@ const TermsPage = () => {
             Last updated: 06/14/2026
           </p>
         </div>
+
+        {/* Adsterra 468x60 Banner */}
+        <AdUnit variant="banner" />
 
         {/* Main Content */}
         <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-8">
@@ -208,7 +212,7 @@ const TermsPage = () => {
               8. Third-Party Links & Advertisements
             </h2>
             <p className="mb-6">
-              The Site may display ads served by Google AdSense and may link to
+              The Site may display ads served by third-party ad networks (such as Adsterra) and may link to
               external websites. We have no control over, and assume no responsibility
               for, the content, privacy policies, or practices of any third-party
               sites or services. Interactions with advertisers are solely between you
@@ -299,6 +303,9 @@ const TermsPage = () => {
             </ul>
           </div>
         </div>
+
+        {/* Adsterra 4:1 Native Banner */}
+        <AdUnit variant="native" className="mt-8" />
       </div>
     </div>
   );
