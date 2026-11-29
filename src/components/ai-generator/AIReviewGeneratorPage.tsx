@@ -438,6 +438,13 @@ export default function AIReviewGeneratorPage() {
     }
   };
 
+  const [languageQuery, setLanguageQuery] = useState("");
+  const popularLanguages = ["English", "Spanish", "French", "German", "Portuguese", "Italian", "Japanese", "Hindi"];
+  const allLanguages = ISO6391.getAllNames().sort();
+  const filteredLanguages = allLanguages.filter((lang) =>
+    `${lang}${getLanguageCountrySuffix(lang)}`.toLowerCase().includes(languageQuery.toLowerCase())
+  );
+
   // Metrics Calculations
   const totalReviews = reviews.length;
   const averageRating = totalReviews > 0 
@@ -454,7 +461,7 @@ export default function AIReviewGeneratorPage() {
   }, {});
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 py-12 relative overflow-hidden">
+    <div className="min-h-screen bg-slate-950 text-slate-100 py-6 sm:py-8 relative overflow-hidden">
       {/* Background radial glow using brand colors */}
       <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-emerald-500/5 rounded-full blur-[120px] pointer-events-none -translate-x-1/2"></div>
       <div className="absolute bottom-10 right-1/4 w-[500px] h-[500px] bg-cyan-500/5 rounded-full blur-[120px] pointer-events-none translate-x-1/2"></div>
@@ -462,27 +469,27 @@ export default function AIReviewGeneratorPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Header Hero Section */}
-        <div className="mb-10 text-center lg:text-left">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold tracking-wider uppercase mb-3">
+        <div className="mb-5 text-center lg:text-left">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold tracking-wider uppercase mb-2">
             AI Content Studio
           </div>
-          <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-white mt-1">
+          <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white mt-1">
             AI Review <span className="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">Generator</span>
           </h1>
-          <p className="mt-2 text-base text-slate-400 max-w-2xl">
-            Generate highly realistic, platform-agnostic feedback mockups and content variations
+          <p className="mt-1.5 text-sm sm:text-base text-slate-300 max-w-2xl">
+            Generate realistic, platform-agnostic review mockup copy and content variations for design &amp; QA
           </p>
         </div>
 
         {/* Adsterra 468x60 Banner */}
         <AdUnit variant="banner" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           
           {/* Form Settings Panel */}
-          <div className="lg:col-span-4 bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-3xl p-6 shadow-2xl relative">
+          <div className="lg:col-span-4 bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-3xl p-5 shadow-2xl relative">
             
-            <form onSubmit={handleGenerate} className="space-y-6">
+            <form onSubmit={handleGenerate} className="space-y-4">
               
               {/* Review Target */}
               <div>
@@ -507,63 +514,63 @@ export default function AIReviewGeneratorPage() {
 
               {/* Title Input */}
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Target Title</label>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Target Title</label>
                 <input
                   type="text"
                   required
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full bg-slate-950/80 border border-slate-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 text-white rounded-xl py-2.5 px-4 text-sm placeholder-slate-700 transition-all outline-none"
+                  className="w-full bg-slate-950/80 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 text-white rounded-xl py-2 px-3.5 text-sm placeholder-slate-400 transition-all outline-none"
                   placeholder="e.g. Premium Gym Membership"
                 />
               </div>
 
               {/* Description Input */}
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Description / Context</label>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Description / Context</label>
                 <textarea
                   required
-                  rows={4}
+                  rows={3}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full bg-slate-950/80 border border-slate-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 text-white rounded-xl py-2.5 px-4 text-sm placeholder-slate-700 transition-all outline-none resize-none"
-                  placeholder="Describe your service/post context for the AI reviews..."
+                  className="w-full bg-slate-950/80 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 text-white rounded-xl py-2 px-3.5 text-sm placeholder-slate-400 transition-all outline-none resize-none"
+                  placeholder="Describe your service or product context for review mockups..."
                 />
               </div>
 
               {/* Review Type & Preset */}
-              <div className="grid grid-cols-1 gap-4">
+              <div className="grid grid-cols-1 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Review Tone / Style</label>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Review Tone / Style</label>
                   <div className="relative group">
                     <select
                       aria-label="Review Tone"
                       value={reviewType}
                       onChange={(e) => setReviewType(e.target.value)}
-                      className="w-full appearance-none bg-slate-950/80 border border-slate-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 text-white rounded-xl py-3 md:py-2.5 pl-4 pr-10 text-sm placeholder-slate-700 transition-all outline-none cursor-pointer min-h-[48px] md:min-h-0"
+                      className="w-full appearance-none bg-slate-950/80 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 text-white rounded-xl py-2.5 pl-3.5 pr-10 text-sm transition-all outline-none cursor-pointer"
                     >
                       {getReviewTypeOptions().map((opt) => (
                         <option key={opt} value={opt} className="bg-slate-950 text-slate-200">{opt}</option>
                       ))}
                     </select>
-                    <ChevronDown className="absolute right-3 top-3.5 w-4 h-4 text-slate-500 pointer-events-none group-hover:text-slate-300 transition-colors" />
+                    <ChevronDown className="absolute right-3 top-3 w-4 h-4 text-slate-400 pointer-events-none group-hover:text-slate-200 transition-colors" />
                   </div>
                 </div>
               </div>
 
               {/* Review Count Preset */}
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Number of Reviews</label>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Number of Reviews</label>
                 <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 mb-2">
                   {["1", "3", "5", "10", "20", "Custom"].map((preset) => (
                     <button
                       key={preset}
                       type="button"
                       onClick={() => setReviewCountPreset(preset === "Custom" ? "Custom Number" : preset)}
-                      className={`py-2 px-1 text-[11px] font-bold rounded-lg transition-all border ${
+                      className={`py-1.5 px-1 text-[11px] font-bold rounded-lg transition-all border cursor-pointer ${
                         (reviewCountPreset === preset || (preset === "Custom" && reviewCountPreset === "Custom Number"))
                           ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/40 shadow-sm"
-                          : "bg-slate-950/60 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-slate-200"
+                          : "bg-slate-950/60 text-slate-300 border-slate-800 hover:border-slate-700 hover:text-white"
                       }`}
                     >
                       {preset}
@@ -572,56 +579,75 @@ export default function AIReviewGeneratorPage() {
                 </div>
                 
                 {reviewCountPreset === "Custom Number" && (
-                  <div className="relative mt-3 animate-fadeIn">
+                  <div className="relative mt-2 animate-fadeIn">
                     <input
                       type="number"
                       min="1"
                       max="100"
                       value={customReviewCount}
                       onChange={(e) => setCustomReviewCount(parseInt(e.target.value) || 1)}
-                      className="w-full bg-slate-950/80 border border-slate-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 text-white rounded-xl py-2.5 px-4 text-sm placeholder-slate-700 transition-all outline-none"
+                      className="w-full bg-slate-950/80 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 text-white rounded-xl py-2 px-3.5 text-sm placeholder-slate-400 transition-all outline-none"
                       placeholder="Enter a custom count (1-100)"
                     />
-                    <span className="absolute right-4 top-2.5 text-xs text-slate-500 font-semibold font-mono">reviews</span>
+                    <span className="absolute right-4 top-2 text-xs text-slate-400 font-semibold font-mono">reviews</span>
                   </div>
                 )}
               </div>
 
-              {/* Length & Language */}
-              <div className="grid grid-cols-2 gap-4">
+              {/* Length & Searchable Language */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Length</label>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Length</label>
                   <div className="relative group">
                     <select
                       aria-label="Review Length"
                       value={reviewLength}
                       onChange={(e) => setReviewLength(e.target.value)}
-                      className="w-full appearance-none bg-slate-950/80 border border-slate-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 text-white rounded-xl py-3 md:py-2.5 pl-4 pr-10 text-sm placeholder-slate-700 transition-all outline-none cursor-pointer min-h-[48px] md:min-h-0"
+                      className="w-full appearance-none bg-slate-950/80 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 text-white rounded-xl py-2.5 pl-3.5 pr-10 text-sm transition-all outline-none cursor-pointer"
                     >
                       <option value="Short (50-100 words)" className="bg-slate-950 text-slate-200">Short</option>
                       <option value="Medium (100-200 words)" className="bg-slate-950 text-slate-200">Medium</option>
                       <option value="Long (200-500 words)" className="bg-slate-950 text-slate-200">Long</option>
                     </select>
-                    <ChevronDown className="absolute right-3 top-3.5 w-4 h-4 text-slate-500 pointer-events-none group-hover:text-slate-300 transition-colors" />
+                    <ChevronDown className="absolute right-3 top-3 w-4 h-4 text-slate-400 pointer-events-none group-hover:text-slate-200 transition-colors" />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Language</label>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Language</label>
+                  <input
+                    type="text"
+                    value={languageQuery}
+                    onChange={(e) => setLanguageQuery(e.target.value)}
+                    placeholder="Filter language..."
+                    aria-label="Search language"
+                    className="w-full mb-1.5 bg-slate-950/80 border border-slate-700 focus:border-emerald-500 text-white rounded-lg py-1.5 px-3 text-xs placeholder-slate-400 outline-none"
+                  />
                   <div className="relative group">
                     <select
                       aria-label="Language"
                       value={language}
                       onChange={(e) => setLanguage(e.target.value)}
-                      className="w-full appearance-none bg-slate-950/80 border border-slate-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 text-white rounded-xl py-3 md:py-2.5 pl-4 pr-10 text-sm placeholder-slate-700 transition-all outline-none cursor-pointer min-h-[48px] md:min-h-0"
+                      className="w-full appearance-none bg-slate-950/80 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30 text-white rounded-xl py-2 pl-3.5 pr-10 text-sm transition-all outline-none cursor-pointer"
                     >
-                      {ISO6391.getAllNames().sort().map((lang) => (
-                        <option key={lang} value={lang} className="bg-slate-950 text-slate-200">
-                          {lang}{getLanguageCountrySuffix(lang)}
-                        </option>
-                      ))}
+                      {languageQuery.trim() === "" && (
+                        <optgroup label="Popular Languages" className="bg-slate-950 text-emerald-300">
+                          {popularLanguages.map((lang) => (
+                            <option key={`pop-${lang}`} value={lang} className="bg-slate-950 text-slate-200">
+                              {lang}{getLanguageCountrySuffix(lang)}
+                            </option>
+                          ))}
+                        </optgroup>
+                      )}
+                      <optgroup label="All Languages" className="bg-slate-950 text-slate-400">
+                        {filteredLanguages.map((lang) => (
+                          <option key={lang} value={lang} className="bg-slate-950 text-slate-200">
+                            {lang}{getLanguageCountrySuffix(lang)}
+                          </option>
+                        ))}
+                      </optgroup>
                     </select>
-                    <ChevronDown className="absolute right-3 top-3.5 w-4 h-4 text-slate-500 pointer-events-none group-hover:text-slate-300 transition-colors" />
+                    <ChevronDown className="absolute right-3 top-2.5 w-4 h-4 text-slate-400 pointer-events-none group-hover:text-slate-200 transition-colors" />
                   </div>
                 </div>
               </div>
@@ -654,7 +680,7 @@ export default function AIReviewGeneratorPage() {
           </div>
 
           {/* Results Display Panel */}
-          <div className="lg:col-span-8 bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-3xl p-6 shadow-2xl flex flex-col min-h-[640px]">
+          <div className="lg:col-span-8 bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-3xl p-6 shadow-2xl flex flex-col min-h-[440px]">
             
             {/* Header & Controls */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800/80 mb-6">
@@ -808,23 +834,42 @@ export default function AIReviewGeneratorPage() {
               </div>
             ) : reviews.length === 0 ? (
               
-              /* Empty State */
-              <div className="flex-1 flex flex-col items-center justify-center text-center p-8 border border-dashed border-slate-800/60 rounded-3xl bg-slate-950/20 my-auto min-h-[360px]">
-                <div className="w-16 h-16 rounded-3xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-4 shadow-inner">
-                  <FileText className="w-7 h-7" />
+              /* Empty State with Quick-Start Mockup Templates */
+              <div className="flex-1 flex flex-col items-center justify-center text-center p-6 border border-dashed border-slate-700/80 rounded-3xl bg-slate-950/40 my-auto min-h-[300px]">
+                <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-3 shadow-inner">
+                  <FileText className="w-6 h-6" />
                 </div>
-                <h4 className="text-base font-bold text-white mb-1">Generate Realistic Reviews</h4>
-                <p className="text-xs text-slate-500 max-w-sm leading-relaxed mb-6">
-                  Select your options in the configuration panel and hit generate. Realistic mockup profiles and context-aware responses will appear here.
+                <h4 className="text-base font-bold text-white mb-1">Ready to Generate Review Mockup Copy</h4>
+                <p className="text-xs sm:text-sm text-slate-300 max-w-md leading-relaxed mb-5">
+                  Click a quick preset below to pre-fill the context, or customize your own title and click <strong className="text-emerald-300">Generate Reviews</strong>.
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md w-full text-left text-xs text-slate-400 bg-slate-905/40 p-4 border border-slate-800/80 rounded-2xl">
+                <div className="flex flex-wrap items-center justify-center gap-2 mb-5">
+                  {[
+                    { label: "SaaS Dashboard", t: "TeamFlow Analytics", d: "B2B reporting dashboard for marketing and product teams with Slack digests." },
+                    { label: "Local Coffee Shop", t: "Roast & Co. Espresso Bar", d: "Neighborhood cafe serving pour-over coffee, pastries, and fast Wi-Fi." },
+                    { label: "Ecommerce Gear", t: "Nomad Travel Backpack 28L", d: "Water-resistant carry-on backpack with padded laptop sleeve." },
+                  ].map((sample) => (
+                    <button
+                      key={sample.label}
+                      type="button"
+                      onClick={() => {
+                        setTitle(sample.t);
+                        setDescription(sample.d);
+                      }}
+                      className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition-colors cursor-pointer"
+                    >
+                      Try: {sample.label}
+                    </button>
+                  ))}
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg w-full text-left text-xs text-slate-300 bg-slate-900/70 p-4 border border-slate-800 rounded-2xl">
                   <div className="flex gap-2">
-                    <div className="w-5 h-5 rounded-lg bg-emerald-500/10 flex items-center justify-center text-[10px] text-emerald-400 font-bold shrink-0">1</div>
-                    <span>Define target specifications and select post or service templates.</span>
+                    <div className="w-5 h-5 rounded-lg bg-emerald-500/15 flex items-center justify-center text-[10px] text-emerald-300 font-bold shrink-0">1</div>
+                    <span>Export results as Cards, Table, JSON, CSV, or batch PNG ZIP.</span>
                   </div>
                   <div className="flex gap-2">
-                    <div className="w-5 h-5 rounded-lg bg-emerald-500/10 flex items-center justify-center text-[10px] text-emerald-400 font-bold shrink-0">2</div>
-                    <span>Generate reviews in over 100 global languages dynamically.</span>
+                    <div className="w-5 h-5 rounded-lg bg-emerald-500/15 flex items-center justify-center text-[10px] text-emerald-300 font-bold shrink-0">2</div>
+                    <span>Use generated copy strictly inside design mockups and QA tests.</span>
                   </div>
                 </div>
               </div>

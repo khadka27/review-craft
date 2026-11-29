@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { GUIDES } from "@/lib/guides-data";
-import { Clock, ArrowLeft, BookOpen, ShieldCheck, UserCheck } from "lucide-react";
+import { Clock, ArrowLeft, BookOpen, ShieldCheck, UserCheck, ChevronRight, Layers } from "lucide-react";
 import AdUnit from "@/components/AdUnit";
+import { GuideReadTracker, TrackedToolLink } from "@/components/GuideReadTracker";
 
 interface GuidePageProps {
   params: Promise<{ slug: string }>;
@@ -18,23 +19,27 @@ export async function generateMetadata({ params }: GuidePageProps): Promise<Meta
   const guide = GUIDES.find((g) => g.slug === slug);
   if (!guide) return { title: "Guide Not Found" };
 
+  const metaTitle = guide.seoTitle || `${guide.title} | ReviewCraft`;
+  const metaDesc = guide.seoDescription || guide.description;
+
   return {
-    title: guide.title,
-    description: guide.description,
+    title: guide.seoTitle ? { absolute: guide.seoTitle } : guide.title,
+    description: metaDesc,
     alternates: {
       canonical: `/guides/${guide.slug}`,
     },
     openGraph: {
-      title: `${guide.title} | ReviewCraft`,
-      description: guide.description,
+      title: metaTitle,
+      description: metaDesc,
       type: "article",
       publishedTime: guide.date,
+      modifiedTime: guide.lastUpdated || guide.date,
       authors: [guide.author.name],
     },
     twitter: {
       card: "summary_large_image",
-      title: guide.title,
-      description: guide.description,
+      title: metaTitle,
+      description: metaDesc,
     },
   };
 }
@@ -49,11 +54,40 @@ export default async function GuideSinglePage({ params }: GuidePageProps) {
 
   // Related guides (other guides from same list)
   const relatedGuides = GUIDES.filter((g) => g.slug !== slug).slice(0, 3);
+  const toolLinks = guide.relatedTools || [
+    { name: "Google Review Mockup Generator", href: "/platform/google", slug: "google" },
+    { name: "Amazon Review Mockup Generator", href: "/platform/amazon", slug: "amazon" },
+    { name: "Testimonial Mockup Generator", href: "/platform/testimonial", slug: "testimonial" },
+  ];
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.fakereviewgenerator.com/" },
+      { "@type": "ListItem", position: 2, name: "Design Guides", item: "https://www.fakereviewgenerator.com/guides" },
+      { "@type": "ListItem", position: 3, name: guide.title, item: `https://www.fakereviewgenerator.com/guides/${guide.slug}` },
+    ],
+  };
 
   return (
     <div className="bg-white min-h-screen text-slate-900 py-12 sm:py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <GuideReadTracker contentSlug={guide.slug} />
+
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+        {/* Visible Breadcrumb */}
+        <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-1.5 text-xs sm:text-sm text-slate-500">
+          <Link href="/" className="hover:text-indigo-600 font-medium">Home</Link>
+          <ChevronRight size={14} className="text-slate-400" />
+          <Link href="/guides" className="hover:text-indigo-600 font-medium">Guides</Link>
+          <ChevronRight size={14} className="text-slate-400" />
+          <span className="text-slate-900 font-semibold truncate max-w-[260px] sm:max-w-md">{guide.title}</span>
+        </nav>
+
         {/* Breadcrumb / Back button */}
         <div className="mb-8">
           <Link
@@ -73,8 +107,11 @@ export default async function GuideSinglePage({ params }: GuidePageProps) {
             <span className="flex items-center gap-1 text-xs text-slate-500 font-mono">
               <Clock size={14} /> {guide.readTime}
             </span>
-            <span className="text-xs text-slate-400 font-mono">
+            <span className="text-xs text-slate-500 font-mono">
               Published: {guide.date}
+            </span>
+            <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-2.5 py-0.5 font-mono">
+              Last updated: {guide.lastUpdated || "2026-11-29"}
             </span>
           </div>
 
@@ -86,13 +123,18 @@ export default async function GuideSinglePage({ params }: GuidePageProps) {
             {guide.description}
           </p>
 
-          <div className="mt-6 flex items-center gap-3 pt-6 border-t border-slate-100">
-            <div className="w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-sm">
-              <UserCheck size={18} />
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-slate-100">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-sm">
+                <UserCheck size={18} />
+              </div>
+              <div>
+                <p className="text-sm font-bold text-slate-900">{guide.author.name}</p>
+                <p className="text-xs text-slate-500">{guide.author.role}</p>
+              </div>
             </div>
-            <div>
-              <p className="text-sm font-bold text-slate-900">{guide.author.name}</p>
-              <p className="text-xs text-slate-500">{guide.author.role}</p>
+            <div className="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5">
+              <strong>Reviewed by:</strong> {guide.reviewer || "ReviewCraft Editorial & Design Standards Team"}
             </div>
           </div>
         </header>
@@ -117,6 +159,31 @@ export default async function GuideSinglePage({ params }: GuidePageProps) {
 
         {/* Adsterra 4:1 Native Banner */}
         <AdUnit variant="native" className="mt-12" />
+
+        {/* Try Related Mockup Tools (Internal Links) */}
+        <section className="mt-12 bg-indigo-50/70 border border-indigo-100 rounded-2xl p-6 sm:p-8">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-950 mb-2 flex items-center gap-2">
+            <Layers size={18} className="text-indigo-600" />
+            Put This Guide Into Practice
+          </h2>
+          <p className="text-sm text-slate-600 mb-4">
+            Open one of our browser-based mockup generators to test these layout patterns immediately:
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {toolLinks.map((tool) => (
+              <TrackedToolLink
+                key={tool.href}
+                href={tool.href}
+                fromSlug={`guide_${guide.slug}`}
+                toPlatform={tool.slug}
+                className="flex items-center justify-between rounded-xl bg-white border border-indigo-200/80 px-4 py-3 text-sm font-semibold text-indigo-700 hover:bg-indigo-600 hover:text-white transition-colors shadow-sm"
+              >
+                <span>{tool.name}</span>
+                <ChevronRight size={15} />
+              </TrackedToolLink>
+            ))}
+          </div>
+        </section>
 
         {/* CTA Section */}
         <div className="mt-16 bg-slate-900 text-white rounded-2xl p-8 text-center shadow-xl">

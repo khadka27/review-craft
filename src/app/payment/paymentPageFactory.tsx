@@ -21,7 +21,7 @@ const paymentPlatformMeta: Record<
   },
   stripe: {
     name: "Stripe Payment Generator",
-    description: "Generate authentic-looking Stripe payment confirmation screenshots for your ecommerce mockups.",
+    description: "Generate realistic Stripe payment confirmation screenshots for your ecommerce mockups.",
     theme: { pageGradient: "bg-gradient-to-br from-indigo-50 via-white to-purple-50", heroGradient: "bg-gradient-to-r from-[#635bff] to-[#0a2540]", heroDescriptionColor: "text-indigo-100" },
   },
   googlepay: {
@@ -87,7 +87,7 @@ const paymentPlatformMeta: Record<
   },
   zelle: {
     name: "Zelle Payment Generator",
-    description: "Generate authentic Zelle bank transfer screenshots for US banking app UI mockups and design demos.",
+    description: "Generate realistic Zelle bank transfer screenshots for US banking app UI mockups and design demos.",
     theme: { pageGradient: "bg-gradient-to-br from-purple-50 via-white to-violet-50", heroGradient: "bg-gradient-to-r from-[#6D1ED4] to-[#9b51e0]", heroDescriptionColor: "text-purple-100" },
   },
   interac: {
@@ -107,7 +107,7 @@ const paymentPlatformMeta: Record<
   },
   bancontact: {
     name: "Bancontact Payment Generator",
-    description: "Generate authentic Bancontact Belgian payment confirmation screenshots for fintech UI mockups.",
+    description: "Generate realistic Bancontact Belgian payment confirmation screenshots for fintech UI mockups.",
     theme: { pageGradient: "bg-gradient-to-br from-blue-50 via-white to-sky-50", heroGradient: "bg-gradient-to-r from-[#005499] to-[#0080CC]", heroDescriptionColor: "text-blue-100" },
   },
   bizum: {
@@ -132,7 +132,7 @@ const paymentPlatformMeta: Record<
   },
   twint: {
     name: "TWINT Payment Generator",
-    description: "Create authentic Swiss TWINT payment confirmation screenshots for fintech UI design mockups.",
+    description: "Create realistic Swiss TWINT payment confirmation screenshots for fintech UI design mockups.",
     theme: { pageGradient: "bg-gradient-to-br from-slate-50 via-white to-gray-50", heroGradient: "bg-gradient-to-r from-black to-slate-700", heroDescriptionColor: "text-slate-300" },
   },
   swish: {

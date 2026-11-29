@@ -53,7 +53,7 @@ export const WhatsAppChat = ({ data }: { data: ChatData }) => {
         <ChevronLeft size={24} className={isDark ? "text-[#d1d7db]" : "text-[#54656f]"} />
         <div className={`w-9 h-9 rounded-full ${isDark ? "bg-[#1f2c34]" : "bg-gray-300"} overflow-hidden`}>
           <img
-            src={data.contactAvatar || "/images/default-avatar.jpg"}
+            src={data.contactAvatar || "/images/default-avatar.svg"}
             alt={data.contactName}
             className="w-full h-full object-cover"
           />
@@ -75,29 +75,28 @@ export const WhatsAppChat = ({ data }: { data: ChatData }) => {
 
       {/* Chat area */}
       <div
-        className="flex-1 overflow-y-auto px-3 py-3 space-y-2 min-h-0"
+        className="flex-1 overflow-y-auto px-3 py-3 space-y-2.5 min-h-0"
         style={{
-          backgroundImage:
-            "url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png')",
+          backgroundImage: isDark
+            ? "radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px)"
+            : "radial-gradient(rgba(17,27,33,0.05) 1px, transparent 1px)",
+          backgroundSize: "18px 18px",
           backgroundColor: isDark ? "#0b141a" : "#efeae2",
-          backgroundBlendMode: isDark ? "overlay" : "soft-light",
         }}
       >
-        <div className={`text-center text-[13px] mb-2 ${isDark ? "text-[#aebac1]" : "text-[#667781]"}`}>
-          October 30, 2025
+        <div className="flex justify-center mb-1">
+          <span className={`text-[12px] font-medium px-3 py-1 rounded-lg shadow-xs ${isDark ? "bg-[#182229] text-[#d1d7db]" : "bg-white/90 text-[#3b4a54]"}`}>
+            Today
+          </span>
         </div>
 
-        <div className={`mx-auto max-w-[330px] text-[13px] leading-snug px-3 py-2 rounded-md text-center ${isDark ? "bg-[#202c33] text-[#e9edef]" : "bg-[#ffeecd] text-[#54656f]"}`}>
+        <div className={`mx-auto max-w-[330px] text-[12px] leading-relaxed px-3 py-2 rounded-lg text-center shadow-xs ${isDark ? "bg-[#182229] text-[#e9edef]" : "bg-[#ffeecd] text-[#3b4a54]"}`}>
           <span className="inline-flex items-center gap-1">
-            <Lock size={12} className={isDark ? "text-[#aebac1]" : "text-[#54656f]"} />
+            <Lock size={12} className={isDark ? "text-[#d1d7db] shrink-0" : "text-[#3b4a54] shrink-0"} />
             Messages and calls are end-to-end encrypted. Only people in this
             chat can read, listen to, or share them.
           </span>{" "}
           <span className={isDark ? "text-[#53bdeb] font-semibold" : "text-[#008069] font-semibold"}>Learn more</span>
-        </div>
-
-        <div className={`text-center text-[13px] mt-2 mb-2 ${isDark ? "text-[#aebac1]" : "text-[#667781]"}`}>
-          January 18, 2026
         </div>
 
         {data.messages.map((msg) => {

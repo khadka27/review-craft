@@ -6,19 +6,25 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: {
-    absolute: "ReviewCraft — Free Review Generator, Social Proof & UI Mockup Tool",
+    absolute: "Free Review Generator & Review Mockup Tool | ReviewCraft",
   },
   description:
-    "Free online review generator & UI mockup maker. Design realistic Google reviews, Amazon ratings, Trustpilot cards, and social proof components in seconds.",
+    "Create realistic review screenshots for Google, Amazon, Trustpilot and 35+ platforms. Free, no sign-up, in your browser - for design, demos and presentations.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "ReviewCraft — Free Review Generator & UI Prototype Tool",
+    title: "Free Review Generator & Review Mockup Tool | ReviewCraft",
     description:
-      "Design realistic review interface mockups, rating cards, and social proof components for UI/UX testing, client presentations, and design demos.",
+      "Create realistic review screenshots for Google, Amazon, Trustpilot and 35+ platforms. Free, no sign-up, in your browser - for design, demos and presentations.",
     url: "https://www.fakereviewgenerator.com",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Free Review Generator & Review Mockup Tool | ReviewCraft",
+    description:
+      "Create realistic review screenshots for Google, Amazon, Trustpilot and 35+ platforms. Free, no sign-up, in your browser - for design, demos and presentations.",
   },
 };
 
@@ -28,26 +34,66 @@ const faqSchema = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "What is ReviewCraft used for?",
+      name: "What is a fake review generator?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "ReviewCraft is a visual prototyping tool for designers, marketers, and educators to create simulated review layouts, social proof mockups, and interface wireframes.",
+        text: "On this site, it is a design tool that creates fictional, platform-style review screenshots for mockups, prototypes, demos and education. The reviews are simulated and must never be posted as genuine customer feedback.",
       },
     },
     {
       "@type": "Question",
-      name: "Can generated mockups be published as authentic customer reviews?",
+      name: "Is ReviewCraft free?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "No. All generated content is fictional and simulated. It must never be published to misrepresent genuine customer feedback or real commercial activity.",
+        text: "Yes. The generator is free, needs no sign-up, and runs entirely in your browser.",
       },
     },
     {
       "@type": "Question",
-      name: "Which review interface layouts are supported?",
+      name: "Is it legal to use a review generator?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "ReviewCraft supports interface designs inspired by Amazon, Google, Trustpilot, Yelp, Instagram, TikTok, and other common social proof layouts.",
+        text: "Using one to design and test interfaces is a normal design practice. Posting generated reviews to live listings is prohibited by platform policies and by the FTC's fake-review rule in the United States.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Which platforms are supported?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "38 templates including Google, Amazon, Trustpilot, Yelp, Facebook, Airbnb, TripAdvisor, G2, Capterra, the App Store and Google Play, plus chat, payment and bill mockups.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Can I customize the name, rating and date?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes - name, username, avatar, stars, date, title, review text, images and engagement counts are all editable, with light and dark screen modes.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What formats can I export?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "PNG, JPEG and WEBP, with a simulation disclaimer embedded on preview, ready for Figma, slides and documents.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Is my data stored?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "No. Generation happens in your browser; the text and images you enter are not stored on our servers.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Is ReviewCraft affiliated with Google or Amazon?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "No. It is an independent tool; all platform names belong to their owners and are used descriptively.",
       },
     },
   ],
@@ -56,17 +102,17 @@ const faqSchema = {
 const softwareSchema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "ReviewCraft UI Mockup Generator",
+  name: "ReviewCraft - Review Mockup Generator",
   applicationCategory: "DesignApplication",
   operatingSystem: "Web",
+  url: "https://www.fakereviewgenerator.com/",
   offers: {
     "@type": "Offer",
     price: "0",
     priceCurrency: "USD",
   },
-  url: "https://www.fakereviewgenerator.com",
   description:
-    "A browser-based visual prototyping application for creating simulated review UI cards, social proof mockups, and interface design assets.",
+    "Create realistic review screenshots for Google, Amazon, Trustpilot and 35+ platforms. Free, no sign-up, runs in your browser - for UI design, demos and presentations.",
 };
 
 export default function Page() {

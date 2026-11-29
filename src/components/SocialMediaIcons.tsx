@@ -156,7 +156,8 @@ export const PaytmIcon = ({ size = 20, className = "" }: IconProps) => (
     src="/icons/payment/paytm.png"
     width={size}
     height={size}
-    className={className}
+    style={{ width: size, height: size }}
+    className={`object-contain scale-110 ${className}`}
     loading="lazy"
     alt="Paytm"
   />
@@ -167,7 +168,8 @@ export const StripeIcon = ({ size = 20, className = "" }: IconProps) => (
     src="/icons/payment/stripe.png"
     width={size}
     height={size}
-    className={className}
+    style={{ width: size, height: size }}
+    className={`object-contain scale-110 ${className}`}
     loading="lazy"
     alt="Stripe"
   />
@@ -178,7 +180,8 @@ export const UPIIcon = ({ size = 20, className = "" }: IconProps) => (
     src="/icons/payment/BHIM-UPI.png"
     width={size}
     height={size}
-    className={className}
+    style={{ width: size, height: size }}
+    className={`object-contain scale-110 ${className}`}
     loading="lazy"
     alt="UPI"
   />
@@ -189,7 +192,8 @@ export const PhonePeIcon = ({ size = 20, className = "" }: IconProps) => (
     src="/icons/payment/phone-pe.png"
     width={size}
     height={size}
-    className={className}
+    style={{ width: size, height: size }}
+    className={`object-contain ${className}`}
     loading="lazy"
     alt="PhonePe"
   />
@@ -200,7 +204,8 @@ export const GoogleWalletIcon = ({ size = 20, className = "" }: IconProps) => (
     src="/icons/payment/google-wallet.png"
     width={size}
     height={size}
-    className={className}
+    style={{ width: size, height: size }}
+    className={`object-contain ${className}`}
     loading="lazy"
     alt="Google Wallet"
   />
@@ -211,7 +216,8 @@ export const GooglePayIcon = ({ size = 20, className = "" }: IconProps) => (
     src="/icons/payment/g-pay.png"
     width={size}
     height={size}
-    className={className}
+    style={{ width: size, height: size }}
+    className={`object-contain scale-110 ${className}`}
     loading="lazy"
     alt="Google Pay"
   />
@@ -222,7 +228,8 @@ export const AppleIcon = ({ size = 20, className = "" }: IconProps) => (
     src="/icons/payment/apple-pay.png"
     width={size}
     height={size}
-    className={className}
+    style={{ width: size, height: size }}
+    className={`object-contain scale-110 ${className}`}
     loading="lazy"
     alt="Apple Pay"
   />
@@ -233,7 +240,8 @@ export const CashAppIcon = ({ size = 20, className = "" }: IconProps) => (
     src="/icons/payment/cash-app.png"
     width={size}
     height={size}
-    className={className}
+    style={{ width: size, height: size }}
+    className={`object-contain ${className}`}
     loading="lazy"
     alt="Cash App"
   />
@@ -244,17 +252,19 @@ export const VenmoIcon = ({ size = 20, className = "" }: IconProps) => (
     src="/icons/payment/Venmo.png"
     width={size}
     height={size}
-    className={className}
+    style={{ width: size, height: size }}
+    className={`object-contain ${className}`}
     loading="lazy"
     alt="Venmo"
   />
 );
 
 export const FonepayIcon = ({ size = 20, className = "" }: IconProps) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" className={className}>
+  <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none">
+    <rect width="24" height="24" rx="6" fill="#ED1C24" />
     <path
-      fill="#ED1C24"
-      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm-1-8h2v6h-2v-6z"
+      d="M8 17V7h8v2.2h-5.3v1.9h4.5v2.1h-4.5V17H8z"
+      fill="#FFFFFF"
     />
   </svg>
 );
@@ -409,6 +419,7 @@ const STATIC_ICON_FACTORIES: Record<
   googlepay: (props) => <GooglePayIcon {...props} />,
   upi: (props) => <UPIIcon {...props} />,
   phonepay: (props) => <PhonePeIcon {...props} />,
+  phonepe: (props) => <PhonePeIcon {...props} />,
   googlewallet: (props) => <GoogleWalletIcon {...props} />,
   applepay: (props) => <AppleIcon {...props} />,
   venmo: (props) => <VenmoIcon {...props} />,

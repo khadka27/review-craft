@@ -16,6 +16,7 @@ const exportFormatOptions: DropdownOption[] = [
 ];
 import { useToast } from "@/components/ui/Toast";
 import AdUnit from "@/components/AdUnit";
+import { trackPaymentGenerate, trackExportDownload } from "@/utils/analytics";
 
 interface PaymentGeneratorPageProps {
   initialPlatform?: PaymentPlatform;
@@ -87,6 +88,7 @@ export function PaymentGeneratorPage({
       `payment-${paymentData.platform}-${Date.now()}`,
       { format: exportFormat, includeExif, isMobile: true }
     );
+    trackExportDownload(`payment_${paymentData.platform}`, exportFormat);
     const finalFormat = exportFormat.toUpperCase();
     success(`${finalFormat} downloaded successfully!${includeExif ? " (with EXIF metadata)" : ""}`);
     setTimeout(() => setIsDownloading(false), 1500);
@@ -108,6 +110,7 @@ export function PaymentGeneratorPage({
 
   const updatePaymentData = (updates: Partial<TransactionData>) => {
     setPaymentData((prev) => ({ ...prev, ...updates }));
+    trackPaymentGenerate(updates.platform || paymentData.platform);
   };
 
   const platformDisplayNames: Record<string, string> = {
@@ -166,11 +169,11 @@ export function PaymentGeneratorPage({
         }}
       />
 
-      <main className="relative z-10 max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 py-6 sm:py-10">
+      <main className="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-6">
         {/* ──────────── Hero ──────────── */}
-        <div className="mb-12 text-center">
+        <div className="mb-6 text-center scroll-mt-24">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm mb-6"
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs sm:text-sm mb-3"
             style={{
               background: "rgba(37,99,235,0.1)",
               border: "1px solid rgba(37,99,235,0.25)",
@@ -183,7 +186,7 @@ export function PaymentGeneratorPage({
 
           {/* Title */}
           <h1
-            className="text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-5 leading-tight tracking-tight"
+            className="text-2xl sm:text-4xl lg:text-5xl font-extrabold mb-3 leading-tight tracking-tight"
             style={{ color: "#F8FAFC" }}
           >
             Generate{" "}
@@ -201,14 +204,13 @@ export function PaymentGeneratorPage({
           </h1>
 
           <p
-            className="text-lg max-w-2xl mx-auto mb-8 leading-relaxed"
-            style={{ color: "#94A3B8" }}
+            className="text-sm sm:text-base lg:text-lg max-w-2xl mx-auto mb-4 leading-relaxed text-slate-300"
           >
             {heroDescription}
           </p>
 
           {/* Stat pills */}
-          <div className="flex flex-wrap justify-center gap-4">
+          <div className="flex flex-wrap justify-center gap-2.5 sm:gap-3">
             {[
               { icon: Zap, label: "Instant Generation", color: "#facc15" },
               { icon: Lock, label: "100% Private", color: "#34d399" },
@@ -216,14 +218,14 @@ export function PaymentGeneratorPage({
             ].map(({ icon: Icon, label, color }) => (
               <div
                 key={label}
-                className="flex items-center gap-2 text-sm px-3 py-1.5 rounded-full"
+                className="flex items-center gap-2 text-xs sm:text-sm px-3 py-1 rounded-full"
                 style={{
-                  background: "rgba(255,255,255,0.03)",
+                  background: "rgba(255,255,255,0.04)",
                   border: "1px solid #1E293B",
-                  color: "#94A3B8",
+                  color: "#CBD5E1",
                 }}
               >
-                <Icon size={14} style={{ color }} />
+                <Icon size={13} style={{ color }} />
                 <span>{label}</span>
               </div>
             ))}
@@ -283,7 +285,7 @@ export function PaymentGeneratorPage({
 
           {/* ── RIGHT: Preview Card ── */}
           <div
-            className="rounded-2xl overflow-hidden xl:sticky xl:top-8"
+            className="rounded-2xl overflow-hidden xl:sticky xl:top-20"
             style={{
               background: "#111827",
               border: "1px solid #1E293B",
@@ -292,10 +294,10 @@ export function PaymentGeneratorPage({
           >
             {/* Card header */}
             <div
-              className="px-5 py-4"
+              className="px-5 py-4 space-y-3"
               style={{ borderBottom: "1px solid #1E293B" }}
             >
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 flex-shrink-0">
                   <div
                     className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
@@ -315,9 +317,11 @@ export function PaymentGeneratorPage({
                     </p>
                   </div>
                 </div>
+              </div>
 
-                {/* Export Options & Button */}
-                <div className="flex flex-wrap items-center gap-2 max-w-full">
+              {/* Export Options & Button — unified balanced toolbar across all viewports */}
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-between gap-2 rounded-xl bg-[#0B0F14]/80 border border-[#1E293B] p-2">
+                <div className="col-span-2 sm:col-span-1 flex items-center gap-2">
                   <CustomDropdown
                     value={exportFormat}
                     onChange={(val) => setExportFormat(val as any)}
@@ -325,11 +329,7 @@ export function PaymentGeneratorPage({
                     ariaLabel="Export Format"
                   />
 
-                  <label className="flex items-center gap-1.5 cursor-pointer bg-[#0B0F14] border border-[#1E293B] hover:border-blue-500/50 text-[#94A3B8] px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold select-none transition-all duration-200"
-                    style={{
-                      boxShadow: "0 2px 8px rgba(0,0,0,0.2)",
-                    }}
-                  >
+                  <label className="flex-1 sm:flex-initial flex items-center justify-center sm:justify-start gap-1.5 cursor-pointer bg-[#111827] border border-[#1E293B] hover:border-blue-500/50 text-[#E2E8F0] px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold select-none transition-all duration-200">
                     <input
                       type="checkbox"
                       checked={includeExif}
@@ -338,14 +338,13 @@ export function PaymentGeneratorPage({
                     />
                     <span className="font-semibold whitespace-nowrap text-[#F8FAFC]">Add EXIF</span>
                   </label>
-                  
+                </div>
+
+                <div className="col-span-2 sm:col-span-1 flex items-center gap-2 sm:ml-auto">
                   <button
                     onClick={handleCopy}
                     disabled={isCopying}
-                    className="flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 disabled:opacity-60 text-white cursor-pointer bg-[#334155] hover:bg-[#475569]"
-                    style={{
-                      boxShadow: "0 2px 12px rgba(51,65,85,0.35)",
-                    }}
+                    className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 disabled:opacity-60 text-white cursor-pointer bg-[#334155] hover:bg-[#475569]"
                   >
                     {isCopying ? <Loader2 size={14} className="animate-spin" /> : <Copy size={14} />}
                     {isCopying ? "Copying..." : "Copy"}
@@ -355,7 +354,7 @@ export function PaymentGeneratorPage({
                     id="download-receipt-btn"
                     onClick={handleDownload}
                     disabled={isDownloading}
-                    className="flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 disabled:opacity-60 text-white cursor-pointer whitespace-nowrap"
+                    className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 disabled:opacity-60 text-white cursor-pointer whitespace-nowrap"
                     style={{
                       background: isDownloading ? "#1D4ED8" : "linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)",
                       boxShadow: "0 2px 12px rgba(37,99,235,0.35)",

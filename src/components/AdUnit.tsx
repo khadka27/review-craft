@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ExternalLink } from "lucide-react";
 import { useAuth } from "./auth/AuthProvider";
@@ -30,7 +30,8 @@ interface AdUnitProps {
 
 /**
  * Reusable Adsterra ad unit component supporting 468x60 Banner and 4:1 Native Banner.
- * Automatically suppressed when the user is signed in to Personal Ad-Free Mode.
+ * Remains collapsed (zero height / zero visible card) until ad content actually renders,
+ * preventing empty white boxes or large vertical gaps if blocked or still loading.
  */
 export default function AdUnit({
   variant = "banner",
@@ -42,6 +43,7 @@ export default function AdUnit({
   className = "",
 }: AdUnitProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const [hasAdContent, setHasAdContent] = useState(false);
   const { isAuthenticated } = useAuth();
   const pathname = usePathname();
 
@@ -61,6 +63,8 @@ export default function AdUnit({
     pathname?.startsWith("/login") || pathname?.startsWith("/render-card");
 
   useEffect(() => {
+    setHasAdContent(false);
+
     if (isAuthenticated || isExcludedRoute || !resolvedKey || !resolvedSrc) {
       return;
     }
@@ -70,11 +74,35 @@ export default function AdUnit({
 
     container.innerHTML = "";
 
+    const checkRenderedAd = () => {
+      if (!container) return;
+      const iframe = container.querySelector("iframe");
+      const nativeContainer = container.querySelector(`#container-${resolvedKey}`);
+      const hasVisibleFrame =
+        Boolean(iframe) && (iframe?.getBoundingClientRect().height || 0) > 8;
+      const hasVisibleNative =
+        Boolean(nativeContainer) &&
+        nativeContainer!.children.length > 0 &&
+        (nativeContainer?.getBoundingClientRect().height || 0) > 8;
+
+      if (hasVisibleFrame || hasVisibleNative) {
+        setHasAdContent(true);
+      }
+    };
+
+    const observer = new MutationObserver(() => {
+      checkRenderedAd();
+    });
+    observer.observe(container, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+    });
+
     const invokeScript = document.createElement("script");
     invokeScript.setAttribute("data-cfasync", "false");
 
     if (variant === "native") {
-      // Mount container first, then load the high-priority native banner script
       invokeScript.async = true;
       invokeScript.setAttribute("fetchpriority", "high");
       invokeScript.src = resolvedSrc;
@@ -85,7 +113,6 @@ export default function AdUnit({
       container.appendChild(invokeScript);
       container.appendChild(targetDiv);
     } else {
-      // Standard 468x60 banner sets atOptions right before the invoke script
       const configScript = document.createElement("script");
       configScript.text = `atOptions = ${JSON.stringify({
         key: resolvedKey,
@@ -101,7 +128,11 @@ export default function AdUnit({
       container.appendChild(invokeScript);
     }
 
+    const fallbackCheckTimer = window.setTimeout(checkRenderedAd, 1500);
+
     return () => {
+      window.clearTimeout(fallbackCheckTimer);
+      observer.disconnect();
       container.innerHTML = "";
     };
   }, [
@@ -119,21 +150,26 @@ export default function AdUnit({
   }
 
   const surfaceClasses =
-    surface === "card"
+    hasAdContent && surface === "card"
       ? "rounded-2xl bg-white/95 p-4 border border-slate-200/80 shadow-sm"
       : "";
 
   return (
     <div
       data-adsterra={variant}
-      className={`ad-unit-wrapper my-6 flex w-full justify-center overflow-x-auto text-center ${surfaceClasses} ${className}`}
+      aria-hidden={!hasAdContent}
+      className={
+        hasAdContent
+          ? `ad-unit-wrapper my-4 flex w-full justify-center overflow-x-auto text-center ${surfaceClasses} ${className}`
+          : "ad-unit-wrapper h-0 my-0 p-0 overflow-hidden opacity-0 pointer-events-none"
+      }
     >
       <div
         ref={containerRef}
         className={
           variant === "native"
             ? "w-full max-w-4xl"
-            : "flex min-h-[60px] items-center justify-center"
+            : "flex items-center justify-center"
         }
       />
     </div>

@@ -16,7 +16,7 @@ export const MessengerChat = ({ data }: { data: ChatData }) => {
       <div className={`p-2 py-2.5 flex items-center gap-2 border-b shrink-0 ${isDark ? "border-gray-800" : "border-gray-100"} shadow-sm`}>
         <ChevronLeft size={28} className="text-blue-600" />
         <div className="w-9 h-9 rounded-full bg-gray-300 overflow-hidden relative">
-          <img src={data.contactAvatar || "/images/default-avatar.jpg"} alt="" className="w-full h-full object-cover" />
+          <img src={data.contactAvatar || "/images/default-avatar.svg"} alt="" className="w-full h-full object-cover" />
           <div className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></div>
         </div>
         <div className="flex-1 min-w-0">
@@ -45,7 +45,7 @@ export const MessengerChat = ({ data }: { data: ChatData }) => {
             >
               {!isMe && (
                 <div className="w-7 h-7 rounded-full bg-gray-300 overflow-hidden flex-shrink-0">
-                   <img src={data.contactAvatar || "/images/default-avatar.jpg"} alt="" className="w-full h-full object-cover" />
+                   <img src={data.contactAvatar || "/images/default-avatar.svg"} alt="" className="w-full h-full object-cover" />
                 </div>
               )}
               <div className={`

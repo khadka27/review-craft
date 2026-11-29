@@ -15,141 +15,170 @@ const chatPlatforms = [
   "imessage",
 ];
 
+// Canonical payment pages only (duplicate variants 301-redirect in next.config.js)
 const paymentPlatforms = [
-  // Original platforms
-  "paytm", "stripe", "googlepay", "upi", "phonepay", "phonepe",
-  "gpay", "bhim", "googlewallet", "applepay", "venmo", "fonepay", "cashapp",
-  // New global platforms
-  "paypal", "zelle", "interac", "wero", "ideal", "bancontact",
-  "bizum", "satispay", "blik", "mbway", "twint", "swish",
-  "vipps", "mobilepay", "stcpay", "knet", "payshap",
+  "paytm",
+  "stripe",
+  "googlepay",
+  "upi",
+  "phonepe",
+  "bhim",
+  "applepay",
+  "venmo",
+  "fonepay",
+  "cashapp",
+  "paypal",
+  "zelle",
+  "interac",
+  "wero",
+  "ideal",
+  "bancontact",
+  "bizum",
+  "satispay",
+  "blik",
+  "mbway",
+  "twint",
+  "swish",
+  "vipps",
+  "mobilepay",
+  "stcpay",
+  "knet",
+  "payshap",
 ];
 
 const billPlatforms = ["amazon", "walmart", "supplement"];
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+const PRIORITY_US_PLATFORMS = new Set([
+  "google",
+  "amazon",
+  "trustpilot",
+  "yelp",
+  "testimonial",
+]);
 
+export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}/`,
-      lastModified: now,
+      lastModified: new Date("2026-11-29"),
       changeFrequency: "weekly",
       priority: 1,
     },
     {
       url: `${baseUrl}/about`,
-      lastModified: now,
+      lastModified: new Date("2026-11-15"),
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${baseUrl}/guides`,
-      lastModified: now,
+      lastModified: new Date("2026-11-29"),
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/blog`,
-      lastModified: now,
+      lastModified: new Date("2026-11-29"),
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/terms`,
-      lastModified: now,
+      lastModified: new Date("2026-11-27"),
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: `${baseUrl}/privacy-policy`,
-      lastModified: now,
+      lastModified: new Date("2026-11-27"),
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: `${baseUrl}/disclaimer`,
-      lastModified: now,
+      lastModified: new Date("2026-08-14"),
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: `${baseUrl}/cookie-policy`,
-      lastModified: now,
+      lastModified: new Date("2026-11-27"),
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: `${baseUrl}/contact`,
-      lastModified: now,
+      lastModified: new Date("2026-08-14"),
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: `${baseUrl}/acceptable-use`,
-      lastModified: now,
+      lastModified: new Date("2026-08-14"),
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: `${baseUrl}/ai-generator`,
-      lastModified: now,
+      lastModified: new Date("2026-11-29"),
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/bill-generator`,
-      lastModified: now,
+      lastModified: new Date("2026-10-12"),
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/chat`,
-      lastModified: now,
+      lastModified: new Date("2026-11-29"),
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/payment`,
-      lastModified: now,
+      lastModified: new Date("2026-11-29"),
       changeFrequency: "weekly",
       priority: 0.8,
     },
   ];
 
-  const chatRoutes: MetadataRoute.Sitemap = chatPlatforms.map((platform) => ({
+  const chatRoutes: MetadataRoute.Sitemap = chatPlatforms.map((platform, idx) => ({
     url: `${baseUrl}/chat/${platform}`,
-    lastModified: now,
+    lastModified: new Date(idx < 3 ? "2026-11-29" : "2026-10-18"),
     changeFrequency: "weekly",
     priority: 0.8,
   }));
 
   const paymentRoutes: MetadataRoute.Sitemap = paymentPlatforms.map(
-    (platform) => ({
+    (platform, idx) => ({
       url: `${baseUrl}/payment/${platform}`,
-      lastModified: now,
+      lastModified: new Date(
+        idx % 2 === 0 ? "2026-11-29" : "2026-10-22"
+      ),
       changeFrequency: "weekly",
       priority: 0.8,
-    }),
+    })
   );
 
   const billRoutes: MetadataRoute.Sitemap = billPlatforms.map((platform) => ({
     url: `${baseUrl}/bill-generator/${platform}`,
-    lastModified: now,
+    lastModified: new Date("2026-10-12"),
     changeFrequency: "weekly",
     priority: 0.8,
   }));
 
   const guideRoutes: MetadataRoute.Sitemap = GUIDES.map((guide) => ({
     url: `${baseUrl}/guides/${guide.slug}`,
-    lastModified: now,
+    lastModified: new Date(guide.date),
     changeFrequency: "monthly",
     priority: 0.8,
   }));
 
   const blogRoutes: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: now,
+    lastModified: new Date(post.publishedAt),
     changeFrequency: "monthly",
     priority: 0.7,
   }));
@@ -157,10 +186,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const platformRoutes: MetadataRoute.Sitemap = Object.keys(platformMeta).map(
     (platform) => ({
       url: `${baseUrl}/platform/${platform}`,
-      lastModified: now,
+      lastModified: new Date(
+        PRIORITY_US_PLATFORMS.has(platform) ? "2026-11-29" : "2026-11-28"
+      ),
       changeFrequency: "weekly",
-      priority: 0.8,
-    }),
+      priority: PRIORITY_US_PLATFORMS.has(platform) ? 0.9 : 0.8,
+    })
   );
 
   return [
@@ -173,4 +204,3 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...platformRoutes,
   ];
 }
-

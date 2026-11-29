@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import { ToastProvider } from "@/components/ui/Toast";
 import { AuthProvider } from "@/components/auth/AuthProvider";
 import AdsterraScript from "@/components/auth/AdsterraScript";
+import ConsentBanner from "@/components/ConsentBanner";
 import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/auth";
 import "./globals.css";
 
@@ -172,6 +173,12 @@ export default async function RootLayout({
                 __html: `
                   window.dataLayer = window.dataLayer || [];
                   function gtag(){dataLayer.push(arguments);}
+                  gtag('consent', 'default', {
+                    'analytics_storage': 'granted',
+                    'ad_storage': 'denied',
+                    'ad_user_data': 'denied',
+                    'ad_personalization': 'denied'
+                  });
                   gtag('js', new Date());
                   gtag('config', '${gaId}', {
                     page_path: window.location.pathname,
@@ -179,6 +186,9 @@ export default async function RootLayout({
                 `,
               }}
             />
+
+            {/* US Consent Banner / Consent Mode v2 */}
+            <ConsentBanner />
 
             {/* Adsterra Social Bar right above closing </body> (suppressed in Personal Ad-Free Mode) */}
             <AdsterraScript />

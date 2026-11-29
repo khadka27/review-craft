@@ -1,5 +1,9 @@
 import { notFound } from "next/navigation";
-import { renderPlatformPage, platformMeta } from "../platformPageFactory";
+import {
+  renderPlatformPage,
+  platformMeta,
+  getPlatformMetadata,
+} from "../platformPageFactory";
 import { Platform } from "@/types/review";
 import type { Metadata } from "next";
 
@@ -20,33 +24,15 @@ export async function generateMetadata({
 }: PlatformPageProps): Promise<Metadata> {
   const { platform: platformStr } = await params;
   const platform = platformStr as Platform;
-  const meta = platformMeta[platform];
 
-  if (!meta) {
+  if (!platformMeta[platform]) {
     return {
       title: "Platform Not Found",
       robots: { index: false, follow: false },
     };
   }
 
-  return {
-    title: { absolute: meta.name },
-    description: meta.description,
-    alternates: {
-      canonical: `/platform/${platform}`,
-    },
-    openGraph: {
-      title: meta.name,
-      description: meta.description,
-      url: `/platform/${platform}`,
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: meta.name,
-      description: meta.description,
-    },
-  };
+  return getPlatformMetadata(platform);
 }
 
 export default async function DynamicPlatformPage({

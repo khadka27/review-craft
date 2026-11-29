@@ -1,5 +1,7 @@
+import type { Metadata } from "next";
 import { ReviewGeneratorPage } from "@/components/ReviewGeneratorPage";
 import { Platform } from "@/types/review";
+import { getPlatformSeoContent } from "@/lib/platform-seo-data";
 import { TestimonialGuide } from "@/components/TestimonialGuide";
 import { GoogleReviewGuide } from "@/components/GoogleReviewGuide";
 import { YelpReviewGuide } from "@/components/YelpReviewGuide";
@@ -1516,20 +1518,45 @@ export const platformMeta: Record<
   },
 };
 
+export function getPlatformMetadata(platform: Platform): Metadata {
+  const seo = getPlatformSeoContent(platform);
+
+  return {
+    title: { absolute: seo.seoTitle },
+    description: seo.seoDescription,
+    alternates: {
+      canonical: `/platform/${seo.slug}`,
+    },
+    openGraph: {
+      title: seo.seoTitle,
+      description: seo.seoDescription,
+      url: `/platform/${seo.slug}`,
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seo.seoTitle,
+      description: seo.seoDescription,
+    },
+  };
+}
+
 export function renderPlatformPage(platform: Platform) {
   const selectedPlatform = platformMeta[platform];
+  const seoContent = getPlatformSeoContent(platform);
 
   return (
     <ReviewGeneratorPage
       initialPlatform={platform}
       lockPlatform
       pageViewName={`platform_${platform}_review_generator`}
-      heroTitle={`${selectedPlatform.name}`}
-      heroDescription={selectedPlatform.description}
+      heroTitle={seoContent.h1}
+      heroDescription={seoContent.definition}
       theme={selectedPlatform.theme}
       features={selectedPlatform.features}
       useCases={selectedPlatform.useCases}
-      faqs={selectedPlatform.faqs}
+      faqs={seoContent.faqs}
+      seoContent={seoContent}
       platformCategory={
         platform === "ecommerce" ||
         [

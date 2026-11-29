@@ -16,7 +16,7 @@ export async function OPTIONS() {
 }
 
 // Complete list of platforms registered in platformPageFactory.tsx
-export const ALL_PLATFORMS = [
+const ALL_PLATFORMS = [
   "reddit", "twitter", "instagram", "trustpilot", "google", "facebook", "yelp",
   "amazon", "youtube", "linkedin", "tiktok", "discord", "steam", "imdb",
   "genericEcom", "flipkart", "playstore", "clutch", "bbb", "consumerreports",

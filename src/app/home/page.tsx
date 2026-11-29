@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Link from "next/link";
-import { ChevronDownIcon } from "@heroicons/react/24/outline";
 import { getPlatformIcon } from "@/components/SocialMediaIcons";
-import { trackPageView } from "@/utils/analytics";
+import { trackPageView, trackOutboundTemplateClick } from "@/utils/analytics";
 import { ReviewGeneratorPage } from "@/components/ReviewGeneratorPage";
 import { FileText } from "lucide-react";
 
@@ -19,11 +18,10 @@ const getPlatformHref = (slug: string) => {
     "paytm",
     "stripe",
     "googlepay",
-    "googlewallet",
     "applepay",
     "venmo",
     "upi",
-    "phonepay",
+    "phonepe",
     "fonepay",
     "cashapp",
   ];
@@ -37,8 +35,6 @@ const getPlatformHref = (slug: string) => {
 };
 
 const HomePage = () => {
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
-
   useEffect(() => {
     trackPageView("home_landing_page");
   }, []);
@@ -215,11 +211,6 @@ const HomePage = () => {
       slug: "googlepay",
     },
     {
-      name: "Google Wallet",
-      subtitle: "Pass & Card UI Prototype",
-      slug: "googlewallet",
-    },
-    {
       name: "Apple Pay",
       subtitle: "Apple Wallet Screen Wireframe",
       slug: "applepay",
@@ -237,7 +228,7 @@ const HomePage = () => {
     {
       name: "PhonePe",
       subtitle: "Transaction Status Screen Prototype",
-      slug: "phonepay",
+      slug: "phonepe",
     },
     {
       name: "Fonepay",
@@ -327,45 +318,61 @@ const HomePage = () => {
 
   const faqs = [
     {
-      question: "What is ReviewCraft used for?",
+      question: "What is a fake review generator?",
       answer:
-        "ReviewCraft is an independent browser-based visual prototyping tool that helps designers, product teams, marketers, and educators create simulated review layouts and UI mockups for presentations, wireframes, and design testing.",
+        "On this site, it is a design tool that creates fictional, platform-style review screenshots for mockups, prototypes, demos and education. The reviews are simulated and must never be posted as genuine customer feedback.",
     },
     {
-      question: "Are generated mockups real reviews?",
+      question: "Is ReviewCraft free?",
       answer:
-        "No. All generated outputs are fictional UI mockups intended solely for visual design, testing, demonstration, and educational purposes. Generated images feature permanent simulation disclaimers and must never be published to misrepresent genuine customer feedback or authentic platform records.",
+        "Yes. The generator is free, needs no sign-up, and runs entirely in your browser.",
     },
     {
-      question: "Is ReviewCraft affiliated with Google, Amazon, or other platforms?",
+      question: "Is it legal to use a review generator?",
       answer:
-        "No. ReviewCraft is an independent design tool and is not affiliated with, sponsored by, or endorsed by Google, Amazon, Meta, Trustpilot, Yelp, Apple, or any third-party platform shown in its design templates.",
+        "Using one to design and test interfaces is a normal design practice. Posting generated reviews to live listings is prohibited by platform policies and by the FTC's fake-review rule in the United States.",
     },
     {
-      question: "Can ReviewCraft be used for both positive and negative UI states?",
+      question: "Which platforms are supported?",
       answer:
-        "Yes. ReviewCraft supports full customization across all rating scales (from 5-star positive feedback cards to 1-star complaint components) so product designers and UX researchers can test various feedback UI states.",
+        "38 templates including Google, Amazon, Trustpilot, Yelp, Facebook, Airbnb, TripAdvisor, G2, Capterra, the App Store and Google Play, plus chat, payment and bill mockups.",
     },
     {
-      question: "Why use ReviewCraft instead of building components manually?",
+      question: "Can I customize the name, rating and date?",
       answer:
-        "Creating responsive review UI cards in design software can be time-consuming. ReviewCraft provides instant platform-inspired component templates that render clean, downloadable screenshots in seconds.",
+        "Yes — name, username, avatar, stars, date, title, review text, images and engagement counts are all editable, with light and dark screen modes.",
     },
     {
-      question: "Are the generated review UI mockups free to download?",
+      question: "What formats can I export?",
       answer:
-        "Yes, ReviewCraft is completely free to use for visual prototyping, presentations, and educational projects. You can export PNG, JPEG, and WEBP image files without creating an account.",
+        "PNG, JPEG and WEBP, with a simulation disclaimer embedded on preview, ready for Figma, slides and documents.",
     },
     {
-      question: "Does ReviewCraft store custom text or uploaded images?",
+      question: "Is my data stored?",
       answer:
-        "No. All mockup customization and canvas rendering take place locally inside your web browser. Custom text and uploaded images are never stored or transmitted to external servers.",
+        "No. Generation happens in your browser; the text and images you enter are not stored on our servers.",
     },
     {
-      question: "Can I publish generated reviews on a live commercial storefront?",
+      question: "Is ReviewCraft affiliated with Google or Amazon?",
       answer:
-        "No. Presenting simulated feedback as authentic customer reviews on a live commercial website is deceptive and prohibited by consumer protection laws and ReviewCraft's Acceptable Use Policy.",
+        "No. It is an independent tool; all platform names belong to their owners and are used descriptively.",
     },
+  ];
+
+  const popularUsPlatforms = [
+    { name: "Google", slug: "google", label: "Google Review Mockup" },
+    { name: "Amazon", slug: "amazon", label: "Amazon Product Review" },
+    { name: "Trustpilot", slug: "trustpilot", label: "TrustBox Card Mockup" },
+    { name: "Yelp", slug: "yelp", label: "Yelp Local Review" },
+    { name: "Testimonials", slug: "testimonial", label: "Custom Testimonial Wall" },
+    { name: "Facebook", slug: "facebook", label: "Facebook Recommendation" },
+    { name: "Airbnb", slug: "airbnb", label: "Airbnb Guest Review" },
+    { name: "TripAdvisor", slug: "tripadvisor", label: "Travel Review Card" },
+    { name: "App Store", slug: "appstore", label: "iOS App Review" },
+    { name: "Play Store", slug: "playstore", label: "Android Review Card" },
+    { name: "G2", slug: "g2", label: "B2B SaaS Review" },
+    { name: "Etsy", slug: "etsy", label: "Etsy Shop Review" },
+    { name: "Walmart", slug: "walmart", label: "Walmart Product Review" },
   ];
 
   return (
@@ -382,24 +389,42 @@ const HomePage = () => {
 
       <ReviewGeneratorPage
         heroTitle="Create Review & Social Proof UI Mockups in Seconds"
-        heroDescription="Design realistic interface prototypes for presentations, product demos, landing pages, usability testing, and educational projects — without representing simulated content as genuine customer feedback."
+        heroDescription="Design realistic review cards for landing pages, product demos, pitch decks and usability tests — without designing UI components from scratch, and without ever passing a mockup off as a real customer review."
       />
 
       {/* Section 6: What Is ReviewCraft? */}
       <section className="py-16 bg-slate-50 border-y border-slate-200/80">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
-            About Our Platform
-          </span>
-          <h2 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-gray-950">
-            What Is ReviewCraft?
-          </h2>
-          <p className="mt-6 text-base sm:text-lg text-gray-700 leading-relaxed">
-            ReviewCraft is an independent, browser-based visual prototyping application built for designers, marketers, developers, product managers, and educators. It enables teams to create simulated review layouts, social proof visual cards, chat interfaces, and financial UI components for wireframes, pitch decks, and usability research.
-          </p>
-          <p className="mt-4 text-base sm:text-lg text-gray-700 leading-relaxed">
-            All generated visual outputs are strictly fictional representations. ReviewCraft operates independently and is not affiliated with, certified by, or endorsed by Google, Amazon, Meta, Trustpilot, Yelp, Apple, or any other platform shown in its templates. ReviewCraft tools must never be used to fabricate customer reviews, simulate real commercial transactions, or misrepresent genuine customer feedback.
-          </p>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
+              Free • No Sign-Up • Runs in Your Browser
+            </span>
+            <h2 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-gray-950">
+              What Is ReviewCraft?
+            </h2>
+            <p className="mt-5 text-base sm:text-lg text-gray-700 leading-relaxed max-w-3xl mx-auto">
+              ReviewCraft is a free, browser-based review generator for designers, marketers, developers and educators. Pick from 38 platform-inspired templates — Google, Amazon, Trustpilot, Yelp, Airbnb, the App Store and more — customize the name, avatar, star rating, date and review text, and export a polished PNG, JPEG or WEBP screenshot in seconds. Everything runs in your browser. Nothing you type is stored on our servers.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+              <h3 className="text-lg font-bold text-gray-950 mb-2">
+                Why designers use a review mockup generator
+              </h3>
+              <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
+                &ldquo;Lorem ipsum&rdquo; cannot show a client how a testimonial section will actually look. Real-shaped review cards reveal wrapping, spacing, hierarchy and mobile behavior before a single real review exists. Use ReviewCraft to wireframe landing pages, rehearse product demos, test long and short feedback text in QA, and build pitch decks that look finished.
+              </p>
+            </div>
+            <div className="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+              <h3 className="text-lg font-bold text-gray-950 mb-2">
+                Built for responsible use
+              </h3>
+              <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
+                Generated reviews are fictional design assets. They are for mockups, prototypes, presentations, testing and education — never for posting to a live business listing or presenting as genuine customer feedback. Every export carries a simulation disclaimer on preview, and ReviewCraft is not affiliated with Google, Amazon, Meta, Trustpilot, Yelp, Apple or any platform shown in its templates.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -431,6 +456,45 @@ const HomePage = () => {
 
       <section id="platforms" className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Popular in the USA quick-access row */}
+          <div className="mb-14 rounded-2xl border border-indigo-100 bg-white p-6 shadow-sm">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">
+                  Popular in the USA
+                </span>
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-950">
+                  Most-Requested US Review Mockup Templates
+                </h2>
+              </div>
+              <Link
+                href="/platform/testimonial"
+                onClick={() => trackOutboundTemplateClick("homepage_popular_us", "testimonial")}
+                className="text-sm font-semibold text-indigo-600 hover:text-indigo-700"
+              >
+                Explore Testimonial Wall →
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+              {popularUsPlatforms.map((item) => (
+                <Link
+                  key={item.slug}
+                  href={`/platform/${item.slug}`}
+                  onClick={() => trackOutboundTemplateClick("homepage_popular_us", item.slug)}
+                  className="flex items-center gap-2.5 rounded-xl border border-gray-200 bg-gray-50/70 px-3.5 py-2.5 hover:border-indigo-300 hover:bg-indigo-50/40 transition-colors"
+                >
+                  <span className="shrink-0 text-gray-900">
+                    {getPlatformIcon(item.slug, 20)}
+                  </span>
+                  <div className="min-w-0">
+                    <div className="text-sm font-semibold text-gray-950 truncate">{item.name}</div>
+                    <div className="text-[11px] text-gray-500 truncate">{item.label}</div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-950">
               Platform Interface Templates Supported on ReviewCraft
@@ -625,9 +689,29 @@ const HomePage = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-indigo-900/60 border border-indigo-800/80 rounded-2xl p-6 hover:border-indigo-700 transition-colors">
+              <span className="text-xs font-bold text-indigo-300 uppercase tracking-wider">FTC Compliance • Newest</span>
+              <h3 className="mt-3 text-xl font-bold text-white">
+                <Link
+                  href="/blog/are-fake-reviews-illegal-us-ftc-rule"
+                  onClick={() => trackOutboundTemplateClick("homepage_resources", "blog_ftc_rule")}
+                  className="hover:underline"
+                >
+                  Are Fake Reviews Illegal in the US? The FTC Rule, Explained
+                </Link>
+              </h3>
+              <p className="mt-2 text-sm text-indigo-200 leading-relaxed">
+                Understand what the US FTC fake-review rule prohibits, what remains compliant for design mockups and prototypes, and how to present social proof legally.
+              </p>
+            </div>
+
+            <div className="bg-indigo-900/60 border border-indigo-800/80 rounded-2xl p-6 hover:border-indigo-700 transition-colors">
               <span className="text-xs font-bold text-indigo-300 uppercase tracking-wider">UI/UX Design</span>
               <h3 className="mt-3 text-xl font-bold text-white">
-                <Link href="/guides/review-mockups" className="hover:underline">
+                <Link
+                  href="/guides/review-mockups"
+                  onClick={() => trackOutboundTemplateClick("homepage_resources", "guide_review_mockups")}
+                  className="hover:underline"
+                >
                   The Complete Guide to Designing Review UI Mockups
                 </Link>
               </h3>
@@ -637,21 +721,13 @@ const HomePage = () => {
             </div>
 
             <div className="bg-indigo-900/60 border border-indigo-800/80 rounded-2xl p-6 hover:border-indigo-700 transition-colors">
-              <span className="text-xs font-bold text-indigo-300 uppercase tracking-wider">Design Systems</span>
+              <span className="text-xs font-bold text-indigo-300 uppercase tracking-wider">Ethics &amp; Policy</span>
               <h3 className="mt-3 text-xl font-bold text-white">
-                <Link href="/guides/designing-review-components" className="hover:underline">
-                  Component Anatomy: Rating Stars & Badges
-                </Link>
-              </h3>
-              <p className="mt-2 text-sm text-indigo-200 leading-relaxed">
-                Deconstruct the visual hierarchy, micro-components, and rating scales of modern customer feedback systems.
-              </p>
-            </div>
-
-            <div className="bg-indigo-900/60 border border-indigo-800/80 rounded-2xl p-6 hover:border-indigo-700 transition-colors">
-              <span className="text-xs font-bold text-indigo-300 uppercase tracking-wider">Ethics & Policy</span>
-              <h3 className="mt-3 text-xl font-bold text-white">
-                <Link href="/guides/ethical-social-proof" className="hover:underline">
+                <Link
+                  href="/guides/ethical-social-proof"
+                  onClick={() => trackOutboundTemplateClick("homepage_resources", "guide_ethical_social_proof")}
+                  className="hover:underline"
+                >
                   Ethical Standards in Social Proof Design
                 </Link>
               </h3>
@@ -661,56 +737,46 @@ const HomePage = () => {
             </div>
           </div>
 
-          <div className="mt-10 text-center">
+          <div className="mt-10 flex flex-wrap justify-center gap-4">
             <Link
               href="/guides"
               className="inline-flex items-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl text-sm transition-colors shadow-sm"
             >
               Explore All 10 Design Guides
             </Link>
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl text-sm border border-indigo-700 transition-colors"
+            >
+              Read Design &amp; Compliance Blog
+            </Link>
           </div>
         </div>
       </section>
 
-      <section className="py-20 bg-gray-50">
+      <section className="py-20 bg-gray-50" id="faq">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-950">
               Frequently Asked Questions
             </h2>
+            <p className="mt-3 text-base text-gray-600">
+              Answers on browser-based mockup generation, supported templates, export formats, and US compliance.
+            </p>
           </div>
 
-          <div className="mt-12 space-y-4">
-            {faqs.map((faq, index) => (
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+            {faqs.map((faq) => (
               <div
                 key={faq.question}
-                className="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden"
+                className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm"
               >
-                <button
-                  type="button"
-                  onClick={() => setOpenFaq(openFaq === index ? null : index)}
-                  aria-expanded={openFaq === index}
-                  aria-controls={`faq-answer-${index}`}
-                  id={`faq-button-${index}`}
-                  className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left"
-                >
-                  <span className="text-base sm:text-lg font-semibold text-gray-950">
-                    {faq.question}
-                  </span>
-                  <ChevronDownIcon
-                    className={`h-5 w-5 text-gray-500 transition-transform ${openFaq === index ? "rotate-180" : ""}`}
-                  />
-                </button>
-                {openFaq === index && (
-                  <div 
-                    id={`faq-answer-${index}`}
-                    role="region"
-                    aria-labelledby={`faq-button-${index}`}
-                    className="px-6 pb-5"
-                  >
-                    <p className="text-gray-600 leading-7">{faq.answer}</p>
-                  </div>
-                )}
+                <h3 className="text-base sm:text-lg font-semibold text-gray-950 mb-2">
+                  {faq.question}
+                </h3>
+                <p className="text-sm sm:text-base text-gray-600 leading-7">
+                  {faq.answer}
+                </p>
               </div>
             ))}
           </div>

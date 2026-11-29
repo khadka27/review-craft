@@ -30,7 +30,7 @@ export const ChatForm = ({ chatData, onUpdate, showPlatformSelector = true }: Ch
   const handleAvatarTypeChange = (type: "api" | "default" | "custom") => {
     setAvatarType(type);
     if (type === "default") {
-      onUpdate({ contactAvatar: "/images/default-avatar.jpg" });
+      onUpdate({ contactAvatar: "/images/default-avatar.svg" });
     } else if (type === "api") {
       onUpdate({ contactAvatar: `https://i.pravatar.cc/150?u=${chatData.contactName || 'chat'}` });
     }
@@ -263,57 +263,67 @@ export const ChatForm = ({ chatData, onUpdate, showPlatformSelector = true }: Ch
 
       {/* Message List */}
       <div className="space-y-4 border-t pt-4">
-        <label className="block text-sm font-semibold text-gray-700">Messages</label>
-        <div className="space-y-4 max-h-[400px] overflow-y-auto p-2 border rounded-lg bg-gray-50">
+        <div className="flex items-center justify-between">
+          <label className="block text-sm font-semibold text-gray-800">Messages</label>
+          <span className="text-xs text-gray-500">Edit bubbles, timestamps &amp; side below</span>
+        </div>
+        <div className="space-y-4 max-h-[460px] overflow-y-auto p-3 border border-gray-200 rounded-xl bg-gray-50">
           {chatData.messages.map((msg) => (
-            <div key={msg.id} className={`flex flex-col gap-1.5 ${msg.sender === "me" ? "items-end" : "items-start"}`}>
-              <div className="flex items-center gap-2 w-full max-w-[90%]">
-                <div className={`flex-1 p-2 rounded-lg text-sm shadow-sm ${msg.sender === "me" ? "bg-blue-600 text-white" : "bg-white text-gray-800 border"}`}>
-                  {msg.image && (
-                    <div className="relative mb-2 group">
-                      <img src={msg.image} alt="Attached" className="max-w-full h-32 object-cover rounded" />
-                      <button 
-                        onClick={() => updateMessage(msg.id, { image: undefined })}
-                        className="absolute top-1 right-1 p-1 bg-red-500 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
-                      >
-                        <X size={10} />
-                      </button>
-                    </div>
-                  )}
-                  <textarea 
-                    value={msg.text || ""}
-                    onChange={(e) => updateMessage(msg.id, { text: e.target.value })}
-                    className="w-full bg-transparent border-none focus:ring-0 resize-none p-0 min-h-[1.25rem]"
-                    rows={1}
-                  />
-                </div>
-                <button 
+            <div key={msg.id} className={`flex flex-col gap-2 rounded-xl p-3 border ${msg.sender === "me" ? "bg-emerald-50/70 border-emerald-200" : "bg-white border-gray-200"}`}>
+              <div className="flex items-center justify-between gap-2">
+                <span className={`text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${msg.sender === "me" ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-700"}`}>
+                  {msg.sender === "me" ? "Sent by Me" : "Received (Them)"}
+                </span>
+                <button
+                  type="button"
                   onClick={() => removeMessage(msg.id)}
-                  className="text-red-400 hover:text-red-600 p-1 flex-shrink-0"
+                  aria-label="Delete message"
+                  className="text-rose-500 hover:text-rose-700 hover:bg-rose-50 p-1.5 rounded-lg transition-colors cursor-pointer"
                 >
-                  <Trash2 size={16} />
+                  <Trash2 size={15} />
                 </button>
               </div>
+
+              <div className="w-full">
+                {msg.image && (
+                  <div className="relative mb-2 group">
+                    <img src={msg.image} alt="Attached" className="max-w-full h-32 object-cover rounded-lg" />
+                    <button
+                      type="button"
+                      onClick={() => updateMessage(msg.id, { image: undefined })}
+                      className="absolute top-1 right-1 p-1 bg-red-500 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
+                    >
+                      <X size={10} />
+                    </button>
+                  </div>
+                )}
+                <textarea
+                  value={msg.text || ""}
+                  onChange={(e) => updateMessage(msg.id, { text: e.target.value })}
+                  className="w-full bg-white/80 border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-y min-h-[2.5rem]"
+                  rows={2}
+                />
+              </div>
               
-              <div className={`flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] ${msg.sender === "me" ? "flex-row-reverse mr-1" : "ml-1"} text-gray-500`}>
-                <div className="flex items-center gap-1">
-                  <span className="font-semibold">Time:</span>
+              <div className="flex flex-wrap items-center gap-2 text-xs text-gray-700 pt-1">
+                <div className="flex items-center gap-1.5 bg-white border border-gray-200 rounded-lg px-2 py-1">
+                  <span className="font-semibold text-gray-600">Time:</span>
                   <input 
                     type="text" 
                     value={msg.timestamp}
                     onChange={(e) => updateMessage(msg.id, { timestamp: e.target.value })}
-                    className="bg-transparent border border-gray-200 rounded px-1 py-0.5 focus:ring-1 focus:ring-blue-500 w-16 text-[10px]"
+                    className="bg-transparent focus:outline-none w-20 text-xs text-gray-900 font-medium"
                   />
                 </div>
                 {msg.sender === "me" && (
-                  <div className="flex items-center gap-1">
-                    <span className="font-semibold">Status:</span>
+                  <div className="flex items-center gap-1.5 bg-white border border-gray-200 rounded-lg px-2 py-1">
+                    <span className="font-semibold text-gray-600">Status:</span>
                     <select 
                       id={`chat-msg-status-${msg.id}`}
                       value={msg.status}
                       onChange={(e) => updateMessage(msg.id, { status: e.target.value as any })}
                       aria-label="Message status"
-                      className="bg-transparent border border-gray-200 rounded px-1 py-0.5 focus:ring-1 focus:ring-blue-500 text-[10px] cursor-pointer"
+                      className="bg-transparent focus:outline-none text-xs text-gray-900 font-medium cursor-pointer"
                     >
                       <option value="sent">Sent</option>
                       <option value="delivered">Delivered</option>
@@ -321,22 +331,24 @@ export const ChatForm = ({ chatData, onUpdate, showPlatformSelector = true }: Ch
                     </select>
                   </div>
                 )}
-                <button 
+                <button
+                  type="button"
                   onClick={() => updateMessage(msg.id, { sender: msg.sender === "me" ? "them" : "me" })}
                   aria-label="Switch side"
-                  className="hover:text-blue-500 transition-colors border border-gray-200 rounded px-1.5 py-0.5 bg-white shadow-sm"
+                  className="text-xs font-semibold text-gray-700 hover:text-blue-600 border border-gray-200 rounded-lg px-2.5 py-1 bg-white hover:bg-blue-50/50 transition-colors cursor-pointer"
                 >
                   Switch Side
                 </button>
 
                 {/* Reaction Tool */}
-                <div className="flex items-center gap-1 bg-white border border-gray-200 rounded px-1.5 py-0.5 shadow-sm">
-                  <span className="font-semibold text-gray-400">React:</span>
+                <div className="flex items-center gap-1 bg-white border border-gray-200 rounded-lg px-2 py-1">
+                  <span className="font-semibold text-gray-600 mr-0.5">React:</span>
                   {["👍", "❤️", "😂", "😮", "😢", "😡"].map(emoji => (
                     <button
+                      type="button"
                       key={emoji}
                       onClick={() => updateMessage(msg.id, { reaction: msg.reaction === emoji ? undefined : emoji })}
-                      className={`w-4 h-4 flex items-center justify-center rounded-full text-[10px] transition-all hover:scale-125 ${msg.reaction === emoji ? "bg-blue-100 border border-blue-300 scale-110" : ""}`}
+                      className={`w-6 h-6 flex items-center justify-center rounded-full text-sm transition-transform hover:scale-110 cursor-pointer ${msg.reaction === emoji ? "bg-blue-100 border border-blue-300" : ""}`}
                       title={emoji}
                     >
                       {emoji}
@@ -344,10 +356,10 @@ export const ChatForm = ({ chatData, onUpdate, showPlatformSelector = true }: Ch
                   ))}
                   <input
                     type="text"
-                    placeholder="Other..."
+                    placeholder="Emoji"
                     value={msg.reaction || ""}
                     onChange={(e) => updateMessage(msg.id, { reaction: e.target.value || undefined })}
-                    className="w-12 bg-transparent border-l border-gray-200 pl-1 ml-1 text-[10px] h-3.5 focus:ring-0 focus:border-none p-0 outline-none"
+                    className="w-12 bg-transparent border-l border-gray-200 pl-1.5 ml-1 text-xs focus:outline-none"
                   />
                 </div>
               </div>

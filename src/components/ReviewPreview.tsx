@@ -1,14 +1,15 @@
 import { ReviewData } from "@/types/review";
 import dynamic from "next/dynamic";
 
-const RedditReview = dynamic(() => import("./platforms/RedditReview").then(m => m.RedditReview), { ssr: true });
-const TwitterReview = dynamic(() => import("./platforms/TwitterReview").then(m => m.TwitterReview), { ssr: true });
-const InstagramReview = dynamic(() => import("./platforms/InstagramReview").then(m => m.InstagramReview), { ssr: true });
-const TrustpilotReview = dynamic(() => import("./platforms/TrustpilotReview").then(m => m.TrustpilotReview), { ssr: true });
-const FacebookReview = dynamic(() => import("./platforms/FacebookReview").then(m => m.FacebookReview), { ssr: true });
-const GoogleReview = dynamic(() => import("./platforms/GoogleReview").then(m => m.GoogleReview), { ssr: true });
-const YelpReview = dynamic(() => import("./platforms/YelpReview").then(m => m.YelpReview), { ssr: true });
-const AmazonReview = dynamic(() => import("./platforms/AmazonReview").then(m => m.AmazonReview), { ssr: true });
+import { RedditReview } from "./platforms/RedditReview";
+import { TwitterReview } from "./platforms/TwitterReview";
+import { InstagramReview } from "./platforms/InstagramReview";
+import { TrustpilotReview } from "./platforms/TrustpilotReview";
+import { FacebookReview } from "./platforms/FacebookReview";
+import { GoogleReview } from "./platforms/GoogleReview";
+import { YelpReview } from "./platforms/YelpReview";
+import { AmazonReview } from "./platforms/AmazonReview";
+import { TestimonialReview } from "./platforms/TestimonialReview";
 const YoutubeReview = dynamic(() => import("./platforms/YoutubeReview").then(m => m.YoutubeReview), { ssr: true });
 const LinkedinReview = dynamic(() => import("./platforms/LinkedinReview").then(m => m.LinkedinReview), { ssr: true });
 const TiktokReview = dynamic(() => import("./platforms/TiktokReview").then(m => m.TiktokReview), { ssr: true });
@@ -37,7 +38,6 @@ const EtsyReview = dynamic(() => import("./platforms/EtsyReview").then(m => m.Et
 const AliexpressReview = dynamic(() => import("./platforms/AliexpressReview").then(m => m.AliexpressReview), { ssr: true });
 const AlibabaReview = dynamic(() => import("./platforms/AlibabaReview").then(m => m.AlibabaReview), { ssr: true });
 const DarazReview = dynamic(() => import("./platforms/DarazReview").then(m => m.DarazReview), { ssr: true });
-const TestimonialReview = dynamic(() => import("./platforms/TestimonialReview").then(m => m.TestimonialReview), { ssr: true });
 const Generic5StarReview = dynamic(() => import("./platforms/Generic5StarReview").then(m => m.Generic5StarReview), { ssr: true });
 const Generic1StarReview = dynamic(() => import("./platforms/Generic1StarReview").then(m => m.Generic1StarReview), { ssr: true });
 import { Download, Copy, RefreshCw, Loader2 } from "lucide-react";
@@ -48,15 +48,18 @@ import {
 } from "@/utils/downloadUtils";
 import { useState } from "react";
 import { useToast } from "@/components/ui/Toast";
+import { trackExportDownload } from "@/utils/analytics";
 
 interface ReviewPreviewProps {
   reviewData: ReviewData;
   onRefresh: () => void;
+  largeTextMode?: boolean;
 }
 
 export const ReviewPreview = ({
   reviewData,
   onRefresh,
+  largeTextMode = false,
 }: ReviewPreviewProps) => {
   const { success, error: toastError } = useToast();
   const [isDownloading, setIsDownloading] = useState(false);
@@ -185,6 +188,8 @@ export const ReviewPreview = ({
         isMobileView,
       );
 
+      trackExportDownload(reviewData.platform, format);
+
       // Show success feedback
       const finalFormat = format.toUpperCase();
       success(`${finalFormat} downloaded successfully!${includeExif ? " (with EXIF metadata)" : ""}`);
@@ -251,24 +256,37 @@ export const ReviewPreview = ({
   return (
     <div className="w-full">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 mb-4 sm:mb-6">
-        <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-gray-800 text-center sm:text-left">
-          Preview
-        </h2>
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3">
-          <label className="flex items-center gap-2 cursor-pointer bg-white border border-gray-300 px-3 py-2 rounded-lg hover:bg-gray-50 transition-all duration-200 select-none text-sm text-gray-700">
+        <div className="flex items-center justify-center sm:justify-start gap-2.5">
+          <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-gray-900">
+            Live Preview
+          </h2>
+          <span
+            className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${
+              ["google", "reddit", "discord", "steam"].includes(reviewData.platform)
+                ? "bg-slate-900 text-slate-100 border-slate-700"
+                : "bg-slate-100 text-slate-700 border-slate-200"
+            }`}
+          >
+            {["google", "reddit", "discord", "steam"].includes(reviewData.platform)
+              ? "Dark Card Style"
+              : "Light Card Style"}
+          </span>
+        </div>
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-2 sm:gap-3 w-full sm:w-auto">
+          <label className="col-span-2 sm:col-span-1 flex items-center justify-center sm:justify-start gap-2 cursor-pointer bg-white border border-gray-300 px-3 py-2 rounded-lg hover:bg-gray-50 transition-all duration-200 select-none text-sm text-gray-800">
             <input
               type="checkbox"
               checked={includeExif}
               onChange={(e) => setIncludeExif(e.target.checked)}
               className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500 cursor-pointer"
             />
-            <span className="font-semibold whitespace-nowrap text-gray-700">Add EXIF Metadata</span>
+            <span className="font-semibold whitespace-nowrap text-gray-800">Add EXIF Metadata</span>
           </label>
           <button
             type="button"
             aria-label="Generate random review content"
             onClick={onRefresh}
-            className="flex items-center justify-center gap-2 px-3 sm:px-4 py-2 text-gray-600 border border-gray-300 rounded-lg hover:bg-gray-50 transition-all duration-200 text-sm sm:text-base"
+            className="flex items-center justify-center gap-2 px-3 sm:px-4 py-2 text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 transition-all duration-200 text-sm sm:text-base"
           >
             <RefreshCw size={14} className="sm:w-4 sm:h-4" />
             <span className="whitespace-nowrap">Refresh</span>
@@ -289,7 +307,7 @@ export const ReviewPreview = ({
               {isCopying ? "Copying..." : "Copy"}
             </span>
           </button>
-          <div className="relative group">
+          <div className="col-span-2 sm:col-span-1 relative group">
             <button
               type="button"
               aria-label="Download review mockup image"
@@ -343,8 +361,8 @@ export const ReviewPreview = ({
         <div
           id="review-preview"
           className={`w-full overflow-hidden rounded-xl border border-slate-200/80 bg-white ${
-            ["clutch", "bbb", "consumerreports", "g2", "capterra", "angi"].includes(reviewData.platform)
-              ? "max-w-full"
+            ["clutch", "bbb", "consumerreports", "g2", "capterra", "angi", "reddit"].includes(reviewData.platform)
+              ? (isMobileView ? "max-w-[390px]" : "max-w-full")
               : isMobileView
                 ? "max-w-[390px]"
                 : "max-w-2xl"
@@ -353,7 +371,7 @@ export const ReviewPreview = ({
             margin: "0",
           }}
         >
-          <div className="w-full overflow-x-auto">{renderPlatformReview()}</div>
+          <div className={`w-full overflow-x-auto ${largeTextMode ? "text-[115%] leading-relaxed" : ""}`}>{renderPlatformReview()}</div>
           <div 
             className="w-full bg-slate-900 text-slate-300 text-[10px] sm:text-xs font-mono font-bold tracking-wider py-1.5 px-3 text-center border-t border-slate-700 uppercase select-none pointer-events-none export-watermark-banner"
             data-export-watermark="true"

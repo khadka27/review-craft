@@ -36,7 +36,7 @@ export const DiscordChat = ({ data }: { data: ChatData }) => {
                    {msg.sender === "me" ? (
                      <div className="w-full h-full bg-blue-600" />
                    ) : (
-                     <img src={data.contactAvatar || "/images/default-avatar.jpg"} alt="" className="w-full h-full object-cover" />
+                     <img src={data.contactAvatar || "/images/default-avatar.svg"} alt="" className="w-full h-full object-cover" />
                    )}
                 </div>
               ) : (

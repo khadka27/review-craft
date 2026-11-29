@@ -2,22 +2,22 @@ import { useState, useEffect } from "react";
 import { TransactionData } from "@/types/payment";
 import dynamic from "next/dynamic";
 
-const PaytmReceipt = dynamic(() => import("./platforms/PaytmReceipt").then(m => m.PaytmReceipt), { ssr: true });
-const StripeReceipt = dynamic(() => import("./platforms/StripeReceipt").then(m => m.StripeReceipt), { ssr: true });
-const GooglePayReceipt = dynamic(() => import("./platforms/GooglePayReceipt").then(m => m.GooglePayReceipt), { ssr: true });
-const UpiReceipt = dynamic(() => import("./platforms/UpiReceipt").then(m => m.UpiReceipt), { ssr: true });
-const PhonePeReceipt = dynamic(() => import("./platforms/PhonePeReceipt").then(m => m.PhonePeReceipt), { ssr: true });
+import { PaytmReceipt } from "./platforms/PaytmReceipt";
+import { StripeReceipt } from "./platforms/StripeReceipt";
+import { GooglePayReceipt } from "./platforms/GooglePayReceipt";
+import { UpiReceipt } from "./platforms/UpiReceipt";
+import { PhonePeReceipt } from "./platforms/PhonePeReceipt";
+import { PhonePeNewReceipt } from "./platforms/PhonePeNewReceipt";
+import { GPayReceipt } from "./platforms/GPayReceipt";
+import { ApplePayReceipt } from "./platforms/ApplePayReceipt";
+import { VenmoReceipt } from "./platforms/VenmoReceipt";
+import { CashAppReceipt } from "./platforms/CashAppReceipt";
+import { PayPalReceipt } from "./platforms/PayPalReceipt";
+import { ZelleReceipt } from "./platforms/ZelleReceipt";
 const GoogleWalletReceipt = dynamic(() => import("./platforms/GoogleWalletReceipt").then(m => m.GoogleWalletReceipt), { ssr: true });
-const ApplePayReceipt = dynamic(() => import("./platforms/ApplePayReceipt").then(m => m.ApplePayReceipt), { ssr: true });
-const VenmoReceipt = dynamic(() => import("./platforms/VenmoReceipt").then(m => m.VenmoReceipt), { ssr: true });
 const FonepayReceipt = dynamic(() => import("./platforms/FonepayReceipt").then(m => m.FonepayReceipt), { ssr: true });
-const CashAppReceipt = dynamic(() => import("./platforms/CashAppReceipt").then(m => m.CashAppReceipt), { ssr: true });
-const PhonePeNewReceipt = dynamic(() => import("./platforms/PhonePeNewReceipt").then(m => m.PhonePeNewReceipt), { ssr: true });
-const GPayReceipt = dynamic(() => import("./platforms/GPayReceipt").then(m => m.GPayReceipt), { ssr: true });
 const BhimReceipt = dynamic(() => import("./platforms/BhimReceipt").then(m => m.BhimReceipt), { ssr: true });
-// New global platforms
-const PayPalReceipt = dynamic(() => import("./platforms/PayPalReceipt").then(m => m.PayPalReceipt), { ssr: true });
-const ZelleReceipt = dynamic(() => import("./platforms/ZelleReceipt").then(m => m.ZelleReceipt), { ssr: true });
+// Other global platforms
 const InteracReceipt = dynamic(() => import("./platforms/InteracReceipt").then(m => m.InteracReceipt), { ssr: true });
 const WeroReceipt = dynamic(() => import("./platforms/WeroReceipt").then(m => m.WeroReceipt), { ssr: true });
 const IDEALReceipt = dynamic(() => import("./platforms/IDEALReceipt").then(m => m.IDEALReceipt), { ssr: true });

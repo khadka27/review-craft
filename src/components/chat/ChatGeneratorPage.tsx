@@ -1,14 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { ChatData, ChatPlatform } from "@/types/chat";
 import { ChatForm } from "./ChatForm";
 import { ChatPreview } from "./ChatPreview";
-import { Shield, Download, Copy, Loader2 } from "lucide-react";
+import { Shield, Download, Copy, Loader2, ChevronRight } from "lucide-react";
 import { downloadComponentAsImage, copyComponentToClipboard } from "@/utils/export";
 import { CustomDropdown, DropdownOption } from "@/components/ui/CustomDropdown";
 import { useToast } from "@/components/ui/Toast";
 import AdUnit from "@/components/AdUnit";
+import {
+  trackChatGenerate,
+  trackExportDownload,
+  trackOutboundTemplateClick,
+} from "@/utils/analytics";
 
 const exportFormatOptions: DropdownOption[] = [
   { value: "png", label: "PNG Image", badge: "HD" },
@@ -42,7 +48,7 @@ export function ChatGeneratorPage({
     id: "1",
     platform: initialPlatform,
     contactName: "Alex Morgan",
-    contactAvatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150",
+    contactAvatar: "/images/default-avatar.svg",
     contactStatus: "online",
     messages: [
       {
@@ -97,6 +103,7 @@ export function ChatGeneratorPage({
       `chat-${chatData.platform}-${Date.now()}`,
       { format: exportFormat, includeExif, isMobile: true }
     );
+    trackExportDownload(`chat_${chatData.platform}`, exportFormat);
     const finalFormat = exportFormat.toUpperCase();
     success(`${finalFormat} downloaded successfully!${includeExif ? " (with EXIF metadata)" : ""}`);
     setTimeout(() => setIsDownloading(false), 1500);
@@ -118,17 +125,99 @@ export function ChatGeneratorPage({
 
   const updateChatData = (updates: Partial<ChatData>) => {
     setChatData((prev) => ({ ...prev, ...updates }));
+    if (updates.messages) {
+      trackChatGenerate(chatData.platform);
+    }
   };
+
+  const chatDisplayName =
+    chatData.platform === "imessage"
+      ? "iMessage"
+      : chatData.platform === "whatsapp"
+        ? "WhatsApp"
+        : chatData.platform === "twitter"
+          ? "Twitter / X DM"
+          : chatData.platform.charAt(0).toUpperCase() + chatData.platform.slice(1);
+
+  const chatSchemas = lockPlatform
+    ? [
+        {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: `${heroTitle} - ReviewCraft`,
+          applicationCategory: "DesignApplication",
+          operatingSystem: "Web",
+          url: `https://www.fakereviewgenerator.com/chat/${initialPlatform}`,
+          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          description: heroDescription,
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: "Home",
+              item: "https://www.fakereviewgenerator.com/",
+            },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: "Chat Generators",
+              item: "https://www.fakereviewgenerator.com/chat",
+            },
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: chatDisplayName,
+              item: `https://www.fakereviewgenerator.com/chat/${initialPlatform}`,
+            },
+          ],
+        },
+      ]
+    : [];
 
   return (
     <div className={`min-h-screen ${activeTheme.pageGradient}`}>
+      {chatSchemas.map((schema, idx) => (
+        <script
+          key={idx}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      ))}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="text-center mb-12">
-          <div className={`${activeTheme.heroGradient} rounded-2xl p-8 text-white shadow-xl`}>
-            <h1 className="text-4xl font-bold mb-4">{heroTitle}</h1>
-            <p className={`text-xl ${activeTheme.heroDescriptionColor} max-w-2xl mx-auto`}>
-              {heroDescription}
-            </p>
+        {lockPlatform && (
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-3 flex items-center gap-1.5 text-xs sm:text-sm text-gray-600"
+          >
+            <Link href="/" className="hover:text-indigo-600 font-medium">
+              Home
+            </Link>
+            <ChevronRight size={14} className="text-gray-400" />
+            <Link href="/chat" className="hover:text-indigo-600 font-medium">
+              Chat Generators
+            </Link>
+            <ChevronRight size={14} className="text-gray-400" />
+            <span className="font-semibold text-gray-900">{chatDisplayName}</span>
+          </nav>
+        )}
+
+        <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50/90 px-4 py-2 text-center text-xs text-amber-900">
+          <strong>Mockups Only:</strong> Simulated chat UI screens run in your browser for design, demos, and creative storytelling — never fabricate evidence.
+        </div>
+
+        <div className="text-center mb-6">
+          <div className={`relative overflow-hidden ${activeTheme.heroGradient} rounded-2xl p-6 sm:p-8 text-white shadow-xl`}>
+            <div className="absolute inset-0 bg-slate-950/35 pointer-events-none" aria-hidden="true" />
+            <div className="relative z-10">
+              <h1 className="text-3xl sm:text-4xl font-bold mb-3 drop-shadow-sm">{heroTitle}</h1>
+              <p className="text-base sm:text-lg text-white/95 max-w-2xl mx-auto drop-shadow-sm">
+                {heroDescription}
+              </p>
+            </div>
           </div>
         </div>
 
@@ -147,50 +236,53 @@ export function ChatGeneratorPage({
           </div>
 
           {/* Right: Preview */}
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 sticky top-8">
-             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between mb-6 gap-4">
-                <h2 className="text-2xl font-bold text-gray-900">Preview</h2>
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 sm:p-6 xl:sticky xl:top-20">
+             <div className="flex flex-col gap-3 mb-6">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-xl sm:text-2xl font-bold text-gray-900">Preview</h2>
+                  <span className="text-xs font-medium text-gray-600">Live mobile capture</span>
+                </div>
                 
-                {/* Export Options & Button */}
-                <div className="flex flex-wrap items-center gap-2">
-                  <CustomDropdown
-                    value={exportFormat}
-                    onChange={(val) => setExportFormat(val as any)}
-                    options={exportFormatOptions}
-                    ariaLabel="Export Format"
-                  />
-
-                  <label className="flex items-center gap-2 cursor-pointer bg-white border border-gray-300 hover:border-green-500/50 text-gray-700 px-3.5 py-2 rounded-lg text-sm font-semibold select-none transition-all duration-200"
-                    style={{
-                      boxShadow: "0 1px 3px rgba(0,0,0,0.1)",
-                    }}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={includeExif}
-                      onChange={(e) => setIncludeExif(e.target.checked)}
-                      className="w-4 h-4 text-green-600 border-gray-300 rounded focus:ring-green-500 cursor-pointer"
+                {/* Export Options & Button — responsive across 390px, 768px, 1920px */}
+                <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-between gap-2 bg-gray-50 border border-gray-200 rounded-xl p-2.5">
+                  <div className="col-span-2 sm:col-span-1 flex items-center gap-2">
+                    <CustomDropdown
+                      value={exportFormat}
+                      onChange={(val) => setExportFormat(val as any)}
+                      options={exportFormatOptions}
+                      ariaLabel="Export Format"
                     />
-                    <span className="font-semibold whitespace-nowrap text-gray-700">Add EXIF</span>
-                  </label>
-                  
-                  <button
-                    onClick={handleCopy}
-                    disabled={isCopying}
-                    className="flex items-center gap-2 px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 disabled:opacity-60 transition-colors shadow-sm text-sm font-medium cursor-pointer"
-                  >
-                    {isCopying ? <Loader2 size={16} className="animate-spin" /> : <Copy size={16} />}
-                    {isCopying ? "Copying..." : "Copy"}
-                  </button>
 
-                  <button
-                    onClick={handleDownload}
-                    disabled={isDownloading}
-                    className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:opacity-60 transition-colors shadow-sm text-sm font-medium cursor-pointer"
-                  >
-                    <Download size={16} />
-                    {isDownloading ? "Downloading..." : `Download ${exportFormat.toUpperCase()}`}
-                  </button>
+                    <label className="flex-1 sm:flex-initial flex items-center justify-center sm:justify-start gap-2 cursor-pointer bg-white border border-gray-300 hover:border-green-500/50 text-gray-800 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold select-none transition-all duration-200">
+                      <input
+                        type="checkbox"
+                        checked={includeExif}
+                        onChange={(e) => setIncludeExif(e.target.checked)}
+                        className="w-4 h-4 text-green-600 border-gray-300 rounded focus:ring-green-500 cursor-pointer"
+                      />
+                      <span className="font-semibold whitespace-nowrap text-gray-800">Add EXIF</span>
+                    </label>
+                  </div>
+
+                  <div className="col-span-2 sm:col-span-1 flex items-center gap-2 sm:ml-auto">
+                    <button
+                      onClick={handleCopy}
+                      disabled={isCopying}
+                      className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-2 bg-gray-700 text-white rounded-lg hover:bg-gray-800 disabled:opacity-60 transition-colors shadow-sm text-xs sm:text-sm font-semibold cursor-pointer"
+                    >
+                      {isCopying ? <Loader2 size={15} className="animate-spin" /> : <Copy size={15} />}
+                      {isCopying ? "Copying..." : "Copy"}
+                    </button>
+
+                    <button
+                      onClick={handleDownload}
+                      disabled={isDownloading}
+                      className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:opacity-60 transition-colors shadow-sm text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap"
+                    >
+                      <Download size={15} />
+                      {isDownloading ? "Downloading..." : `Download ${exportFormat.toUpperCase()}`}
+                    </button>
+                  </div>
                 </div>
              </div>
              <ChatPreview chatData={chatData} />
@@ -213,12 +305,46 @@ export function ChatGeneratorPage({
               <h3 className="font-bold text-yellow-900">Ethical Use Disclaimer</h3>
               <p className="text-yellow-800 text-sm mt-1">
                 This tool is strictly for educational, creative, and professional design purposes. 
-                Do not use this to create fake evidence, spread misinformation, or impersonate others. 
+                Do not use this to fabricate evidence, spread misinformation, or impersonate others. 
                 Always disclose that generated images are for illustrative purposes only.
               </p>
             </div>
           </div>
         </div>
+
+        {lockPlatform && (
+          <div className="mt-8 bg-slate-900 text-white rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <h3 className="font-bold text-base">Explore More Chat &amp; Review Mockups</h3>
+              <p className="text-xs text-slate-300 mt-1">
+                Compare messaging UI patterns or build matching review card mockups.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                href={initialPlatform === "whatsapp" ? "/chat/imessage" : "/chat/whatsapp"}
+                onClick={() => trackOutboundTemplateClick(`chat_${initialPlatform}`, "chat_sibling")}
+                className="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold transition-colors"
+              >
+                {initialPlatform === "whatsapp" ? "iMessage Mockup" : "WhatsApp Mockup"}
+              </Link>
+              <Link
+                href="/platform/testimonial"
+                onClick={() => trackOutboundTemplateClick(`chat_${initialPlatform}`, "testimonial")}
+                className="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold transition-colors"
+              >
+                Testimonial Generator
+              </Link>
+              <Link
+                href="/guides/review-mockups"
+                onClick={() => trackOutboundTemplateClick(`chat_${initialPlatform}`, "review-mockups")}
+                className="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold transition-colors"
+              >
+                UI Mockup Guide
+              </Link>
+            </div>
+          </div>
+        )}
 
         {extraContent && (
           <div className="mt-16 border-t border-gray-200/80 pt-12">

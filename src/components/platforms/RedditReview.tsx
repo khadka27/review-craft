@@ -19,7 +19,7 @@ export const RedditReview = ({ data }: RedditReviewProps) => {
     data.likes > 999 ? `${(data.likes / 1000).toFixed(1)}K` : `${data.likes}`;
 
   return (
-    <div className="bg-[#030b14] border border-[#3d444d] rounded-none w-full max-w-4xl mx-auto p-4">
+    <div className="bg-[#030b14] border border-[#3d444d] rounded-none w-full p-4 sm:p-6">
       {/* Top bar */}
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3 min-w-0">

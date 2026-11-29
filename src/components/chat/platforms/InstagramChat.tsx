@@ -24,7 +24,7 @@ export const InstagramChat = ({ data }: { data: ChatData }) => {
         <ChevronLeft size={28} />
         <div className="w-9 h-9 rounded-full bg-gray-700 overflow-hidden">
           <img
-            src={data.contactAvatar || "/images/default-avatar.jpg"}
+            src={data.contactAvatar || "/images/default-avatar.svg"}
             alt={data.contactName}
             className="w-full h-full object-cover"
           />
@@ -58,7 +58,7 @@ export const InstagramChat = ({ data }: { data: ChatData }) => {
               {!isMe && (
                 <div className="w-8 h-8 rounded-full bg-gray-700 mr-2 self-end overflow-hidden">
                   <img
-                    src={data.contactAvatar || "/images/default-avatar.jpg"}
+                    src={data.contactAvatar || "/images/default-avatar.svg"}
                     alt=""
                     className="w-full h-full object-cover"
                   />

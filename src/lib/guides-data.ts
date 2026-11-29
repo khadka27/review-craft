@@ -1,14 +1,19 @@
 export interface GuidePost {
   slug: string;
   title: string;
+  seoTitle?: string;
+  seoDescription?: string;
   category: string;
   description: string;
   readTime: string;
   date: string;
+  lastUpdated?: string;
   author: {
     name: string;
     role: string;
   };
+  reviewer?: string;
+  relatedTools?: { name: string; href: string; slug: string }[];
   content: string;
 }
 
@@ -16,14 +21,24 @@ export const GUIDES: GuidePost[] = [
   {
     slug: "review-mockups",
     title: "The Complete Guide to Designing Review UI Mockups for Web & Mobile",
+    seoTitle: "Review Mockups: The Complete Design Guide | ReviewCraft",
+    seoDescription:
+      "What review mockups are, when to use them, and how to design review cards that test well - with examples from 38 platform layouts.",
     category: "UI/UX Prototyping",
-    description: "Learn how to structure, style, and integrate customer review card mockups into high-converting website landing pages and web applications.",
+    description: "What review mockups are, when to use them, and how to design review cards that test well - with examples from 38 platform layouts.",
     readTime: "12 min read",
     date: "2026-08-14",
+    lastUpdated: "2026-11-29",
     author: {
       name: "ReviewCraft Design Team",
       role: "UI/UX & Product Design Specialist"
     },
+    reviewer: "Abishek Khadka, Lead Product Designer",
+    relatedTools: [
+      { name: "Google Review Mockup Generator", href: "/platform/google", slug: "google" },
+      { name: "Amazon Review Mockup Generator", href: "/platform/amazon", slug: "amazon" },
+      { name: "Testimonial Wall Generator", href: "/platform/testimonial", slug: "testimonial" },
+    ],
     content: `
 # The Complete Guide to Designing Review UI Mockups for Web & Mobile
 
@@ -328,18 +343,28 @@ In fast-moving digital teams, waiting days for custom design comps can stall lan
   {
     slug: "ethical-social-proof",
     title: "Ethical Standards & FTC Compliance in Social Proof & UI Mockups",
+    seoTitle: "Ethical Social Proof: Design Trust Without Faking It | ReviewCraft",
+    seoDescription:
+      "How to design testimonial and review sections honestly - FTC rules, clear labeling, and social proof patterns that build real trust.",
     category: "Ethics & Compliance",
-    description: "Essential legal guidelines on responsible design, avoiding dark patterns, and complying with FTC regulations on customer endorsements.",
+    description: "How to design testimonial and review sections honestly - FTC rules, clear labeling, and social proof patterns that build real trust.",
     readTime: "15 min read",
     date: "2026-08-14",
+    lastUpdated: "2026-11-29",
     author: {
       name: "ReviewCraft Legal & Ethics Committee",
       role: "Digital Compliance Specialist"
     },
+    reviewer: "ReviewCraft Editorial & Design Standards Team",
+    relatedTools: [
+      { name: "Testimonial Mockup Generator", href: "/platform/testimonial", slug: "testimonial" },
+      { name: "Trustpilot Review Mockup Generator", href: "/platform/trustpilot", slug: "trustpilot" },
+      { name: "Google Review Mockup Generator", href: "/platform/google", slug: "google" },
+    ],
     content: `
 # Ethical Standards & FTC Compliance in Social Proof & UI Mockups
 
-As digital design tools become more powerful, maintaining strict ethical standards in interface design is paramount. Misrepresenting simulated UI components as authentic customer endorsements on live commercial websites violates Federal Trade Commission (FTC) guidelines, consumer protection statutes, and platform policies.
+As digital design tools become more powerful, maintaining strict ethical standards in interface design is paramount. Misrepresenting simulated UI components as genuine customer endorsements on live commercial websites violates Federal Trade Commission (FTC) guidelines, consumer protection statutes, and platform policies.
 
 ---
 

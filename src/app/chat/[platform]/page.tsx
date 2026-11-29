@@ -24,39 +24,39 @@ const chatMetadata: Record<
   { title: string; description: string }
 > = {
   whatsapp: {
-    title: "WhatsApp Chat Generator — Custom Message & Status Mockup Tool",
+    title: "WhatsApp Chat Generator - Fake Chat Screenshot Mockups | ReviewCraft",
     description:
-      "Generate authentic WhatsApp chat screenshots with editable green bubbles, blue read ticks, contact headers, online statuses, and media previews.",
+      "Create WhatsApp-style conversation screenshots for design, demos and content prototypes. Custom names, timestamps and bubbles - free.",
   },
   messenger: {
-    title: "Facebook Messenger Chat Generator — DM & Conversation Mockups",
+    title: "Facebook Messenger Chat Generator — DM & Conversation Mockups | ReviewCraft",
     description:
-      "Create realistic Facebook Messenger chat screenshots with customized gradient chat bubbles, active now indicators, and profile avatars.",
+      "Create realistic Facebook Messenger chat screenshots with customized gradient chat bubbles, active now indicators, and profile avatars for UI mockups.",
   },
   instagram: {
-    title: "Instagram DM Generator — Direct Message & Story Reply Mockups",
+    title: "Instagram DM Generator — Direct Message & Story Reply Mockups | ReviewCraft",
     description:
-      "Design realistic Instagram direct message screenshots with heart reactions, verified checkmarks, audio wave bubbles, and dark/light themes.",
+      "Design realistic Instagram direct message screenshots with heart reactions, verified checkmarks, audio wave bubbles, and dark/light themes for design demos.",
   },
   telegram: {
-    title: "Telegram Chat Generator — Channel & Encrypted Message Mockups",
+    title: "Telegram Chat Generator — Channel & Message Mockups | ReviewCraft",
     description:
-      "Build realistic Telegram messenger screenshots featuring custom usernames, reply previews, channel admin badges, and timestamp headers.",
+      "Build realistic Telegram messenger screenshots featuring custom usernames, reply previews, channel admin badges, and timestamp headers for UI prototypes.",
   },
   twitter: {
-    title: "Twitter / X DM Generator — Direct Message Screenshot Maker",
+    title: "Twitter / X DM Generator - Direct Message Mockups | ReviewCraft",
     description:
-      "Generate realistic Twitter and X direct message screenshots with verified badges, profile handles, message timestamps, and sleek dark UI.",
+      "Create X and Twitter DM screenshots with verified badges, avatars and timestamps for mockups and demos. Free, no sign-up.",
   },
   discord: {
-    title: "Discord Chat Generator — Server Channel & Bot Message Mockups",
+    title: "Discord Chat Generator — Server Channel & Bot Message Mockups | ReviewCraft",
     description:
-      "Create realistic Discord chat screenshots with custom server roles, channel tags, BOT labels, reaction emojis, and dark theme formatting.",
+      "Create realistic Discord chat screenshots with custom server roles, channel tags, BOT labels, reaction emojis, and dark theme formatting for UI demos.",
   },
   imessage: {
-    title: "iMessage Generator — iPhone Blue Bubble & iOS Text Mockups",
+    title: "iMessage Generator - iPhone Text Mockup Maker | ReviewCraft",
     description:
-      "Generate pixel-perfect Apple iMessage screenshots on iOS with blue/green message bubbles, Delivered receipts, and status bar controls.",
+      "Generate iOS iMessage mockups with blue bubbles, read receipts and iPhone status bars for design and presentations. Free tool.",
   },
 };
 

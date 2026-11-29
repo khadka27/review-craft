@@ -2,7 +2,7 @@ export interface BlogPost {
   slug: string;
   title: string;
   description: string;
-  category: "Design" | "E-Commerce" | "Marketing" | "UI/UX";
+  category: "Design" | "E-Commerce" | "Marketing" | "UI/UX" | "Compliance";
   publishedAt: string;
   readTime: string;
   coverImage?: string;
@@ -19,6 +19,64 @@ export interface BlogPost {
 }
 
 export const BLOG_POSTS: BlogPost[] = [
+  {
+    slug: "are-fake-reviews-illegal-us-ftc-rule",
+    title: "Are Fake Reviews Illegal in the US? The FTC Rule, Explained for Businesses",
+    description:
+      "Posting fake reviews is banned in the US under the FTC's fake-review rule. Here is what is prohibited, what is still fine - mockups, prototypes and design testing - and how to use social proof legally.",
+    category: "Compliance",
+    publishedAt: "2026-11-29",
+    readTime: "7 min read",
+    coverImage: "/blog/featured-3.png",
+    featured: true,
+    tags: ["FTC Rule", "Fake Reviews", "US Compliance", "Ethical Social Proof"],
+    author: {
+      name: "Abishek Khadka",
+      role: "Lead Product Designer",
+      avatar: "/logo/logo.png",
+    },
+    keyTakeaways: [
+      "Fake reviews presented as genuine customer feedback are illegal in the United States under the FTC's rule on consumer reviews and testimonials.",
+      "Writing, buying, or suppressing real reviews on live listings carries civil penalties per violation and violates Google, Amazon, Yelp, and Trustpilot policies.",
+      "Design mockups, UI wireframes, QA tests, and pitch deck prototypes that are never published as real feedback remain completely compliant.",
+    ],
+    relatedTools: [
+      { name: "Google Review Mockup Generator", href: "/platform/google" },
+      { name: "Amazon Review Mockup Generator", href: "/platform/amazon" },
+      { name: "Testimonial Mockup Generator", href: "/platform/testimonial" },
+    ],
+    content: `
+Short answer: yes — fake reviews presented as genuine customer feedback are illegal in the United States. The Federal Trade Commission's rule on consumer reviews and testimonials bans creating, buying, selling, or posting fake or misleading reviews, and businesses caught using them face civil penalties per violation.
+
+Platform rules point the same way: Google, Amazon, Yelp, and Trustpilot all prohibit fabricated reviews and actively remove them.
+
+### What the FTC Fake-Review Rule Prohibits
+
+Under the FTC rule, businesses and marketers cannot use deceptive review tactics on live storefronts, listings, or ad campaigns. Specifically, the rule targets:
+
+1. **Writing or buying reviews you know are fake**: Generating or purchasing testimonials that claim an experience from someone who did not actually use the product or service.
+2. **Paying for reviews conditioned on a positive rating**: Offering incentives or compensation that depend on leaving a 5-star or positive sentiment review.
+3. **Undisclosed insider reviews**: Reviews written by business owners, employees, or relatives without clear and conspicuous disclosure of their connection.
+4. **Review suppression**: Hiding or deleting negative customer feedback to create a distorted rating average, or intimidating reviewers into removing honest critiques.
+5. **Misusing social proof indicators**: Buying or displaying fake follower counts, fake view counts, or misleading endorsement signals to trick buyers.
+
+### What Is Still Completely Fine: Mockups, Prototypes & Design Testing
+
+Compliance rules target **deceptive commercial representation** — trying to pass fabricated feedback off to consumers as real buyer experience. Internal and creative design work remains completely legitimate:
+
+- **Design mockups and UI prototypes** that are never published as real feedback on a live site.
+- **Placeholder review cards** in Figma wireframes, pitch decks, and investor demos before a product has real customers.
+- **QA and usability testing** with fictional content to verify mobile text wrapping, star alignment, and dark-mode contrast.
+- **Classroom and training examples** showing local SEO structure or customer-support response workflows.
+- **Collecting and displaying real reviews well** once a product launches, using clean, accessible UI patterns earned through genuine customer feedback.
+
+That legal, design-side use is exactly what ReviewCraft is built for, which is why every preview carries a clear simulation disclaimer and runs locally in your browser.
+
+### How to Move from Mockups to Compliant Live Social Proof
+
+If your team needs review-shaped content for design, demos, or testing, build it as a clearly fictional mockup — and put your real energy into earning genuine reviews. Try the [free review mockup generator](/) for wireframes, and read our [complete guide to ethical social proof design](/guides/ethical-social-proof) before launching live storefronts.
+    `,
+  },
   {
     slug: "how-to-create-review-mockups-for-landing-pages",
     title: "How to Create Effective Review Mockups for Landing Page Designs",
@@ -52,7 +110,7 @@ Using placeholder text like "Lorem ipsum dolor sit amet" inside review cards det
 
 ### Why Visual Fidelity Matters in Wireframes
 
-High-fidelity review mockups bridge the gap between abstract design wireframes and final production interfaces. When stakeholders evaluate a prototype, seeing authentic platform elements-such as verified purchase badges, realistic timestamps, reviewer profile avatars, and star rating distributions-helps them evaluate:
+High-fidelity review mockups bridge the gap between abstract design wireframes and final production interfaces. When stakeholders evaluate a prototype, seeing recognizable platform elements—such as verified-style badges, realistic timestamps, reviewer profile avatars, and star rating distributions—helps them evaluate:
 
 1. **Hierarchy & Spacing**: How review cards flow alongside main product call-to-actions (CTAs).
 2. **Visual Contrast**: How badge colors (e.g. Amazon's orange verified tag or Google's Local Guide icon) interact with your color scheme.
@@ -66,16 +124,16 @@ If your client operates an e-commerce brand on Shopify, present reviews in a Sho
 #### 2. Balance Rating Distributions
 Avoid making every review 5 stars in your mockups. In user research, users frequently express skepticism when seeing 100% flawless reviews. Including realistic 4-star ratings with constructive secondary feedback increases prototype believability.
 
-#### 3. Keep Copy Authentic
-Write concise, specific feedback copy that highlights actual product attributes (e.g. "Battery lasts 12 hours on a single charge") rather than generic praise like "Great product, highly recommend!".
+#### 3. Keep Copy Specific & Natural
+Write concise, specific feedback copy that highlights realistic product attributes (e.g. "Battery lasts 12 hours on a single charge") rather than generic praise like "Great product, highly recommend!".
 
 #### 4. Respect Ethical Boundaries
-Always remember that mockups are design assets. Once your site goes live in production, replace all simulated mockups with authentic, verified customer reviews collected through compliant customer feedback channels.
+Always remember that mockups are design assets. Once your site goes live in production, replace all simulated mockups with genuine, verified customer reviews collected through compliant customer feedback channels.
     `,
   },
   {
     slug: "anatomy-of-an-authentic-amazon-review",
-    title: "Anatomy of an Authentic Amazon Review: UI Guidelines for Designers",
+    title: "Amazon Review Anatomy: UI Guidelines for Designers",
     description: "Deconstruct the visual hierarchy, micro-components, verified badges, and rating systems that make Amazon product reviews instantly recognizable.",
     category: "Design",
     publishedAt: "2026-07-20",
@@ -141,7 +199,7 @@ Whether you are designing a custom D2C storefront or a marketplace layout:
     keyTakeaways: [
       "Simulated review generators are legal for internal design wireframing, client pitches, and education.",
       "Publishing fake reviews as real consumer feedback on live commercial stores violates FTC regulations.",
-      "Always connect production storefronts to authentic customer review APIs prior to launch.",
+      "Always connect production storefronts to genuine customer review APIs prior to launch.",
     ],
     relatedTools: [
       { name: "5 Star Review Generator", href: "/platform/generic-5-star" },
@@ -181,6 +239,7 @@ When building live production web apps, developers and founders should:
     category: "E-Commerce",
     publishedAt: "2026-07-28",
     readTime: "8 min read",
+    coverImage: "/blog/featured-1.png",
     tags: ["CRO", "SaaS", "E-Commerce", "Trust Badges"],
     author: {
       name: "Abishek Khadka",
@@ -229,6 +288,7 @@ On mobile screens, stack review cards vertically with generous padding and tap-f
     category: "Marketing",
     publishedAt: "2026-08-01",
     readTime: "5 min read",
+    coverImage: "/blog/featured-2.png",
     tags: ["A/B Testing", "CRO", "Prototyping", "Marketing"],
     author: {
       name: "Abishek Khadka",
@@ -273,6 +333,7 @@ Once a winner is identified during design testing, engineers can build the produ
     category: "Marketing",
     publishedAt: "2026-08-03",
     readTime: "6 min read",
+    coverImage: "/blog/featured-3.png",
     tags: ["Google Reviews", "Local SEO", "Agency", "Proposals"],
     author: {
       name: "Abishek Khadka",

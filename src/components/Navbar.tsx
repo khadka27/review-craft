@@ -301,7 +301,6 @@ const PAYMENT_PLATFORMS = [
   // Global
   { name: "Apple Pay", href: "/payment/applepay", slug: "applepay", emoji: "", color: "#111", region: "Global" },
   { name: "Google Pay", href: "/payment/googlepay", slug: "googlepay", emoji: "G", color: "#4285F4", region: "Global" },
-  { name: "Google Wallet", href: "/payment/googlewallet", slug: "googlewallet", emoji: "GW", color: "#1a73e8", region: "Global" },
   { name: "Stripe", href: "/payment/stripe", slug: "stripe", emoji: "S", color: "#635bff", region: "Global" },
   // Europe
   { name: "Wero", href: "/payment/wero", slug: "wero", emoji: "W", color: "#00B2A9", region: "Europe" },
@@ -318,7 +317,7 @@ const PAYMENT_PLATFORMS = [
   { name: "MobilePay", href: "/payment/mobilepay", slug: "mobilepay", emoji: "MP", color: "#5A4FCF", region: "Scandinavia" },
   // India & Asia
   { name: "Paytm", href: "/payment/paytm", slug: "paytm", emoji: "₹", color: "#00baf2", region: "India" },
-  { name: "PhonePe", href: "/payment/phonepay", slug: "phonepay", emoji: "Ph", color: "#5f259f", region: "India" },
+  { name: "PhonePe", href: "/payment/phonepe", slug: "phonepe", emoji: "Ph", color: "#5f259f", region: "India" },
   { name: "BHIM UPI", href: "/payment/upi", slug: "upi", emoji: "UPI", color: "#ff9933", region: "India" },
   { name: "Fonepay", href: "/payment/fonepay", slug: "fonepay", emoji: "FP", color: "#ed1c24", region: "Asia" },
   // Middle East & Africa
@@ -402,7 +401,7 @@ const Navbar = () => {
   const isBillRoute = pathname.startsWith("/bill-generator");
 
   return (
-    <nav className="sticky top-2.5 z-50 mx-2.5 mt-2.5 rounded-xl border border-slate-800/80 bg-[#0B0F14]/90 backdrop-blur-md text-slate-100 shadow-lg">
+    <nav className="sticky top-0 z-50 border-b border-slate-800/80 bg-[#0B0F14]/95 backdrop-blur-md text-slate-100 shadow-lg">
       <div className="w-full px-4 sm:px-6 lg:px-8" ref={desktopMenuRef}>
         <div className="flex justify-between items-center h-16">
           
@@ -418,6 +417,7 @@ const Navbar = () => {
                 width={120}
                 height={40}
                 priority
+                unoptimized
                 className="h-8 sm:h-10 w-[96px] sm:w-[120px] brightness-0 invert filter transition-all duration-300 hover:opacity-90"
               />
             </Link>

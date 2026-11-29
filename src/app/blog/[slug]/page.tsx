@@ -16,6 +16,7 @@ import {
   Tag,
 } from "lucide-react";
 import AdUnit from "@/components/AdUnit";
+import { GuideReadTracker, TrackedToolLink } from "@/components/GuideReadTracker";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -229,6 +230,7 @@ export default async function BlogPostPage({ params }: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      <GuideReadTracker contentSlug={post.slug} />
 
       <div className="min-h-screen bg-[#F8F9FC]">
         {/* Hero Banner */}
@@ -258,7 +260,10 @@ export default async function BlogPostPage({ params }: Props) {
               </span>
               <span className="text-slate-500">•</span>
               <span className="text-slate-400 text-xs flex items-center gap-1.5">
-                <Calendar size={13} /> {post.publishedAt}
+                <Calendar size={13} /> Published: {post.publishedAt}
+              </span>
+              <span className="text-emerald-300 text-xs bg-emerald-500/10 border border-emerald-400/30 rounded-full px-2.5 py-0.5">
+                Last updated: 2026-11-29
               </span>
             </div>
 
@@ -274,18 +279,12 @@ export default async function BlogPostPage({ params }: Props) {
 
             {/* Author row */}
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center p-2">
-                <Image
-                  src={post.author.avatar}
-                  alt={post.author.name}
-                  width={28}
-                  height={28}
-                  className="brightness-0 invert filter object-contain w-full h-auto"
-                />
+              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-cyan-500 border border-white/20 flex items-center justify-center text-xs font-extrabold text-white shrink-0">
+                {post.author.name.split(" ").map((n) => n[0]).join("").slice(0, 2)}
               </div>
               <div>
                 <p className="text-white font-bold text-sm">{post.author.name}</p>
-                <p className="text-slate-400 text-xs">{post.author.role}</p>
+                <p className="text-slate-300 text-xs">{post.author.role} • Reviewed by ReviewCraft Editorial Team</p>
               </div>
             </div>
           </div>
@@ -295,7 +294,7 @@ export default async function BlogPostPage({ params }: Props) {
         {post.coverImage && (
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-1">
             <div className="relative h-56 sm:h-80 rounded-2xl overflow-hidden shadow-2xl">
-              <Image src={post.coverImage} alt={post.title} fill priority className="object-cover" />
+              <Image src={post.coverImage} alt={post.title} fill priority unoptimized className="object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
             </div>
           </div>
@@ -407,14 +406,16 @@ export default async function BlogPostPage({ params }: Props) {
                   </p>
                   <div className="space-y-2">
                     {post.relatedTools.map((tool) => (
-                      <Link
+                      <TrackedToolLink
                         key={tool.name}
                         href={tool.href}
+                        fromSlug={`blog_${post.slug}`}
+                        toPlatform={tool.href.split("/").pop() || "tool"}
                         className="flex items-center justify-between p-3 bg-white/10 hover:bg-white/20 rounded-xl text-sm font-semibold text-white transition-all border border-white/5 hover:border-white/20"
                       >
                         <span>{tool.name}</span>
                         <ChevronRight size={15} className="text-indigo-400" />
-                      </Link>
+                      </TrackedToolLink>
                     ))}
                   </div>
                 </div>
@@ -462,6 +463,7 @@ export default async function BlogPostPage({ params }: Props) {
                         src={rPost.coverImage}
                         alt={rPost.title}
                         fill
+                        unoptimized
                         className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
                       />
                     </div>

@@ -25,55 +25,29 @@ const Footer = () => {
       { name: "Acceptable Use", href: "/acceptable-use" },
     ],
     reviewPlatforms: [
-      { name: "Amazon", href: "/platform/amazon" },
-      { name: "Airbnb", href: "/platform/airbnb" },
-      { name: "App Store", href: "/platform/appstore" },
-      { name: "Booking-style Ratings", href: "/platform/booking" },
-      { name: "Custom Testimonial Layouts", href: "/platform/testimonial" },
-      { name: "Clutch Reviews", href: "/platform/clutch" },
-      { name: "BBB Reviews", href: "/platform/bbb" },
-      { name: "Consumer Reports", href: "/platform/consumerreports" },
-      { name: "G2 Reviews", href: "/platform/g2" },
-      { name: "Capterra Reviews", href: "/platform/capterra" },
-      { name: "Angi Reviews", href: "/platform/angi" },
-      { name: "Discord", href: "/platform/discord" },
-      { name: "Ecommerce Review Formats", href: "/platform/ecommerce" },
-      { name: "Facebook", href: "/platform/facebook" },
-      { name: "Fiverr-style Service Reviews", href: "/platform/fiverr" },
-      { name: "Generic 1-star Templates", href: "/platform/generic-1-star" },
-      { name: "Generic 5-star Templates", href: "/platform/generic-5-star" },
-      { name: "Google", href: "/platform/google" },
-      { name: "IMDb", href: "/platform/imdb" },
-      { name: "Instagram", href: "/platform/instagram" },
-      { name: "LinkedIn", href: "/platform/linkedin" },
-      { name: "Play Store Layouts", href: "/platform/playstore" },
-      { name: "Reddit", href: "/platform/reddit" },
-      { name: "Shopify Product Reviews", href: "/platform/shopify" },
-      { name: "Steam", href: "/platform/steam" },
-      { name: "TikTok", href: "/platform/tiktok" },
-      { name: "TripAdvisor", href: "/platform/tripadvisor" },
+      { name: "Google Reviews", href: "/platform/google" },
+      { name: "Amazon Reviews", href: "/platform/amazon" },
       { name: "Trustpilot", href: "/platform/trustpilot" },
-      { name: "Twitter", href: "/platform/twitter" },
       { name: "Yelp", href: "/platform/yelp" },
-      { name: "YouTube", href: "/platform/youtube" },
-      { name: "Daraz", href: "/platform/daraz" },
-      { name: "Flipkart", href: "/platform/flipkart" },
-      { name: "eBay", href: "/platform/ebay" },
-      { name: "Walmart", href: "/platform/walmart" },
-      { name: "Best Buy", href: "/platform/bestbuy" },
+      { name: "Custom Testimonials", href: "/platform/testimonial" },
+      { name: "Facebook", href: "/platform/facebook" },
+      { name: "Airbnb", href: "/platform/airbnb" },
+      { name: "TripAdvisor", href: "/platform/tripadvisor" },
+      { name: "App Store", href: "/platform/appstore" },
+      { name: "Play Store", href: "/platform/playstore" },
+      { name: "G2 Reviews", href: "/platform/g2" },
       { name: "Etsy", href: "/platform/etsy" },
-      { name: "AliExpress", href: "/platform/aliexpress" },
-      { name: "Alibaba", href: "/platform/alibaba" },
+      { name: "Walmart", href: "/platform/walmart" },
+      { name: "View All 38+ Platforms →", href: "/#platforms" },
     ],
     paymentPlatforms: [
       { name: "Paytm Success", href: "/payment/paytm" },
       { name: "Stripe Receipt", href: "/payment/stripe" },
       { name: "Google Pay", href: "/payment/googlepay" },
-      { name: "Google Wallet", href: "/payment/googlewallet" },
       { name: "Apple Pay", href: "/payment/applepay" },
       { name: "Venmo", href: "/payment/venmo" },
       { name: "BHIM UPI", href: "/payment/upi" },
-      { name: "PhonePe", href: "/payment/phonepay" },
+      { name: "PhonePe", href: "/payment/phonepe" },
       { name: "Fonepay", href: "/payment/fonepay" },
       { name: "Cash App", href: "/payment/cashapp" },
     ],
@@ -243,15 +217,22 @@ const Footer = () => {
         {/* Bottom Section */}
         <div className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-gray-800">
           <div className="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
-            <div className="flex flex-wrap items-center justify-center sm:justify-start space-x-2.5 text-sm text-gray-400">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 text-sm text-slate-300">
               <span suppressHydrationWarning={true}>
                 © {currentYear} ReviewCraft. Updated: {currentDateString}.
               </span>
-              <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-500/10 border border-blue-500/25 text-blue-400 select-none">
+              <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-500/15 border border-blue-500/30 text-blue-300 select-none">
                 v2.0
               </span>
             </div>
-            <div className="flex flex-col sm:flex-row items-center gap-3 text-xs sm:text-sm text-gray-400 text-center sm:text-right">
+            <div className="flex flex-col sm:flex-row items-center gap-3 text-xs sm:text-sm text-slate-300 text-center sm:text-right">
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event("rc-open-cookie-settings"))}
+                className="text-xs text-slate-300 hover:text-white underline underline-offset-4 cursor-pointer"
+              >
+                Cookie Settings
+              </button>
               <AdsterraSmartlink />
               <span>
                 All generated content is simulated for educational purposes only

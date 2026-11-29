@@ -130,6 +130,21 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/payment/phonepay',
+        destination: '/payment/phonepe',
+        permanent: true,
+      },
+      {
+        source: '/payment/gpay',
+        destination: '/payment/googlepay',
+        permanent: true,
+      },
+      {
+        source: '/payment/googlewallet',
+        destination: '/payment/googlepay',
+        permanent: true,
+      },
+      {
         source: '/:path*',
         has: [
           {

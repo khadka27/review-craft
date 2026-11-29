@@ -95,11 +95,12 @@ export const ReviewForm = ({
   const handleAvatarTypeChange = (type: "api" | "default" | "custom") => {
     setAvatarType(type);
     if (type === "default") {
-      handleInputChange("avatar", "/images/default-avatar.jpg");
+      handleInputChange("avatar", "/images/default-avatar.svg");
     } else if (type === "api") {
       // Keep current API avatar or generate new one
       if (
         !reviewData.avatar ||
+        reviewData.avatar === "/images/default-avatar.svg" ||
         reviewData.avatar === "/images/default-avatar.jpg"
       ) {
         generateRandomForField("avatar");

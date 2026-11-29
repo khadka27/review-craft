@@ -26,13 +26,14 @@ const CATEGORY_COLORS: Record<string, string> = {
   "Design": "bg-sky-100 text-sky-700 border-sky-200",
   "E-Commerce": "bg-emerald-100 text-emerald-700 border-emerald-200",
   "Marketing": "bg-amber-100 text-amber-700 border-amber-200",
+  "Compliance": "bg-rose-100 text-rose-700 border-rose-200",
 };
 
 export default function BlogClientList({ posts }: Props) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
 
-  const categories = ["All", "UI/UX", "Design", "E-Commerce", "Marketing"];
+  const categories = ["All", "Compliance", "UI/UX", "Design", "E-Commerce", "Marketing"];
 
   const filteredPosts = useMemo(() => {
     return posts.filter((post) => {
@@ -108,7 +109,8 @@ export default function BlogClientList({ posts }: Props) {
                     alt={featuredPost.title}
                     fill
                     priority
-                    className="object-cover group-hover:scale-105 transition-transform duration-700 opacity-80"
+                    unoptimized
+                    className="object-cover group-hover:scale-105 transition-transform duration-700 opacity-85"
                   />
                 ) : (
                   <div className="absolute inset-0 bg-gradient-to-br from-indigo-700 to-violet-900" />
@@ -142,11 +144,11 @@ export default function BlogClientList({ posts }: Props) {
                   </p>
 
                   {featuredPost.keyTakeaways?.[0] && (
-                    <div className="bg-white/5 border border-white/10 rounded-xl p-4 space-y-1.5">
-                      <p className="text-[11px] font-bold uppercase tracking-wider text-indigo-400">Key Takeaway</p>
-                      <p className="text-xs text-slate-300 flex items-start gap-2 leading-relaxed">
-                        <CheckCircle2 size={13} className="text-emerald-400 shrink-0 mt-0.5" />
-                        {featuredPost.keyTakeaways[0]}
+                    <div className="bg-white/5 border border-white/15 rounded-xl p-4 space-y-1.5">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-indigo-300">Key Takeaway</p>
+                      <p className="text-xs sm:text-sm text-slate-200 flex items-start gap-2 leading-relaxed">
+                        <CheckCircle2 size={14} className="text-emerald-400 shrink-0 mt-0.5" />
+                        <span>{featuredPost.keyTakeaways[0]}</span>
                       </p>
                     </div>
                   )}
@@ -154,18 +156,12 @@ export default function BlogClientList({ posts }: Props) {
 
                 <div className="flex items-center justify-between pt-4 border-t border-white/10">
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full bg-white/10 border border-white/20 flex items-center justify-center p-1.5">
-                      <Image
-                        src={featuredPost.author.avatar}
-                        alt={featuredPost.author.name}
-                        width={24}
-                        height={24}
-                        className="brightness-0 invert filter object-contain w-full h-auto"
-                      />
+                    <div className="w-9 h-9 rounded-full bg-gradient-to-br from-indigo-500 to-cyan-500 border border-white/20 flex items-center justify-center text-xs font-extrabold text-white shrink-0">
+                      {featuredPost.author.name.split(" ").map((n) => n[0]).join("").slice(0, 2)}
                     </div>
                     <div>
                       <p className="text-white text-xs font-bold">{featuredPost.author.name}</p>
-                      <p className="text-slate-500 text-[11px]">{featuredPost.author.role}</p>
+                      <p className="text-slate-300 text-[11px]">{featuredPost.author.role}</p>
                     </div>
                   </div>
                   <span className="inline-flex items-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl text-xs transition-colors shadow-lg shadow-indigo-600/30">
@@ -222,6 +218,7 @@ export default function BlogClientList({ posts }: Props) {
                       src={post.coverImage}
                       alt={post.title}
                       fill
+                      unoptimized
                       className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
                     />
                   ) : (
@@ -237,20 +234,20 @@ export default function BlogClientList({ posts }: Props) {
 
                 {/* Body */}
                 <div className="p-5 flex flex-col flex-1 space-y-2.5">
-                  <div className="text-[11px] font-medium text-gray-400 flex items-center gap-1.5">
-                    <Clock size={11} /> {post.readTime} · {post.publishedAt}
+                  <div className="text-xs font-medium text-gray-600 flex items-center gap-1.5">
+                    <Clock size={12} /> {post.readTime} · {post.publishedAt}
                   </div>
                   <h4 className="text-base font-bold text-gray-950 leading-snug group-hover:text-indigo-600 transition-colors line-clamp-2">
                     {post.title}
                   </h4>
-                  <p className="text-xs text-gray-500 leading-relaxed line-clamp-2 flex-1">
+                  <p className="text-xs sm:text-sm text-gray-600 leading-relaxed line-clamp-2 flex-1">
                     {post.description}
                   </p>
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {post.tags.slice(0, 3).map((tag) => (
                       <span
                         key={tag}
-                        className="inline-flex items-center gap-1 px-2 py-0.5 bg-gray-100 text-gray-500 rounded-md text-[10px] font-medium"
+                        className="inline-flex items-center gap-1 px-2 py-0.5 bg-gray-100 text-gray-700 rounded-md text-[11px] font-medium"
                       >
                         <Tag size={9} /> {tag}
                       </span>
@@ -261,16 +258,10 @@ export default function BlogClientList({ posts }: Props) {
                 {/* Footer */}
                 <div className="px-5 py-3.5 border-t border-gray-100 bg-gray-50/60 flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center p-1.5">
-                      <Image
-                        src={post.author.avatar}
-                        alt={post.author.name}
-                        width={18}
-                        height={18}
-                        className="brightness-0 invert filter object-contain w-full h-auto"
-                      />
+                    <div className="w-7 h-7 rounded-full bg-indigo-600 flex items-center justify-center text-[10px] font-bold text-white shrink-0">
+                      {post.author.name.split(" ").map((n) => n[0]).join("").slice(0, 2)}
                     </div>
-                    <span className="text-xs font-semibold text-gray-700">{post.author.name}</span>
+                    <span className="text-xs font-semibold text-gray-800">{post.author.name}</span>
                   </div>
                   <span className="text-xs font-bold text-indigo-600 flex items-center gap-1 group-hover:gap-2 transition-all">
                     Read <ArrowRight size={12} />

@@ -22,10 +22,10 @@ export const metadata: Metadata = {
 
 export default function BlogPage() {
   return (
-    <div className="min-h-screen bg-gray-50/80 py-12 sm:py-16">
+    <div className="min-h-screen bg-gray-50/80 py-8 sm:py-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Hero */}
-        <header className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-4">
+        <header className="text-center max-w-3xl mx-auto mb-8 sm:mb-10 space-y-3">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-indigo-100/90 text-indigo-700 font-semibold text-xs uppercase tracking-wider border border-indigo-200 shadow-sm">
             <BookOpen size={14} /> ReviewCraft Knowledge Hub
           </span>

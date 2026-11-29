@@ -47,7 +47,7 @@ const chatPlatformMeta: Record<
   },
   telegram: {
     name: "Telegram",
-    description: "Generate authentic Telegram messenger screenshots featuring channels, username tags, and status headers.",
+    description: "Generate realistic Telegram messenger screenshots featuring channels, username tags, and status headers for UI prototypes.",
     theme: {
       pageGradient: "bg-gradient-to-br from-blue-50 via-sky-50 to-white",
       heroGradient: "bg-gradient-to-r from-[#0088cc] to-[#24A1DE]",

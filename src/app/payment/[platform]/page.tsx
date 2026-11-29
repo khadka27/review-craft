@@ -4,8 +4,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 const ALL_PLATFORMS: PaymentPlatform[] = [
-  "paytm", "stripe", "googlepay", "upi", "phonepay", "phonepe",
-  "gpay", "bhim", "googlewallet", "applepay", "venmo", "fonepay", "cashapp",
+  "paytm", "stripe", "googlepay", "upi", "phonepe",
+  "bhim", "applepay", "venmo", "fonepay", "cashapp",
   // New global platforms
   "paypal", "zelle", "interac", "wero", "ideal", "bancontact",
   "bizum", "satispay", "blik", "mbway", "twint", "swish",
@@ -27,7 +27,7 @@ const paymentMetadata: Record<PaymentPlatform, { title: string; description: str
   },
   googlepay: {
     title: "Google Pay Receipt Generator — GPay Digital Wallet Screenshot Tool",
-    description: "Design authentic Google Pay transaction success screens with recipient avatars, animated checkmarks, UPI reference numbers, and account masks.",
+    description: "Design realistic Google Pay transaction success screens with recipient avatars, animated checkmarks, UPI reference numbers, and account masks.",
   },
   upi: {
     title: "BHIM UPI Receipt Generator — Instant Payment Confirmation Mockup",
@@ -63,7 +63,7 @@ const paymentMetadata: Record<PaymentPlatform, { title: string; description: str
   },
   fonepay: {
     title: "Fonepay Receipt Generator — Nepal QR Payment Success Mockup",
-    description: "Generate authentic Fonepay QR payment receipts for Nepalese fintech prototypes with NPR amounts, merchant names, and trace IDs.",
+    description: "Generate realistic Fonepay QR payment receipts for Nepalese fintech prototypes with NPR amounts, merchant names, and trace IDs.",
   },
   cashapp: {
     title: "Cash App Receipt Generator — $Cashtag Payment Screen Maker",
@@ -71,15 +71,15 @@ const paymentMetadata: Record<PaymentPlatform, { title: string; description: str
   },
   paypal: {
     title: "PayPal Receipt Generator — Global E-Commerce & Transfer Mockup",
-    description: "Generate authentic PayPal payment confirmation receipts for global e-commerce mockups with custom currencies, seller details, and Txn IDs.",
+    description: "Generate realistic PayPal payment confirmation receipts for global e-commerce mockups with custom currencies, seller details, and Txn IDs.",
   },
   zelle: {
     title: "Zelle Payment Generator — US Bank Transfer Receipt Mockup",
-    description: "Create realistic Zelle instant bank transfer screenshots featuring purple branding, recipient email/phone, and official confirmation codes.",
+    description: "Create realistic Zelle instant bank transfer screenshots featuring purple branding, recipient email/phone, and confirmation codes.",
   },
   interac: {
     title: "Interac e-Transfer Generator — Canadian Banking Receipt Mockup",
-    description: "Build authentic Canadian Interac e-Transfer confirmation receipts with CAD dollar amounts, security questions, and reference numbers.",
+    description: "Build realistic Canadian Interac e-Transfer confirmation receipts with CAD dollar amounts, security questions, and reference numbers.",
   },
   wero: {
     title: "Wero Payment Generator — European Instant Transfer Mockup",
@@ -87,7 +87,7 @@ const paymentMetadata: Record<PaymentPlatform, { title: string; description: str
   },
   ideal: {
     title: "iDEAL Payment Generator — Dutch Bank Confirmation Mockup",
-    description: "Generate authentic iDEAL Netherlands bank checkout confirmation screenshots with Dutch bank selection, Euro amounts, and transaction IDs.",
+    description: "Generate realistic iDEAL Netherlands bank checkout confirmation screenshots with Dutch bank selection, Euro amounts, and transaction IDs.",
   },
   bancontact: {
     title: "Bancontact Receipt Generator — Belgian Mobile Payment Mockup",
@@ -95,7 +95,7 @@ const paymentMetadata: Record<PaymentPlatform, { title: string; description: str
   },
   bizum: {
     title: "Bizum Payment Generator — Spanish Mobile Banking Receipt Mockup",
-    description: "Design authentic Bizum Spanish mobile payment screens with recipient contact names, IBAN identifiers, and instant transfer timestamps.",
+    description: "Design realistic Bizum Spanish mobile payment screens with recipient contact names, IBAN identifiers, and instant transfer timestamps.",
   },
   satispay: {
     title: "Satispay Receipt Generator — Italian Smart Payment Mockup",
@@ -103,7 +103,7 @@ const paymentMetadata: Record<PaymentPlatform, { title: string; description: str
   },
   blik: {
     title: "BLIK Payment Generator — Polish 6-Digit Code & Transfer Mockup",
-    description: "Create authentic BLIK Polish mobile payment screenshots with 6-digit confirmation codes, PLN currency values, and bank app styling.",
+    description: "Create realistic BLIK Polish mobile payment screenshots with 6-digit confirmation codes, PLN currency values, and bank app styling.",
   },
   mbway: {
     title: "MB WAY Generator — Portuguese Instant Payment Receipt Mockup",
@@ -111,7 +111,7 @@ const paymentMetadata: Record<PaymentPlatform, { title: string; description: str
   },
   twint: {
     title: "TWINT Receipt Generator — Swiss CHF Payment Confirmation Mockup",
-    description: "Generate authentic TWINT Swiss payment receipts with Swiss Franc (CHF) amounts, merchant QR codes, and Swiss bank identifiers.",
+    description: "Generate realistic TWINT Swiss payment receipts with Swiss Franc (CHF) amounts, merchant QR codes, and Swiss bank identifiers.",
   },
   swish: {
     title: "Swish Payment Generator — Swedish SEK Instant Transfer Mockup",
@@ -119,7 +119,7 @@ const paymentMetadata: Record<PaymentPlatform, { title: string; description: str
   },
   vipps: {
     title: "Vipps Receipt Generator — Norwegian Mobile Payment UI Mockup",
-    description: "Build authentic Vipps Norway mobile payment screenshots featuring orange branding, Norwegian Krone (NOK) amounts, and contact tags.",
+    description: "Build realistic Vipps Norway mobile payment screenshots featuring orange branding, Norwegian Krone (NOK) amounts, and contact tags.",
   },
   mobilepay: {
     title: "MobilePay Generator — Nordic Denmark & Finland Payment Mockup",
@@ -127,7 +127,7 @@ const paymentMetadata: Record<PaymentPlatform, { title: string; description: str
   },
   stcpay: {
     title: "STC Pay Receipt Generator — Saudi Arabia Mobile Wallet Mockup",
-    description: "Create authentic STC Pay Saudi Arabia payment receipts with Saudi Riyal (SAR) amounts, QR trace IDs, and local merchant tags.",
+    description: "Create realistic STC Pay Saudi Arabia payment receipts with Saudi Riyal (SAR) amounts, QR trace IDs, and local merchant tags.",
   },
   knet: {
     title: "KNET Receipt Generator — Kuwait Electronic Banking Mockup",

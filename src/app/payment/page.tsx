@@ -87,7 +87,7 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     name: "Apple Pay",
     slug: "applepay",
     subtitle: "Wallet Screenshot",
-    description: "Generate authentic iOS Apple Pay transaction sheets and Apple Card cleared balances in high quality.",
+    description: "Generate realistic iOS Apple Pay transaction sheets and Apple Card cleared balances in high quality.",
     badge: "Global",
     accent: "from-black to-slate-800",
     hoverGlow: "rgba(255,255,255,0.1)",
@@ -97,7 +97,7 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     name: "Stripe",
     slug: "stripe",
     subtitle: "Payment Receipt",
-    description: "Create authentic-looking Stripe payment confirmation screenshots for ecommerce websites and SaaS mockups.",
+    description: "Create realistic Stripe payment confirmation screenshots for ecommerce websites and SaaS mockups.",
     badge: "API Standard",
     accent: "from-[#635bff] to-[#0a2540]",
     hoverGlow: "rgba(99,91,255,0.15)",
@@ -117,7 +117,7 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     name: "iDEAL",
     slug: "ideal",
     subtitle: "Dutch Bank Payment",
-    description: "Create authentic iDEAL Dutch bank payment confirmation screenshots used by 10M+ Netherlands consumers daily.",
+    description: "Create realistic iDEAL Dutch bank payment confirmation screenshots used by 10M+ Netherlands consumers daily.",
     badge: "Netherlands",
     accent: "from-[#0033A0] to-[#0066FF]",
     hoverGlow: "rgba(0,51,160,0.15)",
@@ -147,7 +147,7 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     name: "Satispay",
     slug: "satispay",
     subtitle: "Italian Payment",
-    description: "Generate authentic Satispay Italian mobile payment confirmation screenshots for fintech UI design.",
+    description: "Generate realistic Satispay Italian mobile payment confirmation screenshots for fintech UI design.",
     badge: "Italy",
     accent: "from-[#FF4D00] to-[#FF7A40]",
     hoverGlow: "rgba(255,77,0,0.15)",
@@ -177,7 +177,7 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     name: "TWINT",
     slug: "twint",
     subtitle: "Swiss Payment",
-    description: "Create authentic TWINT Swiss mobile payment receipts — Switzerland's #1 payment app for CHF transactions.",
+    description: "Create realistic TWINT Swiss mobile payment receipts — Switzerland's #1 payment app for CHF transactions.",
     badge: "Switzerland",
     accent: "from-[#111] to-[#444]",
     hoverGlow: "rgba(100,100,100,0.15)",
@@ -198,7 +198,7 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     name: "Vipps",
     slug: "vipps",
     subtitle: "Norwegian Payment",
-    description: "Create authentic Vipps Norwegian mobile payment screenshots — Norway's dominant peer-to-peer payment app.",
+    description: "Create realistic Vipps Norwegian mobile payment screenshots — Norway's dominant peer-to-peer payment app.",
     badge: "Norway",
     accent: "from-[#FF5B24] to-[#FF8C42]",
     hoverGlow: "rgba(255,91,36,0.15)",
@@ -236,9 +236,9 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
   },
   {
     name: "PhonePe",
-    slug: "phonepay",
+    slug: "phonepe",
     subtitle: "PhonePe Screenshot",
-    description: "Generate beautiful PhonePe receipt mockups featuring Indian Rupees, sender bank maskings, and success status indicators.",
+    description: "Generate realistic PhonePe receipt mockups featuring Indian Rupees, sender bank maskings, and success status indicators.",
     badge: "India",
     accent: "from-[#5f259f] to-[#8c52ff]",
     hoverGlow: "rgba(95,37,159,0.15)",
@@ -264,21 +264,12 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     hoverGlow: "rgba(237,28,36,0.15)",
     region: "Nepal",
   },
-  {
-    name: "Google Wallet",
-    slug: "googlewallet",
-    subtitle: "Pass & Transaction",
-    description: "Create realistic Google Wallet pass balances and card transaction summaries for modern mobile previews.",
-    accent: "from-[#1a73e8] to-[#0d47a1]",
-    hoverGlow: "rgba(26,115,232,0.15)",
-    region: "Global",
-  },
   // ── Middle East ──────────────────────────────────────────────────────
   {
     name: "STC Pay",
     slug: "stcpay",
     subtitle: "Saudi Mobile Payment",
-    description: "Generate authentic STC Pay Saudi mobile payment receipt screenshots for Middle East fintech UI demos.",
+    description: "Generate realistic STC Pay Saudi mobile payment receipt screenshots for Middle East fintech UI demos.",
     badge: "Saudi Arabia",
     accent: "from-[#6B2D8B] to-[#9B59B6]",
     hoverGlow: "rgba(107,45,139,0.15)",
@@ -334,10 +325,10 @@ export default function PaymentPlatformsPage() {
       <div className="absolute top-[-100px] left-[-100px] w-[600px] h-[600px] bg-blue-500/10 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-[-100px] right-[-100px] w-[500px] h-[500px] bg-indigo-500/5 rounded-full blur-[120px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 relative z-10">
 
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold tracking-wider uppercase mb-4">
             <Sparkles size={12} />
             <span>30+ Global Payment Platforms</span>
@@ -462,7 +453,7 @@ export default function PaymentPlatformsPage() {
                   { market: "🇰🇼 Kuwait", apps: [["knet","KNET"], ["applepay","Apple Pay"]] },
                   { market: "🇦🇺 Australia / 🇳🇿 NZ", apps: [["applepay","Apple Pay"], ["paypal","PayPal"]] },
                   { market: "🇿🇦 South Africa", apps: [["payshap","PayShap"], ["applepay","Apple Pay"]] },
-                  { market: "🇮🇳 India", apps: [["googlepay","Google Pay"], ["phonepay","PhonePe"], ["paytm","Paytm"], ["upi","UPI"]] },
+                  { market: "🇮🇳 India", apps: [["googlepay","Google Pay"], ["phonepe","PhonePe"], ["paytm","Paytm"], ["upi","UPI"]] },
                 ].map(({ market, apps }) => (
                   <tr key={market} className="border-b border-[#1E293B]/60 hover:bg-[#1E293B]/30 transition-colors">
                     <td className="py-3 pr-6 text-[#94A3B8] font-semibold whitespace-nowrap">{market}</td>
