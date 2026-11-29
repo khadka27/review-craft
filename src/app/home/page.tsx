@@ -1,40 +1,93 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { getPlatformIcon } from "@/components/SocialMediaIcons";
 import { trackPageView, trackOutboundTemplateClick } from "@/utils/analytics";
 import { ReviewGeneratorPage } from "@/components/ReviewGeneratorPage";
-import { FileText } from "lucide-react";
+import {
+  FileText,
+  Zap,
+  Layers,
+  Sliders,
+  Download,
+  Layout,
+  Briefcase,
+  Palette,
+  TestTube2,
+  GraduationCap,
+  Users,
+  Rocket,
+  Component,
+  ArrowUp,
+  MessageCircle,
+  Send,
+  MessageSquare,
+} from "lucide-react";
+
+type PlatformCategory = "reviews" | "payments" | "invoices" | "chats";
 
 type SupportedPlatformCard = {
   name: string;
   slug: string;
   subtitle: string;
+  category: PlatformCategory;
 };
 
-const getPlatformHref = (slug: string) => {
-  const paymentSlugs = [
-    "paytm",
-    "stripe",
-    "googlepay",
-    "applepay",
-    "venmo",
-    "upi",
-    "phonepe",
-    "fonepay",
-    "cashapp",
-  ];
-  if (paymentSlugs.includes(slug)) {
-    return `/payment/${slug}`;
+const getPlatformHref = (platform: SupportedPlatformCard) => {
+  if (platform.category === "chats") {
+    return `/chat/${platform.slug}`;
   }
-  if (slug.endsWith("-bill")) {
-    return `/bill-generator/${slug.replace("-bill", "")}`;
+  if (platform.category === "payments") {
+    return `/payment/${platform.slug}`;
   }
-  return `/platform/${slug}`;
+  if (platform.category === "invoices") {
+    return `/bill-generator/${platform.slug.replace("-bill", "")}`;
+  }
+  return `/platform/${platform.slug}`;
+};
+
+const renderPlatformCardIcon = (platform: SupportedPlatformCard) => {
+  const icon = getPlatformIcon(platform.slug.replace("-bill", ""), 26);
+  if (icon) return icon;
+
+  if (platform.category === "invoices") {
+    return <FileText size={26} className="text-emerald-600" />;
+  }
+  if (platform.slug === "whatsapp") {
+    return (
+      <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500 text-white">
+        <MessageCircle size={16} />
+      </span>
+    );
+  }
+  if (platform.slug === "messenger") {
+    return (
+      <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-tr from-blue-600 to-fuchsia-500 text-white">
+        <MessageCircle size={16} />
+      </span>
+    );
+  }
+  if (platform.slug === "telegram") {
+    return (
+      <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-sky-500 text-white">
+        <Send size={15} />
+      </span>
+    );
+  }
+  if (platform.slug === "imessage") {
+    return (
+      <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-green-500 text-white">
+        <MessageSquare size={15} />
+      </span>
+    );
+  }
+  return <MessageCircle size={26} className="text-indigo-600" />;
 };
 
 const HomePage = () => {
+  const [activeCategory, setActiveCategory] = useState<"all" | PlatformCategory>("all");
+
   useEffect(() => {
     trackPageView("home_landing_page");
   }, []);
@@ -44,223 +97,320 @@ const HomePage = () => {
       name: "Amazon",
       subtitle: "Amazon-Style Review Interface Mockup",
       slug: "amazon",
+      category: "reviews",
     },
     {
       name: "Airbnb",
       subtitle: "Airbnb-Style Rental Feedback Layout",
       slug: "airbnb",
+      category: "reviews",
     },
     {
       name: "Booking",
       subtitle: "Booking-Style Rating Component",
       slug: "booking",
+      category: "reviews",
     },
     {
       name: "Custom Testimonials",
       subtitle: "Custom Testimonial Card Wireframe",
       slug: "testimonial",
+      category: "reviews",
     },
     {
       name: "Discord",
       subtitle: "Discord Community Chat Prototype",
       slug: "discord",
+      category: "reviews",
     },
     {
       name: "Ecommerce",
       subtitle: "Generic E-Commerce Review Layout",
       slug: "ecommerce",
+      category: "reviews",
     },
     {
       name: "Facebook",
       subtitle: "Social Review Interface Prototype",
       slug: "facebook",
+      category: "reviews",
     },
     {
       name: "Fiverr",
       subtitle: "Service Marketplace Feedback UI",
       slug: "fiverr",
+      category: "reviews",
     },
     {
       name: "Generic 1-Star",
       subtitle: "Critical Feedback Component Mockup",
       slug: "generic-1-star",
+      category: "reviews",
     },
     {
       name: "Generic 5-Star",
       subtitle: "Positive Testimonial Component Mockup",
       slug: "generic-5-star",
+      category: "reviews",
     },
     {
       name: "Google",
       subtitle: "Google-Style Review UI Mockup",
       slug: "google",
+      category: "reviews",
     },
     {
       name: "IMDb",
       subtitle: "Movie & Show Rating Layout",
       slug: "imdb",
+      category: "reviews",
     },
     {
       name: "Instagram",
       subtitle: "Instagram Post Comment Mockup",
       slug: "instagram",
+      category: "reviews",
     },
     {
       name: "LinkedIn",
       subtitle: "Professional Recommendation UI Prototype",
       slug: "linkedin",
+      category: "reviews",
     },
     {
       name: "Clutch",
       subtitle: "B2B Agency Review UI Layout",
       slug: "clutch",
+      category: "reviews",
     },
     {
       name: "BBB",
       subtitle: "Accredited Business Feedback Prototype",
       slug: "bbb",
+      category: "reviews",
     },
     {
       name: "Consumer Reports",
       subtitle: "Product Scorecard Interface Mockup",
       slug: "consumerreports",
+      category: "reviews",
     },
     {
       name: "G2",
       subtitle: "SaaS Software Review Card Prototype",
       slug: "g2",
+      category: "reviews",
     },
     {
       name: "Capterra",
       subtitle: "Software Listing Feedback UI",
       slug: "capterra",
+      category: "reviews",
     },
     {
       name: "Angi",
       subtitle: "Home Services Review UI Mockup",
       slug: "angi",
+      category: "reviews",
     },
     {
       name: "Play Store",
       subtitle: "Mobile App Rating Component UI",
       slug: "playstore",
+      category: "reviews",
     },
     {
       name: "App Store",
       subtitle: "iOS App Review Card Wireframe",
       slug: "appstore",
+      category: "reviews",
     },
     {
       name: "Reddit",
       subtitle: "Community Discussion Post Prototype",
       slug: "reddit",
+      category: "reviews",
     },
     {
       name: "Shopify",
       subtitle: "Shopify Store Review UI Layout",
       slug: "shopify",
+      category: "reviews",
     },
     {
       name: "Steam",
       subtitle: "Game Review Interface Prototype",
       slug: "steam",
+      category: "reviews",
     },
     {
       name: "TikTok",
       subtitle: "TikTok Social Comment UI Prototype",
       slug: "tiktok",
+      category: "reviews",
     },
     {
       name: "TripAdvisor",
       subtitle: "Travel Hospitality Review Mockup",
       slug: "tripadvisor",
+      category: "reviews",
     },
     {
       name: "Trustpilot",
       subtitle: "Trustpilot-Style Review Mockup",
       slug: "trustpilot",
+      category: "reviews",
     },
     {
       name: "Twitter",
       subtitle: "Social Feedback Tweet Prototype",
       slug: "twitter",
+      category: "reviews",
     },
     {
       name: "Yelp",
       subtitle: "Local Business Review Card Prototype",
       slug: "yelp",
+      category: "reviews",
     },
     {
       name: "YouTube",
       subtitle: "Video Comment UI Prototype",
       slug: "youtube",
+      category: "reviews",
     },
     {
       name: "Paytm",
       subtitle: "Payment Confirmation UI Prototype",
       slug: "paytm",
+      category: "payments",
     },
     {
       name: "Stripe",
       subtitle: "Stripe Billing UI Mockup",
       slug: "stripe",
+      category: "payments",
     },
     {
       name: "Google Pay",
       subtitle: "Digital Wallet Screen Prototype",
       slug: "googlepay",
+      category: "payments",
     },
     {
       name: "Apple Pay",
       subtitle: "Apple Wallet Screen Wireframe",
       slug: "applepay",
+      category: "payments",
     },
     {
       name: "Venmo",
       subtitle: "Peer-to-Peer Payment Feed UI",
       slug: "venmo",
+      category: "payments",
     },
     {
       name: "UPI",
       subtitle: "Mobile Payment UI Mockup",
       slug: "upi",
+      category: "payments",
     },
     {
       name: "PhonePe",
       subtitle: "Transaction Status Screen Prototype",
       slug: "phonepe",
+      category: "payments",
     },
     {
       name: "Fonepay",
       subtitle: "Merchant Payment Screen UI",
       slug: "fonepay",
+      category: "payments",
     },
     {
       name: "Cash App",
       subtitle: "Financial App UI Component",
       slug: "cashapp",
+      category: "payments",
     },
     {
       name: "Amazon Invoice",
       subtitle: "E-Commerce Invoice PDF Layout",
       slug: "amazon-bill",
+      category: "invoices",
     },
     {
       name: "Walmart Invoice",
       subtitle: "Retail Receipt UI Wireframe",
       slug: "walmart-bill",
+      category: "invoices",
     },
     {
       name: "Supplement Receipt",
       subtitle: "Store Invoice Component Wireframe",
       slug: "supplement-bill",
+      category: "invoices",
+    },
+    {
+      name: "WhatsApp",
+      subtitle: "WhatsApp Chat Thread UI Mockup",
+      slug: "whatsapp",
+      category: "chats",
+    },
+    {
+      name: "Messenger",
+      subtitle: "Facebook Messenger Conversation UI",
+      slug: "messenger",
+      category: "chats",
+    },
+    {
+      name: "Instagram DM",
+      subtitle: "Instagram Direct Message Screen UI",
+      slug: "instagram",
+      category: "chats",
+    },
+    {
+      name: "Telegram",
+      subtitle: "Telegram Chat & Channel Mockup",
+      slug: "telegram",
+      category: "chats",
+    },
+    {
+      name: "X / Twitter DM",
+      subtitle: "Social Direct Message Screen UI",
+      slug: "twitter",
+      category: "chats",
+    },
+    {
+      name: "Discord Chat",
+      subtitle: "Discord Channel Message Mockup",
+      slug: "discord",
+      category: "chats",
+    },
+    {
+      name: "iMessage",
+      subtitle: "iOS SMS & iMessage Thread Mockup",
+      slug: "imessage",
+      category: "chats",
     },
   ];
   const usefulness = [
-    "Design realistic review UI screenshots quickly for prototypes and presentations.",
-    "Maintain consistent visual hierarchy across landing page and app wireframes.",
-    "Auto-generate realistic secondary elements to test layout wrapping and spacing.",
-    "Export high-resolution design assets ready for pitch decks and usability tests.",
+    {
+      text: "Design realistic review UI screenshots quickly for prototypes and presentations.",
+      icon: Zap,
+    },
+    {
+      text: "Maintain consistent visual hierarchy across landing page and app wireframes.",
+      icon: Layers,
+    },
+    {
+      text: "Auto-generate realistic secondary elements to test layout wrapping and spacing.",
+      icon: Sliders,
+    },
+    {
+      text: "Export high-resolution design assets ready for pitch decks and usability tests.",
+      icon: Download,
+    },
   ];
 
   const features = [
@@ -268,29 +418,33 @@ const HomePage = () => {
       title: "Platform-Inspired UI Layouts",
       description:
         "Select from review card components designed to reflect common marketplace, app store, and social media UI patterns.",
+      icon: Layout,
     },
     {
       title: "Instant Mockup Generation",
       description:
         "Build polished visual prototypes in seconds without designing UI components from scratch in design software.",
+      icon: Zap,
     },
     {
       title: "Full Layout Customization",
       description:
         "Customize text, avatar images, star ratings, and timestamps to evaluate different interface display states.",
+      icon: Sliders,
     },
     {
       title: "Built for Designers & Presenters",
       description:
         "Incorporate visual assets seamlessly into wireframes, client presentations, software QA decks, and design portfolios.",
+      icon: Briefcase,
     },
   ];
 
   const audience = [
-    "UI/UX Designers & Wireframers",
-    "Product Managers & QA Testers",
-    "Educators & Design Students",
-    "Digital Agencies & Growth Teams",
+    { label: "UI/UX Designers & Wireframers", icon: Palette },
+    { label: "Product Managers & QA Testers", icon: TestTube2 },
+    { label: "Educators & Design Students", icon: GraduationCap },
+    { label: "Digital Agencies & Growth Teams", icon: Users },
   ];
 
   const useCases = [
@@ -298,23 +452,56 @@ const HomePage = () => {
       title: "Landing Page Wireframing",
       description:
         "Test review section layouts and customer feedback visual hierarchy during initial page design.",
+      icon: Layout,
     },
     {
       title: "Product Demos & Presentations",
       description:
         "Illustrate user feedback interfaces in client pitch decks before real user content is aggregated.",
+      icon: Rocket,
     },
     {
       title: "Usability Testing & QA",
       description:
         "Evaluate how long-form and short-form user feedback text wraps across desktop and mobile screens.",
+      icon: TestTube2,
     },
     {
       title: "Design System & UI Components",
       description:
         "Benchmark rating components, badge alignments, and comment card styles against industry standards.",
+      icon: Component,
     },
   ];
+
+  const categoryTabs: { key: "all" | PlatformCategory; label: string; count: number }[] = [
+    { key: "all", label: "All Templates", count: supportedPlatforms.length },
+    {
+      key: "reviews",
+      label: "Reviews",
+      count: supportedPlatforms.filter((p) => p.category === "reviews").length,
+    },
+    {
+      key: "payments",
+      label: "Payments",
+      count: supportedPlatforms.filter((p) => p.category === "payments").length,
+    },
+    {
+      key: "invoices",
+      label: "Invoices",
+      count: supportedPlatforms.filter((p) => p.category === "invoices").length,
+    },
+    {
+      key: "chats",
+      label: "Chats",
+      count: supportedPlatforms.filter((p) => p.category === "chats").length,
+    },
+  ];
+
+  const visiblePlatforms =
+    activeCategory === "all"
+      ? supportedPlatforms
+      : supportedPlatforms.filter((p) => p.category === activeCategory);
 
   const faqs = [
     {
@@ -440,16 +627,22 @@ const HomePage = () => {
           </div>
 
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {usefulness.map((item) => (
-              <div
-                key={item}
-                className="rounded-2xl border border-gray-200 bg-gray-50 p-5 shadow-sm"
-              >
-                <p className="text-sm font-medium text-gray-900 leading-6">
-                  {item}
-                </p>
-              </div>
-            ))}
+            {usefulness.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.text}
+                  className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm hover:border-indigo-200 transition-colors"
+                >
+                  <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                    <Icon size={20} />
+                  </div>
+                  <p className="text-sm font-medium text-gray-900 leading-6">
+                    {item.text}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -504,24 +697,53 @@ const HomePage = () => {
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-            {supportedPlatforms.map((platform) => (
+          {/* Category Filter Tabs */}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
+            {categoryTabs.map((tab) => {
+              const isActive = activeCategory === tab.key;
+              return (
+                <button
+                  key={tab.key}
+                  type="button"
+                  onClick={() => setActiveCategory(tab.key)}
+                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
+                    isActive
+                      ? "bg-[#6366F1] text-white border-[#6366F1] shadow-sm"
+                      : "bg-white text-gray-700 border-gray-200 hover:border-indigo-300 hover:text-indigo-700"
+                  }`}
+                >
+                  <span>{tab.label}</span>
+                  <span
+                    className={`rounded-full px-1.5 py-0.5 text-[11px] ${
+                      isActive ? "bg-white/20 text-white" : "bg-slate-100 text-gray-600"
+                    }`}
+                  >
+                    {tab.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            {visiblePlatforms.map((platform) => (
               <Link
-                key={platform.slug}
-                href={getPlatformHref(platform.slug)}
-                className="rounded-2xl border border-gray-200 bg-white px-4 py-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                key={`${platform.category}-${platform.slug}`}
+                href={getPlatformHref(platform)}
+                onClick={() =>
+                  trackOutboundTemplateClick("homepage_platform_grid", `${platform.category}_${platform.slug}`)
+                }
+                className="rounded-2xl border border-gray-200 bg-white px-4 py-4 shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md"
               >
                 <div className="flex items-start gap-3">
                   <div className="mt-0.5 shrink-0 text-gray-900">
-                    {getPlatformIcon(platform.slug.replace("-bill", ""), 26) || (
-                      <FileText size={26} className="text-emerald-600" />
-                    )}
+                    {renderPlatformCardIcon(platform)}
                   </div>
                   <div className="min-w-0 text-left">
-                    <div className="text-lg font-semibold text-gray-950 leading-tight">
+                    <div className="text-base sm:text-lg font-semibold text-gray-950 leading-tight">
                       {platform.name}
                     </div>
-                    <div className="mt-1 text-sm text-gray-600 leading-snug">
+                    <div className="mt-1 text-xs sm:text-sm text-gray-600 leading-snug">
                       {platform.subtitle}
                     </div>
                   </div>
@@ -572,9 +794,15 @@ const HomePage = () => {
             ].map((step, index) => (
               <div
                 key={step.title}
-                className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm"
+                className="relative rounded-2xl border border-gray-200 bg-white p-6 shadow-sm"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white">
+                {index < 3 && (
+                  <div
+                    className="hidden lg:block absolute top-11 left-[calc(2.75rem+1.5rem)] right-[-1.5rem] h-0.5 bg-indigo-200 pointer-events-none"
+                    aria-hidden="true"
+                  />
+                )}
+                <div className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full bg-[#6366F1] text-sm font-bold text-white shadow-sm">
                   {index + 1}
                 </div>
                 <h3 className="mt-4 text-lg font-semibold text-gray-950">
@@ -601,19 +829,29 @@ const HomePage = () => {
           </div>
 
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
-            {features.map((feature) => (
-              <div
-                key={feature.title}
-                className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm"
-              >
-                <h3 className="text-xl font-semibold text-gray-950">
-                  {feature.title}
-                </h3>
-                <p className="mt-3 text-gray-600 leading-7">
-                  {feature.description}
-                </p>
-              </div>
-            ))}
+            {features.map((feature) => {
+              const Icon = feature.icon;
+              return (
+                <div
+                  key={feature.title}
+                  className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm hover:border-indigo-200 transition-colors"
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="shrink-0 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                      <Icon size={22} />
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-semibold text-gray-950">
+                        {feature.title}
+                      </h3>
+                      <p className="mt-2 text-gray-600 leading-7">
+                        {feature.description}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -629,17 +867,21 @@ const HomePage = () => {
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {audience.map((item) => (
-              <div
-                key={item}
-                className="rounded-2xl border border-gray-200 bg-gray-50 p-5 shadow-sm"
-              >
-                <p className="text-sm font-medium text-gray-900 leading-6">
-                  {item}
-                </p>
-              </div>
-            ))}
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+            {audience.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.label}
+                  className="inline-flex items-center gap-2.5 rounded-full border border-indigo-200 bg-indigo-50/70 px-5 py-3 shadow-sm"
+                >
+                  <Icon size={18} className="text-indigo-600 shrink-0" />
+                  <span className="text-sm sm:text-base font-semibold text-indigo-950">
+                    {item.label}
+                  </span>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -655,20 +897,26 @@ const HomePage = () => {
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {useCases.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm"
-              >
-                <h3 className="text-lg font-semibold text-gray-950">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-gray-600 leading-7">
-                  {item.description}
-                </p>
-              </div>
-            ))}
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {useCases.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm hover:border-indigo-200 transition-colors"
+                >
+                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                    <Icon size={20} />
+                  </div>
+                  <h3 className="text-lg font-semibold text-gray-950">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm sm:text-base text-gray-600 leading-7">
+                    {item.description}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -779,6 +1027,35 @@ const HomePage = () => {
                 </p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA Banner */}
+      <section className="py-16 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-2xl bg-gradient-to-r from-[#6366F1] to-[#4F46E5] px-6 py-10 sm:px-10 sm:py-12 text-center text-white shadow-lg">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+              Ready to Design Your Review or Social Proof Mockup?
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-indigo-100 max-w-2xl mx-auto leading-relaxed">
+              Customize avatars, star ratings, and desktop or mobile layouts in seconds — free, private, and built right in your browser.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="#generator-top"
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm sm:text-base font-bold text-[#4F46E5] shadow-sm hover:bg-indigo-50 transition-colors"
+              >
+                <ArrowUp size={16} />
+                Back to Review Generator
+              </a>
+              <Link
+                href="/guides"
+                className="inline-flex items-center gap-2 rounded-xl border border-indigo-300/60 bg-white/10 px-6 py-3 text-sm sm:text-base font-semibold text-white hover:bg-white/20 transition-colors"
+              >
+                Browse UI Guides
+              </Link>
+            </div>
           </div>
         </div>
       </section>

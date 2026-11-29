@@ -14,8 +14,12 @@ import {
   Upload,
   X,
   ImageIcon,
+  Search,
+  ChevronDown,
+  Check,
+  Loader2,
 } from "lucide-react";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect, useMemo } from "react";
 
 interface ReviewFormProps {
   reviewData: ReviewData;
@@ -24,6 +28,19 @@ interface ReviewFormProps {
   showPlatformSelector?: boolean;
   platformCategory?: "social" | "ecommerce" | "professional" | "entertainment" | "business";
 }
+
+const ECOMMERCE_PLATFORMS = [
+  "amazon",
+  "ebay",
+  "walmart",
+  "bestbuy",
+  "etsy",
+  "aliexpress",
+  "alibaba",
+  "daraz",
+  "flipkart",
+  "ecommerce",
+];
 
 export const ReviewForm = ({
   reviewData,
@@ -37,8 +54,59 @@ export const ReviewForm = ({
     "api",
   );
   const [customAvatarUrl, setCustomAvatarUrl] = useState("");
+  const [platformDropdownOpen, setPlatformDropdownOpen] = useState(false);
+  const [platformQuery, setPlatformQuery] = useState("");
+  const [isAvatarLoading, setIsAvatarLoading] = useState(false);
+  const [isDraggingImages, setIsDraggingImages] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const avatarInputRef = useRef<HTMLInputElement>(null);
+  const platformDropdownRef = useRef<HTMLDivElement>(null);
+  const platformSearchInputRef = useRef<HTMLInputElement>(null);
+
+  const availablePlatforms = useMemo(() => {
+    return Object.entries(platformStyles).filter(([key]) => {
+      if (!platformCategory) return true;
+      if (platformCategory === "ecommerce") {
+        return ECOMMERCE_PLATFORMS.includes(key);
+      }
+      return true;
+    });
+  }, [platformCategory]);
+
+  const filteredPlatforms = useMemo(() => {
+    const q = platformQuery.trim().toLowerCase();
+    if (!q) return availablePlatforms;
+    return availablePlatforms.filter(
+      ([key, style]) =>
+        style.name.toLowerCase().includes(q) || key.toLowerCase().includes(q),
+    );
+  }, [availablePlatforms, platformQuery]);
+
+  useEffect(() => {
+    if (!platformDropdownOpen) return;
+    platformSearchInputRef.current?.focus();
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        platformDropdownRef.current &&
+        !platformDropdownRef.current.contains(event.target as Node)
+      ) {
+        setPlatformDropdownOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setPlatformDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [platformDropdownOpen]);
 
   const handleInputChange = (field: keyof ReviewData, value: any) => {
     // Track platform changes
@@ -49,32 +117,54 @@ export const ReviewForm = ({
   };
 
   const generateRandomForField = async (field: keyof ReviewData) => {
-    const randomData = await generateRandomReviewData(reviewData.platform);
-    if (randomData[field] !== undefined) {
-      onUpdate({ [field]: randomData[field] });
-      trackFeatureUse(`random_${field}`);
+    if (field === "avatar") {
+      setIsAvatarLoading(true);
+    }
+    try {
+      const randomData = await generateRandomReviewData(reviewData.platform);
+      if (randomData[field] !== undefined) {
+        onUpdate({ [field]: randomData[field] });
+        trackFeatureUse(`random_${field}`);
+      }
+    } finally {
+      if (field === "avatar") {
+        setIsAvatarLoading(false);
+      }
     }
   };
 
-  const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const files = event.target.files;
-    if (files) {
-      const currentImages = reviewData.images || [];
-      const newImages: string[] = [];
+  const processImageFiles = (files: FileList | null) => {
+    if (!files || files.length === 0) return;
+    const imageFiles = Array.from(files).filter((f) =>
+      f.type.startsWith("image/"),
+    );
+    if (imageFiles.length === 0) return;
 
-      Array.from(files).forEach((file) => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const result = e.target?.result as string;
-          newImages.push(result);
-          if (newImages.length === files.length) {
-            const updatedImages = [...currentImages, ...newImages];
-            handleInputChange("images", updatedImages);
-          }
-        };
-        reader.readAsDataURL(file);
-      });
-    }
+    const currentImages = reviewData.images || [];
+    const newImages: string[] = [];
+
+    imageFiles.forEach((file) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const result = e.target?.result as string;
+        newImages.push(result);
+        if (newImages.length === imageFiles.length) {
+          handleInputChange("images", [...currentImages, ...newImages]);
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+  };
+
+  const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    processImageFiles(event.target.files);
+    event.target.value = "";
+  };
+
+  const handleImageDrop = (event: React.DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    setIsDraggingImages(false);
+    processImageFiles(event.dataTransfer.files);
   };
 
   const handleUrlAdd = () => {
@@ -157,8 +247,9 @@ export const ReviewForm = ({
           Review Generator
         </h2>
         <button
+          type="button"
           onClick={onGenerateRandom}
-          className="flex items-center justify-center gap-2 px-3 sm:px-4 py-2 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-lg hover:from-purple-700 hover:to-blue-700 transition-all duration-200 transform hover:scale-105 text-sm sm:text-base"
+          className="flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2 bg-[#6366F1] hover:bg-[#4F46E5] text-white font-medium rounded-lg shadow-sm transition-colors cursor-pointer text-sm sm:text-base"
         >
           <Shuffle size={14} className="sm:w-4 sm:h-4" />
           <span className="whitespace-nowrap">Generate Random</span>
@@ -166,71 +257,145 @@ export const ReviewForm = ({
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-        {/* Platform Selection */}
+        {/* Searchable Platform Selection with Icons */}
         {showPlatformSelector && (
-          <div className="space-y-2">
-            <label htmlFor="platform" className="block text-xs sm:text-sm font-semibold text-gray-700">
+          <div className="space-y-2 relative" ref={platformDropdownRef}>
+            <label
+              htmlFor="platform"
+              className="block text-xs sm:text-sm font-semibold text-gray-700"
+            >
               {platformCategory
                 ? `${platformCategory.charAt(0).toUpperCase() + platformCategory.slice(1)} Platform`
                 : "Platform"}
             </label>
-            <select aria-label="Select option"
+            <button
               id="platform"
-              value={reviewData.platform}
-              onChange={(e) =>
-                handleInputChange("platform", e.target.value as Platform)
-              }
-              className="w-full p-2 sm:p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm sm:text-base"
+              type="button"
+              aria-haspopup="listbox"
+              aria-expanded={platformDropdownOpen}
+              onClick={() => {
+                setPlatformDropdownOpen((prev) => !prev);
+                setPlatformQuery("");
+              }}
+              className="w-full flex items-center justify-between gap-2 p-2.5 sm:p-3 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all text-sm sm:text-base text-left cursor-pointer hover:border-gray-400"
             >
-              {Object.entries(platformStyles)
-                .filter(([key]) => {
-                  if (!platformCategory) return true;
-                  if (platformCategory === "ecommerce") {
-                    return [
-                      "amazon",
-                      "ebay",
-                      "walmart",
-                      "bestbuy",
-                      "etsy",
-                      "aliexpress",
-                      "alibaba",
-                      "daraz",
-                      "flipkart",
-                      "ecommerce",
-                    ].includes(key);
-                  }
-                  return true; // Expand other categories as needed
-                })
-                .map(([key, style]) => (
-                  <option key={key} value={key}>
-                    {style.name}
-                  </option>
-                ))}
-            </select>
-            <div className="flex items-center gap-2 mt-2 text-xs sm:text-sm text-gray-600">
-              {getPlatformIcon(reviewData.platform, 14)}
-              <span className="truncate">
-                Selected: {platformStyles[reviewData.platform].name}
+              <span className="flex items-center gap-2.5 min-w-0">
+                <span className="shrink-0">
+                  {getPlatformIcon(reviewData.platform, 18)}
+                </span>
+                <span className="truncate font-medium text-gray-900">
+                  {platformStyles[reviewData.platform].name}
+                </span>
               </span>
-            </div>
+              <ChevronDown
+                size={16}
+                className={`text-gray-500 shrink-0 transition-transform ${
+                  platformDropdownOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            {platformDropdownOpen && (
+              <div className="absolute z-40 left-0 right-0 mt-1 rounded-xl border border-gray-200 bg-white shadow-lg overflow-hidden">
+                <div className="p-2 border-b border-gray-100 bg-slate-50">
+                  <div className="relative">
+                    <Search
+                      size={14}
+                      className="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400"
+                    />
+                    <input
+                      ref={platformSearchInputRef}
+                      type="text"
+                      value={platformQuery}
+                      onChange={(e) => setPlatformQuery(e.target.value)}
+                      placeholder="Search platforms..."
+                      aria-label="Search platforms"
+                      className="w-full pl-8 pr-3 py-1.5 text-sm bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    />
+                  </div>
+                </div>
+                <ul
+                  role="listbox"
+                  aria-label="Platforms"
+                  className="max-h-60 overflow-y-auto py-1 divide-y divide-gray-50"
+                >
+                  {filteredPlatforms.length === 0 ? (
+                    <li className="px-3 py-3 text-xs text-gray-500 text-center">
+                      No matching platform found
+                    </li>
+                  ) : (
+                    filteredPlatforms.map(([key, style]) => {
+                      const isSelected = reviewData.platform === key;
+                      return (
+                        <li key={key}>
+                          <button
+                            type="button"
+                            role="option"
+                            aria-selected={isSelected}
+                            onClick={() => {
+                              handleInputChange("platform", key as Platform);
+                              setPlatformDropdownOpen(false);
+                              setPlatformQuery("");
+                            }}
+                            className={`w-full flex items-center justify-between gap-2 px-3 py-2 text-sm text-left transition-colors cursor-pointer ${
+                              isSelected
+                                ? "bg-indigo-50 text-indigo-700 font-semibold"
+                                : "text-gray-700 hover:bg-slate-50"
+                            }`}
+                          >
+                            <span className="flex items-center gap-2.5 min-w-0">
+                              <span className="shrink-0">
+                                {getPlatformIcon(key, 16)}
+                              </span>
+                              <span className="truncate">{style.name}</span>
+                            </span>
+                            {isSelected && (
+                              <Check size={14} className="text-indigo-600 shrink-0" />
+                            )}
+                          </button>
+                        </li>
+                      );
+                    })
+                  )}
+                </ul>
+              </div>
+            )}
           </div>
         )}
 
-        {/* Gender Selection */}
+        {/* Gender Selection (Segmented Control) */}
         <div className="space-y-2">
-          <label htmlFor="gender" className="block text-xs sm:text-sm font-semibold text-gray-700">
+          <label className="block text-xs sm:text-sm font-semibold text-gray-700">
             Gender
           </label>
-          <select aria-label="Select option"
-            id="gender"
-            value={reviewData.gender}
-            onChange={(e) => handleInputChange("gender", e.target.value)}
-            className="w-full p-2 sm:p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm sm:text-base"
+          <div
+            role="group"
+            aria-label="Gender"
+            className="grid grid-cols-3 gap-1 p-1 bg-slate-100 border border-slate-200 rounded-lg"
           >
-            <option value="random">Random</option>
-            <option value="male">Male</option>
-            <option value="female">Female</option>
-          </select>
+            {[
+              { value: "random", label: "Random" },
+              { value: "male", label: "Male" },
+              { value: "female", label: "Female" },
+            ].map((option) => {
+              const active = reviewData.gender === option.value;
+              return (
+                <button
+                  key={option.value}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => handleInputChange("gender", option.value)}
+                  className={`py-2 px-2 rounded-md text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+                    active
+                      ? "bg-[#6366F1] text-white shadow-sm"
+                      : "text-gray-700 hover:text-gray-900 hover:bg-white/60"
+                  }`}
+                >
+                  {option.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Screen Mode For All Platforms */}
@@ -249,9 +414,9 @@ export const ReviewForm = ({
                     : {}),
                 })
               }
-              className={`px-3 py-2 rounded-lg text-xs sm:text-sm border transition-colors ${
+              className={`px-3 py-2 rounded-lg text-xs sm:text-sm border font-medium transition-colors cursor-pointer ${
                 (reviewData.deviceViewMode || "desktop") === "desktop"
-                  ? "bg-blue-600 text-white border-blue-600"
+                  ? "bg-[#6366F1] text-white border-[#6366F1]"
                   : "bg-white text-gray-700 border-gray-300 hover:bg-gray-50"
               }`}
             >
@@ -267,9 +432,9 @@ export const ReviewForm = ({
                     : {}),
                 })
               }
-              className={`px-3 py-2 rounded-lg text-xs sm:text-sm border transition-colors ${
+              className={`px-3 py-2 rounded-lg text-xs sm:text-sm border font-medium transition-colors cursor-pointer ${
                 (reviewData.deviceViewMode || "desktop") === "mobile"
-                  ? "bg-blue-600 text-white border-blue-600"
+                  ? "bg-[#6366F1] text-white border-[#6366F1]"
                   : "bg-white text-gray-700 border-gray-300 hover:bg-gray-50"
               }`}
             >
@@ -288,7 +453,7 @@ export const ReviewForm = ({
               id="phoneModel"
               value={reviewData.phoneModel || "iPhone 15 Pro"}
               onChange={(e) => onUpdate({ phoneModel: e.target.value })}
-              className="w-full p-2 sm:p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm sm:text-base"
+              className="w-full p-2 sm:p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all text-sm sm:text-base"
             >
               {/* Apple Models */}
               <optgroup label="Apple">
@@ -347,9 +512,9 @@ export const ReviewForm = ({
               <button
                 type="button"
                 onClick={() => handleAvatarTypeChange("api")}
-                className={`px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm transition-colors ${
+                className={`px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                   avatarType === "api"
-                    ? "bg-blue-600 text-white"
+                    ? "bg-[#6366F1] text-white"
                     : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                 }`}
               >
@@ -358,9 +523,9 @@ export const ReviewForm = ({
               <button
                 type="button"
                 onClick={() => handleAvatarTypeChange("default")}
-                className={`px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm transition-colors ${
+                className={`px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                   avatarType === "default"
-                    ? "bg-blue-600 text-white"
+                    ? "bg-[#6366F1] text-white"
                     : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                 }`}
               >
@@ -369,9 +534,9 @@ export const ReviewForm = ({
               <button
                 type="button"
                 onClick={() => handleAvatarTypeChange("custom")}
-                className={`px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm transition-colors ${
+                className={`px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                   avatarType === "custom"
-                    ? "bg-blue-600 text-white"
+                    ? "bg-[#6366F1] text-white"
                     : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                 }`}
               >
@@ -379,9 +544,16 @@ export const ReviewForm = ({
               </button>
             </div>
 
-            {/* Avatar Preview */}
+            {/* Avatar Preview with Skeleton Loading */}
             <div className="flex items-center gap-3">
-              {reviewData.avatar ? (
+              {isAvatarLoading ? (
+                <div
+                  className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-indigo-200 bg-indigo-100 animate-pulse flex items-center justify-center flex-shrink-0"
+                  aria-label="Generating avatar"
+                >
+                  <Loader2 size={16} className="text-indigo-500 animate-spin" />
+                </div>
+              ) : reviewData.avatar ? (
                 <img
                   src={reviewData.avatar}
                   alt="Avatar preview"
@@ -393,7 +565,7 @@ export const ReviewForm = ({
                 </div>
               )}
               <div className="text-xs sm:text-sm text-gray-600">
-                Current avatar preview
+                {isAvatarLoading ? "Generating avatar..." : "Current avatar preview"}
               </div>
             </div>
 
@@ -414,7 +586,7 @@ export const ReviewForm = ({
                   <button
                     type="button"
                     onClick={() => avatarInputRef.current?.click()}
-                    className="flex items-center gap-2 px-2 sm:px-3 py-1.5 sm:py-2 border border-gray-300 rounded-lg text-xs sm:text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+                    className="flex items-center gap-2 px-2 sm:px-3 py-1.5 sm:py-2 border border-gray-300 rounded-lg text-xs sm:text-sm text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer"
                   >
                     <Upload size={14} className="sm:w-4 sm:h-4" />
                     Upload Avatar
@@ -430,13 +602,13 @@ export const ReviewForm = ({
                     value={customAvatarUrl}
                     onChange={(e) => setCustomAvatarUrl(e.target.value)}
                     placeholder="Or paste avatar URL"
-                    className="flex-1 px-2 sm:px-3 py-1.5 sm:py-2 border border-gray-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                    className="flex-1 px-2 sm:px-3 py-1.5 sm:py-2 border border-gray-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
                   />
                   <button
                     type="button"
                     onClick={handleCustomAvatarUrl}
                     disabled={!customAvatarUrl.trim()}
-                    className="px-2 sm:px-3 py-1.5 sm:py-2 bg-blue-600 text-white rounded-lg text-xs sm:text-sm hover:bg-blue-700 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
+                    className="px-3 py-1.5 sm:py-2 bg-[#6366F1] text-white rounded-lg text-xs sm:text-sm hover:bg-[#4F46E5] transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed cursor-pointer"
                   >
                     Set
                   </button>
@@ -448,11 +620,16 @@ export const ReviewForm = ({
             {avatarType === "api" && (
               <button
                 type="button"
+                disabled={isAvatarLoading}
                 onClick={() => generateRandomForField("avatar")}
-                className="flex items-center gap-2 px-2 sm:px-3 py-1.5 sm:py-2 border border-gray-300 rounded-lg text-xs sm:text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center gap-2 px-2.5 sm:px-3 py-1.5 sm:py-2 border border-gray-300 rounded-lg text-xs sm:text-sm text-gray-700 hover:bg-gray-50 hover:border-indigo-300 transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
               >
-                <User size={14} className="sm:w-4 sm:h-4" />
-                Generate New Avatar
+                {isAvatarLoading ? (
+                  <Loader2 size={14} className="sm:w-4 sm:h-4 animate-spin text-indigo-600" />
+                ) : (
+                  <User size={14} className="sm:w-4 sm:h-4" />
+                )}
+                {isAvatarLoading ? "Generating..." : "Generate New Avatar"}
               </button>
             )}
           </div>
@@ -468,9 +645,9 @@ export const ReviewForm = ({
               <button
                 type="button"
                 onClick={() => handleInputChange("facebookContentType", "post")}
-                className={`px-3 py-2 rounded-lg text-xs sm:text-sm border transition-colors ${
+                className={`px-3 py-2 rounded-lg text-xs sm:text-sm border font-medium transition-colors cursor-pointer ${
                   (reviewData.facebookContentType || "post") === "post"
-                    ? "bg-blue-600 text-white border-blue-600"
+                    ? "bg-[#6366F1] text-white border-[#6366F1]"
                     : "bg-white text-gray-700 border-gray-300 hover:bg-gray-50"
                 }`}
               >
@@ -481,9 +658,9 @@ export const ReviewForm = ({
                 onClick={() =>
                   handleInputChange("facebookContentType", "review")
                 }
-                className={`px-3 py-2 rounded-lg text-xs sm:text-sm border transition-colors ${
+                className={`px-3 py-2 rounded-lg text-xs sm:text-sm border font-medium transition-colors cursor-pointer ${
                   (reviewData.facebookContentType || "post") === "review"
-                    ? "bg-blue-600 text-white border-blue-600"
+                    ? "bg-[#6366F1] text-white border-[#6366F1]"
                     : "bg-white text-gray-700 border-gray-300 hover:bg-gray-50"
                 }`}
               >
@@ -538,9 +715,9 @@ export const ReviewForm = ({
               <button
                 type="button"
                 onClick={() => handleInputChange("googleContentType", "single")}
-                className={`px-3 py-2 rounded-lg text-xs sm:text-sm border transition-colors ${
+                className={`px-3 py-2 rounded-lg text-xs sm:text-sm border font-medium transition-colors cursor-pointer ${
                   (reviewData.googleContentType || "single") === "single"
-                    ? "bg-blue-600 text-white border-blue-600"
+                    ? "bg-[#6366F1] text-white border-[#6366F1]"
                     : "bg-white text-gray-700 border-gray-300 hover:bg-gray-50"
                 }`}
               >
@@ -551,9 +728,9 @@ export const ReviewForm = ({
                 onClick={() =>
                   handleInputChange("googleContentType", "summary")
                 }
-                className={`px-3 py-2 rounded-lg text-xs sm:text-sm border transition-colors ${
+                className={`px-3 py-2 rounded-lg text-xs sm:text-sm border font-medium transition-colors cursor-pointer ${
                   (reviewData.googleContentType || "single") === "summary"
-                    ? "bg-blue-600 text-white border-blue-600"
+                    ? "bg-[#6366F1] text-white border-[#6366F1]"
                     : "bg-white text-gray-700 border-gray-300 hover:bg-gray-50"
                 }`}
               >
@@ -575,9 +752,9 @@ export const ReviewForm = ({
                 onClick={() =>
                   handleInputChange("appstoreTemplate", "editorial")
                 }
-                className={`px-3 py-2 rounded-lg text-xs sm:text-sm border transition-colors ${
+                className={`px-3 py-2 rounded-lg text-xs sm:text-sm border font-medium transition-colors cursor-pointer ${
                   (reviewData.appstoreTemplate || "editorial") === "editorial"
-                    ? "bg-blue-600 text-white border-blue-600"
+                    ? "bg-[#6366F1] text-white border-[#6366F1]"
                     : "bg-white text-gray-700 border-gray-300 hover:bg-gray-50"
                 }`}
               >
@@ -586,9 +763,9 @@ export const ReviewForm = ({
               <button
                 type="button"
                 onClick={() => handleInputChange("appstoreTemplate", "classic")}
-                className={`px-3 py-2 rounded-lg text-xs sm:text-sm border transition-colors ${
+                className={`px-3 py-2 rounded-lg text-xs sm:text-sm border font-medium transition-colors cursor-pointer ${
                   (reviewData.appstoreTemplate || "editorial") === "classic"
-                    ? "bg-blue-600 text-white border-blue-600"
+                    ? "bg-[#6366F1] text-white border-[#6366F1]"
                     : "bg-white text-gray-700 border-gray-300 hover:bg-gray-50"
                 }`}
               >
@@ -606,7 +783,7 @@ export const ReviewForm = ({
             </label>
             <button
               onClick={() => generateRandomForField("name")}
-              className="p-1 text-gray-500 hover:text-blue-600 transition-colors"
+              className="p-1 text-gray-500 hover:text-indigo-600 transition-colors cursor-pointer"
               title="Generate random name"
               aria-label="Generate random name"
             >
@@ -618,7 +795,7 @@ export const ReviewForm = ({
             type="text"
             value={reviewData.name}
             onChange={(e) => handleInputChange("name", e.target.value)}
-            className="w-full p-2 sm:p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm sm:text-base"
+            className="w-full p-2 sm:p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all text-sm sm:text-base"
             placeholder="Enter reviewer name"
           />
         </div>
@@ -633,7 +810,7 @@ export const ReviewForm = ({
             type="text"
             value={reviewData.username}
             onChange={(e) => handleInputChange("username", e.target.value)}
-            className="w-full p-2 sm:p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm sm:text-base"
+            className="w-full p-2 sm:p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all text-sm sm:text-base"
             placeholder="Enter username"
           />
         </div>
@@ -678,7 +855,7 @@ export const ReviewForm = ({
             </label>
             <button
               onClick={() => generateRandomForField("date")}
-              className="p-1 text-gray-500 hover:text-blue-600 transition-colors"
+              className="p-1 text-gray-500 hover:text-indigo-600 transition-colors cursor-pointer"
               title="Generate random date"
               aria-label="Generate random date"
             >
@@ -692,7 +869,7 @@ export const ReviewForm = ({
             onChange={(e) =>
               handleInputChange("date", new Date(e.target.value))
             }
-            className="w-full p-2 sm:p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm sm:text-base"
+            className="w-full p-2 sm:p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all text-sm sm:text-base"
           />
         </div>
       </div>
@@ -961,8 +1138,9 @@ export const ReviewForm = ({
             Title
           </label>
           <button
+            type="button"
             onClick={() => generateRandomForField("title")}
-            className="p-1 text-gray-500 hover:text-blue-600 transition-colors"
+            className="p-1 text-gray-500 hover:text-indigo-600 transition-colors cursor-pointer"
             title="Generate random title"
             aria-label="Generate random title"
           >
@@ -974,7 +1152,7 @@ export const ReviewForm = ({
           type="text"
           value={reviewData.title}
           onChange={(e) => handleInputChange("title", e.target.value)}
-          className="w-full p-2 sm:p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm sm:text-base"
+          className="w-full p-2 sm:p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all text-sm sm:text-base"
           placeholder="Enter review title"
           maxLength={100}
         />
@@ -990,8 +1168,9 @@ export const ReviewForm = ({
             {contentLabel}
           </label>
           <button
+            type="button"
             onClick={() => generateRandomForField("content")}
-            className="p-1 text-gray-500 hover:text-blue-600 transition-colors"
+            className="p-1 text-gray-500 hover:text-indigo-600 transition-colors cursor-pointer"
             title="Generate random content"
             aria-label="Generate random content"
           >
@@ -1002,7 +1181,7 @@ export const ReviewForm = ({
           id="content"
           value={reviewData.content}
           onChange={(e) => handleInputChange("content", e.target.value)}
-          className="w-full p-2 sm:p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none text-sm sm:text-base"
+          className="w-full p-2 sm:p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all resize-none text-sm sm:text-base"
           rows={4}
           placeholder={contentPlaceholder}
           maxLength={platformStyles[reviewData.platform].maxLength}
@@ -1016,34 +1195,53 @@ export const ReviewForm = ({
       {/* Image Upload Section */}
       <div className="space-y-3 sm:space-y-4">
         <div className="flex items-center gap-2">
-          <ImageIcon size={16} className="text-gray-600 sm:w-5 sm:h-5" />
+          <ImageIcon size={16} className="text-indigo-600 sm:w-5 sm:h-5" />
           <label className="block text-xs sm:text-sm font-semibold text-gray-700">
             Review Images (Optional)
           </label>
         </div>
 
-        {/* Upload Controls */}
-        <div className="flex flex-col gap-2 sm:gap-3">
-          {/* File Upload */}
-          <div className="flex gap-2">
-            <label htmlFor="imageUpload" className="sr-only">Upload Images</label>
-            <input
-              id="imageUpload"
-              type="file"
-              ref={fileInputRef}
-              onChange={handleFileUpload}
-              multiple
-              accept="image/*"
-              className="hidden"
-            />
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 border border-gray-300 rounded-lg text-xs sm:text-sm text-gray-700 hover:bg-gray-50 transition-colors"
-            >
-              <Upload size={14} className="sm:w-4 sm:h-4" />
-              Upload Images
-            </button>
+        {/* Upload Controls: Drag & Drop + URL */}
+        <div className="flex flex-col gap-2.5 sm:gap-3">
+          <label htmlFor="imageUpload" className="sr-only">Upload Images</label>
+          <input
+            id="imageUpload"
+            type="file"
+            ref={fileInputRef}
+            onChange={handleFileUpload}
+            multiple
+            accept="image/*"
+            className="hidden"
+          />
+          <div
+            role="button"
+            tabIndex={0}
+            onClick={() => fileInputRef.current?.click()}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                fileInputRef.current?.click();
+              }
+            }}
+            onDragOver={(e) => {
+              e.preventDefault();
+              setIsDraggingImages(true);
+            }}
+            onDragLeave={() => setIsDraggingImages(false)}
+            onDrop={handleImageDrop}
+            className={`flex flex-col sm:flex-row items-center justify-center gap-2 px-4 py-3.5 rounded-xl border-2 border-dashed text-center transition-colors cursor-pointer ${
+              isDraggingImages
+                ? "border-indigo-500 bg-indigo-50 text-indigo-700"
+                : "border-gray-300 bg-slate-50/70 text-gray-600 hover:border-indigo-400 hover:bg-indigo-50/40"
+            }`}
+          >
+            <Upload size={16} className="text-indigo-600 shrink-0" />
+            <span className="text-xs sm:text-sm font-medium">
+              Drag &amp; drop images here, or{" "}
+              <span className="text-indigo-600 font-semibold underline">
+                browse files
+              </span>
+            </span>
           </div>
 
           {/* URL Input */}
@@ -1055,13 +1253,13 @@ export const ReviewForm = ({
               value={imageUrl}
               onChange={(e) => setImageUrl(e.target.value)}
               placeholder="Or paste image URL"
-              className="flex-1 px-2 sm:px-3 py-1.5 sm:py-2 border border-gray-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+              className="flex-1 px-2.5 sm:px-3 py-1.5 sm:py-2 border border-gray-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
             />
             <button
               type="button"
               onClick={handleUrlAdd}
               disabled={!imageUrl.trim()}
-              className="px-3 sm:px-4 py-1.5 sm:py-2 bg-blue-600 text-white rounded-lg text-xs sm:text-sm hover:bg-blue-700 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
+              className="px-3.5 sm:px-4 py-1.5 sm:py-2 bg-[#6366F1] text-white font-medium rounded-lg text-xs sm:text-sm hover:bg-[#4F46E5] transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed cursor-pointer"
             >
               Add
             </button>
@@ -1111,7 +1309,7 @@ export const ReviewForm = ({
               onChange={(e) =>
                 handleInputChange("likes", parseInt(e.target.value) || 0)
               }
-              className="w-full p-2 sm:p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm sm:text-base"
+              className="w-full p-2 sm:p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all text-sm sm:text-base"
               min="0"
             />
           </div>
@@ -1126,7 +1324,7 @@ export const ReviewForm = ({
               onChange={(e) =>
                 handleInputChange("replies", parseInt(e.target.value) || 0)
               }
-              className="w-full p-2 sm:p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm sm:text-base"
+              className="w-full p-2 sm:p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all text-sm sm:text-base"
               min="0"
             />
           </div>
@@ -1141,7 +1339,7 @@ export const ReviewForm = ({
               onChange={(e) =>
                 handleInputChange("shares", parseInt(e.target.value) || 0)
               }
-              className="w-full p-2 sm:p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm sm:text-base"
+              className="w-full p-2 sm:p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all text-sm sm:text-base"
               min="0"
             />
           </div>

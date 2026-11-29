@@ -235,13 +235,13 @@ export function ReviewGeneratorPage({
   }, [reviewData.platform]);
 
   const activeTheme = theme || {
-    pageGradient: "bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50",
-    heroGradient: "bg-gradient-to-r from-purple-600 to-blue-600",
-    heroDescriptionColor: "text-purple-100",
-    tipsCard: "bg-blue-50 border border-blue-200",
-    tipsHeading: "text-blue-900",
-    tipsText: "text-blue-800",
-    tipsBullet: "text-blue-600",
+    pageGradient: "bg-[#F8FAFC]",
+    heroGradient: "bg-gradient-to-r from-[#6366F1] to-[#4F46E5]",
+    heroDescriptionColor: "text-indigo-50",
+    tipsCard: "bg-indigo-50/70 border border-indigo-200/80",
+    tipsHeading: "text-indigo-950",
+    tipsText: "text-indigo-900",
+    tipsBullet: "text-indigo-600",
     disclaimerCard: "bg-yellow-50 border border-yellow-200",
     disclaimerHeading: "text-yellow-900",
     disclaimerText: "text-yellow-800",
@@ -334,7 +334,7 @@ export function ReviewGeneratorPage({
         />
       ))}
 
-      <main className="w-full max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
+      <main id="generator-top" className="w-full max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
         {/* Visible Breadcrumbs on Platform Pages */}
         {seoContent && (
           <nav
@@ -367,7 +367,10 @@ export function ReviewGeneratorPage({
             className={`relative overflow-hidden ${activeTheme.heroGradient} rounded-lg sm:rounded-xl p-4 sm:p-6 lg:p-8 text-white mb-4 shadow-md`}
           >
             {/* Dark contrast scrim ensures readable text over bright brand gradients */}
-            <div className="absolute inset-0 bg-slate-950/40 pointer-events-none" aria-hidden="true" />
+            <div
+              className={`absolute inset-0 pointer-events-none ${theme ? "bg-slate-950/40" : "bg-slate-950/15"}`}
+              aria-hidden="true"
+            />
             <div className="relative z-10">
               <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-2 sm:mb-3 lg:mb-4 leading-tight drop-shadow-sm">
                 {seoContent ? seoContent.h1 : heroTitle}
