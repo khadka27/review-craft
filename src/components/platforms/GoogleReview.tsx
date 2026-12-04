@@ -54,7 +54,12 @@ export const GoogleReview = ({ data }: GoogleReviewProps) => {
               {data.name}
             </div>
             <div className="text-[12px] text-[#9aa0a6]">
-              {localGuide ? "Local Guide" : "Google user"} · {reviewCount} reviews
+              {localGuide
+                ? data.platform === "google-au"
+                  ? `Local Guide (${data.location?.city || "Sydney"} AU)`
+                  : "Local Guide"
+                : "Google user"}{" "}
+              · {reviewCount} reviews
               {" · "}
               {photoCount} photos
             </div>

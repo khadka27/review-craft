@@ -9,7 +9,7 @@ import {
   ChevronDownIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
-import { MessageSquare, Sparkles, ShieldCheck, LogOut, User } from "lucide-react";
+import { MessageSquare, Sparkles, ShieldCheck, LogOut, User, Search, X } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { getPlatformIcon } from "@/components/SocialMediaIcons";
 
@@ -248,6 +248,24 @@ const REVIEW_CATEGORIES = [
       { name: "Yelp", href: "/platform/yelp", slug: "yelp" },
       { name: "Airbnb", href: "/platform/airbnb", slug: "airbnb" },
       { name: "Booking Ratings", href: "/platform/booking", slug: "booking" },
+      { name: "Trip.com Reviews", href: "/platform/tripcom", slug: "tripcom" },
+      { name: "Dianping (大众点评)", href: "/platform/dianping", slug: "dianping" },
+    ],
+  },
+  {
+    title: "Australia & Cross-Border",
+    icon: "🇦🇺",
+    color: "text-cyan-400 bg-cyan-500/10 border-cyan-500/20",
+    platforms: [
+      { name: "Google AU Reviews", href: "/platform/google-au", slug: "google-au" },
+      { name: "ProductReview AU", href: "/platform/productreview", slug: "productreview" },
+      { name: "hipages Tradies", href: "/platform/hipages", slug: "hipages" },
+      { name: "Airtasker", href: "/platform/airtasker", slug: "airtasker" },
+      { name: "Oneflare AU", href: "/platform/oneflare", slug: "oneflare" },
+      { name: "Word of Mouth AU", href: "/platform/wordofmouth", slug: "wordofmouth" },
+      { name: "Xiaohongshu (RED)", href: "/platform/xiaohongshu", slug: "xiaohongshu" },
+      { name: "Taobao (淘宝)", href: "/platform/taobao", slug: "taobao" },
+      { name: "JD.com (京东)", href: "/platform/jd", slug: "jd" },
     ],
   },
   {
@@ -320,6 +338,16 @@ const PAYMENT_PLATFORMS = [
   { name: "PhonePe", href: "/payment/phonepe", slug: "phonepe", emoji: "Ph", color: "#5f259f", region: "India" },
   { name: "BHIM UPI", href: "/payment/upi", slug: "upi", emoji: "UPI", color: "#ff9933", region: "India" },
   { name: "Fonepay", href: "/payment/fonepay", slug: "fonepay", emoji: "FP", color: "#ed1c24", region: "Asia" },
+  // Australia & China Travel
+  { name: "PayID", href: "/payment/payid", slug: "payid", emoji: "ID", color: "#006678", region: "Australia" },
+  { name: "Afterpay", href: "/payment/afterpay", slug: "afterpay", emoji: "AP", color: "#0f766e", region: "Australia" },
+  { name: "Zip Pay", href: "/payment/zip", slug: "zip", emoji: "Z", color: "#1A085D", region: "Australia" },
+  { name: "Osko", href: "/payment/osko", slug: "osko", emoji: "O", color: "#FF5A00", region: "Australia" },
+  { name: "BPAY", href: "/payment/bpay", slug: "bpay", emoji: "B", color: "#003366", region: "Australia" },
+  { name: "Beem", href: "/payment/beem", slug: "beem", emoji: "bm", color: "#512DA8", region: "Australia" },
+  { name: "Alipay", href: "/payment/alipay", slug: "alipay", emoji: "支", color: "#1677FF", region: "China" },
+  { name: "WeChat Pay", href: "/payment/wechatpay", slug: "wechatpay", emoji: "微", color: "#07C160", region: "China" },
+  { name: "UnionPay", href: "/payment/unionpay", slug: "unionpay", emoji: "UP", color: "#00447C", region: "China" },
   // Middle East & Africa
   { name: "STC Pay", href: "/payment/stcpay", slug: "stcpay", emoji: "STC", color: "#6B2D8B", region: "Middle East" },
   { name: "KNET", href: "/payment/knet", slug: "knet", emoji: "KN", color: "#007A3D", region: "Middle East" },
@@ -327,6 +355,7 @@ const PAYMENT_PLATFORMS = [
 ];
 
 const PAYMENT_REGIONS = [
+  { label: "🇦🇺 AU & 🇨🇳 CN", keys: ["Australia", "China"] },
   { label: "🌎 Americas", key: "Americas" },
   { label: "🌍 Global", key: "Global" },
   { label: "🇪🇺 Europe", key: "Europe" },
@@ -357,6 +386,9 @@ const Navbar = () => {
   const [mobilePaymentsOpen, setMobilePaymentsOpen] = useState(false);
   const [mobileBillsOpen, setMobileBillsOpen] = useState(false);
   const [mobileAIOpen, setMobileAIOpen] = useState(false);
+  const [reviewNavQuery, setReviewNavQuery] = useState("");
+  const [paymentNavQuery, setPaymentNavQuery] = useState("");
+  const [mobileNavQuery, setMobileNavQuery] = useState("");
   
   const desktopMenuRef = useRef<HTMLDivElement>(null);
 
@@ -453,34 +485,83 @@ const Navbar = () => {
               </button>
 
               {desktopDropdown === "reviews" && (
-                <div className="absolute left-0 top-full mt-2 w-[52rem] max-w-[calc(100vw-14rem)] rounded-2xl border border-slate-800 bg-[#111827] p-5 shadow-2xl z-50">
-                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
-                    {REVIEW_CATEGORIES.map((category) => (
-                      <div key={category.title} className="flex flex-col">
-                        <div className="flex items-center gap-2 mb-3">
-                          <span className={`flex items-center justify-center text-xs font-bold px-2 py-1.5 rounded-lg border ${category.color}`}>
-                            <span className="mr-1">{category.icon}</span>
-                            {category.title}
-                          </span>
+                <div className="absolute left-0 top-full mt-2 w-[62rem] max-w-[calc(100vw-8rem)] rounded-2xl border border-slate-800 bg-[#111827] p-5 shadow-2xl z-50">
+                  <div className="mb-4 flex items-center justify-between gap-3 pb-3 border-b border-slate-800">
+                    <div className="relative flex-1 max-w-md">
+                      <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                      <input
+                        type="text"
+                        value={reviewNavQuery}
+                        onChange={(e) => setReviewNavQuery(e.target.value)}
+                        placeholder="Search Google AU, ProductReview, Dianping, Trip.com, Reddit..."
+                        aria-label="Search review platforms"
+                        className="w-full pl-9 pr-8 py-1.5 rounded-lg bg-[#0B0F14] border border-slate-700 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500"
+                      />
+                      {reviewNavQuery && (
+                        <button
+                          type="button"
+                          onClick={() => setReviewNavQuery("")}
+                          aria-label="Clear search"
+                          className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
+                        >
+                          <X size={13} />
+                        </button>
+                      )}
+                    </div>
+                    <span className="text-[11px] font-semibold text-slate-400">
+                      {REVIEW_CATEGORIES.reduce(
+                        (acc, c) =>
+                          acc +
+                          c.platforms.filter((p) =>
+                            !reviewNavQuery.trim()
+                              ? true
+                              : p.name.toLowerCase().includes(reviewNavQuery.toLowerCase()) ||
+                                p.slug.toLowerCase().includes(reviewNavQuery.toLowerCase()),
+                          ).length,
+                        0,
+                      )}{" "}
+                      platforms
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 max-h-[26rem] overflow-y-auto pr-1">
+                    {REVIEW_CATEGORIES.map((category) => {
+                      const matches = category.platforms.filter((p) =>
+                        !reviewNavQuery.trim()
+                          ? true
+                          : p.name.toLowerCase().includes(reviewNavQuery.toLowerCase()) ||
+                            p.slug.toLowerCase().includes(reviewNavQuery.toLowerCase()),
+                      );
+                      if (matches.length === 0) return null;
+                      return (
+                        <div key={category.title} className="flex flex-col">
+                          <div className="flex items-center gap-2 mb-3">
+                            <span className={`flex items-center justify-center text-[11px] font-bold px-2 py-1 rounded-lg border ${category.color}`}>
+                              <span className="mr-1">{category.icon}</span>
+                              {category.title}
+                            </span>
+                          </div>
+                          <ul className="space-y-1">
+                            {matches.map((platform) => (
+                              <li key={platform.slug}>
+                                <Link
+                                  href={platform.href}
+                                  className="group/item flex items-center gap-2 rounded-lg px-2 py-1.5 text-xs sm:text-sm text-slate-300 hover:bg-slate-800/60 hover:text-white transition-all duration-200"
+                                  onClick={() => {
+                                    setDesktopDropdown(null);
+                                    setReviewNavQuery("");
+                                  }}
+                                >
+                                  <span className="flex items-center justify-center shrink-0 w-6 h-6 rounded-md bg-slate-800/80 border border-slate-700/30 group-hover/item:bg-slate-700/80 group-hover/item:border-slate-600 transition-colors">
+                                    {getBrandIcon(platform.slug, 14)}
+                                  </span>
+                                  <span className="truncate">{platform.name}</span>
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
                         </div>
-                        <ul className="space-y-1">
-                          {category.platforms.map((platform) => (
-                            <li key={platform.slug}>
-                              <Link
-                                href={platform.href}
-                                className="group/item flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm text-slate-300 hover:bg-slate-800/60 hover:text-white transition-all duration-200"
-                                onClick={() => setDesktopDropdown(null)}
-                              >
-                                <span className="flex items-center justify-center shrink-0 w-6 h-6 rounded-md bg-slate-800/80 border border-slate-700/30 group-hover/item:bg-slate-700/80 group-hover/item:border-slate-600 transition-colors">
-                                  {getBrandIcon(platform.slug, 14)}
-                                </span>
-                                <span className="truncate">{platform.name}</span>
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </div>
               )}
@@ -569,30 +650,64 @@ const Navbar = () => {
                       className="rounded-2xl border border-slate-700/60 shadow-[0_20px_60px_rgba(0,0,0,0.6)] overflow-hidden"
                       style={{ background: "linear-gradient(135deg, #0d1117 0%, #111827 50%, #0f172a 100%)", backdropFilter: "blur(20px)" }}
                     >
-                      {/* Header */}
-                      <div className="flex items-center justify-between px-5 py-3 border-b border-slate-700/50">
+                      {/* Header with Search */}
+                      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-b border-slate-700/50">
                         <div className="flex items-center gap-2">
                           <div className="w-2 h-2 rounded-full bg-indigo-400 animate-pulse" />
-                          <span className="text-xs font-bold text-slate-300 uppercase tracking-widest">Payment Receipt Generators</span>
-                          <span className="ml-1 text-[10px] bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 px-2 py-0.5 rounded-full font-bold">27 Platforms</span>
+                          <span className="text-xs font-bold text-slate-300 uppercase tracking-widest">Payment Mockups</span>
+                          <span className="ml-1 text-[10px] bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 px-2 py-0.5 rounded-full font-bold">
+                            {PAYMENT_PLATFORMS.length} Apps
+                          </span>
+                        </div>
+                        <div className="relative flex-1 max-w-xs">
+                          <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                          <input
+                            type="text"
+                            value={paymentNavQuery}
+                            onChange={(e) => setPaymentNavQuery(e.target.value)}
+                            placeholder="Search PayID, Afterpay, Alipay..."
+                            aria-label="Search payment platforms"
+                            className="w-full pl-8 pr-7 py-1 rounded-lg bg-[#0B0F14] border border-slate-700 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500"
+                          />
+                          {paymentNavQuery && (
+                            <button
+                              type="button"
+                              onClick={() => setPaymentNavQuery("")}
+                              aria-label="Clear payment search"
+                              className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
+                            >
+                              <X size={12} />
+                            </button>
+                          )}
                         </div>
                         <Link
                           href="/payment"
                           className="flex items-center gap-1 text-xs font-bold text-indigo-400 hover:text-indigo-300 bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/20 px-3 py-1.5 rounded-lg transition-all"
-                          onClick={() => setDesktopDropdown(null)}
+                          onClick={() => {
+                            setDesktopDropdown(null);
+                            setPaymentNavQuery("");
+                          }}
                         >
                           Browse all →
                         </Link>
                       </div>
 
                       {/* Region columns */}
-                      <div className="p-4 grid grid-cols-6 gap-4">
+                      <div className="p-4 grid grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-3 max-h-[26rem] overflow-y-auto">
                         {PAYMENT_REGIONS.map((region) => {
                           const regionKeys = (region as any).keys ?? [(region as any).key];
-                          const platforms = PAYMENT_PLATFORMS.filter((p) => regionKeys.includes(p.region));
+                          const platforms = PAYMENT_PLATFORMS.filter(
+                            (p) =>
+                              regionKeys.includes(p.region) &&
+                              (!paymentNavQuery.trim() ||
+                                p.name.toLowerCase().includes(paymentNavQuery.toLowerCase()) ||
+                                p.slug.toLowerCase().includes(paymentNavQuery.toLowerCase()) ||
+                                p.region.toLowerCase().includes(paymentNavQuery.toLowerCase())),
+                          );
+                          if (platforms.length === 0) return null;
                           return (
                             <div key={region.label}>
-                              <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2 px-1">
+                              <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2 px-1">
                                 {region.label}
                               </div>
                               <div className="flex flex-col gap-0.5">
@@ -600,13 +715,16 @@ const Navbar = () => {
                                   <Link
                                     key={platform.slug}
                                     href={platform.href}
-                                    className="group/p flex items-center gap-2.5 rounded-lg px-2 py-1.5 hover:bg-slate-700/50 transition-all duration-150"
-                                    onClick={() => setDesktopDropdown(null)}
+                                    className="group/p flex items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-slate-700/50 transition-all duration-150"
+                                    onClick={() => {
+                                      setDesktopDropdown(null);
+                                      setPaymentNavQuery("");
+                                    }}
                                   >
                                     <div className="shrink-0 w-7 h-7 rounded-lg bg-slate-800/80 border border-slate-700/50 flex items-center justify-center overflow-hidden shadow-sm group-hover/p:border-slate-500 transition-colors">
-                                      {getBrandIcon(platform.slug, 18)}
+                                      {getBrandIcon(platform.slug, 16)}
                                     </div>
-                                    <span className="text-[13px] font-semibold text-slate-300 group-hover/p:text-white transition-colors whitespace-nowrap">
+                                    <span className="text-[12.5px] font-semibold text-slate-300 group-hover/p:text-white transition-colors truncate">
                                       {platform.name}
                                     </span>
                                   </Link>
@@ -836,6 +954,66 @@ const Navbar = () => {
                   {item.name}
                 </Link>
               ))}
+
+              {/* Mobile Quick Search across all templates */}
+              <div className="pt-2 pb-1">
+                <div className="relative">
+                  <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <input
+                    type="text"
+                    value={mobileNavQuery}
+                    onChange={(e) => setMobileNavQuery(e.target.value)}
+                    placeholder="Search PayID, Afterpay, Alipay, Google AU..."
+                    aria-label="Quick search templates"
+                    className="w-full pl-10 pr-8 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500"
+                  />
+                  {mobileNavQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setMobileNavQuery("")}
+                      aria-label="Clear mobile search"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
+                    >
+                      <X size={14} />
+                    </button>
+                  )}
+                </div>
+                {mobileNavQuery.trim() && (
+                  <div className="mt-2 rounded-2xl border border-slate-700 bg-slate-900 p-2 max-h-60 overflow-y-auto space-y-1">
+                    {[
+                      ...REVIEW_CATEGORIES.flatMap((c) => c.platforms.map((p) => ({ ...p, kind: "Review" }))),
+                      ...PAYMENT_PLATFORMS.map((p) => ({ name: p.name, href: p.href, slug: p.slug, kind: "Payment" })),
+                      ...CHAT_PLATFORMS.map((p) => ({ name: p.name, href: p.href, slug: p.slug, kind: "Chat" })),
+                      ...BILL_PLATFORMS.map((p) => ({ name: p.name, href: p.href, slug: p.slug, kind: "Bill" })),
+                    ]
+                      .filter(
+                        (item) =>
+                          item.name.toLowerCase().includes(mobileNavQuery.toLowerCase()) ||
+                          item.slug.toLowerCase().includes(mobileNavQuery.toLowerCase()),
+                      )
+                      .slice(0, 12)
+                      .map((item) => (
+                        <Link
+                          key={`${item.kind}-${item.href}`}
+                          href={item.href}
+                          onClick={() => {
+                            setIsMenuOpen(false);
+                            setMobileNavQuery("");
+                          }}
+                          className="flex items-center justify-between px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-slate-800"
+                        >
+                          <span className="flex items-center gap-2.5 min-w-0">
+                            {getBrandIcon(item.slug, 15)}
+                            <span className="truncate">{item.name}</span>
+                          </span>
+                          <span className="text-[10px] uppercase tracking-wider text-indigo-300 bg-indigo-500/15 px-2 py-0.5 rounded-full shrink-0">
+                            {item.kind}
+                          </span>
+                        </Link>
+                      ))}
+                  </div>
+                )}
+              </div>
 
               {/* Mobile Review Platforms accordion */}
               <div className="pt-1.5">

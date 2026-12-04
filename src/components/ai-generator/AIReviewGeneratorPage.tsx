@@ -1079,8 +1079,10 @@ export default function AIReviewGeneratorPage() {
           </div>
         </div>
 
-        {/* Adsterra 4:1 Native Banner */}
+        {/* Adsterra 4:1 Native Banner + Mid Banner */}
         <AdUnit variant="native" surface="card" className="mt-10" />
+        <AdUnit variant="banner-300x250" className="mt-6" />
+        <AdUnit variant="banner-468x60" minViewportWidth={520} className="mt-4" />
       </div>
     </div>
   );

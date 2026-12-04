@@ -10,6 +10,9 @@ const ALL_PLATFORMS: PaymentPlatform[] = [
   "paypal", "zelle", "interac", "wero", "ideal", "bancontact",
   "bizum", "satispay", "blik", "mbway", "twint", "swish",
   "vipps", "mobilepay", "stcpay", "knet", "payshap",
+  // Australia & China platforms
+  "payid", "afterpay", "zip", "osko", "bpay", "beem",
+  "alipay", "wechatpay", "unionpay",
 ];
 
 export function generateStaticParams() {
@@ -136,6 +139,42 @@ const paymentMetadata: Record<PaymentPlatform, { title: string; description: str
   payshap: {
     title: "PayShap Payment Generator — South Africa Instant Pay Mockup",
     description: "Build realistic South African PayShap instant payment screenshots with South African Rand (ZAR) amounts, ShapID handles, and bank tags.",
+  },
+  payid: {
+    title: "PayID Mockup Generator Australia — Simulated NPP Receipt UI | ReviewCraft",
+    description: "Create simulated Australian PayID transfer screen mockups with AUD amounts, PayID handles, and mandatory SIMULATED MOCKUP watermarks for UX design & scam-awareness education.",
+  },
+  afterpay: {
+    title: "Afterpay Receipt Mockup Generator — AU 4-Instalment BNPL UI | ReviewCraft",
+    description: "Generate Afterpay Buy Now Pay Later confirmation screen mockups with 4 interest-free AUD instalments, merchant details, and order reference IDs for e-commerce UI design.",
+  },
+  zip: {
+    title: "Zip Pay Mockup Generator Australia — BNPL Checkout Screen UI | ReviewCraft",
+    description: "Design realistic Zip Pay and Zip Money confirmation mockups in AUD for Australian e-commerce wireframes and checkout UX prototypes.",
+  },
+  osko: {
+    title: "Osko Payment Mockup Generator — Australian Faster Bank Transfer UI | ReviewCraft",
+    description: "Build simulated Osko by BPAY transfer receipt screens for banking app UI prototypes and fraud-prevention training with visible simulation watermarks.",
+  },
+  bpay: {
+    title: "BPAY Receipt Mockup Generator Australia — Biller Code & CRN UI | ReviewCraft",
+    description: "Create simulated Australian BPAY bill payment confirmation screens with customizable Biller Code, Customer Reference Number (CRN), and AUD totals.",
+  },
+  beem: {
+    title: "Beem Payment Mockup Generator — Australian P2P Transfer UI | ReviewCraft",
+    description: "Design Beem social peer-to-peer payment screen mockups with @handles, AUD amounts, and payment notes for fintech demos.",
+  },
+  alipay: {
+    title: "Alipay Receipt Mockup Generator — Cross-Border Payment Screen UI | ReviewCraft",
+    description: "Create realistic Alipay payment confirmation screen mockups in CNY or AUD/USD for international traveller UX guides and cross-border checkout demos.",
+  },
+  wechatpay: {
+    title: "WeChat Pay Mockup Generator — Tourist & Fintech Payment Screen UI | ReviewCraft",
+    description: "Generate realistic WeChat Pay green payment success screenshots for bilingual UX onboarding, global travel guides, and e-commerce prototypes.",
+  },
+  unionpay: {
+    title: "UnionPay QuickPass Mockup Generator — Card Approval Screen UI | ReviewCraft",
+    description: "Build UnionPay and Cloud QuickPass payment confirmation screen mockups for hospitality, travel retail UX, and international fintech demos.",
   },
 };
 

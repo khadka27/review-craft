@@ -40,6 +40,17 @@ const AlibabaReview = dynamic(() => import("./platforms/AlibabaReview").then(m =
 const DarazReview = dynamic(() => import("./platforms/DarazReview").then(m => m.DarazReview), { ssr: true });
 const Generic5StarReview = dynamic(() => import("./platforms/Generic5StarReview").then(m => m.Generic5StarReview), { ssr: true });
 const Generic1StarReview = dynamic(() => import("./platforms/Generic1StarReview").then(m => m.Generic1StarReview), { ssr: true });
+// Australia (AU) & China / Traveller (CN) Review Platforms
+const ProductReviewAUReview = dynamic(() => import("./platforms/ProductReviewAUReview").then(m => m.ProductReviewAUReview), { ssr: true });
+const HipagesReview = dynamic(() => import("./platforms/HipagesReview").then(m => m.HipagesReview), { ssr: true });
+const AirtaskerReview = dynamic(() => import("./platforms/AirtaskerReview").then(m => m.AirtaskerReview), { ssr: true });
+const OneflareReview = dynamic(() => import("./platforms/OneflareReview").then(m => m.OneflareReview), { ssr: true });
+const WordOfMouthReview = dynamic(() => import("./platforms/WordOfMouthReview").then(m => m.WordOfMouthReview), { ssr: true });
+const DianpingReview = dynamic(() => import("./platforms/DianpingReview").then(m => m.DianpingReview), { ssr: true });
+const TripcomReview = dynamic(() => import("./platforms/TripcomReview").then(m => m.TripcomReview), { ssr: true });
+const XiaohongshuReview = dynamic(() => import("./platforms/XiaohongshuReview").then(m => m.XiaohongshuReview), { ssr: true });
+const TaobaoReview = dynamic(() => import("./platforms/TaobaoReview").then(m => m.TaobaoReview), { ssr: true });
+const JDReview = dynamic(() => import("./platforms/JDReview").then(m => m.JDReview), { ssr: true });
 import { Download, Copy, RefreshCw, Loader2 } from "lucide-react";
 import {
   downloadReviewAsImage,
@@ -80,6 +91,7 @@ export const ReviewPreview = ({
       case "trustpilot":
         return <TrustpilotReview {...props} />;
       case "google":
+      case "google-au":
         return <GoogleReview {...props} />;
       case "facebook":
         return <FacebookReview {...props} />;
@@ -149,6 +161,26 @@ export const ReviewPreview = ({
         return <Generic5StarReview {...props} />;
       case "generic1star":
         return <Generic1StarReview {...props} />;
+      case "productreview":
+        return <ProductReviewAUReview {...props} />;
+      case "hipages":
+        return <HipagesReview {...props} />;
+      case "airtasker":
+        return <AirtaskerReview {...props} />;
+      case "oneflare":
+        return <OneflareReview {...props} />;
+      case "wordofmouth":
+        return <WordOfMouthReview {...props} />;
+      case "dianping":
+        return <DianpingReview {...props} />;
+      case "tripcom":
+        return <TripcomReview {...props} />;
+      case "xiaohongshu":
+        return <XiaohongshuReview {...props} />;
+      case "taobao":
+        return <TaobaoReview {...props} />;
+      case "jd":
+        return <JDReview {...props} />;
       default:
         return <div>Platform not supported</div>;
     }
@@ -372,12 +404,6 @@ export const ReviewPreview = ({
           }}
         >
           <div className={`w-full overflow-x-auto ${largeTextMode ? "text-[115%] leading-relaxed" : ""}`}>{renderPlatformReview()}</div>
-          <div 
-            className="w-full bg-slate-900 text-slate-300 text-[10px] sm:text-xs font-mono font-bold tracking-wider py-1.5 px-3 text-center border-t border-slate-700 uppercase select-none pointer-events-none export-watermark-banner"
-            data-export-watermark="true"
-          >
-            SIMULATED MOCKUP — NOT A REAL REVIEW
-          </div>
         </div>
       </div>
     </div>

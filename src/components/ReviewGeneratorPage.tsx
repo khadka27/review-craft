@@ -500,6 +500,13 @@ export function ReviewGeneratorPage({
                   </li>
                 </ul>
               </div>
+
+              {/* Adsterra Sidebar Formats (300x250 all viewports + 160x300 / 160x600 on xl desktop) */}
+              <AdUnit variant="banner-300x250" className="mt-4" />
+              <div className="hidden xl:flex items-start justify-center gap-3 mt-4">
+                <AdUnit variant="banner-160x300" minViewportWidth={1280} />
+                <AdUnit variant="banner-160x600" minViewportWidth={1280} />
+              </div>
             </div>
           </div>
         </div>

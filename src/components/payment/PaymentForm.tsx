@@ -11,7 +11,13 @@ import {
   Clock,
   AlertCircle,
   RefreshCw,
+  Search,
+  ChevronDown,
+  Check,
 } from "lucide-react";
+import { useState, useRef, useEffect, useMemo } from "react";
+import { getPlatformIcon } from "@/components/SocialMediaIcons";
+import { PaymentPlatform } from "@/types/payment";
 
 interface PaymentFormProps {
   paymentData: TransactionData;
@@ -81,7 +87,57 @@ function InputField({
   );
 }
 
-export const PaymentForm = ({ paymentData, onUpdate }: PaymentFormProps) => {
+const PAYMENT_PLATFORM_OPTIONS: { value: PaymentPlatform; label: string; region: string }[] = [
+  { value: "payid", label: "PayID", region: "Australia" },
+  { value: "afterpay", label: "Afterpay", region: "Australia" },
+  { value: "zip", label: "Zip Pay", region: "Australia" },
+  { value: "osko", label: "Osko by BPAY", region: "Australia" },
+  { value: "bpay", label: "BPAY", region: "Australia" },
+  { value: "beem", label: "Beem", region: "Australia" },
+  { value: "alipay", label: "Alipay 支付宝", region: "China & Travel" },
+  { value: "wechatpay", label: "WeChat Pay 微信支付", region: "China & Travel" },
+  { value: "unionpay", label: "UnionPay 银联", region: "China & Travel" },
+  { value: "paypal", label: "PayPal", region: "Global" },
+  { value: "applepay", label: "Apple Pay", region: "Global" },
+  { value: "googlepay", label: "Google Pay", region: "Global" },
+  { value: "stripe", label: "Stripe", region: "Global" },
+  { value: "venmo", label: "Venmo", region: "USA" },
+  { value: "cashapp", label: "Cash App", region: "USA" },
+  { value: "zelle", label: "Zelle", region: "USA" },
+  { value: "interac", label: "Interac e-Transfer", region: "Canada" },
+  { value: "phonepe", label: "PhonePe", region: "India" },
+  { value: "paytm", label: "Paytm", region: "India" },
+  { value: "upi", label: "BHIM UPI", region: "India" },
+  { value: "fonepay", label: "Fonepay", region: "Nepal" },
+];
+
+export const PaymentForm = ({ paymentData, onUpdate, showPlatformSelector }: PaymentFormProps) => {
+  const [platformOpen, setPlatformOpen] = useState(false);
+  const [platformQuery, setPlatformQuery] = useState("");
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  const filteredPlatforms = useMemo(() => {
+    const q = platformQuery.trim().toLowerCase();
+    if (!q) return PAYMENT_PLATFORM_OPTIONS;
+    return PAYMENT_PLATFORM_OPTIONS.filter(
+      (item) =>
+        item.label.toLowerCase().includes(q) ||
+        item.value.toLowerCase().includes(q) ||
+        item.region.toLowerCase().includes(q),
+    );
+  }, [platformQuery]);
+
+  useEffect(() => {
+    if (!platformOpen) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setPlatformOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [platformOpen]);
+
   const generateTxnId = () => {
     onUpdate({
       transactionId:
@@ -138,6 +194,71 @@ export const PaymentForm = ({ paymentData, onUpdate }: PaymentFormProps) => {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "22px" }}>
+      {showPlatformSelector && (
+        <div className="relative" ref={dropdownRef}>
+          <label className={LABEL_CLASS}>Payment Platform</label>
+          <button
+            type="button"
+            onClick={() => {
+              setPlatformOpen((p) => !p);
+              setPlatformQuery("");
+            }}
+            className={`${INPUT_CLASS} flex items-center justify-between cursor-pointer`}
+          >
+            <span className="flex items-center gap-2.5 min-w-0">
+              {getPlatformIcon(paymentData.platform, 18)}
+              <span className="truncate font-semibold">
+                {PAYMENT_PLATFORM_OPTIONS.find((p) => p.value === paymentData.platform)?.label ||
+                  paymentData.platform}
+              </span>
+            </span>
+            <ChevronDown size={15} className={`text-slate-400 transition-transform ${platformOpen ? "rotate-180" : ""}`} />
+          </button>
+          {platformOpen && (
+            <div className="absolute z-40 left-0 right-0 mt-1.5 rounded-xl bg-[#0B0F14] border border-slate-700 shadow-2xl overflow-hidden">
+              <div className="p-2 border-b border-slate-800">
+                <div className="relative">
+                  <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <input
+                    type="text"
+                    value={platformQuery}
+                    onChange={(e) => setPlatformQuery(e.target.value)}
+                    placeholder="Search PayID, Afterpay, Alipay..."
+                    className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-[#111827] border border-slate-800 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-blue-500"
+                  />
+                </div>
+              </div>
+              <ul className="max-h-56 overflow-y-auto py-1">
+                {filteredPlatforms.map((opt) => {
+                  const selected = paymentData.platform === opt.value;
+                  return (
+                    <li key={opt.value}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onUpdate({ platform: opt.value });
+                          setPlatformOpen(false);
+                        }}
+                        className={`w-full flex items-center justify-between px-3 py-2 text-xs text-left cursor-pointer ${
+                          selected ? "bg-blue-600/20 text-blue-300 font-bold" : "text-slate-200 hover:bg-slate-800/70"
+                        }`}
+                      >
+                        <span className="flex items-center gap-2">
+                          {getPlatformIcon(opt.value, 16)}
+                          <span>{opt.label}</span>
+                          <span className="text-[10px] text-slate-500">({opt.region})</span>
+                        </span>
+                        {selected && <Check size={13} className="text-blue-400" />}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
+
       {/* ── Status ── */}
       <div>
         <div className={LABEL_CLASS}>
@@ -202,6 +323,7 @@ export const PaymentForm = ({ paymentData, onUpdate }: PaymentFormProps) => {
             <option value="GBP" style={{ background: "#111827" }}>GBP (£) — British Pound</option>
             <option value="CAD" style={{ background: "#111827" }}>CAD (C$) — Canadian Dollar</option>
             <option value="AUD" style={{ background: "#111827" }}>AUD (A$) — Australian Dollar</option>
+            <option value="CNY" style={{ background: "#111827" }}>CNY (¥) — Chinese Yuan (RMB)</option>
             <option value="CHF" style={{ background: "#111827" }}>CHF (Fr) — Swiss Franc</option>
             <option value="SEK" style={{ background: "#111827" }}>SEK (kr) — Swedish Krona</option>
             <option value="NOK" style={{ background: "#111827" }}>NOK (kr) — Norwegian Krone</option>

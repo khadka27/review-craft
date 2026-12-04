@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { TransactionData, PaymentPlatform } from "@/types/payment";
 import { PaymentForm } from "./PaymentForm";
 import { PaymentPreview } from "./PaymentPreview";
-import { Shield, Download, Copy, Loader2, Sparkles, Zap, Lock, ChevronRight } from "lucide-react";
+import { Shield, ShieldAlert, Download, Copy, Loader2, Sparkles, Zap, Lock, ChevronRight } from "lucide-react";
 import { downloadComponentAsImage, copyComponentToClipboard } from "@/utils/export";
 import { CustomDropdown, DropdownOption } from "@/components/ui/CustomDropdown";
 
@@ -46,17 +46,43 @@ const getRealisticDefaultTimestamp = () => {
   return `${day} ${month} ${year}, ${time}`;
 };
 
-export function PaymentGeneratorPage({
-  initialPlatform = "paytm",
-  lockPlatform = false,
-  heroTitle = "Payment Receipt Generator",
-  heroDescription = "Create realistic payment receipts for Paytm, Stripe, Google Pay, PhonePe, and PayPal.",
-  theme,
-  extraContent,
-}: PaymentGeneratorPageProps) {
-  const [paymentData, setPaymentData] = useState<TransactionData>({
+const AU_PAYMENT_RAILS: PaymentPlatform[] = ["payid", "afterpay", "zip", "osko", "bpay", "beem"];
+const AU_BANK_SCAM_RAILS: PaymentPlatform[] = ["payid", "osko", "bpay"];
+const CN_PAYMENT_RAILS: PaymentPlatform[] = ["alipay", "wechatpay", "unionpay"];
+
+function getInitialTransactionDefaults(platform: PaymentPlatform): TransactionData {
+  if (AU_PAYMENT_RAILS.includes(platform)) {
+    return {
+      id: "1",
+      platform,
+      amount: "250.00",
+      currency: "AUD",
+      senderName: "Liam Carter",
+      receiverName: platform === "bpay" ? "Sydney Water" : "Bondi Coffee Co",
+      receiverId: platform === "payid" ? "payments@bondicoffee.com.au" : undefined,
+      timestamp: "04 Dec 2026, 12:30 PM",
+      transactionId: "NPP78451296",
+      status: "success",
+      note: "Invoice UI prototype",
+    };
+  }
+  if (CN_PAYMENT_RAILS.includes(platform)) {
+    return {
+      id: "1",
+      platform,
+      amount: "128.00",
+      currency: "CNY",
+      senderName: "Alex Chen",
+      receiverName: "Shanghai Boutique Café",
+      timestamp: "04 Dec 2026, 12:30 PM",
+      transactionId: "CN88421094",
+      status: "success",
+      note: "Traveller UX prototype",
+    };
+  }
+  return {
     id: "1",
-    platform: initialPlatform,
+    platform,
     amount: "500.00",
     currency: "₹",
     senderName: "Abish Khadka",
@@ -65,7 +91,20 @@ export function PaymentGeneratorPage({
     transactionId: "TXN78451296",
     status: "success",
     note: "Payment for subscription",
-  });
+  };
+}
+
+export function PaymentGeneratorPage({
+  initialPlatform = "paytm",
+  lockPlatform = false,
+  heroTitle = "Payment Receipt Generator",
+  heroDescription = "Create realistic payment receipts for PayID, Afterpay, Zip, Alipay, WeChat Pay, Stripe, and PayPal.",
+  theme,
+  extraContent,
+}: PaymentGeneratorPageProps) {
+  const [paymentData, setPaymentData] = useState<TransactionData>(() =>
+    getInitialTransactionDefaults(initialPlatform),
+  );
 
   useEffect(() => {
     setPaymentData((prev) => ({
@@ -127,9 +166,19 @@ export function PaymentGeneratorPage({
     venmo: "Venmo",
     fonepay: "Fonepay",
     cashapp: "Cash App",
+    payid: "PayID",
+    afterpay: "Afterpay",
+    zip: "Zip",
+    osko: "Osko",
+    bpay: "BPAY",
+    beem: "Beem",
+    alipay: "Alipay",
+    wechatpay: "WeChat Pay",
+    unionpay: "UnionPay",
   };
 
   const platformName = platformDisplayNames[paymentData.platform] || paymentData.platform;
+  const isAuBankScamAlert = AU_BANK_SCAM_RAILS.includes(paymentData.platform);
 
   return (
     <div
@@ -234,6 +283,29 @@ export function PaymentGeneratorPage({
 
         {/* Adsterra 468x60 Banner */}
         <AdUnit variant="banner" />
+
+        {/* Extra Prominent PayID / AU Bank Scam-Prevention Banner */}
+        {isAuBankScamAlert && (
+          <div
+            role="alert"
+            className="mb-6 rounded-2xl border-2 border-rose-500/60 bg-rose-950/75 px-4 sm:px-6 py-4 shadow-lg"
+          >
+            <div className="flex items-start gap-3 sm:gap-4">
+              <div className="shrink-0 w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-400/40 flex items-center justify-center text-rose-300">
+                <ShieldAlert size={20} />
+              </div>
+              <div>
+                <p className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-rose-200">
+                  SIMULATED MOCKUP ONLY — Australian PayID &amp; Bank Scam Warning
+                </p>
+                <p className="mt-1 text-xs sm:text-sm text-rose-100/90 leading-relaxed">
+                  Fake {platformName} transfer screenshots are a known scam pattern on Australian marketplaces. Every preview and export embeds a mandatory{" "}
+                  <strong>SIMULATED BANK MOCKUP</strong> banner. Never rely on a screenshot as proof of payment — always confirm cleared funds inside your own bank app.
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* ──────────── 2-Column Layout ──────────── */}
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 items-start">
@@ -393,8 +465,10 @@ export function PaymentGeneratorPage({
           </div>
         </div>
 
-        {/* Adsterra 4:1 Native Banner */}
+        {/* Adsterra 4:1 Native Banner + Responsive Mid Banner */}
         <AdUnit variant="native" surface="card" className="mt-10" />
+        <AdUnit variant="banner-300x250" className="mt-6" />
+        <AdUnit variant="banner-468x60" minViewportWidth={520} className="mt-4" />
 
         {/* ──────────── Disclaimer ──────────── */}
         <div

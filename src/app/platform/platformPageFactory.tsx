@@ -1516,6 +1516,206 @@ export const platformMeta: Record<
       },
     ],
   },
+  // ── Australia (AU) Review Platforms ──────────────────────────────────
+  "google-au": {
+    name: "Google Review Generator Australia - AU Local Mockup Tool",
+    description:
+      "Create realistic Google review card mockups localised for Sydney, Melbourne & Brisbane websites, AU agencies, and pitch decks.",
+    theme: {
+      pageGradient: "bg-gradient-to-br from-blue-50 via-white to-yellow-50",
+      heroGradient: "bg-gradient-to-r from-[#4285F4] via-[#34A853] to-[#1D4ED8]",
+      heroDescriptionColor: "text-white/90",
+      tipsCard: "bg-blue-50 border border-blue-200",
+      tipsHeading: "text-blue-900",
+      tipsText: "text-blue-800",
+      tipsBullet: "text-blue-600",
+      disclaimerCard: "bg-blue-50 border border-blue-200",
+      disclaimerHeading: "text-blue-900",
+      disclaimerText: "text-blue-800",
+      disclaimerIcon: "text-blue-600",
+    },
+  },
+  productreview: {
+    name: "ProductReview.com.au Generator - AU Consumer Review Mockups",
+    description:
+      "Create ProductReview.com.au-style product review screenshots with Verified Purchaser badges and helpful counts.",
+    theme: {
+      pageGradient: "bg-gradient-to-br from-orange-50 via-white to-amber-50",
+      heroGradient: "bg-gradient-to-r from-[#FF4F00] to-[#E63900]",
+      heroDescriptionColor: "text-orange-100",
+      tipsCard: "bg-orange-50 border border-orange-200",
+      tipsHeading: "text-orange-900",
+      tipsText: "text-orange-800",
+      tipsBullet: "text-orange-600",
+      disclaimerCard: "bg-orange-50 border border-orange-200",
+      disclaimerHeading: "text-orange-900",
+      disclaimerText: "text-orange-800",
+      disclaimerIcon: "text-orange-600",
+    },
+  },
+  hipages: {
+    name: "hipages Review Generator - Australian Tradie Mockup Tool",
+    description:
+      "Generate hipages-style Australian tradie review cards with Verified Hire badges, suburb tags, and 5-star scores.",
+    theme: {
+      pageGradient: "bg-gradient-to-br from-slate-50 via-white to-rose-50",
+      heroGradient: "bg-gradient-to-r from-[#1B2A4A] to-[#FF5A5F]",
+      heroDescriptionColor: "text-slate-100",
+      tipsCard: "bg-slate-100 border border-slate-300",
+      tipsHeading: "text-slate-900",
+      tipsText: "text-slate-800",
+      tipsBullet: "text-slate-600",
+      disclaimerCard: "bg-rose-50 border border-rose-200",
+      disclaimerHeading: "text-rose-900",
+      disclaimerText: "text-rose-800",
+      disclaimerIcon: "text-rose-600",
+    },
+  },
+  airtasker: {
+    name: "Airtasker Review Generator - AU Marketplace Task Mockups",
+    description:
+      "Build Airtasker-style task completion review cards with Verified ID ticks and rating badges.",
+    theme: {
+      pageGradient: "bg-gradient-to-br from-sky-50 via-white to-cyan-50",
+      heroGradient: "bg-gradient-to-r from-[#008FB4] to-[#00698F]",
+      heroDescriptionColor: "text-sky-100",
+      tipsCard: "bg-sky-50 border border-sky-200",
+      tipsHeading: "text-sky-900",
+      tipsText: "text-sky-800",
+      tipsBullet: "text-sky-600",
+      disclaimerCard: "bg-sky-50 border border-sky-200",
+      disclaimerHeading: "text-sky-900",
+      disclaimerText: "text-sky-800",
+      disclaimerIcon: "text-sky-600",
+    },
+  },
+  oneflare: {
+    name: "Oneflare Review Generator - AU Local Service Quote Mockups",
+    description:
+      "Design Oneflare-style verified hire review screenshots for Australian local service prototypes.",
+    theme: {
+      pageGradient: "bg-gradient-to-br from-emerald-50 via-white to-teal-50",
+      heroGradient: "bg-gradient-to-r from-[#059669] to-[#10B981]",
+      heroDescriptionColor: "text-emerald-50",
+      tipsCard: "bg-emerald-50 border border-emerald-200",
+      tipsHeading: "text-emerald-900",
+      tipsText: "text-emerald-800",
+      tipsBullet: "text-emerald-600",
+      disclaimerCard: "bg-emerald-50 border border-emerald-200",
+      disclaimerHeading: "text-emerald-900",
+      disclaimerText: "text-emerald-800",
+      disclaimerIcon: "text-emerald-600",
+    },
+  },
+  wordofmouth: {
+    name: "Word of Mouth AU Review Generator - Local Directory Mockups",
+    description:
+      "Create Word of Mouth Australia customer review screenshots for café, clinic, and local retail prototypes.",
+    theme: {
+      pageGradient: "bg-gradient-to-br from-orange-50 via-white to-amber-50",
+      heroGradient: "bg-gradient-to-r from-[#E65100] to-[#FF6D00]",
+      heroDescriptionColor: "text-orange-100",
+      tipsCard: "bg-orange-50 border border-orange-200",
+      tipsHeading: "text-orange-900",
+      tipsText: "text-orange-800",
+      tipsBullet: "text-orange-600",
+      disclaimerCard: "bg-orange-50 border border-orange-200",
+      disclaimerHeading: "text-orange-900",
+      disclaimerText: "text-orange-800",
+      disclaimerIcon: "text-orange-600",
+    },
+  },
+  // ── China (CN) / English Traveller & Cross-Border UX Platforms ────────
+  dianping: {
+    name: "Dianping Review Generator - Hospitality & Dining Mockups",
+    description:
+      "Build Meituan Dianping-style restaurant review cards with Taste/Ambience/Service sub-scores for traveller UX.",
+    theme: {
+      pageGradient: "bg-gradient-to-br from-orange-50 via-white to-amber-50",
+      heroGradient: "bg-gradient-to-r from-[#FF6633] to-[#FF9900]",
+      heroDescriptionColor: "text-orange-50",
+      tipsCard: "bg-orange-50 border border-orange-200",
+      tipsHeading: "text-orange-900",
+      tipsText: "text-orange-800",
+      tipsBullet: "text-orange-600",
+      disclaimerCard: "bg-orange-50 border border-orange-200",
+      disclaimerHeading: "text-orange-900",
+      disclaimerText: "text-orange-800",
+      disclaimerIcon: "text-orange-600",
+    },
+  },
+  tripcom: {
+    name: "Trip.com Review Generator - Hotel & Travel UI Mockups",
+    description:
+      "Design Trip.com verified stay hotel and travel review cards with /5.0 rating pills for OTA booking UI.",
+    theme: {
+      pageGradient: "bg-gradient-to-br from-blue-50 via-white to-sky-50",
+      heroGradient: "bg-gradient-to-r from-[#0F294D] to-[#287DFA]",
+      heroDescriptionColor: "text-blue-100",
+      tipsCard: "bg-blue-50 border border-blue-200",
+      tipsHeading: "text-blue-900",
+      tipsText: "text-blue-800",
+      tipsBullet: "text-blue-600",
+      disclaimerCard: "bg-blue-50 border border-blue-200",
+      disclaimerHeading: "text-blue-900",
+      disclaimerText: "text-blue-800",
+      disclaimerIcon: "text-blue-600",
+    },
+  },
+  xiaohongshu: {
+    name: "Xiaohongshu (RED) Review Note Generator - Social Mockups",
+    description:
+      "Create Xiaohongshu Little Red Book style product review notes with hashtags, heart likes, and saves.",
+    theme: {
+      pageGradient: "bg-gradient-to-br from-rose-50 via-white to-pink-50",
+      heroGradient: "bg-gradient-to-r from-[#FF2442] to-[#E11D48]",
+      heroDescriptionColor: "text-rose-100",
+      tipsCard: "bg-rose-50 border border-rose-200",
+      tipsHeading: "text-rose-900",
+      tipsText: "text-rose-800",
+      tipsBullet: "text-rose-600",
+      disclaimerCard: "bg-rose-50 border border-rose-200",
+      disclaimerHeading: "text-rose-900",
+      disclaimerText: "text-rose-800",
+      disclaimerIcon: "text-rose-600",
+    },
+  },
+  taobao: {
+    name: "Taobao Review Generator - Cross-Border E-Commerce Mockups",
+    description:
+      "Build Taobao buyer review cards with SKU variations, verified buyer badges, and thumbnails.",
+    theme: {
+      pageGradient: "bg-gradient-to-br from-orange-50 via-white to-amber-50",
+      heroGradient: "bg-gradient-to-r from-[#FF5000] to-[#FF8000]",
+      heroDescriptionColor: "text-orange-100",
+      tipsCard: "bg-orange-50 border border-orange-200",
+      tipsHeading: "text-orange-900",
+      tipsText: "text-orange-800",
+      tipsBullet: "text-orange-600",
+      disclaimerCard: "bg-orange-50 border border-orange-200",
+      disclaimerHeading: "text-orange-900",
+      disclaimerText: "text-orange-800",
+      disclaimerIcon: "text-orange-600",
+    },
+  },
+  jd: {
+    name: "JD.com Review Generator - Retail & Electronics UI Mockups",
+    description:
+      "Generate JD.com verified order review cards with PLUS member badges and SKU metadata.",
+    theme: {
+      pageGradient: "bg-gradient-to-br from-red-50 via-white to-rose-50",
+      heroGradient: "bg-gradient-to-r from-[#E1251B] to-[#B91C1C]",
+      heroDescriptionColor: "text-red-100",
+      tipsCard: "bg-red-50 border border-red-200",
+      tipsHeading: "text-red-900",
+      tipsText: "text-red-800",
+      tipsBullet: "text-red-600",
+      disclaimerCard: "bg-red-50 border border-red-200",
+      disclaimerHeading: "text-red-900",
+      disclaimerText: "text-red-800",
+      disclaimerIcon: "text-red-600",
+    },
+  },
 };
 
 export function getPlatformMetadata(platform: Platform): Metadata {
@@ -1570,23 +1770,26 @@ export function renderPlatformPage(platform: Platform) {
           "daraz",
           "flipkart",
           "shopify",
+          "productreview",
+          "taobao",
+          "jd",
         ].includes(platform)
           ? "ecommerce"
           : platform === "testimonial" || 
             ["generic5star", "generic1star", "linkedin"].includes(platform)
           ? "professional"
-          : ["reddit", "twitter", "instagram", "facebook", "tiktok", "discord"].includes(platform)
+          : ["reddit", "twitter", "instagram", "facebook", "tiktok", "discord", "xiaohongshu"].includes(platform)
           ? "social"
           : ["steam", "imdb", "youtube", "playstore", "appstore"].includes(platform)
           ? "entertainment"
-          : ["clutch", "bbb", "consumerreports", "g2", "capterra", "angi"].includes(platform)
+          : ["clutch", "bbb", "consumerreports", "g2", "capterra", "angi", "hipages", "airtasker", "oneflare"].includes(platform)
           ? "business"
           : undefined
       }
       extraContent={
         platform === "testimonial" ? (
           <TestimonialGuide />
-        ) : platform === "google" ? (
+        ) : platform === "google" || platform === "google-au" ? (
           <GoogleReviewGuide />
         ) : platform === "yelp" ? (
           <YelpReviewGuide />

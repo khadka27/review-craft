@@ -294,8 +294,10 @@ export function ChatGeneratorPage({
           </div>
         </div>
 
-        {/* Adsterra 4:1 Native Banner */}
+        {/* Adsterra 4:1 Native Banner + Mid Banner */}
         <AdUnit variant="native" className="mt-10" />
+        <AdUnit variant="banner-300x250" className="mt-6" />
+        <AdUnit variant="banner-468x60" minViewportWidth={520} className="mt-4" />
 
         {/* Disclaimer */}
         <div className="mt-12 bg-yellow-50 border border-yellow-200 rounded-xl p-6">

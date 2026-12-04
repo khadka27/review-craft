@@ -706,7 +706,7 @@ export const ReviewForm = ({
         )}
 
         {/* Google Content Type */}
-        {reviewData.platform === "google" && (
+        {(reviewData.platform === "google" || reviewData.platform === "google-au") && (
           <div className="space-y-2 sm:col-span-2">
             <label className="block text-xs sm:text-sm font-semibold text-gray-700">
               Google View Mode

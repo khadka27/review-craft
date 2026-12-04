@@ -1,36 +1,132 @@
 import type { Metadata } from "next";
 import React from "react";
 import Link from "next/link";
-import { getPlatformIcon } from "@/components/SocialMediaIcons";
-import { Sparkles, CreditCard, ChevronRight, Globe } from "lucide-react";
+import { Sparkles, CreditCard, Globe } from "lucide-react";
 import AdUnit from "@/components/AdUnit";
+import {
+  PaymentDirectoryClient,
+  PaymentPlatformInfo,
+} from "@/components/payment/PaymentDirectoryClient";
 
 export const metadata: Metadata = {
-  title: "Payment Receipt Generator — PayPal, Venmo, Zelle, Swish, BLIK & 25+ Apps",
+  title: "Payment Receipt Mockup Generator — PayID, Afterpay, Alipay, PayPal & 30+ Apps",
   description:
-    "Generate realistic payment receipt screenshots for PayPal, Venmo, Cash App, Zelle, Swish, Vipps, MobilePay, iDEAL, Bizum, BLIK, TWINT, Satispay, and 20+ global apps.",
+    "Generate simulated payment receipt UI mockups for PayID, Afterpay, Zip, Osko, BPAY, Alipay, WeChat Pay, UnionPay, PayPal, Venmo, Stripe & 25+ global apps.",
   alternates: { canonical: "/payment" },
   openGraph: {
-    title: "Payment Receipt Generator — 30+ Global Apps | ReviewCraft",
+    title: "Payment Receipt Mockup Generators — 35+ Global Apps | ReviewCraft",
     description:
-      "Create realistic payment confirmation screenshots for 30+ payment platforms across USA, Europe, Scandinavia, Middle East, and Asia.",
+      "Create realistic payment confirmation screen mockups for 35+ platforms across Australia, USA, Europe, Scandinavia, Middle East, and Asia.",
     url: "/payment",
     type: "website",
   },
 };
 
-interface PaymentPlatformInfo {
-  name: string;
-  slug: string;
-  subtitle: string;
-  description: string;
-  badge?: string;
-  accent: string;
-  hoverGlow: string;
-  region?: string;
-}
-
 const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
+  // ── Australia (AU) Priority Rails & BNPL ─────────────────────────────
+  {
+    name: "PayID",
+    slug: "payid",
+    subtitle: "AU Instant Transfer (NPP)",
+    description: "Create simulated Australian PayID NPP confirmation screen mockups with AUD amounts and mandatory scam-prevention banners.",
+    badge: "AU Priority · Simulated",
+    accent: "from-[#002B3D] to-[#00838F]",
+    hoverGlow: "rgba(0,181,184,0.18)",
+    region: "Australia",
+    regionGroup: "au",
+    isScamWarningRail: true,
+  },
+  {
+    name: "Afterpay",
+    slug: "afterpay",
+    subtitle: "AU BNPL 4-Instalments",
+    description: "Design Afterpay Buy Now Pay Later confirmation screens showing 4 interest-free AUD payments and order schedule.",
+    badge: "AU #1 BNPL",
+    accent: "from-[#000000] to-[#0f766e]",
+    hoverGlow: "rgba(178,252,228,0.22)",
+    region: "Australia",
+    regionGroup: "au",
+  },
+  {
+    name: "Zip Pay",
+    slug: "zip",
+    subtitle: "AU BNPL Wallet",
+    description: "Build Zip Pay / Zip Money Australian BNPL order confirmation screens with AUD totals and weekly estimates.",
+    badge: "Australia",
+    accent: "from-[#1A085D] to-[#4C1D95]",
+    hoverGlow: "rgba(170,143,255,0.2)",
+    region: "Australia",
+    regionGroup: "au",
+  },
+  {
+    name: "Osko by BPAY",
+    slug: "osko",
+    subtitle: "AU Faster Bank Payment",
+    description: "Generate simulated Australian Osko faster payment screens with BSB/PayID lines and mandatory simulation labels.",
+    badge: "AU Bank · Simulated",
+    accent: "from-[#0F172A] to-[#FF5A00]",
+    hoverGlow: "rgba(255,90,0,0.18)",
+    region: "Australia",
+    regionGroup: "au",
+    isScamWarningRail: true,
+  },
+  {
+    name: "BPAY",
+    slug: "bpay",
+    subtitle: "AU Bill Payment",
+    description: "Create simulated BPAY bill payment screens featuring Biller Code, CRN reference, and AUD confirmation.",
+    badge: "AU Bill · Simulated",
+    accent: "from-[#003366] to-[#0099D8]",
+    hoverGlow: "rgba(0,153,216,0.18)",
+    region: "Australia",
+    regionGroup: "au",
+    isScamWarningRail: true,
+  },
+  {
+    name: "Beem",
+    slug: "beem",
+    subtitle: "AU P2P Split & Transfer",
+    description: "Build Beem Australian peer-to-peer wallet confirmation screens with @handles and payment notes.",
+    badge: "Australia",
+    accent: "from-[#512DA8] to-[#00B0FF]",
+    hoverGlow: "rgba(0,176,255,0.18)",
+    region: "Australia",
+    regionGroup: "au",
+  },
+  // ── China / Traveller & Cross-Border UX ──────────────────────────────
+  {
+    name: "Alipay (支付宝)",
+    slug: "alipay",
+    subtitle: "Cross-Border Payment UI",
+    description: "Create realistic Alipay payment success screen mockups in CNY or AUD/USD for English traveller guides & UX prototypes.",
+    badge: "China · Traveller UX",
+    accent: "from-[#1677FF] to-[#0958D9]",
+    hoverGlow: "rgba(22,119,255,0.18)",
+    region: "China · Traveller",
+    regionGroup: "cn",
+  },
+  {
+    name: "WeChat Pay (微信支付)",
+    slug: "wechatpay",
+    subtitle: "Green Wallet Confirmation",
+    description: "Build clean WeChat Pay green payment confirmation mockups for tourist onboarding flows and cross-border checkout UX.",
+    badge: "China · Traveller UX",
+    accent: "from-[#07C160] to-[#059669]",
+    hoverGlow: "rgba(7,193,96,0.18)",
+    region: "China · Traveller",
+    regionGroup: "cn",
+  },
+  {
+    name: "UnionPay (银联)",
+    slug: "unionpay",
+    subtitle: "QuickPass Card Approval",
+    description: "Design UnionPay Cloud QuickPass card approval screen mockups for hospitality, retail POS, and international demos.",
+    badge: "China · Traveller UX",
+    accent: "from-[#00447C] to-[#007B85]",
+    hoverGlow: "rgba(226,24,54,0.16)",
+    region: "China · Traveller",
+    regionGroup: "cn",
+  },
   // ── Americas ─────────────────────────────────────────────────────────
   {
     name: "PayPal",
@@ -41,6 +137,7 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     accent: "from-[#003087] to-[#009CDE]",
     hoverGlow: "rgba(0,48,135,0.18)",
     region: "Americas · Global",
+    regionGroup: "americas",
   },
   {
     name: "Venmo",
@@ -51,6 +148,7 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     accent: "from-[#008CFF] to-[#005FB8]",
     hoverGlow: "rgba(0,140,255,0.15)",
     region: "USA",
+    regionGroup: "americas",
   },
   {
     name: "Cash App",
@@ -61,6 +159,7 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     accent: "from-[#00D64F] to-[#00A33C]",
     hoverGlow: "rgba(0,214,79,0.15)",
     region: "USA",
+    regionGroup: "americas",
   },
   {
     name: "Zelle",
@@ -71,6 +170,7 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     accent: "from-[#6D1ED4] to-[#9b51e0]",
     hoverGlow: "rgba(109,30,212,0.15)",
     region: "USA",
+    regionGroup: "americas",
   },
   {
     name: "Interac e-Transfer",
@@ -81,8 +181,9 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     accent: "from-[#F5A623] to-[#E08E00]",
     hoverGlow: "rgba(245,166,35,0.15)",
     region: "Canada",
+    regionGroup: "americas",
   },
-  // ── Europe ───────────────────────────────────────────────────────────
+  // ── Global / Europe ──────────────────────────────────────────────────
   {
     name: "Apple Pay",
     slug: "applepay",
@@ -92,6 +193,7 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     accent: "from-black to-slate-800",
     hoverGlow: "rgba(255,255,255,0.1)",
     region: "Global",
+    regionGroup: "americas",
   },
   {
     name: "Stripe",
@@ -102,6 +204,7 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     accent: "from-[#635bff] to-[#0a2540]",
     hoverGlow: "rgba(99,91,255,0.15)",
     region: "Global",
+    regionGroup: "americas",
   },
   {
     name: "Wero",
@@ -112,6 +215,7 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     accent: "from-[#00B2A9] to-[#00D4CA]",
     hoverGlow: "rgba(0,178,169,0.15)",
     region: "France · Netherlands",
+    regionGroup: "europe",
   },
   {
     name: "iDEAL",
@@ -122,6 +226,7 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     accent: "from-[#0033A0] to-[#0066FF]",
     hoverGlow: "rgba(0,51,160,0.15)",
     region: "Netherlands",
+    regionGroup: "europe",
   },
   {
     name: "Bancontact",
@@ -132,6 +237,7 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     accent: "from-[#005499] to-[#0080CC]",
     hoverGlow: "rgba(0,84,153,0.15)",
     region: "Belgium",
+    regionGroup: "europe",
   },
   {
     name: "Bizum",
@@ -142,6 +248,7 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     accent: "from-[#0066CC] to-[#3399FF]",
     hoverGlow: "rgba(0,102,204,0.15)",
     region: "Spain",
+    regionGroup: "europe",
   },
   {
     name: "Satispay",
@@ -152,6 +259,7 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     accent: "from-[#FF4D00] to-[#FF7A40]",
     hoverGlow: "rgba(255,77,0,0.15)",
     region: "Italy",
+    regionGroup: "europe",
   },
   {
     name: "BLIK",
@@ -162,6 +270,7 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     accent: "from-[#E91E63] to-[#F06292]",
     hoverGlow: "rgba(233,30,99,0.15)",
     region: "Poland",
+    regionGroup: "europe",
   },
   {
     name: "MB WAY",
@@ -172,6 +281,7 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     accent: "from-[#ED1C24] to-[#FF5A5A]",
     hoverGlow: "rgba(237,28,36,0.15)",
     region: "Portugal",
+    regionGroup: "europe",
   },
   {
     name: "TWINT",
@@ -182,6 +292,7 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     accent: "from-[#111] to-[#444]",
     hoverGlow: "rgba(100,100,100,0.15)",
     region: "Switzerland",
+    regionGroup: "europe",
   },
   // ── Scandinavia ──────────────────────────────────────────────────────
   {
@@ -193,6 +304,7 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     accent: "from-[#E11D48] to-[#FB7185]",
     hoverGlow: "rgba(225,29,72,0.15)",
     region: "Sweden",
+    regionGroup: "nordics_mea",
   },
   {
     name: "Vipps",
@@ -203,6 +315,7 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     accent: "from-[#FF5B24] to-[#FF8C42]",
     hoverGlow: "rgba(255,91,36,0.15)",
     region: "Norway",
+    regionGroup: "nordics_mea",
   },
   {
     name: "MobilePay",
@@ -213,6 +326,7 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     accent: "from-[#5A4FCF] to-[#7B72E9]",
     hoverGlow: "rgba(90,79,207,0.15)",
     region: "Denmark · Finland",
+    regionGroup: "nordics_mea",
   },
   // ── India & South Asia ───────────────────────────────────────────────
   {
@@ -223,6 +337,7 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     accent: "from-[#4285F4] via-[#EA4335] to-[#FBBC05]",
     hoverGlow: "rgba(66,133,244,0.15)",
     region: "Global",
+    regionGroup: "south_asia",
   },
   {
     name: "Paytm",
@@ -233,6 +348,7 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     accent: "from-[#00baf2] to-[#002e6e]",
     hoverGlow: "rgba(0,186,242,0.15)",
     region: "India",
+    regionGroup: "south_asia",
   },
   {
     name: "PhonePe",
@@ -243,6 +359,7 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     accent: "from-[#5f259f] to-[#8c52ff]",
     hoverGlow: "rgba(95,37,159,0.15)",
     region: "India",
+    regionGroup: "south_asia",
   },
   {
     name: "BHIM UPI",
@@ -253,6 +370,7 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     accent: "from-[#ff9933] to-[#138808]",
     hoverGlow: "rgba(255,153,51,0.15)",
     region: "India",
+    regionGroup: "south_asia",
   },
   {
     name: "Fonepay",
@@ -263,6 +381,7 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     accent: "from-[#ed1c24] to-[#c1272d]",
     hoverGlow: "rgba(237,28,36,0.15)",
     region: "Nepal",
+    regionGroup: "south_asia",
   },
   // ── Middle East ──────────────────────────────────────────────────────
   {
@@ -274,6 +393,7 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     accent: "from-[#6B2D8B] to-[#9B59B6]",
     hoverGlow: "rgba(107,45,139,0.15)",
     region: "Saudi Arabia",
+    regionGroup: "nordics_mea",
   },
   {
     name: "KNET",
@@ -284,6 +404,7 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     accent: "from-[#007A3D] to-[#00A84F]",
     hoverGlow: "rgba(0,122,61,0.15)",
     region: "Kuwait",
+    regionGroup: "nordics_mea",
   },
   // ── Africa ───────────────────────────────────────────────────────────
   {
@@ -295,16 +416,8 @@ const PAYMENT_PLATFORMS: PaymentPlatformInfo[] = [
     accent: "from-[#00843D] to-[#00B84E]",
     hoverGlow: "rgba(0,132,61,0.15)",
     region: "South Africa",
+    regionGroup: "nordics_mea",
   },
-];
-
-// Group platforms by region for SEO-rich section headings
-const REGIONS = [
-  { label: "🌎 Americas", filter: (p: PaymentPlatformInfo) => ["USA", "Canada", "Americas · Global"].some(r => p.region?.includes(r.split(" · ")[0])) },
-  { label: "🇪🇺 Europe", filter: (p: PaymentPlatformInfo) => ["France", "Netherlands", "Belgium", "Spain", "Italy", "Poland", "Portugal", "Switzerland", "Global", "API Standard"].some(r => p.region?.includes(r)) && !["Americas", "USA", "Canada", "India", "Nepal", "Saudi", "Kuwait", "South Africa"].some(r => p.region?.includes(r)) },
-  { label: "🌍 Scandinavia", filter: (p: PaymentPlatformInfo) => ["Sweden", "Norway", "Denmark", "Finland"].some(r => p.region?.includes(r)) },
-  { label: "🇮🇳 India & South Asia", filter: (p: PaymentPlatformInfo) => ["India", "Nepal"].some(r => p.region?.includes(r)) },
-  { label: "🌐 Middle East & Africa", filter: (p: PaymentPlatformInfo) => ["Saudi", "Kuwait", "Bahrain", "UAE", "South Africa"].some(r => p.region?.includes(r)) },
 ];
 
 export default function PaymentPlatformsPage() {
@@ -331,24 +444,24 @@ export default function PaymentPlatformsPage() {
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold tracking-wider uppercase mb-4">
             <Sparkles size={12} />
-            <span>30+ Global Payment Platforms</span>
+            <span>35+ Global, Australian &amp; Travel Payment Apps</span>
           </div>
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-6">
             Payment{" "}
             <span className="bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">
-              Receipt Generators
+              Receipt Mockups
             </span>
           </h1>
           <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed">
-            Generate pixel-perfect payment receipt screenshots for PayPal, Venmo, Zelle, Swish, Vipps, MobilePay, iDEAL, BLIK, TWINT, Bizum, STC Pay, KNET, PayShap & 20+ more global apps. Custom amounts, dates, IDs — instant PNG export.
+            Generate pixel-perfect simulated payment receipts for PayID, Afterpay, Zip, Osko, BPAY, Alipay, WeChat Pay, UnionPay, PayPal, Venmo, Zelle, Stripe &amp; 20+ more global apps. Search by name or filter by region.
           </p>
 
           {/* Quick stats */}
           <div className="flex items-center justify-center flex-wrap gap-4 mt-8">
             {[
-              { n: "30+", label: "Payment Platforms" },
-              { n: "35+", label: "Countries Covered" },
-              { n: "100%", label: "Free & Private" },
+              { n: "35+", label: "Payment Platforms" },
+              { n: "40+", label: "Countries Covered" },
+              { n: "100%", label: "Free & Simulated" },
             ].map(({ n, label }) => (
               <div key={label} className="flex flex-col items-center px-5 py-3 rounded-xl bg-[#111827] border border-[#1E293B]">
                 <span className="text-2xl font-black text-blue-400">{n}</span>
@@ -361,62 +474,8 @@ export default function PaymentPlatformsPage() {
         {/* Adsterra 468x60 Banner */}
         <AdUnit variant="banner" />
 
-        {/* Platforms Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 mb-16">
-          {PAYMENT_PLATFORMS.map((platform) => (
-            <Link
-              key={platform.slug}
-              href={`/payment/${platform.slug}`}
-              id={`payment-platform-link-${platform.slug}`}
-              className="group block relative rounded-2xl bg-[#111827] border border-[#1E293B] hover:border-blue-500/30 transition-all duration-300 overflow-hidden"
-              style={{ boxShadow: "0 4px 20px rgba(0,0,0,0.25)" }}
-            >
-              {/* Hover glow */}
-              <div
-                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                style={{ background: `radial-gradient(circle at 50% 50%, ${platform.hoverGlow} 0%, transparent 60%)` }}
-              />
-
-              <div className="p-5 relative z-10 flex flex-col h-full min-h-[200px] justify-between">
-                <div>
-                  <div className="flex justify-between items-start mb-3">
-                    <div className="w-11 h-11 rounded-xl bg-[#0B0F14] border border-[#1E293B] flex items-center justify-center text-white overflow-hidden group-hover:scale-105 transition-transform duration-300">
-                      {getPlatformIcon(platform.slug, 26) || (
-                        <CreditCard className="w-5 h-5 text-blue-400" />
-                      )}
-                    </div>
-                    <div className="flex flex-col items-end gap-1">
-                      {platform.badge && (
-                        <span className="text-[10px] font-bold text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded-full uppercase tracking-wider">
-                          {platform.badge}
-                        </span>
-                      )}
-                      {platform.region && (
-                        <span className="text-[9px] text-[#475569] font-semibold flex items-center gap-0.5">
-                          <Globe size={8} />
-                          {platform.region}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-blue-400 transition-colors leading-tight mb-1">
-                    {platform.name}
-                  </h3>
-                  <p className="text-xs text-blue-500/80 font-semibold mb-2">{platform.subtitle}</p>
-                  <p className="text-xs text-[#94A3B8] leading-relaxed line-clamp-2">
-                    {platform.description}
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-1 text-xs font-bold text-blue-400 mt-4 group-hover:text-blue-300 transition-colors">
-                  <span>Generate Receipt</span>
-                  <ChevronRight size={13} className="group-hover:translate-x-1 transition-transform" />
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
+        {/* Live Search + Filterable Platforms Grid */}
+        <PaymentDirectoryClient platforms={PAYMENT_PLATFORMS} />
 
         {/* SEO Region Table */}
         <div className="mb-12 bg-[#111827] border border-[#1E293B] rounded-2xl p-6 sm:p-8">
@@ -451,7 +510,8 @@ export default function PaymentPlatformsPage() {
                   { market: "🇩🇰 Denmark / 🇫🇮 Finland", apps: [["mobilepay","MobilePay"]] },
                   { market: "🇸🇦 Saudi Arabia", apps: [["applepay","Apple Pay"], ["stcpay","STC Pay"]] },
                   { market: "🇰🇼 Kuwait", apps: [["knet","KNET"], ["applepay","Apple Pay"]] },
-                  { market: "🇦🇺 Australia / 🇳🇿 NZ", apps: [["applepay","Apple Pay"], ["paypal","PayPal"]] },
+                  { market: "🇦🇺 Australia / 🇳🇿 NZ", apps: [["payid","PayID"], ["afterpay","Afterpay"], ["zip","Zip"], ["osko","Osko"], ["bpay","BPAY"], ["beem","Beem"], ["applepay","Apple Pay"], ["paypal","PayPal"]] },
+                  { market: "🇨🇳 China (Traveller & Cross-Border UX)", apps: [["alipay","Alipay"], ["wechatpay","WeChat Pay"], ["unionpay","UnionPay"]] },
                   { market: "🇿🇦 South Africa", apps: [["payshap","PayShap"], ["applepay","Apple Pay"]] },
                   { market: "🇮🇳 India", apps: [["googlepay","Google Pay"], ["phonepe","PhonePe"], ["paytm","Paytm"], ["upi","UPI"]] },
                 ].map(({ market, apps }) => (

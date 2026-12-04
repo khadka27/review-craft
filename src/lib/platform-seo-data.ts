@@ -274,7 +274,7 @@ const SEEDS: Record<Platform, PlatformSeed> = {
         a: "No. All mockup rendering happens locally in your browser; nothing you type or upload is stored on our servers.",
       },
     ],
-    siblings: ["yelp", "trustpilot"],
+    siblings: ["google-au", "yelp"],
     guide: { slug: "review-mockups", title: "The Complete Guide to Designing Review UI Mockups" },
   },
   amazon: {
@@ -800,6 +800,194 @@ const SEEDS: Record<Platform, PlatformSeed> = {
     anatomyIntro: "Angi cards spotlight the contractor letter grade, service category, cost-paid metadata, and homeowner review narrative.",
     siblings: ["yelp", "bbb"],
     guide: { slug: "review-mockups", title: "The Complete Guide to Designing Review UI Mockups" },
+  },
+  // ── Australia (AU) Review Platforms ──────────────────────────────────
+  "google-au": {
+    displayName: "Google AU",
+    seoTitle: "Google Review Mockup Generator Australia — Free Screenshot UI | ReviewCraft",
+    seoDescription:
+      "Create Australian Google review card mockups for Sydney, Melbourne & Brisbane local business websites and agency pitch decks. Custom stars, suburbs, avatars — free & private.",
+    h1: "Google Review Generator Australia (Localised AU UI Mockup)",
+    definition:
+      "An Australian Google review mockup generator localises the familiar Google Business Profile and Google Maps review card for Sydney, Melbourne, Brisbane, Perth, and Adelaide websites, tradie landing pages, and digital agency redesign proposals — before any live customer reviews are imported.",
+    anatomyIntro:
+      "Australian Google review cards mirror global Maps styling with circular avatar, Local Guide (Australia) metadata, 5 gold stars, relative timing, and optional Food/Service sub-scores or business owner replies. Test Aussie suburb names, AUD price references, and mobile card wrapping in seconds.",
+    examples: [
+      {
+        title: "Sydney Bondi Dental Clinic 5-Star Google AU Mockup",
+        reviewer: "Lachlan Mitchell",
+        rating: 5,
+        quote: "Clean Google Business Profile card tailored for an Eastern Suburbs dental landing page wireframe.",
+        alt: "Google review mockup screenshot example for Sydney dental website",
+        filename: "google-au-sydney-dental-mockup.png",
+        context: "Local AU Service Website / Dental Demo",
+      },
+      {
+        title: "Melbourne Electrician Quote Follow-Up 5-Star Mockup",
+        reviewer: "Chloe Nguyen",
+        rating: 5,
+        quote: "Demonstrates concise feedback copy referencing upfront AUD pricing and on-time suburban arrival.",
+        alt: "Google Maps Australia tradie review card mockup for Melbourne sparky",
+        filename: "google-au-melbourne-tradie-mockup.png",
+        context: "AU Tradie Agency Pitch Deck",
+      },
+      {
+        title: "Brisbane Specialty Café Mobile Google Review Mockup",
+        reviewer: "Jack Thompson",
+        rating: 4,
+        quote: "Mobile viewport preview showing uploaded flat-white photography and Local Guide badge hierarchy.",
+        alt: "Mobile Google AU review mockup with coffee photo",
+        filename: "google-au-brisbane-cafe-mockup.png",
+        context: "Hospitality Mobile UX QA",
+      },
+    ],
+    faqs: [
+      {
+        q: "How is Google AU different from the main Google review mockup tool?",
+        a: "This localised Australian edition defaults to AU cities (Sydney, Melbourne, Brisbane), Aussie copy presets, and Australian service examples while keeping the exact same clean Google Maps UI layout.",
+      },
+      {
+        q: "Can I use generated mockups on an Australian business listing?",
+        a: "No. Posting fake reviews breaches ACCC Australian Consumer Law and Google policy. Only use generated images inside design prototypes, wireframes, and presentations.",
+      },
+      {
+        q: "Is ReviewCraft affiliated with Google Australia?",
+        a: "No. ReviewCraft is an independent prototyping tool not affiliated with Google LLC.",
+      },
+    ],
+    siblings: ["productreview", "hipages"],
+    guide: { slug: "review-mockups", title: "The Complete Guide to Designing Review UI Mockups" },
+  },
+  productreview: {
+    displayName: "ProductReview.com.au",
+    seoTitle: "ProductReview.com.au Mockup Generator — AU Consumer Review UI | ReviewCraft",
+    seoDescription:
+      "Create ProductReview.com.au-style consumer review card mockups for Australian retail websites and appliance UX prototypes. Stars, Verified Purchaser badge & helpful votes.",
+    h1: "ProductReview.com.au Review Generator for AU Mockups",
+    definition:
+      "A ProductReview.com.au mockup generator builds fictional Australian consumer review cards featuring coral-orange star bars, Verified Purchaser AU badges, recommendation pills, and helpful vote buttons for local e-commerce prototypes.",
+    anatomyIntro:
+      "ProductReview.com.au cards emphasise Australian location tags, purchase verification, concise product headlines, and buyer recommendation signals.",
+    siblings: ["google-au", "hipages"],
+    guide: { slug: "designing-review-components", title: "Component Anatomy: Rating Stars, Badges & Containers" },
+  },
+  hipages: {
+    displayName: "hipages",
+    seoTitle: "hipages Review Mockup Generator — Australian Tradie UI Card | ReviewCraft",
+    seoDescription:
+      "Build hipages-style Australian tradie review mockups with Verified Hire badges, suburb tags, and star ratings for trade directory & contractor website wireframes.",
+    h1: "hipages Review Generator for Australian Tradie Mockups",
+    definition:
+      "A hipages review mockup generator creates fictional Australian tradesperson feedback cards — navy header bar, Verified Hire badge, suburb location tag, and star scores — ideal for plumber, electrician, and builder landing page wireframes.",
+    anatomyIntro:
+      "hipages reviews centre on job completion verification, Australian suburb trust cues, and straightforward homeowner summaries.",
+    siblings: ["airtasker", "oneflare"],
+    guide: { slug: "using-mockups-in-presentations", title: "How to Present Product Feedback in Client Decks" },
+  },
+  airtasker: {
+    displayName: "Airtasker",
+    seoTitle: "Airtasker Review Mockup Generator — AU Task Marketplace UI | ReviewCraft",
+    seoDescription:
+      "Design Airtasker-style Australian task completion review cards with Verified ID badges, completion rates, and task summaries for marketplace UX prototypes.",
+    h1: "Airtasker Review Generator for Service Marketplace UI",
+    definition:
+      "An Airtasker review mockup generator produces simulated task-poster feedback cards showing task completion rate badges, verified profile ticks, and concise job summaries for Australian gig-economy UI prototypes.",
+    anatomyIntro:
+      "Airtasker review cards pair worker reliability metrics cleanly alongside a task title pill and short written review.",
+    siblings: ["hipages", "oneflare"],
+    guide: { slug: "customer-feedback-ui", title: "How to Structure User Feedback Components in SaaS" },
+  },
+  oneflare: {
+    displayName: "Oneflare",
+    seoTitle: "Oneflare Review Mockup Generator — AU Local Service Quote UI | ReviewCraft",
+    seoDescription:
+      "Create Oneflare-style verified hire review mockups for Australian local service directories, tradie proposals, and business landing page wireframes.",
+    h1: "Oneflare Review Generator for Australian Business Mockups",
+    definition:
+      "A Oneflare review mockup generator creates simulated service quote review cards with emerald star scores and Verified Quote Hire badges for Australian contractor and agency presentations.",
+    anatomyIntro:
+      "Oneflare review components highlight quote hire verification cleanly above crisp customer feedback.",
+    siblings: ["hipages", "wordofmouth"],
+    guide: { slug: "review-mockups", title: "The Complete Guide to Designing Review UI Mockups" },
+  },
+  wordofmouth: {
+    displayName: "Word of Mouth",
+    seoTitle: "Word of Mouth AU Review Mockup Generator — Local Business UI | ReviewCraft",
+    seoDescription:
+      "Generate Word of Mouth Australia local business review cards for café, clinic, and retail website wireframes and pitch decks.",
+    h1: "Word of Mouth Review Generator for AU Directory Mockups",
+    definition:
+      "A Word of Mouth Australia review mockup generator produces fictional customer review cards styled after Australia's community business directory for local web design mockups.",
+    anatomyIntro:
+      "Word of Mouth cards combine bold warm-orange branding, city/state attribution, and customer helpfulness counts.",
+    siblings: ["google-au", "productreview"],
+    guide: { slug: "social-proof-design", title: "Principles of Social Proof Interface Design" },
+  },
+  // ── China (CN) / English Traveller & Cross-Border UX Review Platforms ─
+  dianping: {
+    displayName: "Dianping (大众点评)",
+    seoTitle: "Dianping Review Mockup Generator — Traveller & Dining UX UI | ReviewCraft",
+    seoDescription:
+      "Create Meituan Dianping-style restaurant and local review card mockups with Taste, Ambience & Service sub-scores and per-capita RMB spend for international hospitality UX.",
+    h1: "Dianping Review Generator for Hospitality & Travel UI Mockups",
+    definition:
+      "A Dianping (大众点评) review mockup generator builds fictional restaurant and lifestyle review cards featuring VIP reviewer pills, per-capita ¥ spend, Taste / Ambience / Service sub-scores, and photo strips — designed for English-language traveller guides and hospitality UX prototypes.",
+    anatomyIntro:
+      "Dianping review cards pack rich dining context into a compact card: VIP level badge, Taste/Ambience/Service breakdowns, average spend per person, and dish thumbnails.",
+    siblings: ["tripcom", "xiaohongshu"],
+    guide: { slug: "review-mockups", title: "The Complete Guide to Designing Review UI Mockups" },
+  },
+  tripcom: {
+    displayName: "Trip.com",
+    seoTitle: "Trip.com Review Mockup Generator — Hotel & Travel UI Card | ReviewCraft",
+    seoDescription:
+      "Build Trip.com-style verified traveller hotel and attraction review cards with /5.0 score pills and stay sub-ratings for travel booking UX prototypes.",
+    h1: "Trip.com Review Generator for Travel & Hotel Mockups",
+    definition:
+      "A Trip.com review mockup generator creates simulated verified hotel and travel review cards with azure /5.0 rating pills, Cleanliness/Location/Service sub-scores, and English-friendly traveller feedback for OTA & hospitality UI design.",
+    anatomyIntro:
+      "Trip.com cards pair a prominent azure score badge alongside traveller trip type, verified stay confirmation, and useful vote counts.",
+    siblings: ["dianping", "booking"],
+    guide: { slug: "using-mockups-in-presentations", title: "How to Present Product Feedback in Client Decks" },
+  },
+  xiaohongshu: {
+    displayName: "Xiaohongshu (RED)",
+    seoTitle: "Xiaohongshu RED Review Note Mockup Generator — Social UX UI | ReviewCraft",
+    seoDescription:
+      "Design Xiaohongshu (Little Red Book) social product review note mockups with photo layout, hashtag pills, heart likes & bookmark saves for cross-border brand UX.",
+    h1: "Xiaohongshu (RED) Note Mockup Generator for Brand UX",
+    definition:
+      "A Xiaohongshu (RED / 小红书) review note mockup generator creates simulated social discovery posts featuring photo tiles, hashtags, likes, and bookmark saves — built for global brand presentations and cross-border social commerce wireframes.",
+    anatomyIntro:
+      "Xiaohongshu review notes lead with square visual thumbnails, catchy lifestyle titles, keyword hashtags, and bottom heart/bookmark engagement.",
+    siblings: ["dianping", "taobao"],
+    guide: { slug: "social-proof-design", title: "Principles of Social Proof Interface Design" },
+  },
+  taobao: {
+    displayName: "Taobao (淘宝)",
+    seoTitle: "Taobao Review Mockup Generator — Cross-Border E-Commerce UI | ReviewCraft",
+    seoDescription:
+      "Create Taobao-style product review card mockups with SKU spec tags, verified buyer badges, and thumbnails for bilingual marketplace UX prototypes.",
+    h1: "Taobao Review Generator for E-Commerce UI Prototypes",
+    definition:
+      "A Taobao review mockup generator produces fictional e-commerce product feedback cards featuring verified buyer tags, SKU variant chips, buyer photos, and helpful votes for international seller onboarding decks and marketplace wireframes.",
+    anatomyIntro:
+      "Taobao buyer cards highlight SKU variation context cleanly under a verified purchase badge and square photo row.",
+    siblings: ["jd", "aliexpress"],
+    guide: { slug: "designing-review-components", title: "Component Anatomy: Rating Stars, Badges & Containers" },
+  },
+  jd: {
+    displayName: "JD.com (京东)",
+    seoTitle: "JD.com Review Mockup Generator — Verified Retail Card UI | ReviewCraft",
+    seoDescription:
+      "Build JD.com-style product review card mockups with PLUS member tags, crimson 5-star scores, and SKU labels for retail UX prototypes.",
+    h1: "JD.com Review Generator for Electronics & Retail Mockups",
+    definition:
+      "A JD.com (京东) review mockup generator creates fictional electronics and retail review cards featuring JD PLUS badges, verified express delivery indicators, and red star ratings for cross-border e-commerce UI prototypes.",
+    anatomyIntro:
+      "JD review layouts emphasise flagship authenticity signals, PLUS member status, and exact model SKU tags.",
+    siblings: ["taobao", "amazon"],
+    guide: { slug: "customer-feedback-ui", title: "How to Structure User Feedback Components in SaaS" },
   },
 };
 

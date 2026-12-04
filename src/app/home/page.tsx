@@ -5,6 +5,7 @@ import Link from "next/link";
 import { getPlatformIcon } from "@/components/SocialMediaIcons";
 import { trackPageView, trackOutboundTemplateClick } from "@/utils/analytics";
 import { ReviewGeneratorPage } from "@/components/ReviewGeneratorPage";
+import AdUnit from "@/components/AdUnit";
 import {
   FileText,
   Zap,
@@ -23,15 +24,19 @@ import {
   MessageCircle,
   Send,
   MessageSquare,
+  Search,
+  X,
 } from "lucide-react";
 
 type PlatformCategory = "reviews" | "payments" | "invoices" | "chats";
+type PlatformRegion = "au" | "cn" | "global";
 
 type SupportedPlatformCard = {
   name: string;
   slug: string;
   subtitle: string;
   category: PlatformCategory;
+  region?: PlatformRegion;
 };
 
 const getPlatformHref = (platform: SupportedPlatformCard) => {
@@ -87,6 +92,8 @@ const renderPlatformCardIcon = (platform: SupportedPlatformCard) => {
 
 const HomePage = () => {
   const [activeCategory, setActiveCategory] = useState<"all" | PlatformCategory>("all");
+  const [regionFilter, setRegionFilter] = useState<"all" | "au" | "cn">("all");
+  const [templateQuery, setTemplateQuery] = useState("");
 
   useEffect(() => {
     trackPageView("home_landing_page");
@@ -393,6 +400,148 @@ const HomePage = () => {
       slug: "imessage",
       category: "chats",
     },
+    // ── Australia (AU) Payment & Review Templates ──────────────────────
+    {
+      name: "PayID",
+      subtitle: "AU Instant Transfer (NPP) · Simulated",
+      slug: "payid",
+      category: "payments",
+      region: "au",
+    },
+    {
+      name: "Afterpay",
+      subtitle: "AU 4-Instalment BNPL Checkout UI",
+      slug: "afterpay",
+      category: "payments",
+      region: "au",
+    },
+    {
+      name: "Zip Pay",
+      subtitle: "AU BNPL Payment Screen Mockup",
+      slug: "zip",
+      category: "payments",
+      region: "au",
+    },
+    {
+      name: "Osko by BPAY",
+      subtitle: "AU Faster Bank Transfer · Simulated",
+      slug: "osko",
+      category: "payments",
+      region: "au",
+    },
+    {
+      name: "BPAY",
+      subtitle: "AU Bill Payment Receipt · Simulated",
+      slug: "bpay",
+      category: "payments",
+      region: "au",
+    },
+    {
+      name: "Beem",
+      subtitle: "Australian P2P Wallet Screen UI",
+      slug: "beem",
+      category: "payments",
+      region: "au",
+    },
+    {
+      name: "Google AU Reviews",
+      subtitle: "Localised Australian Google Maps Card",
+      slug: "google-au",
+      category: "reviews",
+      region: "au",
+    },
+    {
+      name: "ProductReview AU",
+      subtitle: "ProductReview.com.au Buyer Card",
+      slug: "productreview",
+      category: "reviews",
+      region: "au",
+    },
+    {
+      name: "hipages",
+      subtitle: "Australian Tradie Job Review Card",
+      slug: "hipages",
+      category: "reviews",
+      region: "au",
+    },
+    {
+      name: "Airtasker",
+      subtitle: "AU Task Completion Review Card",
+      slug: "airtasker",
+      category: "reviews",
+      region: "au",
+    },
+    {
+      name: "Oneflare",
+      subtitle: "Verified Hire Quote Review Card",
+      slug: "oneflare",
+      category: "reviews",
+      region: "au",
+    },
+    {
+      name: "Word of Mouth AU",
+      subtitle: "Australian Local Business Review Card",
+      slug: "wordofmouth",
+      category: "reviews",
+      region: "au",
+    },
+    // ── China / Traveller & Cross-Border Templates ─────────────────────
+    {
+      name: "Alipay (支付宝)",
+      subtitle: "Alipay Payment Success Screen UI",
+      slug: "alipay",
+      category: "payments",
+      region: "cn",
+    },
+    {
+      name: "WeChat Pay (微信支付)",
+      subtitle: "WeChat Green Wallet Confirmation UI",
+      slug: "wechatpay",
+      category: "payments",
+      region: "cn",
+    },
+    {
+      name: "UnionPay (银联)",
+      subtitle: "Cloud QuickPass Card Approval UI",
+      slug: "unionpay",
+      category: "payments",
+      region: "cn",
+    },
+    {
+      name: "Dianping (大众点评)",
+      subtitle: "Taste, Ambience & Service Card",
+      slug: "dianping",
+      category: "reviews",
+      region: "cn",
+    },
+    {
+      name: "Trip.com",
+      subtitle: "Verified Stay Travel Review Card",
+      slug: "tripcom",
+      category: "reviews",
+      region: "cn",
+    },
+    {
+      name: "Xiaohongshu (RED)",
+      subtitle: "Social Discovery Review Note UI",
+      slug: "xiaohongshu",
+      category: "reviews",
+      region: "cn",
+    },
+    {
+      name: "Taobao (淘宝)",
+      subtitle: "SKU Buyer Feedback Review Card",
+      slug: "taobao",
+      category: "reviews",
+      region: "cn",
+    },
+    {
+      name: "JD.com (京东)",
+      subtitle: "PLUS Verified Electronics Review",
+      slug: "jd",
+      category: "reviews",
+      region: "cn",
+    },
   ];
   const usefulness = [
     {
@@ -498,10 +647,17 @@ const HomePage = () => {
     },
   ];
 
-  const visiblePlatforms =
-    activeCategory === "all"
-      ? supportedPlatforms
-      : supportedPlatforms.filter((p) => p.category === activeCategory);
+  const visiblePlatforms = supportedPlatforms.filter((p) => {
+    const matchesCat = activeCategory === "all" || p.category === activeCategory;
+    const matchesRegion = regionFilter === "all" || p.region === regionFilter;
+    const q = templateQuery.trim().toLowerCase();
+    const matchesQuery =
+      !q ||
+      p.name.toLowerCase().includes(q) ||
+      p.slug.toLowerCase().includes(q) ||
+      p.subtitle.toLowerCase().includes(q);
+    return matchesCat && matchesRegion && matchesQuery;
+  });
 
   const faqs = [
     {
@@ -697,64 +853,141 @@ const HomePage = () => {
             </p>
           </div>
 
-          {/* Category Filter Tabs */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
-            {categoryTabs.map((tab) => {
-              const isActive = activeCategory === tab.key;
-              return (
-                <button
-                  key={tab.key}
-                  type="button"
-                  onClick={() => setActiveCategory(tab.key)}
-                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
-                    isActive
-                      ? "bg-[#6366F1] text-white border-[#6366F1] shadow-sm"
-                      : "bg-white text-gray-700 border-gray-200 hover:border-indigo-300 hover:text-indigo-700"
-                  }`}
-                >
-                  <span>{tab.label}</span>
-                  <span
-                    className={`rounded-full px-1.5 py-0.5 text-[11px] ${
-                      isActive ? "bg-white/20 text-white" : "bg-slate-100 text-gray-600"
+          {/* Search Bar + Region Quick Filter + Category Tabs */}
+          <div className="mt-8 space-y-4">
+            <div className="max-w-xl mx-auto">
+              <div className="relative">
+                <Search
+                  size={16}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"
+                />
+                <input
+                  type="text"
+                  value={templateQuery}
+                  onChange={(e) => setTemplateQuery(e.target.value)}
+                  placeholder="Search PayID, Afterpay, Google AU, Alipay, Dianping, Amazon..."
+                  aria-label="Search platform templates"
+                  className="w-full pl-11 pr-10 py-3 rounded-2xl border border-gray-200 bg-white text-sm text-gray-900 placeholder-gray-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                />
+                {templateQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setTemplateQuery("")}
+                    aria-label="Clear template search"
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 cursor-pointer"
+                  >
+                    <X size={16} />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              {categoryTabs.map((tab) => {
+                const isActive = activeCategory === tab.key;
+                return (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    onClick={() => setActiveCategory(tab.key)}
+                    className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
+                      isActive
+                        ? "bg-[#6366F1] text-white border-[#6366F1] shadow-sm"
+                        : "bg-white text-gray-700 border-gray-200 hover:border-indigo-300 hover:text-indigo-700"
                     }`}
                   >
-                    {tab.count}
-                  </span>
-                </button>
-              );
-            })}
+                    <span>{tab.label}</span>
+                    <span
+                      className={`rounded-full px-1.5 py-0.5 text-[11px] ${
+                        isActive ? "bg-white/20 text-white" : "bg-slate-100 text-gray-600"
+                      }`}
+                    >
+                      {tab.count}
+                    </span>
+                  </button>
+                );
+              })}
+
+              <span className="hidden sm:inline-block h-5 w-px bg-gray-300 mx-1" aria-hidden="true" />
+
+              {[
+                { key: "all", label: "All Regions" },
+                { key: "au", label: "🇦🇺 Australia" },
+                { key: "cn", label: "🇨🇳 China & Travel" },
+              ].map((reg) => {
+                const active = regionFilter === reg.key;
+                return (
+                  <button
+                    key={reg.key}
+                    type="button"
+                    onClick={() => setRegionFilter(reg.key as "all" | "au" | "cn")}
+                    className={`px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
+                      active
+                        ? "bg-slate-900 text-white border-slate-900 shadow-sm"
+                        : "bg-white text-gray-700 border-gray-200 hover:border-slate-400"
+                    }`}
+                  >
+                    {reg.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-            {visiblePlatforms.map((platform) => (
-              <Link
-                key={`${platform.category}-${platform.slug}`}
-                href={getPlatformHref(platform)}
-                onClick={() =>
-                  trackOutboundTemplateClick("homepage_platform_grid", `${platform.category}_${platform.slug}`)
-                }
-                className="rounded-2xl border border-gray-200 bg-white px-4 py-4 shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md"
+          {visiblePlatforms.length === 0 ? (
+            <div className="mt-8 rounded-2xl border border-gray-200 bg-white p-8 text-center max-w-lg mx-auto shadow-sm">
+              <p className="text-base font-bold text-gray-900">No matching templates found</p>
+              <p className="mt-1 text-xs sm:text-sm text-gray-500">
+                Try another keyword like &ldquo;PayID&rdquo;, &ldquo;Afterpay&rdquo;, &ldquo;Google AU&rdquo;, or reset filters.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setTemplateQuery("");
+                  setActiveCategory("all");
+                  setRegionFilter("all");
+                }}
+                className="mt-4 px-4 py-2 rounded-xl bg-[#6366F1] hover:bg-[#4F46E5] text-white text-xs sm:text-sm font-semibold cursor-pointer"
               >
-                <div className="flex items-start gap-3">
-                  <div className="mt-0.5 shrink-0 text-gray-900">
-                    {renderPlatformCardIcon(platform)}
-                  </div>
-                  <div className="min-w-0 text-left">
-                    <div className="text-base sm:text-lg font-semibold text-gray-950 leading-tight">
-                      {platform.name}
+                Reset Search &amp; Filters
+              </button>
+            </div>
+          ) : (
+            <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+              {visiblePlatforms.map((platform) => (
+                <Link
+                  key={`${platform.category}-${platform.slug}`}
+                  href={getPlatformHref(platform)}
+                  onClick={() =>
+                    trackOutboundTemplateClick("homepage_platform_grid", `${platform.category}_${platform.slug}`)
+                  }
+                  className="rounded-2xl border border-gray-200 bg-white px-4 py-4 shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md"
+                >
+                  <div className="flex items-start gap-3">
+                    <div className="mt-0.5 shrink-0 text-gray-900">
+                      {renderPlatformCardIcon(platform)}
                     </div>
-                    <div className="mt-1 text-xs sm:text-sm text-gray-600 leading-snug">
-                      {platform.subtitle}
+                    <div className="min-w-0 text-left">
+                      <div className="text-base sm:text-lg font-semibold text-gray-950 leading-tight">
+                        {platform.name}
+                      </div>
+                      <div className="mt-1 text-xs sm:text-sm text-gray-600 leading-snug">
+                        {platform.subtitle}
+                      </div>
                     </div>
                   </div>
-                </div>
-              </Link>
-            ))}
-          </div>
+                </Link>
+              ))}
+            </div>
+          )}
 
           <p className="mt-8 text-center text-xs sm:text-sm text-gray-500 max-w-3xl mx-auto">
             Disclaimer: ReviewCraft is an independent design and prototyping tool and is not affiliated with or endorsed by any platform shown in its templates.
           </p>
+
+          <AdUnit variant="banner-468x60" minViewportWidth={520} className="mt-8" />
+          <AdUnit variant="banner-320x50" maxViewportWidth={519} className="mt-8" />
+          <AdUnit variant="banner-300x250" className="mt-6" />
         </div>
       </section>
 

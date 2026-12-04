@@ -104,7 +104,20 @@ export type Platform =
   | "g2"
   | "capterra"
   | "angi"
-  | "appstore";
+  | "appstore"
+  // Australia (AU) Review platforms
+  | "google-au"
+  | "productreview"
+  | "hipages"
+  | "airtasker"
+  | "oneflare"
+  | "wordofmouth"
+  // China (CN) / Traveller Review platforms
+  | "dianping"
+  | "tripcom"
+  | "xiaohongshu"
+  | "taobao"
+  | "jd";
 
 export interface PlatformStyle {
   name: string;

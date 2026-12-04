@@ -165,6 +165,53 @@ const paymentPlatformMeta: Record<
     description: "Create South African PayShap instant payment confirmation screenshots for fintech UI design demos.",
     theme: { pageGradient: "bg-gradient-to-br from-green-50 via-white to-teal-50", heroGradient: "bg-gradient-to-r from-[#00843D] to-[#00B84E]", heroDescriptionColor: "text-green-50" },
   },
+  // ── Australia (AU) Rails & BNPL ──────────────────────────────────────
+  payid: {
+    name: "PayID",
+    description: "Create simulated Australian PayID NPP payment screen mockups for banking UX prototypes, fintech onboarding decks, and anti-scam training — clearly marked SIMULATED MOCKUP.",
+    theme: { pageGradient: "bg-gradient-to-br from-teal-50 via-white to-cyan-50", heroGradient: "bg-gradient-to-r from-[#002B3D] to-[#006678]", heroDescriptionColor: "text-teal-100" },
+  },
+  afterpay: {
+    name: "Afterpay",
+    description: "Design realistic Afterpay Buy Now Pay Later (4 interest-free AUD instalments) checkout confirmation UI mockups for Australian e-commerce prototypes.",
+    theme: { pageGradient: "bg-gradient-to-br from-emerald-50 via-white to-teal-50", heroGradient: "bg-gradient-to-r from-[#000000] to-[#0f766e]", heroDescriptionColor: "text-emerald-100" },
+  },
+  zip: {
+    name: "Zip Pay",
+    description: "Build realistic Zip Pay / Zip Money Australian BNPL payment confirmation mockups with custom AUD totals and repayment schedules.",
+    theme: { pageGradient: "bg-gradient-to-br from-purple-50 via-white to-indigo-50", heroGradient: "bg-gradient-to-r from-[#1A085D] to-[#4C1D95]", heroDescriptionColor: "text-purple-100" },
+  },
+  osko: {
+    name: "Osko",
+    description: "Generate simulated Australian Osko by BPAY faster transfer screens for fintech UX testing and scam-awareness demos.",
+    theme: { pageGradient: "bg-gradient-to-br from-orange-50 via-white to-slate-50", heroGradient: "bg-gradient-to-r from-[#0F172A] to-[#FF5A00]", heroDescriptionColor: "text-orange-100" },
+  },
+  bpay: {
+    name: "BPAY",
+    description: "Design simulated Australian BPAY bill payment confirmation screens with customizable Biller Code, CRN, and AUD amounts.",
+    theme: { pageGradient: "bg-gradient-to-br from-sky-50 via-white to-blue-50", heroGradient: "bg-gradient-to-r from-[#003366] to-[#0099D8]", heroDescriptionColor: "text-sky-100" },
+  },
+  beem: {
+    name: "Beem",
+    description: "Create realistic Beem peer-to-peer Australian mobile transfer mockups with @handles, AUD totals, and payment notes.",
+    theme: { pageGradient: "bg-gradient-to-br from-indigo-50 via-white to-cyan-50", heroGradient: "bg-gradient-to-r from-[#512DA8] to-[#00B0FF]", heroDescriptionColor: "text-indigo-100" },
+  },
+  // ── China / Traveller & Global Cross-Border ──────────────────────────
+  alipay: {
+    name: "Alipay",
+    description: "Generate realistic Alipay (支付宝) payment success UI mockups for cross-border travel guides, fintech UX prototypes, and English/international product demos.",
+    theme: { pageGradient: "bg-gradient-to-br from-blue-50 via-white to-sky-50", heroGradient: "bg-gradient-to-r from-[#1677FF] to-[#0958D9]", heroDescriptionColor: "text-blue-100" },
+  },
+  wechatpay: {
+    name: "WeChat Pay",
+    description: "Build clean WeChat Pay (微信支付) green payment confirmation screen mockups for tourist onboarding UI, cross-border apps, and bilingual UX prototypes.",
+    theme: { pageGradient: "bg-gradient-to-br from-emerald-50 via-white to-green-50", heroGradient: "bg-gradient-to-r from-[#07C160] to-[#059669]", heroDescriptionColor: "text-emerald-50" },
+  },
+  unionpay: {
+    name: "UnionPay",
+    description: "Create realistic UnionPay (银联 · QuickPass) transaction confirmation screens for international hospitality, duty-free checkout UX, and fintech demos.",
+    theme: { pageGradient: "bg-gradient-to-br from-blue-50 via-white to-rose-50", heroGradient: "bg-gradient-to-r from-[#00447C] to-[#007B85]", heroDescriptionColor: "text-slate-100" },
+  },
 };
 
 export function renderPaymentPlatformPage(platform: PaymentPlatform) {

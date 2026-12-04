@@ -33,6 +33,16 @@ const MobilePayReceipt = dynamic(() => import("./platforms/MobilePayReceipt").th
 const STCPayReceipt = dynamic(() => import("./platforms/STCPayReceipt").then(m => m.STCPayReceipt), { ssr: true });
 const KNETReceipt = dynamic(() => import("./platforms/KNETReceipt").then(m => m.KNETReceipt), { ssr: true });
 const PayShapReceipt = dynamic(() => import("./platforms/PayShapReceipt").then(m => m.PayShapReceipt), { ssr: true });
+// Australia & China platforms
+const PayIDReceipt = dynamic(() => import("./platforms/PayIDReceipt").then(m => m.PayIDReceipt), { ssr: true });
+const AfterpayReceipt = dynamic(() => import("./platforms/AfterpayReceipt").then(m => m.AfterpayReceipt), { ssr: true });
+const ZipReceipt = dynamic(() => import("./platforms/ZipReceipt").then(m => m.ZipReceipt), { ssr: true });
+const OskoReceipt = dynamic(() => import("./platforms/OskoReceipt").then(m => m.OskoReceipt), { ssr: true });
+const BPAYReceipt = dynamic(() => import("./platforms/BPAYReceipt").then(m => m.BPAYReceipt), { ssr: true });
+const BeemReceipt = dynamic(() => import("./platforms/BeemReceipt").then(m => m.BeemReceipt), { ssr: true });
+const AlipayReceipt = dynamic(() => import("./platforms/AlipayReceipt").then(m => m.AlipayReceipt), { ssr: true });
+const WeChatPayReceipt = dynamic(() => import("./platforms/WeChatPayReceipt").then(m => m.WeChatPayReceipt), { ssr: true });
+const UnionPayReceipt = dynamic(() => import("./platforms/UnionPayReceipt").then(m => m.UnionPayReceipt), { ssr: true });
 import MobileStatusBar from "@/components/ui/MobileStatusBar";
 
 interface PaymentPreviewProps {
@@ -67,6 +77,13 @@ export const PaymentPreview = ({ paymentData }: PaymentPreviewProps) => {
     "stcpay",
     "knet",
     "payshap",
+    "payid",
+    "zip",
+    "osko",
+    "bpay",
+    "beem",
+    "alipay",
+    "unionpay",
   ];
   const isDark = darkHeaderPlatforms.includes(paymentData.platform);
 
@@ -133,6 +150,24 @@ export const PaymentPreview = ({ paymentData }: PaymentPreviewProps) => {
         return <KNETReceipt data={paymentData} />;
       case "payshap":
         return <PayShapReceipt data={paymentData} />;
+      case "payid":
+        return <PayIDReceipt data={paymentData} />;
+      case "afterpay":
+        return <AfterpayReceipt data={paymentData} />;
+      case "zip":
+        return <ZipReceipt data={paymentData} />;
+      case "osko":
+        return <OskoReceipt data={paymentData} />;
+      case "bpay":
+        return <BPAYReceipt data={paymentData} />;
+      case "beem":
+        return <BeemReceipt data={paymentData} />;
+      case "alipay":
+        return <AlipayReceipt data={paymentData} />;
+      case "wechatpay":
+        return <WeChatPayReceipt data={paymentData} />;
+      case "unionpay":
+        return <UnionPayReceipt data={paymentData} />;
       default:
         return <PaytmReceipt data={paymentData} />;
     }
@@ -165,14 +200,6 @@ export const PaymentPreview = ({ paymentData }: PaymentPreviewProps) => {
               {/* Platform Receipt */}
               <div className="w-full">
                 {renderPlatformReceipt()}
-              </div>
-
-              {/* Permanent Simulation Watermark */}
-              <div 
-                className="w-full bg-slate-900 text-slate-200 text-[9px] font-mono font-bold tracking-wider py-1.5 px-2 text-center uppercase select-none pointer-events-none z-30 export-watermark-banner"
-                data-export-watermark="true"
-              >
-                SIMULATED / SAMPLE — NOT A REAL TRANSACTION
               </div>
 
               {/* Home Indicator Area */}

@@ -1471,6 +1471,83 @@ const generateTitle = (platform: Platform): string => {
       "I encountered multiple issues during use.",
       "Would not recommend based on my experience.",
     ],
+    "google-au": [
+      "Friendly Sydney team and fast turnaround",
+      "Reliable local Aussie business, fair quote",
+      "Spotless clinic and transparent pricing",
+      "Always greets with a smile, great service",
+      "Highly recommend across Melbourne",
+    ],
+    productreview: [
+      "Worth every dollar, super reliable in Aussie heat",
+      "Great appliance performance and local warranty support",
+      "Solid build quality and fast metro shipping",
+      "Very happy after 6 months of daily use",
+      "Good value compared to retail competitors",
+    ],
+    hipages: [
+      "Punctual Melbourne sparky, tidy finish",
+      "Licenced plumber arrived on time and fixed leak",
+      "Fair upfront quote and zero mess left behind",
+      "Fast roof repair before weekend storm",
+      "Great communication from quote to completion",
+    ],
+    airtasker: [
+      "Super quick Ikea assembly in Surry Hills",
+      "Reliable removalist crew, handled piano carefully",
+      "End of lease clean passed inspection easily",
+      "Great handyman work, arrived right on schedule",
+      "Efficient garden tidy-up and green waste removal",
+    ],
+    oneflare: [
+      "Transparent quote and professional workmanship",
+      "Reliable local landscaper, great result",
+      "Fast quote response and tidy installation",
+      "Friendly team and accurate final invoice",
+      "Very happy with our kitchen splashback job",
+    ],
+    wordofmouth: [
+      "Best local cafe service in Brisbane",
+      "Honest mechanic, fair pricing with no surprises",
+      "Consistent five-star care for our family",
+      "Helpful staff and prompt local delivery",
+      "Supporting a fantastic Aussie family business",
+    ],
+    dianping: [
+      "Must-visit Sichuan spot near the Bund",
+      "Authentic dim sum with great ambience",
+      "Minimal queue with reservation, great service",
+      "Fresh ingredients and generous portions",
+      "Cozy late-night noodle shop near subway",
+    ],
+    tripcom: [
+      "Spotless skyline room close to high-speed rail",
+      "Helpful English-speaking front desk, easy check-in",
+      "Great breakfast buffet and quiet soundproofing",
+      "Seamless airport pickup and clean amenities",
+      "Unbeatable central location for first-time visitors",
+    ],
+    xiaohongshu: [
+      "Honest 2-week skincare test — lightweight finish",
+      "Hidden minimalist coffee bar in Shanghai",
+      "Packing checklist that saved carry-on space",
+      "Travel photography spot guide with lighting tips",
+      "Why this compact gadget stays in my daily bag",
+    ],
+    taobao: [
+      "Well-packaged shipment, matches listing photos",
+      "Sturdy build quality and smooth zip finish",
+      "Fast dispatch and accurate sizing chart",
+      "Helpful seller support before checkout",
+      "Great value everyday accessory",
+    ],
+    jd: [
+      "Next-morning JD Express delivery in sealed box",
+      "Authentic flagship warranty, crisp display",
+      "Quiet fan curve and solid thermal performance",
+      "Easy invoice download and clean packaging",
+      "Exceeds expectations for remote work setup",
+    ],
   };
 
   return titles[platform][Math.floor(Math.random() * titles[platform].length)];
@@ -1672,6 +1749,52 @@ const generateContent = (platform: Platform): string => {
       "The experience was disappointing overall. I encountered issues and the result did not match expectations.",
       "Service quality was inconsistent and support was slower than expected.",
       "I faced multiple problems and did not get a satisfactory resolution.",
+    ],
+    "google-au": [
+      "Booked a same-day appointment in Sydney and everything ran right on schedule. Transparent upfront quote in AUD and friendly local team.",
+      "One of the most reliable Aussie businesses we have dealt with. Clear communication, neat workmanship, and zero hidden call-out fees.",
+      "Great Melbourne café vibe, quick flat white before work, and always helpful staff.",
+    ],
+    productreview: [
+      "Purchased six months ago and it handles daily family use without a hitch. Customer support here in Australia answered our warranty question within hours.",
+      "Checked plenty of local reviews before buying and glad we went ahead. Quiet operation, solid build quality, and reasonable running cost.",
+      "Quick metro delivery and straightforward setup out of the box. Would happily recommend to anyone comparing local options.",
+    ],
+    hipages: [
+      "Posted the job on Tuesday morning and had a licensed tradie out in Brunswick by afternoon. Explained the issue clearly, charged the exact quoted price, and cleaned up thoroughly.",
+      "Very dependable crew. Turned up when they said they would, completed the switchboard upgrade safely, and emailed our compliance certificate straight away.",
+    ],
+    airtasker: [
+      "Super smooth task from start to finish. Brought all the right tools for our apartment move and finished thirty minutes ahead of schedule.",
+      "Great attention to detail and polite communication in chat. Would definitely assign future odd jobs again.",
+    ],
+    oneflare: [
+      "Compared three local quotes through Oneflare and chose this team based on verified reviews. Clean finish, great price, and delivered on time.",
+      "Professional from first phone call to final handover. Kept us updated throughout the week and respected our schedule.",
+    ],
+    wordofmouth: [
+      "Have been coming to this local Brisbane business for over two years. Consistent quality, fair Aussie pricing, and genuine care for regulars.",
+      "Refreshingly honest service with zero upselling. Clearly explained what needed fixing now and what could wait.",
+    ],
+    dianping: [
+      "Arrived around 6:30 PM on a weekday and waited under 15 minutes. Crispy roast duck and hand-pulled noodles were standout, with attentive table service and clean decor.",
+      "Awesome neighbourhood spot with clear English picture menu and smooth QR ordering. Great value per person for groups.",
+    ],
+    tripcom: [
+      "Check-in took less than three minutes with passport and our Trip.com booking code. Room overlooked the river skyline, bed was super comfortable, and Metro Line 2 was a four-minute walk away.",
+      "Clean, quiet room with fast Wi-Fi and helpful English-speaking concierge staff who arranged early morning station transfer.",
+    ],
+    xiaohongshu: [
+      "Tested this daily for two weeks while travelling — lightweight texture, packs neatly in carry-on, and zero irritation even in dry cabin air. Worth bookmarking if you pack light.",
+      "Found this quiet courtyard roastery away from the main shopping street. Natural window light is ideal for afternoon reading.",
+    ],
+    taobao: [
+      "Arrived in reinforced bubble wrap with zero dents. Stitching and finish match the seller studio photos accurately and size fits true to chart.",
+      "Seller answered colour-matching questions quickly before checkout. Dispatched the same evening.",
+    ],
+    jd: [
+      "Ordered late evening and JD courier delivered at 9:15 AM next morning. Factory seal intact, official warranty registered seamlessly, and rock-solid build quality.",
+      "Reliable flagship store packaging with clean serial verification and quiet thermal performance under load.",
     ],
   };
 
@@ -1993,6 +2116,94 @@ export const platformStyles: Record<Platform, any> = {
     hasEngagement: false,
     maxLength: 400,
   },
+  "google-au": {
+    name: "Google AU Reviews",
+    color: "#4285F4",
+    icon: getPlatformIcon("google-au"),
+    hasRating: true,
+    hasEngagement: false,
+    maxLength: 420,
+  },
+  productreview: {
+    name: "ProductReview.com.au",
+    color: "#FF4F00",
+    icon: getPlatformIcon("productreview"),
+    hasRating: true,
+    hasEngagement: true,
+    maxLength: 450,
+  },
+  hipages: {
+    name: "hipages Australia",
+    color: "#1B2A4A",
+    icon: getPlatformIcon("hipages"),
+    hasRating: true,
+    hasEngagement: false,
+    maxLength: 420,
+  },
+  airtasker: {
+    name: "Airtasker",
+    color: "#008FB4",
+    icon: getPlatformIcon("airtasker"),
+    hasRating: true,
+    hasEngagement: false,
+    maxLength: 400,
+  },
+  oneflare: {
+    name: "Oneflare",
+    color: "#10B981",
+    icon: getPlatformIcon("oneflare"),
+    hasRating: true,
+    hasEngagement: false,
+    maxLength: 400,
+  },
+  wordofmouth: {
+    name: "Word of Mouth AU",
+    color: "#E65100",
+    icon: getPlatformIcon("wordofmouth"),
+    hasRating: true,
+    hasEngagement: true,
+    maxLength: 420,
+  },
+  dianping: {
+    name: "Dianping (大众点评)",
+    color: "#FF6633",
+    icon: getPlatformIcon("dianping"),
+    hasRating: true,
+    hasEngagement: true,
+    maxLength: 450,
+  },
+  tripcom: {
+    name: "Trip.com",
+    color: "#287DFA",
+    icon: getPlatformIcon("tripcom"),
+    hasRating: true,
+    hasEngagement: true,
+    maxLength: 450,
+  },
+  xiaohongshu: {
+    name: "Xiaohongshu (RED)",
+    color: "#FF2442",
+    icon: getPlatformIcon("xiaohongshu"),
+    hasRating: false,
+    hasEngagement: true,
+    maxLength: 420,
+  },
+  taobao: {
+    name: "Taobao (淘宝)",
+    color: "#FF5000",
+    icon: getPlatformIcon("taobao"),
+    hasRating: true,
+    hasEngagement: true,
+    maxLength: 420,
+  },
+  jd: {
+    name: "JD.com (京东)",
+    color: "#E1251B",
+    icon: getPlatformIcon("jd"),
+    hasRating: true,
+    hasEngagement: true,
+    maxLength: 420,
+  },
 };
 
 // Main function to generate review data with real API data
@@ -2078,6 +2289,16 @@ export const generateRandomReviewData = async (
       case "ecommerce":
       case "generic5star":
       case "generic1star":
+      case "google-au":
+      case "productreview":
+      case "hipages":
+      case "airtasker":
+      case "oneflare":
+      case "wordofmouth":
+      case "dianping":
+      case "tripcom":
+      case "taobao":
+      case "jd":
         rating = Math.round((3.5 + Math.random() * 1.5) * 2) / 2; // 3.5-5 stars in 0.5 increments
         break;
       default:
@@ -2120,8 +2341,18 @@ export const generateRandomReviewData = async (
     facebookContentType: platform === "facebook" ? "post" : undefined,
     facebookViewMode: platform === "facebook" ? "desktop" : undefined,
     instagramContentType: platform === "instagram" ? "post" : undefined,
-    googleContentType: platform === "google" ? "single" : undefined,
+    googleContentType:
+      platform === "google" || platform === "google-au" ? "single" : undefined,
     images: platform === "instagram" ? [getRandomItem(sampleInstagramPostImages)] : undefined,
+    ...(["google-au", "productreview", "hipages", "airtasker", "oneflare", "wordofmouth"].includes(platform)
+      ? {
+          location: {
+            city: getRandomItem(["Sydney", "Melbourne", "Brisbane", "Perth", "Adelaide"]),
+            state: getRandomItem(["NSW", "VIC", "QLD", "WA", "SA"]),
+            country: "AU",
+          },
+        }
+      : {}),
     appstoreTemplate,
     productVariation,
     ...(platform === "steam"
@@ -2249,6 +2480,16 @@ export const generateRandomReviewDataSync = (
       case "ecommerce":
       case "generic5star":
       case "generic1star":
+      case "google-au":
+      case "productreview":
+      case "hipages":
+      case "airtasker":
+      case "oneflare":
+      case "wordofmouth":
+      case "dianping":
+      case "tripcom":
+      case "taobao":
+      case "jd":
         rating = Math.round((3.5 + Math.random() * 1.5) * 2) / 2; // 3.5-5 stars in 0.5 increments
         break;
       default:
@@ -2291,8 +2532,18 @@ export const generateRandomReviewDataSync = (
     facebookContentType: platform === "facebook" ? "post" : undefined,
     facebookViewMode: platform === "facebook" ? "desktop" : undefined,
     instagramContentType: platform === "instagram" ? "post" : undefined,
-    googleContentType: platform === "google" ? "single" : undefined,
+    googleContentType:
+      platform === "google" || platform === "google-au" ? "single" : undefined,
     images: platform === "instagram" ? [getRandomItem(sampleInstagramPostImages)] : undefined,
+    ...(["google-au", "productreview", "hipages", "airtasker", "oneflare", "wordofmouth"].includes(platform)
+      ? {
+          location: {
+            city: getRandomItem(["Sydney", "Melbourne", "Brisbane", "Perth", "Adelaide"]),
+            state: getRandomItem(["NSW", "VIC", "QLD", "WA", "SA"]),
+            country: "AU",
+          },
+        }
+      : {}),
     appstoreTemplate,
     productVariation,
     ...(platform === "steam"
@@ -2373,11 +2624,17 @@ export const generateRandomReviewDataSync = (
           angiDateOfService: new Date(Date.now() - Math.random() * 90 * 24 * 60 * 60 * 1000).toLocaleDateString("en-US", { month: "long", year: "numeric" }),
         }
       : {}),
-    location: {
-      city: fakePerson.location.city,
-      state: fakePerson.location.state,
-      country: "US",
-    },
+    location: ["google-au", "productreview", "hipages", "airtasker", "oneflare", "wordofmouth"].includes(platform)
+      ? {
+          city: getRandomItem(["Sydney", "Melbourne", "Brisbane", "Perth", "Adelaide"]),
+          state: getRandomItem(["NSW", "VIC", "QLD", "WA", "SA"]),
+          country: "AU",
+        }
+      : {
+          city: fakePerson.location.city,
+          state: fakePerson.location.state,
+          country: "US",
+        },
   };
 };
 

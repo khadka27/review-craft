@@ -44,6 +44,16 @@ const paymentPlatforms = [
   "stcpay",
   "knet",
   "payshap",
+  // Australia (AU) & China (CN) Travel platforms
+  "payid",
+  "afterpay",
+  "zip",
+  "osko",
+  "bpay",
+  "beem",
+  "alipay",
+  "wechatpay",
+  "unionpay",
 ];
 
 const billPlatforms = ["amazon", "walmart", "supplement"];

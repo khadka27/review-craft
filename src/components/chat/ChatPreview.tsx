@@ -60,12 +60,6 @@ export const ChatPreview = ({ chatData }: ChatPreviewProps) => {
             <div className="w-full h-full flex-1 flex flex-col overflow-hidden min-h-0">
               {renderPlatform()}
             </div>
-            <div 
-              className="w-full bg-slate-900 text-slate-300 text-[9px] font-mono font-bold tracking-wider py-1.5 px-2 text-center border-t border-slate-700 uppercase select-none pointer-events-none z-30 export-watermark-banner shrink-0"
-              data-export-watermark="true"
-            >
-              SIMULATED CHAT MOCKUP — FOR DESIGN USE
-            </div>
           </div>
         </div>
       </div>

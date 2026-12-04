@@ -29,7 +29,18 @@ export type PaymentPlatform =
   | "mobilepay"
   | "stcpay"
   | "knet"
-  | "payshap";
+  | "payshap"
+  // Australia (AU) payment rails & BNPL
+  | "payid"
+  | "afterpay"
+  | "zip"
+  | "osko"
+  | "bpay"
+  | "beem"
+  // China / Traveller & cross-border payment rails
+  | "alipay"
+  | "wechatpay"
+  | "unionpay";
 
 export interface TransactionData {
   id: string;

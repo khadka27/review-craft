@@ -443,6 +443,28 @@ const STATIC_ICON_FACTORIES: Record<
   stcpay: (props) => <STCPayIcon {...props} />,
   knet: (props) => <KNETIcon {...props} />,
   payshap: (props) => <PayShapIcon {...props} />,
+  // Australia & China Payment platforms
+  payid: (props) => <PayIDIcon {...props} />,
+  afterpay: (props) => <AfterpayIcon {...props} />,
+  zip: (props) => <ZipIcon {...props} />,
+  osko: (props) => <OskoIcon {...props} />,
+  bpay: (props) => <BPAYIcon {...props} />,
+  beem: (props) => <BeemIcon {...props} />,
+  alipay: (props) => <AlipayIcon {...props} />,
+  wechatpay: (props) => <WeChatPayIcon {...props} />,
+  unionpay: (props) => <UnionPayIcon {...props} />,
+  // Australia & China Review platforms
+  "google-au": (props) => <GoogleIcon {...props} />,
+  productreview: (props) => <ProductReviewIcon {...props} />,
+  hipages: (props) => <HipagesIcon {...props} />,
+  airtasker: (props) => <AirtaskerIcon {...props} />,
+  oneflare: (props) => <OneflareIcon {...props} />,
+  wordofmouth: (props) => <WordOfMouthIcon {...props} />,
+  dianping: (props) => <DianpingIcon {...props} />,
+  tripcom: (props) => <TripcomIcon {...props} />,
+  xiaohongshu: (props) => <XiaohongshuIcon {...props} />,
+  taobao: (props) => <TaobaoIcon {...props} />,
+  jd: (props) => <JDIcon {...props} />,
 };
 
 export const getPlatformIcon = (platform: string, size = 20) => {
@@ -565,6 +587,145 @@ export const AngiIcon = ({ size = 20, className = "" }: IconProps) => (
   <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
     <rect width="24" height="24" rx="4" fill="#FF6B35" />
     <text x="3" y="17" fontFamily="Arial" fontWeight="900" fontSize="11" fontStyle="italic" fill="white">Angi</text>
+  </svg>
+);
+
+export const PayIDIcon = ({ size = 20, className = "" }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="24" height="24" rx="6" fill="#002B3D" />
+    <circle cx="12" cy="12" r="7" stroke="#00D2B4" strokeWidth="2" />
+    <text x="7.5" y="15.5" fontFamily="Arial" fontWeight="900" fontSize="9.5" fill="#FFFFFF">P</text>
+  </svg>
+);
+
+export const AfterpayIcon = ({ size = 20, className = "" }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="24" height="24" rx="6" fill="#B2FCE4" />
+    <path d="M16.5 8.2L13.2 6.3a1.5 1.5 0 00-2.2 1.3v.8l-1.5-.9a1.5 1.5 0 00-2.2 1.3v6.4a1.5 1.5 0 002.2 1.3l3.3-1.9v.8a1.5 1.5 0 002.2 1.3l3.3-1.9a1.5 1.5 0 000-2.6l-1.8-1V8.2z" fill="#000000" />
+  </svg>
+);
+
+export const ZipIcon = ({ size = 20, className = "" }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="24" height="24" rx="6" fill="#1A085D" />
+    <rect x="4.5" y="7" width="15" height="10" rx="2" fill="#AA8FFF" />
+    <text x="6.5" y="15" fontFamily="Arial" fontWeight="900" fontSize="8" fill="#1A085D">zip</text>
+  </svg>
+);
+
+export const OskoIcon = ({ size = 20, className = "" }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="24" height="24" rx="6" fill="#FF5A00" />
+    <circle cx="12" cy="12" r="5.5" stroke="#FFFFFF" strokeWidth="2.4" />
+  </svg>
+);
+
+export const BPAYIcon = ({ size = 20, className = "" }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="24" height="24" rx="6" fill="#003366" />
+    <rect x="4" y="4" width="16" height="16" rx="3" stroke="#00AEEF" strokeWidth="1.8" />
+    <text x="8" y="16" fontFamily="Arial" fontWeight="900" fontSize="11" fill="#FFFFFF">B</text>
+  </svg>
+);
+
+export const BeemIcon = ({ size = 20, className = "" }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="24" height="24" rx="6" fill="#512DA8" />
+    <circle cx="15" cy="9" r="3" fill="#00E5FF" />
+    <path d="M6 16c1.5-2.5 4-4 7-4s4.5 1.2 5 4" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" />
+  </svg>
+);
+
+export const AlipayIcon = ({ size = 20, className = "" }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="24" height="24" rx="6" fill="#1677FF" />
+    <text x="6.5" y="16.5" fontFamily="sans-serif" fontWeight="900" fontSize="12" fill="#FFFFFF">支</text>
+  </svg>
+);
+
+export const WeChatPayIcon = ({ size = 20, className = "" }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="24" height="24" rx="6" fill="#07C160" />
+    <path d="M7.5 12.5l3 3 6-6.5" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+export const UnionPayIcon = ({ size = 20, className = "" }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="24" height="24" rx="6" fill="#00447C" />
+    <path d="M5 17L7.5 7h4.2L9.2 17H5z" fill="#E21836" />
+    <path d="M10.2 17L12.7 7h4.2l-2.5 10h-4.2z" fill="#007B85" />
+    <path d="M15.4 17L17.9 7H20l-2.5 10h-2.1z" fill="#FFFFFF" opacity="0.9" />
+  </svg>
+);
+
+export const ProductReviewIcon = ({ size = 20, className = "" }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="24" height="24" rx="6" fill="#FF4F00" />
+    <path d="M12 6l1.7 3.5 3.8.5-2.7 2.7.6 3.8L12 14.7l-3.4 1.8.6-3.8L6.5 10l3.8-.5L12 6z" fill="#FFFFFF" />
+  </svg>
+);
+
+export const HipagesIcon = ({ size = 20, className = "" }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="24" height="24" rx="6" fill="#1B2A4A" />
+    <path d="M7 17V7h3v4h4V7h3v10h-3v-3.5h-4V17H7z" fill="#FF5A5F" />
+  </svg>
+);
+
+export const AirtaskerIcon = ({ size = 20, className = "" }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="24" height="24" rx="6" fill="#008FB4" />
+    <path d="M12 6l5 12h-2.6l-1-2.5H10.6L9.6 18H7L12 6zm0 4.5l-1.1 3h2.2L12 10.5z" fill="#FFFFFF" />
+  </svg>
+);
+
+export const OneflareIcon = ({ size = 20, className = "" }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="24" height="24" rx="6" fill="#10B981" />
+    <circle cx="12" cy="12" r="5" stroke="#FFFFFF" strokeWidth="2.5" />
+  </svg>
+);
+
+export const WordOfMouthIcon = ({ size = 20, className = "" }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="24" height="24" rx="6" fill="#E65100" />
+    <path d="M6 8h12v7H10l-4 3V8z" fill="#FFFFFF" />
+  </svg>
+);
+
+export const DianpingIcon = ({ size = 20, className = "" }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="24" height="24" rx="6" fill="#FF6633" />
+    <text x="6.5" y="16.5" fontFamily="sans-serif" fontWeight="900" fontSize="11.5" fill="#FFFFFF">评</text>
+  </svg>
+);
+
+export const TripcomIcon = ({ size = 20, className = "" }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="24" height="24" rx="6" fill="#287DFA" />
+    <path d="M5 13c3-4 9-5 14-2-2.5 2-6 3.5-9.5 3.5L5 13z" fill="#FFB400" />
+  </svg>
+);
+
+export const XiaohongshuIcon = ({ size = 20, className = "" }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="24" height="24" rx="6" fill="#FF2442" />
+    <text x="4.5" y="15.5" fontFamily="Arial" fontWeight="900" fontSize="8.5" fill="#FFFFFF">RED</text>
+  </svg>
+);
+
+export const TaobaoIcon = ({ size = 20, className = "" }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="24" height="24" rx="6" fill="#FF5000" />
+    <text x="6.5" y="16.5" fontFamily="sans-serif" fontWeight="900" fontSize="11.5" fill="#FFFFFF">淘</text>
+  </svg>
+);
+
+export const JDIcon = ({ size = 20, className = "" }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="24" height="24" rx="6" fill="#E1251B" />
+    <text x="5.5" y="16" fontFamily="Arial" fontWeight="900" fontSize="10.5" fill="#FFFFFF">JD</text>
   </svg>
 );
 
