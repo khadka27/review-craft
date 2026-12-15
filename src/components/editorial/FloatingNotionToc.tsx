@@ -92,18 +92,18 @@ export const FloatingNotionToc: React.FC<FloatingNotionTocProps> = ({ headings }
                   className={`group w-full text-left flex items-center gap-2 py-1 rounded-r-md transition-colors ${
                     h.level === 3 ? "pl-3" : ""
                   } ${
-                    isActive
-                      ? "text-[#059669] font-semibold"
-                      : "text-[#64748B] hover:text-[#111827]"
-                  }`}
-                >
-                  <span
-                    aria-hidden="true"
-                    className={`shrink-0 h-[2px] rounded-full transition-all ${
-                      h.level === 3 ? "w-2.5" : "w-4"
-                    } ${
                       isActive
-                        ? "bg-[#059669] w-5"
+                        ? "text-[#7C3AED] font-semibold"
+                        : "text-[#64748B] hover:text-[#111827]"
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`shrink-0 h-[2px] rounded-full transition-all ${
+                        h.level === 3 ? "w-2.5" : "w-4"
+                      } ${
+                        isActive
+                          ? "bg-[#7C3AED] w-5"
                         : "bg-[#CBD5E1] group-hover:bg-[#64748B]"
                     }`}
                   />
@@ -139,9 +139,9 @@ export const FloatingNotionToc: React.FC<FloatingNotionTocProps> = ({ headings }
           type="button"
           onClick={() => setMobileOpen(true)}
           aria-label="Open table of contents"
-          className="fixed bottom-5 right-4 z-30 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-white/95 backdrop-blur border border-[#E2E8F0] shadow-lg text-xs font-semibold text-[#111827] hover:border-[#059669]"
+          className="fixed bottom-5 right-4 z-30 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-white/95 backdrop-blur border border-[#E2E8F0] shadow-lg text-xs font-semibold text-[#111827] hover:border-[#7C3AED]"
         >
-          <List className="w-4 h-4 text-[#059669]" />
+          <List className="w-4 h-4 text-[#7C3AED]" />
           <span>Contents</span>
         </button>
 
@@ -176,7 +176,7 @@ export const FloatingNotionToc: React.FC<FloatingNotionTocProps> = ({ headings }
                           h.level === 3 ? "pl-6 text-[13px]" : "font-medium"
                         } ${
                           isActive
-                            ? "bg-[#ECFDF5] text-[#059669] font-semibold"
+                            ? "bg-[#F5F3FF] text-[#7C3AED] font-semibold"
                             : "text-[#334155] hover:bg-[#F8FAFC]"
                         }`}
                       >

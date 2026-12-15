@@ -1,17 +1,16 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import { BLOG_POSTS } from "@/lib/blog-data";
-import BlogClientList from "./BlogClientList";
-import { BookOpen, Sparkles, Layers } from "lucide-react";
-import AdUnit from "@/components/AdUnit";
+import { EditorialDirectoryHub } from "@/components/editorial/hub/EditorialDirectoryHub";
+import type { EditorialHubItem } from "@/components/editorial/hub/ArticleSearch";
 
 export const metadata: Metadata = {
-  title: "UI Design & Social Proof Blog - CRO Insights & Component Anatomy",
+  title: "ReviewCraft Journal – UI Design, Social Proof & Platform Insights",
   description:
-    "Explore actionable guides on customer review component design, e-commerce trust signals, landing page wireframes, and social proof optimization.",
+    "Explore actionable articles on customer review card UX, messaging anatomy, e-commerce sizing gauges, accessibility standards, and FTC/UK/AU review compliance.",
   openGraph: {
-    title: "UI Design & Social Proof Blog - CRO Insights & Component Anatomy | ReviewCraft",
+    title: "ReviewCraft Journal – UI Design, Social Proof & Platform Insights | ReviewCraft",
     description:
-      "Explore actionable guides on customer review component design, e-commerce trust signals, landing page wireframes, and social proof optimization.",
+      "Explore actionable articles on customer review card UX, messaging anatomy, e-commerce sizing gauges, accessibility standards, and FTC/UK/AU review compliance.",
     url: "/blog",
     type: "website",
   },
@@ -21,31 +20,62 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPage() {
+  const canonicalBase = "https://www.fakereviewgenerator.com";
+
+  const hubItems: EditorialHubItem[] = BLOG_POSTS.map((post) => ({
+    slug: post.slug,
+    href: `/blog/${post.slug}`,
+    title: post.title,
+    description: post.description,
+    category: post.category,
+    publishedAt: post.publishedAt,
+    lastUpdated: post.publishedAt,
+    readTime: post.readTime,
+    featured: post.featured,
+    tags: post.tags,
+    coverImage: post.coverImage,
+    author: {
+      name: post.author.name,
+      role: post.author.role,
+    },
+    relatedTools: post.relatedTools.map((t) => ({
+      name: t.name,
+      href: t.href,
+    })),
+  }));
+
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${canonicalBase}/` },
+        { "@type": "ListItem", position: 2, name: "Blog", item: `${canonicalBase}/blog` },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      name: "The ReviewCraft Journal",
+      url: `${canonicalBase}/blog`,
+    },
+  ];
+
   return (
-    <div className="min-h-screen bg-gray-50/80 py-8 sm:py-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header Hero */}
-        <header className="text-center max-w-3xl mx-auto mb-8 sm:mb-10 space-y-3">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-indigo-100/90 text-indigo-700 font-semibold text-xs uppercase tracking-wider border border-indigo-200 shadow-sm">
-            <BookOpen size={14} /> ReviewCraft Knowledge Hub
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-gray-950 tracking-tight leading-tight">
-            UI/UX Design, Social Proof & CRO Guides
-          </h1>
-          <p className="text-base sm:text-xl text-gray-600 leading-relaxed max-w-2xl mx-auto">
-            Practical insights on designing high-converting review cards, wireframe visual hierarchy, e-commerce trust signals, and ethical mockup practices.
-          </p>
-        </header>
-
-        {/* Adsterra 468x60 Banner */}
-        <AdUnit variant="banner" />
-
-        {/* Interactive Client Article List */}
-        <BlogClientList posts={BLOG_POSTS} />
-
-        {/* Adsterra 4:1 Native Banner */}
-        <AdUnit variant="native" className="mt-12" />
-      </div>
-    </div>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <EditorialDirectoryHub
+        breadcrumbLabel="Blog"
+        eyebrow="THE REVIEWCRAFT JOURNAL"
+        heading="Ideas, guides & interface breakdowns."
+        description="Editorial analysis on social feeds, messaging UI patterns, e-commerce verification badges, accessibility, and review compliance."
+        items={hubItems}
+        pageSize={9}
+        searchSuggestions={["FTC Compliance", "Messaging UI", "Pinterest", "Glassdoor", "SHEIN", "AODA"]}
+      />
+    </>
   );
 }

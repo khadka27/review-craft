@@ -510,4 +510,80 @@ test.describe("Redesigned Editor Multi-Viewport Screenshot & UX Audit", () => {
       fullPage: false,
     });
   });
+
+  test("verifies redesigned 21st.dev /guides & /blog editorial hubs, search, collections, and compact consent", async ({
+    page,
+  }) => {
+    // 1. Desktop 1440px Guides Hub
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/guides", { waitUntil: "domcontentloaded" });
+
+    // Confirm compact non-obstructive Cookie Consent banner + Preferences toggle
+    const consentDialog = page.getByRole("dialog", { name: "Cookie and privacy consent preferences" });
+    await expect(consentDialog).toBeVisible();
+    const consentBox = await consentDialog.boundingBox();
+    expect(consentBox && consentBox.width <= 420).toBeTruthy();
+    await consentDialog.getByRole("button", { name: "Preferences" }).click();
+    await expect(consentDialog.getByText("Privacy-safe Analytics")).toBeVisible();
+    await consentDialog.getByRole("button", { name: "Essential Only" }).click();
+
+    await expect(page.getByText("THE REVIEWCRAFT JOURNAL")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Design better interfaces." })).toBeVisible();
+    await expect(page.getByText("ReviewCraft Design Guide")).toHaveCount(0);
+
+    // Capture redesigned Guides hub desktop screenshot before filtering
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "guides-hub-desktop.png"),
+      fullPage: false,
+    });
+
+    // Verify Platform Guide Collections logos load cleanly
+    await expect
+      .poll(
+        async () =>
+          page.evaluate(() =>
+            Array.from(document.querySelectorAll<HTMLImageElement>('img[src*="/brands/"]'))
+              .filter((img) => !img.complete || img.naturalWidth === 0)
+              .map((img) => img.src)
+          ),
+        { timeout: 6000 }
+      )
+      .toEqual([]);
+
+    // Test fuzzy / alias search ("a11y" -> finds WCAG guide) and category tabs
+    const searchInput = page.getByRole("searchbox", {
+      name: "Search articles, platforms and guides",
+    });
+    await searchInput.fill("a11y");
+    await expect(page.getByText(/Search results \(/)).toBeVisible();
+    await page.getByRole("button", { name: "Clear article search" }).click();
+
+    // 2. Desktop 1440px Blog Hub
+    await page.goto("/blog", { waitUntil: "domcontentloaded" });
+    await expect(page.getByRole("heading", { name: "Ideas, guides & interface breakdowns." })).toBeVisible();
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "blog-hub-desktop.png"),
+      fullPage: false,
+    });
+
+    // 3. Updated Guide Detail Page (check bespoke hero cover SVG + PlatformLogo related tools)
+    await page.goto("/guides/review-mockups", { waitUntil: "domcontentloaded" });
+    await expect(page.getByRole("navigation", { name: "Article table of contents" })).toBeVisible();
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "guides-detail-updated-desktop.png"),
+      fullPage: false,
+    });
+
+    // 4. Mobile 390px Guides Hub
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/guides", { waitUntil: "domcontentloaded" });
+    const mobOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 2
+    );
+    expect(mobOverflow).toBeFalsy();
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "guides-hub-mobile.png"),
+      fullPage: false,
+    });
+  });
 });

@@ -27,7 +27,7 @@ function renderInline(text: string): React.ReactNode[] {
           <Link
             key={idx}
             href={href}
-            className="text-[#059669] font-medium underline decoration-[#059669]/35 underline-offset-4 hover:decoration-[#059669] hover:text-[#047857] transition-colors"
+            className="text-[#7C3AED] font-medium underline decoration-[#7C3AED]/35 underline-offset-4 hover:decoration-[#7C3AED] hover:text-[#6D28D9] transition-colors"
           >
             {label}
           </Link>
@@ -39,7 +39,7 @@ function renderInline(text: string): React.ReactNode[] {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[#059669] font-medium underline decoration-[#059669]/35 underline-offset-4 hover:decoration-[#059669] hover:text-[#047857] transition-colors"
+          className="text-[#7C3AED] font-medium underline decoration-[#7C3AED]/35 underline-offset-4 hover:decoration-[#7C3AED] hover:text-[#6D28D9] transition-colors"
         >
           {label}
         </a>
@@ -266,7 +266,7 @@ export const RichMarkdownRenderer: React.FC<RichMarkdownRendererProps> = ({
       blocks.push(
         <blockquote
           key={`quote-${i}`}
-          className="my-6 border-l-2 border-[#059669] bg-[#ECFDF5]/45 px-5 py-4 rounded-r-xl text-[15px] sm:text-base text-[#1E293B] leading-relaxed"
+          className="my-6 border-l-2 border-[#7C3AED] bg-[#F5F3FF]/60 px-5 py-4 rounded-r-xl text-[15px] sm:text-base text-[#1E293B] leading-relaxed"
         >
           {renderInline(quoteLines.join(" "))}
         </blockquote>
@@ -298,14 +298,14 @@ export const RichMarkdownRenderer: React.FC<RichMarkdownRendererProps> = ({
             >
               {item.checked !== null ? (
                 item.checked ? (
-                  <CheckSquare className="w-4 h-4 text-[#059669] shrink-0 mt-1.5" />
+                  <CheckSquare className="w-4 h-4 text-[#7C3AED] shrink-0 mt-1.5" />
                 ) : (
                   <Square className="w-4 h-4 text-[#94A3B8] shrink-0 mt-1.5" />
                 )
               ) : (
                 <span
                   aria-hidden="true"
-                  className="shrink-0 mt-[11px] w-1.5 h-1.5 rounded-full bg-[#059669]"
+                  className="shrink-0 mt-[11px] w-1.5 h-1.5 rounded-full bg-[#7C3AED]"
                 />
               )}
               <span>{renderInline(item.text)}</span>

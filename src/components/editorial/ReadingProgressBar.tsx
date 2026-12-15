@@ -43,7 +43,7 @@ export const ReadingProgressBar: React.FC = () => {
       className="fixed top-0 left-0 right-0 h-[2.5px] z-40 pointer-events-none bg-transparent"
     >
       <div
-        className="h-full bg-[#059669] transition-[width] duration-75"
+        className="h-full bg-[#7C3AED] transition-[width] duration-75"
         style={{ width: `${progress}%` }}
       />
     </div>
