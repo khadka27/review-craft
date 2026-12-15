@@ -12,17 +12,24 @@ const Footer = () => {
   const footerLinks = {
     product: [
       { name: "Home", href: "/" },
+      { name: "Review Card Generator", href: "/review-card-generator" },
+      { name: "Google Review Mockup", href: "/google-review-mockup" },
+      { name: "Testimonial Generator", href: "/testimonial-card-generator" },
+      { name: "Star Rating WCAG Tool", href: "/star-rating-component-generator" },
+      { name: "Review UI Testing", href: "/review-ui-testing" },
+      { name: "Review Design System", href: "/review-design-system" },
       { name: "UI Guides", href: "/guides" },
       { name: "About", href: "/about" },
       { name: "Contact", href: "/contact" },
       { name: "Personal Mode", href: "/login" },
     ],
     legal: [
+      { name: "Editorial Policy", href: "/editorial-policy" },
+      { name: "Acceptable Use", href: "/acceptable-use" },
       { name: "Terms", href: "/terms" },
       { name: "Privacy Policy", href: "/privacy-policy" },
       { name: "Cookie Policy", href: "/cookie-policy" },
       { name: "Disclaimer", href: "/disclaimer" },
-      { name: "Acceptable Use", href: "/acceptable-use" },
     ],
     reviewPlatforms: [
       { name: "Google Reviews", href: "/platform/google" },
@@ -215,6 +222,30 @@ const Footer = () => {
               </li>
             ))}
           </ul>
+        </div>
+
+        {/* Regional Prototyping Hubs */}
+        <div className="mt-8 pt-8 border-t border-gray-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <h3 className="text-sm font-semibold text-gray-200 uppercase tracking-wider">
+            Regional Hubs &amp; Compliance
+          </h3>
+          <div className="flex flex-wrap gap-2">
+            {[
+              { label: "🇺🇸 United States (en-US)", href: "/us" },
+              { label: "🇬🇧 United Kingdom (en-GB)", href: "/gb" },
+              { label: "🇨🇦 Canada (en-CA)", href: "/ca" },
+              { label: "🇦🇺 Australia (en-AU)", href: "/au" },
+              { label: "Pillar: UI Design & Testing", href: "/guides/review-ui-design-testing-guide" },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="rounded-lg border border-gray-800 bg-gray-800/40 px-3 py-1.5 text-xs font-medium text-gray-300 hover:text-white hover:bg-gray-800 transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
         </div>
 
         {/* Bottom Section */}

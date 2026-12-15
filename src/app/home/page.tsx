@@ -661,9 +661,9 @@ const HomePage = () => {
 
   const faqs = [
     {
-      question: "What is a fake review generator?",
+      question: "What is a review UI mockup generator?",
       answer:
-        "On this site, it is a design tool that creates fictional, platform-style review screenshots for mockups, prototypes, demos and education. The reviews are simulated and must never be posted as genuine customer feedback.",
+        "ReviewCraft is a design and QA tool that creates fictional, platform-style review screenshots for mockups, prototypes, usability tests, demos, and education. Generated reviews are simulated and must never be posted as genuine customer feedback.",
     },
     {
       question: "Is ReviewCraft free?",
@@ -671,14 +671,14 @@ const HomePage = () => {
         "Yes. The generator is free, needs no sign-up, and runs entirely in your browser.",
     },
     {
-      question: "Is it legal to use a review generator?",
+      question: "Is it legal to use a review mockup generator?",
       answer:
-        "Using one to design and test interfaces is a normal design practice. Posting generated reviews to live listings is prohibited by platform policies and by the FTC's fake-review rule in the United States.",
+        "Using simulated cards to design and test UI interfaces is standard design practice. Publishing fabricated reviews to live business listings is prohibited by platform policies and by consumer protection rules in the US (FTC), UK (CMA/DMCC Act), Canada, and Australia (ACCC).",
     },
     {
       question: "Which platforms are supported?",
       answer:
-        "38 templates including Google, Amazon, Trustpilot, Yelp, Facebook, Airbnb, TripAdvisor, G2, Capterra, the App Store and Google Play, plus chat, payment and bill mockups.",
+        "50+ templates including Google, Google AU, Amazon, Trustpilot, Yelp, ProductReview AU, hipages, Dianping, Trip.com, Facebook, Airbnb, G2, Capterra, App Store, and Google Play, plus chat, payment and bill mockups.",
     },
     {
       question: "Can I customize the name, rating and date?",
@@ -1202,28 +1202,55 @@ const HomePage = () => {
             </div>
 
             <div className="bg-indigo-900/60 border border-indigo-800/80 rounded-2xl p-6 hover:border-indigo-700 transition-colors">
-              <span className="text-xs font-bold text-indigo-300 uppercase tracking-wider">Ethics &amp; Policy</span>
+              <span className="text-xs font-bold text-indigo-300 uppercase tracking-wider">Pillar Guide • Architecture &amp; QA</span>
               <h3 className="mt-3 text-xl font-bold text-white">
                 <Link
-                  href="/guides/ethical-social-proof"
-                  onClick={() => trackOutboundTemplateClick("homepage_resources", "guide_ethical_social_proof")}
+                  href="/guides/review-ui-design-testing-guide"
+                  onClick={() => trackOutboundTemplateClick("homepage_resources", "guide_pillar")}
                   className="hover:underline"
                 >
-                  Ethical Standards in Social Proof Design
+                  Review UI Design &amp; Testing Guide: Complete Pillar
                 </Link>
               </h3>
               <p className="mt-2 text-sm text-indigo-200 leading-relaxed">
-                Understand legal standards, consumer protection, and responsible usage parameters for simulated design mockups.
+                Explore accessible star ratings, React &amp; Tailwind card structure, 390px mobile QA edge cases, and ethical mockup labeling.
               </p>
             </div>
           </div>
 
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
+            <Link href="/review-card-generator" className="px-3.5 py-1.5 rounded-full bg-indigo-900/80 hover:bg-indigo-800 border border-indigo-700 text-xs font-semibold text-indigo-100 transition-colors">
+              Review Card Generator
+            </Link>
+            <Link href="/google-review-mockup" className="px-3.5 py-1.5 rounded-full bg-indigo-900/80 hover:bg-indigo-800 border border-indigo-700 text-xs font-semibold text-indigo-100 transition-colors">
+              Google Review Mockup
+            </Link>
+            <Link href="/star-rating-component-generator" className="px-3.5 py-1.5 rounded-full bg-indigo-900/80 hover:bg-indigo-800 border border-indigo-700 text-xs font-semibold text-indigo-100 transition-colors">
+              Star Rating WCAG Tool
+            </Link>
+            <Link href="/review-ui-testing" className="px-3.5 py-1.5 rounded-full bg-indigo-900/80 hover:bg-indigo-800 border border-indigo-700 text-xs font-semibold text-indigo-100 transition-colors">
+              Review UI Testing
+            </Link>
+            <Link href="/us" className="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-indigo-600/60 text-xs font-semibold text-white transition-colors">
+              🇺🇸 US Hub
+            </Link>
+            <Link href="/gb" className="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-indigo-600/60 text-xs font-semibold text-white transition-colors">
+              🇬🇧 UK Hub
+            </Link>
+            <Link href="/ca" className="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-indigo-600/60 text-xs font-semibold text-white transition-colors">
+              🇨🇦 CA Hub
+            </Link>
+            <Link href="/au" className="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-indigo-600/60 text-xs font-semibold text-white transition-colors">
+              🇦🇺 AU Hub
+            </Link>
+          </div>
+
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link
               href="/guides"
               className="inline-flex items-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl text-sm transition-colors shadow-sm"
             >
-              Explore All 10 Design Guides
+              Explore All 17 Design Guides
             </Link>
             <Link
               href="/blog"

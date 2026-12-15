@@ -1,0 +1,37 @@
+/* Scoped platform preview isolation layer.
+ * Prevents global editor styles, link defaults, and container styles from mutating native platform proportions.
+ */
+.rc-platform-scope {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: var(--rc-body-size, 14px);
+  line-height: var(--rc-line-height, 1.43);
+  font-family: var(--rc-font-family, system-ui, -apple-system, sans-serif);
+  color: var(--rc-text, #0f172a);
+  isolation: isolate;
+}
+
+.rc-platform-scope img {
+  max-width: 100%;
+  display: block;
+}
+
+.rc-platform-scope svg {
+  flex-shrink: 0;
+}
+
+.rc-canvas-grid-bg {
+  background-color: #f8fafc;
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.rc-canvas-slate-bg {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+.rc-canvas-paper-bg {
+  background-color: #f1f5f9;
+}

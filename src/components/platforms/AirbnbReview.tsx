@@ -1,88 +1,90 @@
-import { ReviewData } from "@/types/review";
+import React, { useMemo, useState } from "react";
 import { formatDistanceToNowStrict } from "date-fns";
-import { Star } from "lucide-react";
-import { useMemo, useState } from "react";
+import type { ReviewData } from "@/types/review";
+import { getPlatformTokens } from "@/design-tokens/platforms";
+import {
+  RatingDisplay,
+  ReviewContent,
+  ReviewerAvatar,
+} from "@/components/platforms/primitives/ReviewPrimitives";
 
 interface AirbnbReviewProps {
   data: ReviewData;
 }
 
-export const AirbnbReview = ({ data }: AirbnbReviewProps) => {
+export const AirbnbReview: React.FC<AirbnbReviewProps> = ({ data }) => {
+  const tokens = getPlatformTokens("airbnb");
   const safeRating = Math.max(1, Math.min(5, Math.round(data.rating || 5)));
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(false);
 
   const timeAgo = useMemo(() => {
     try {
-      return formatDistanceToNowStrict(data.date, { addSuffix: true });
+      const label = formatDistanceToNowStrict(data.date, { addSuffix: true });
+      return label === "0 seconds ago" ? "Recently" : label;
     } catch {
-      return "just now";
+      return "2 weeks ago";
     }
   }, [data.date]);
 
-  return (
-    <div className="bg-white w-full max-w-sm mx-auto p-4">
-      <div className="flex items-start gap-3">
-        {data.avatar ? (
-          <img
-            src={data.avatar}
-            alt={data.name}
-            className="w-12 h-12 rounded-full object-cover flex-shrink-0"
-          />
-        ) : (
-          <div className="w-12 h-12 rounded-full bg-gray-200 flex items-center justify-center flex-shrink-0">
-            <span className="text-white font-semibold text-lg">
-              {data.name.charAt(0).toUpperCase()}
-            </span>
-          </div>
-        )}
+  const stayLocation = data.location
+    ? `${data.location.city}, ${data.location.state}`
+    : "3 years on platform";
 
+  return (
+    <div
+      className="w-full max-w-md mx-auto"
+      style={{
+        fontFamily: tokens.typography.fontFamily,
+        backgroundColor: tokens.colors.surface,
+        color: tokens.colors.text,
+        border: `1px solid ${tokens.colors.border}`,
+        borderRadius: `${tokens.radius.card}px`,
+        padding: `${tokens.spacing.lg}px`,
+      }}
+    >
+      <div className="flex items-center gap-3">
+        <ReviewerAvatar
+          name={data.name || "Guest"}
+          src={data.avatar}
+          size={tokens.dimensions.avatar}
+          backgroundColor="#222222"
+          textColor="#ffffff"
+        />
         <div className="min-w-0 flex-1">
-          <div className="font-semibold text-[12px] text-gray-900 leading-tight">
+          <div
+            className="truncate"
+            style={{ fontSize: "15px", fontWeight: 600, color: tokens.colors.text, lineHeight: 1.25 }}
+          >
             {data.name}
           </div>
-
-          {data.location && (
-            <div className="mt-0.5 text-[10px] text-gray-500">
-              {data.location.city}, {data.location.state}
-            </div>
-          )}
-
-          <div className="mt-2 flex items-center gap-2 text-[10px] text-gray-500">
-            <div className="flex items-center gap-0.5 text-gray-900">
-              {[1, 2, 3, 4, 5].map((star) => (
-                <Star
-                  key={star}
-                  size={12}
-                  className={
-                    star <= safeRating
-                      ? "text-gray-900 fill-gray-900"
-                      : "text-gray-300 fill-gray-300"
-                  }
-                />
-              ))}
-            </div>
-            <span>·</span>
-            <span>{timeAgo}</span>
+          <div
+            className="truncate"
+            style={{ fontSize: "12.5px", color: tokens.colors.secondaryText, lineHeight: 1.3 }}
+          >
+            {stayLocation}
           </div>
         </div>
       </div>
 
-      <div className="mt-3">
-        <p
-          className={`text-[11px] leading-relaxed text-gray-800 ${
-            isExpanded ? "" : "rc-line-clamp-3"
-          }`}
-        >
-          {data.content}
-        </p>
+      <div className="mt-2.5 flex items-center gap-2 flex-wrap">
+        <RatingDisplay rating={safeRating} variant="airbnb-compact" size={12} />
+        <span style={{ fontSize: "12.5px", fontWeight: 600, color: tokens.colors.text }}>
+          · {timeAgo}
+        </span>
+      </div>
 
-        {data.content && data.content.length > 120 && (
+      <div className="mt-2">
+        <div className={expanded ? "" : "rc-line-clamp-3"}>
+          <ReviewContent text={data.content} color={tokens.colors.text} />
+        </div>
+        {data.content && data.content.length > 140 && (
           <button
             type="button"
-            onClick={() => setIsExpanded((v) => !v)}
-            className="mt-2 text-[11px] text-gray-900 underline underline-offset-2"
+            onClick={() => setExpanded((v) => !v)}
+            className="mt-1.5 font-semibold underline underline-offset-2"
+            style={{ fontSize: "13px", color: tokens.colors.text }}
           >
-            {isExpanded ? "Show less" : "Show more"}
+            {expanded ? "Show less" : "Show more"}
           </button>
         )}
       </div>

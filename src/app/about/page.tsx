@@ -121,8 +121,12 @@ export default function AboutPage() {
                 Generated screenshots must <strong>never</strong> be used to fabricate public trust signals, post fake reviews on live business listings, deceive customers, or violate third-party trademark terms. For full details on acceptable usage, please review our{" "}
                 <Link href="/acceptable-use" className="underline font-semibold hover:text-amber-700">
                   Acceptable Use Policy
-                </Link>{" "}
-                and{" "}
+                </Link>
+                ,{" "}
+                <Link href="/editorial-policy" className="underline font-semibold hover:text-amber-700">
+                  Editorial Policy
+                </Link>
+                , and{" "}
                 <Link href="/disclaimer" className="underline font-semibold hover:text-amber-700">
                   Disclaimer
                 </Link>

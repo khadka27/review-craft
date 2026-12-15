@@ -1,97 +1,94 @@
-import { ReviewData } from "@/types/review";
-import { formatDistanceToNow } from "date-fns";
+import React from "react";
+import { formatDistanceToNowStrict } from "date-fns";
+import type { ReviewData } from "@/types/review";
+import { getPlatformTokens } from "@/design-tokens/platforms";
+import { MoreDotsVectorIcon } from "@/components/platforms/primitives/PlatformVectors";
 import {
-  ArrowLeft,
-  ArrowUp,
-  ArrowDown,
-  Award,
-  MoreHorizontal,
-  MessageCircle,
-  Share2,
-} from "lucide-react";
+  MediaContainer,
+  ProfileHeader,
+  SocialPost,
+} from "@/components/platforms/primitives/SocialPrimitives";
 
 interface RedditReviewProps {
   data: ReviewData;
 }
 
-export const RedditReview = ({ data }: RedditReviewProps) => {
+export const RedditReview: React.FC<RedditReviewProps> = ({ data }) => {
+  const tokens = getPlatformTokens("reddit");
   const upvoteLabel =
-    data.likes > 999 ? `${(data.likes / 1000).toFixed(1)}K` : `${data.likes}`;
+    data.likes >= 1000 ? `${(data.likes / 1000).toFixed(1)}k` : `${Math.max(0, data.likes)}`;
+
+  const timeAgo = (() => {
+    try {
+      const str = formatDistanceToNowStrict(data.date, { addSuffix: true }).replace("about ", "");
+      return str.includes("0 seconds") ? "2 hr. ago" : str;
+    } catch {
+      return "2 hr. ago";
+    }
+  })();
 
   return (
-    <div className="bg-[#030b14] border border-[#3d444d] rounded-none w-full p-4 sm:p-6">
-      {/* Top bar */}
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex items-start gap-3 min-w-0">
-          <button className="w-8 h-8 rounded-full bg-[#1f2731] flex items-center justify-center text-[#c7d0d9] flex-shrink-0">
-            <ArrowLeft size={16} />
-          </button>
-
-          <div className="min-w-0 flex-1">
-            {/* User Profile */}
-            <div className="flex items-center gap-2 mb-1">
-              {data.avatar ? (
-                <img
-                  src={data.avatar}
-                  alt={data.name}
-                  className="w-6 h-6 rounded-full flex-shrink-0"
-                />
-              ) : (
-                <div className="w-6 h-6 rounded-full bg-gray-500 flex items-center justify-center text-white text-xs flex-shrink-0">
-                  {(data.name || "U").charAt(0).toUpperCase()}
-                </div>
-              )}
-              <span className="text-[11px] text-[#d6dee7] font-semibold">
-                {data.name || "User"}
-              </span>
-              <span className="text-[10px] text-[#8ea0b2]">·</span>
-              <span className="text-[10px] text-[#8ea0b2]">
-                {formatDistanceToNow(data.date, { addSuffix: true }).replace(
-                  "about ",
-                  "",
-                )}
-              </span>
-            </div>
-            <div className="flex items-center gap-2 text-[10px]">
-              <span className="text-[#6bb6ff] font-semibold">r/confession</span>
-            </div>
-          </div>
-        </div>
-
-        <button className="text-[#9da9b6] p-1">
-          <MoreHorizontal size={18} />
-        </button>
+    <SocialPost
+      backgroundColor="#ffffff"
+      borderColor="#e5e7eb"
+      radius={12}
+    >
+      <div className="flex items-start justify-between gap-2">
+        <ProfileHeader
+          displayName="r/design_systems"
+          avatar={data.avatar}
+          handle={`u/${(data.username || "reviewer").replace(/^@/, "")}`}
+          timestamp={timeAgo}
+          textColor="#0f172a"
+          secondaryColor="#576f76"
+        />
+        <MoreDotsVectorIcon horizontal color="#576f76" size={18} />
       </div>
 
-      {/* Title */}
-      <h2 className="mt-2 text-[21px] leading-tight font-bold text-white">
-        {data.title}
-      </h2>
+      {data.title && (
+        <h3
+          style={{
+            fontFamily: tokens.typography.fontFamily,
+            fontSize: "17px",
+            fontWeight: 700,
+            color: "#0f172a",
+            lineHeight: 1.3,
+          }}
+        >
+          {data.title}
+        </h3>
+      )}
 
-      {/* Body */}
-      <p className="mt-4 text-[12px] leading-relaxed text-[#b9c8d7] whitespace-pre-wrap">
+      <p
+        className="whitespace-pre-wrap break-words"
+        style={{
+          fontFamily: tokens.typography.fontFamily,
+          fontSize: "14px",
+          lineHeight: 1.48,
+          color: "#1e293b",
+        }}
+      >
         {data.content}
       </p>
 
-      {/* Action pills */}
-      <div className="mt-5 flex items-center gap-3 flex-wrap text-[11px]">
-        <button className="px-3 py-2 rounded-full bg-[#1f2731] text-[#d6dee7] flex items-center gap-2">
-          <ArrowUp size={16} />
-          <span className="font-semibold">{upvoteLabel}</span>
-          <ArrowDown size={16} />
-        </button>
-        <button className="px-3 py-2 rounded-full bg-[#1f2731] text-[#d6dee7] flex items-center gap-2">
-          <MessageCircle size={16} />
-          <span className="font-semibold">{data.replies}</span>
-        </button>
-        <button className="px-3 py-2 rounded-full bg-[#1f2731] text-[#d6dee7]">
-          <Award size={16} />
-        </button>
-        <button className="px-3 py-2 rounded-full bg-[#1f2731] text-[#d6dee7] flex items-center gap-2">
-          <Share2 size={16} />
-          <span className="font-semibold">Share</span>
-        </button>
+      {data.images && data.images.length > 0 && (
+        <MediaContainer src={data.images[0]} radius={10} />
+      )}
+
+      <div className="flex items-center gap-2 pt-1 flex-wrap text-[12px] font-semibold text-[#334155]">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f1f5f9]">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 4l8 8h-5v8H9v-8H4l8-8Z" stroke="#ff4500" strokeWidth="2" strokeLinejoin="round" />
+          </svg>
+          <span>{upvoteLabel}</span>
+        </span>
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f1f5f9]">
+          Comments · {Math.max(0, data.replies)}
+        </span>
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f1f5f9]">
+          Share · {Math.max(0, data.shares)}
+        </span>
       </div>
-    </div>
+    </SocialPost>
   );
 };

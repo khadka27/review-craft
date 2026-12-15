@@ -1,20 +1,29 @@
-export type ChatPlatform = 
-  | "whatsapp" 
-  | "messenger" 
-  | "instagram" 
-  | "telegram" 
-  | "discord" 
-  | "twitter" 
+export type ChatPlatform =
+  | "whatsapp"
+  | "messenger"
+  | "instagram"
+  | "telegram"
+  | "discord"
+  | "twitter"
   | "imessage";
+
+export interface ChatMessageReply {
+  senderName: string;
+  text: string;
+}
 
 export interface ChatMessage {
   id: string;
   text?: string;
   sender: "me" | "them";
+  senderName?: string;
   timestamp: string;
   status?: "sent" | "delivered" | "read";
   image?: string;
   reaction?: string;
+  replyTo?: ChatMessageReply;
+  audioDuration?: string;
+  dateGroup?: string;
 }
 
 export interface ChatData {

@@ -1,7 +1,14 @@
-import { ReviewData } from "@/types/review";
+import React, { useRef, useState } from "react";
 import { format } from "date-fns";
-import { Star, Upload, X } from "lucide-react";
-import { useState, useRef } from "react";
+import { Upload, X } from "lucide-react";
+import type { ReviewData } from "@/types/review";
+import { getPlatformTokens } from "@/design-tokens/platforms";
+import {
+  ProductInformation,
+  RatingDisplay,
+  ReviewContent,
+  ReviewerAvatar,
+} from "@/components/platforms/primitives/ReviewPrimitives";
 
 interface AmazonReviewProps {
   data: ReviewData;
@@ -9,195 +16,203 @@ interface AmazonReviewProps {
   allowImageUpload?: boolean;
 }
 
-export const AmazonReview = ({
+export const AmazonReview: React.FC<AmazonReviewProps> = ({
   data,
   onImageAdd,
   allowImageUpload = false,
-}: AmazonReviewProps) => {
-  const [uploadedImages, setUploadedImages] = useState<string[]>(
-    data.images || [],
-  );
+}) => {
+  const tokens = getPlatformTokens("amazon");
+  const [uploadedImages, setUploadedImages] = useState<string[]>(data.images || []);
   const [imageUrl, setImageUrl] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  let reviewDateStr = "December 15, 2026";
+  try {
+    reviewDateStr = format(data.date, "MMMM d, yyyy");
+  } catch {}
+
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const files = event.target.files;
-    if (files) {
-      const newImages: string[] = [];
-      Array.from(files).forEach((file) => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const result = e.target?.result as string;
-          newImages.push(result);
-          if (newImages.length === files.length) {
-            const updatedImages = [...uploadedImages, ...newImages];
-            setUploadedImages(updatedImages);
-            onImageAdd?.(updatedImages);
-          }
-        };
-        reader.readAsDataURL(file);
-      });
-    }
+    if (!files) return;
+    const newImages: string[] = [];
+    Array.from(files).forEach((file) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const result = e.target?.result as string;
+        newImages.push(result);
+        if (newImages.length === files.length) {
+          const updated = [...uploadedImages, ...newImages];
+          setUploadedImages(updated);
+          onImageAdd?.(updated);
+        }
+      };
+      reader.readAsDataURL(file);
+    });
   };
 
   const handleUrlAdd = () => {
-    if (imageUrl.trim()) {
-      const updatedImages = [...uploadedImages, imageUrl.trim()];
-      setUploadedImages(updatedImages);
-      onImageAdd?.(updatedImages);
-      setImageUrl("");
-    }
+    if (!imageUrl.trim()) return;
+    const updated = [...uploadedImages, imageUrl.trim()];
+    setUploadedImages(updated);
+    onImageAdd?.(updated);
+    setImageUrl("");
   };
 
   const removeImage = (index: number) => {
-    const updatedImages = uploadedImages.filter((_, i) => i !== index);
-    setUploadedImages(updatedImages);
-    onImageAdd?.(updatedImages);
+    const updated = uploadedImages.filter((_, i) => i !== index);
+    setUploadedImages(updated);
+    onImageAdd?.(updated);
   };
 
-  return (
-    <div className="bg-white border border-gray-200 rounded-lg p-3 sm:p-4 w-full max-w-2xl mx-auto">
-      {/* Header */}
-      <div className="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
-        {data.avatar ? (
-          <img
-            src={data.avatar}
-            alt={data.name}
-            className="w-8 h-8 sm:w-10 sm:h-10 rounded-full flex-shrink-0"
-          />
-        ) : (
-          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full flex-shrink-0 bg-orange-500 flex items-center justify-center">
-            <span className="text-white text-xs">?</span>
-          </div>
-        )}
-        <div className="flex-1 min-w-0">
-          <div className="font-bold text-gray-900 text-sm sm:text-base truncate">
-            {data.name}
-          </div>
-        </div>
-      </div>
+  const gallery = (data.images && data.images.length > 0 ? data.images : uploadedImages) || [];
 
-      {/* Rating and Title */}
-      <div className="flex items-center gap-1 sm:gap-2 mb-2 sm:mb-3">
-        <div className="flex items-center gap-0.5 sm:gap-1">
-          {[1, 2, 3, 4, 5].map((star) => (
-            <Star
-              key={star}
-              size={14}
-              className={`sm:w-4 sm:h-4 ${
-                star <= data.rating
-                  ? "text-orange-400 fill-current"
-                  : "text-gray-300"
-              }`}
-            />
-          ))}
-        </div>
-        <span className="font-bold text-gray-900 text-sm sm:text-base ml-1 sm:ml-2 break-words">
-          {data.title}
+  return (
+    <div
+      className="w-full max-w-2xl mx-auto"
+      style={{
+        fontFamily: tokens.typography.fontFamily,
+        backgroundColor: tokens.colors.surface,
+        color: tokens.colors.text,
+        border: `1px solid ${tokens.colors.border}`,
+        borderRadius: `${tokens.radius.card}px`,
+        padding: `${tokens.spacing.lg}px`,
+      }}
+    >
+      {/* Profile row */}
+      <div className="flex items-center gap-2.5 mb-2.5">
+        <ReviewerAvatar
+          name={data.name || "Sample Customer"}
+          src={data.avatar}
+          size={tokens.dimensions.avatar}
+          backgroundColor="#232f3e"
+          textColor="#ffffff"
+        />
+        <span
+          className="truncate"
+          style={{ fontSize: "13.5px", fontWeight: 500, color: tokens.colors.text }}
+        >
+          {data.name}
         </span>
       </div>
 
-      {/* Review Date and Location */}
-      <div className="text-xs sm:text-sm text-gray-600 mb-2 sm:mb-3">
-        Reviewed in the United States on {format(data.date, "MMMM d, yyyy")}
-      </div>
-
-      {/* Product Details */}
-      <div className="text-xs sm:text-sm text-gray-600 mb-3 sm:mb-4">
-        {data.verified && (
-          <span className="text-orange-600 font-medium">Verified Purchase</span>
+      {/* Star rating + Title */}
+      <div className="flex items-center gap-2 flex-wrap mb-1">
+        <RatingDisplay
+          rating={data.rating || 5}
+          variant="amazon-stars"
+          size={16}
+          textColor={tokens.colors.text}
+        />
+        {data.title && (
+          <span
+            className="break-words"
+            style={{ fontSize: "14px", fontWeight: 700, color: tokens.colors.text }}
+          >
+            {data.title}
+          </span>
         )}
       </div>
 
-      {/* Content */}
-      <div className="mb-3 sm:mb-4">
-        <p className="text-gray-800 leading-relaxed text-sm sm:text-base break-words">
-          {data.content}
-        </p>
+      <div className="space-y-0.5 mb-2.5">
+        <ProductInformation
+          label={`Reviewed on ${reviewDateStr}`}
+          color={tokens.colors.secondaryText}
+        />
+        <div className="flex items-center gap-2 flex-wrap text-[12px]">
+          {data.productVariation && (
+            <span style={{ color: tokens.colors.secondaryText }}>{data.productVariation}</span>
+          )}
+          {data.verified && (
+            <span style={{ color: tokens.colors.accent, fontWeight: 700 }}>
+              Sample Tag Enabled
+            </span>
+          )}
+        </div>
       </div>
 
-      {/* Image Upload Section - Only show if allowImageUpload is true */}
+      <div className="mb-3">
+        <ReviewContent text={data.content} color={tokens.colors.text} />
+      </div>
+
       {allowImageUpload && (
-        <div className="mb-4">
-          <div className="flex flex-col gap-3">
-            {/* File Upload */}
-            <div className="flex gap-2">
-              <input
-                type="file"
-                ref={fileInputRef}
-                onChange={handleFileUpload}
-                multiple
-                accept="image/*"
-                className="hidden"
-              />
-              <button
-                onClick={() => fileInputRef.current?.click()}
-                className="flex items-center gap-2 px-3 py-2 border border-gray-300 rounded text-sm text-gray-700 hover:bg-gray-50 transition-colors"
-              >
-                <Upload size={16} />
-                Upload Images
-              </button>
-            </div>
-
-            {/* URL Input */}
-            <div className="flex gap-2">
-              <input
-                type="text"
-                value={imageUrl}
-                onChange={(e) => setImageUrl(e.target.value)}
-                placeholder="Or paste image URL"
-                className="flex-1 px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-              />
-              <button
-                onClick={handleUrlAdd}
-                disabled={!imageUrl.trim()}
-                className="px-3 py-2 bg-orange-500 text-white rounded text-sm hover:bg-orange-600 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
-              >
-                Add
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Display Review Images - Show images from data or uploaded images */}
-      {(data.images || uploadedImages).length > 0 && (
-        <div className="mb-4">
+        <div className="mb-4 space-y-2">
+          <input
+            type="file"
+            ref={fileInputRef}
+            onChange={handleFileUpload}
+            multiple
+            accept="image/*"
+            className="hidden"
+          />
           <div className="flex flex-wrap gap-2">
-            {(data.images || uploadedImages).map((image, index) => (
-              <div key={`${image}-${index}`} className="relative">
-                <img
-                  src={image}
-                  alt={`Customer review ${index + 1}`}
-                  className="w-16 h-16 object-cover rounded border border-gray-300 shadow-sm"
-                />
-                {allowImageUpload && (
-                  <button
-                    onClick={() => removeImage(index)}
-                    className="absolute -top-2 -right-2 w-5 h-5 bg-red-500 text-white rounded-full flex items-center justify-center hover:bg-red-600 transition-colors"
-                  >
-                    <X size={12} />
-                  </button>
-                )}
-              </div>
-            ))}
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              className="flex items-center gap-2 px-3 py-1.5 border border-gray-300 rounded text-xs text-gray-700 hover:bg-gray-50"
+            >
+              <Upload size={14} />
+              Upload Images
+            </button>
+            <input
+              type="text"
+              value={imageUrl}
+              onChange={(e) => setImageUrl(e.target.value)}
+              placeholder="Or paste image URL"
+              className="flex-1 min-w-[160px] px-2.5 py-1.5 border border-gray-300 rounded text-xs"
+            />
+            <button
+              type="button"
+              onClick={handleUrlAdd}
+              disabled={!imageUrl.trim()}
+              className="px-3 py-1.5 bg-orange-500 text-white rounded text-xs font-medium disabled:bg-gray-300"
+            >
+              Add
+            </button>
           </div>
         </div>
       )}
 
-      {/* Helpful section */}
-      <div className="pt-4 border-t border-gray-200">
-        
-        <div className="flex items-center gap-3">
-          <button className="px-4 py-2 border border-gray-300 rounded-3xl text-sm text-gray-700 hover:bg-gray-50 transition-colors">
-            Helpful
-          </button>
-          <button className="text-sm text-gray-600 hover:text-gray-800 transition-colors">
-            Report
-          </button>
+      {gallery.length > 0 && (
+        <div className="flex flex-wrap gap-2 mb-3">
+          {gallery.map((image, index) => (
+            <div key={`${image}-${index}`} className="relative">
+              <img
+                src={image}
+                alt={`Review attachment ${index + 1}`}
+                className="w-16 h-16 object-cover rounded border border-gray-200"
+              />
+              {allowImageUpload && (
+                <button
+                  type="button"
+                  onClick={() => removeImage(index)}
+                  aria-label="Remove attachment"
+                  className="absolute -top-2 -right-2 w-5 h-5 bg-red-500 text-white rounded-full flex items-center justify-center"
+                >
+                  <X size={12} />
+                </button>
+              )}
+            </div>
+          ))}
         </div>
+      )}
+
+      <div
+        className="pt-3 border-t flex items-center gap-3"
+        style={{ borderColor: tokens.colors.border }}
+      >
+        <button
+          type="button"
+          className="px-4 py-1.5 rounded-full text-xs font-medium border"
+          style={{
+            borderColor: tokens.colors.border,
+            color: tokens.colors.text,
+            backgroundColor: "#ffffff",
+          }}
+        >
+          Helpful{data.likes > 0 ? ` (${data.likes})` : ""}
+        </button>
+        <span style={{ fontSize: "12px", color: tokens.colors.secondaryText }}>Report</span>
       </div>
     </div>
   );
 };
-

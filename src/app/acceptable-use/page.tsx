@@ -64,10 +64,12 @@ export default function AcceptableUsePage() {
 
             <section>
               <h2 className="text-2xl font-semibold text-gray-900 mb-3">
-                3. Enforcement & Abuse Mitigation
+                3. Enforcement, Simulated Labeling &amp; Review Integrity
               </h2>
               <p>
-                ReviewCraft embeds permanent simulation disclaimers on exported visual components. We reserve the right to restrict access, block IP ranges, or take legal action against individuals or entities that attempt to remove disclaimers or engage in deceptive commercial activities using our tools.
+                ReviewCraft displays explicit fictional-use and ethical disclaimers across every generator workspace, template page, and policy hub. We prohibit using generated mockups to mislead consumers under the US FTC Consumer Reviews and Testimonials Rule, UK DMCC Act / CMA guidance, Canadian Competition Bureau standards, or Australian ACCC consumer laws. Review our{" "}
+                <a href="/editorial-policy" className="text-indigo-600 underline font-semibold">Editorial Policy &amp; Review Integrity Standards</a>{" "}
+                for permitted prototyping practices.
               </p>
             </section>
 

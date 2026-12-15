@@ -1,87 +1,120 @@
-import { ChatData } from "@/types/chat";
-import { Hash, Bell, Pin, Users, Inbox, HelpCircle, PlusCircle, Gift, Sticker, Smile } from "lucide-react";
-import MobileStatusBar from "@/components/ui/MobileStatusBar";
+import React from "react";
+import type { ChatData } from "@/types/chat";
+import { getPlatformTokens, resolvePalette } from "@/design-tokens/platforms";
+import {
+  ContactAvatar,
+  ConversationBody,
+  ConversationHeader,
+  DateSeparator,
+  MediaMessage,
+  MessageComposer,
+  ReactionGroup,
+} from "@/components/chat/primitives/MessagingPrimitives";
 
-export const DiscordChat = ({ data }: { data: ChatData }) => {
-  const isDark = data.theme === "dark" || true; // Discord mobile app is typically dark
+export const DiscordChat: React.FC<{ data: ChatData }> = ({ data }) => {
+  const isDark = data.theme !== "light";
+  const tokens = getPlatformTokens("chat-discord");
+  const palette = resolvePalette(tokens, isDark ? "dark" : "light");
 
   return (
-    <div className={`w-full h-full flex-1 flex flex-col min-h-0 font-sans ${isDark ? "bg-[#313338] text-[#dbdee1]" : "bg-white text-[#060607]"}`}>
-      {/* Status Bar */}
-      <div className={`px-0 pt-2 pb-1 shrink-0 ${isDark ? "bg-[#2b2d31]" : "bg-gray-100"}`}>
-        <MobileStatusBar isDark={isDark} batteryLevel={87} />
-      </div>
+    <div
+      className="w-full h-full flex flex-col overflow-hidden"
+      style={{
+        fontFamily: tokens.typography.fontFamily,
+        backgroundColor: palette.background,
+        color: palette.text,
+      }}
+    >
+      <ConversationHeader
+        contactName={`@ ${data.contactName}`}
+        contactAvatar={data.contactAvatar}
+        contactStatus={data.contactStatus || "Online"}
+        backgroundColor={palette.surface}
+        textColor={palette.text}
+        subtextColor={palette.secondaryText}
+        accentColor={palette.secondaryText}
+        borderColor={palette.border}
+        online
+        avatarSize={32}
+        showVideoCall
+        showVoiceCall
+      />
 
-      {/* Header */}
-      <div className={`p-2.5 px-3 flex items-center gap-2 border-b shadow-sm shrink-0 ${isDark ? "border-[#2b2d31] bg-[#2b2d31]" : "border-gray-200 bg-white"}`}>
-        <Hash size={18} className="text-[#80848e]" />
-        <div className="flex-1 font-bold text-sm truncate">{data.contactName}</div>
-        <div className="flex gap-3 px-1 text-[#b5bac1]">
-          <Bell size={18} />
-          <Pin size={18} />
-          <Users size={18} />
-        </div>
-      </div>
+      <ConversationBody backgroundColor={palette.background}>
+        <DateSeparator
+          label="Direct Message History"
+          backgroundColor="transparent"
+          textColor={palette.secondaryText}
+        />
 
-      {/* Messages */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-4 min-h-0">
-        {data.messages.map((msg, index) => {
-          // In Discord, messages from the same user are often grouped
-          const isFirstInGroup = index === 0 || data.messages[index-1].sender !== msg.sender;
-          
-          return (
-            <div key={msg.id} className={`flex gap-4 ${isFirstInGroup ? "mt-4" : "mt-1"} hover:bg-black/5 p-1 -ml-1 rounded`}>
-              {isFirstInGroup ? (
-                <div className="w-10 h-10 rounded-full bg-indigo-500 flex-shrink-0 overflow-hidden">
-                   {msg.sender === "me" ? (
-                     <div className="w-full h-full bg-blue-600" />
-                   ) : (
-                     <img src={data.contactAvatar || "/images/default-avatar.svg"} alt="" className="w-full h-full object-cover" />
-                   )}
-                </div>
-              ) : (
-                <div className="w-10 flex-shrink-0 text-[10px] text-[#949ba4] text-center pt-1 opacity-0 hover:opacity-100">
-                  {msg.timestamp.split(' ')[0]}
-                </div>
-              )}
-              <div className="flex-1 min-w-0">
-                {isFirstInGroup && (
-                  <div className="flex items-center gap-2">
-                    <span className={`font-bold text-sm ${msg.sender === "me" ? "text-blue-400" : "text-white hover:underline cursor-pointer"}`}>
-                      {msg.sender === "me" ? "You" : data.contactName}
+        <div className="space-y-3">
+          {data.messages.map((msg) => {
+            const author = msg.sender === "me" ? "You" : msg.senderName || data.contactName;
+            return (
+              <div key={msg.id} className="flex items-start gap-3">
+                <ContactAvatar
+                  name={author}
+                  src={msg.sender === "them" ? data.contactAvatar : undefined}
+                  size={tokens.dimensions.avatar}
+                />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-baseline gap-2">
+                    <span
+                      style={{
+                        fontSize: "14px",
+                        fontWeight: 600,
+                        color: msg.sender === "me" ? palette.primary : palette.text,
+                      }}
+                    >
+                      {author}
                     </span>
-                    <span className="text-[10px] text-[#949ba4]">{msg.timestamp}</span>
+                    <span style={{ fontSize: "11px", color: palette.secondaryText }}>
+                      {msg.timestamp}
+                    </span>
                   </div>
-                )}
-                {msg.image && (
-                  <div className="mt-2 mb-2 rounded-lg overflow-hidden max-w-md border border-[#2b2d31]">
-                    <img src={msg.image} alt="" className="w-full h-auto max-h-[400px] object-contain" />
-                  </div>
-                )}
-                {msg.text && (
-                  <div className="text-[14px] leading-relaxed break-words whitespace-pre-wrap">
-                    {msg.text}
-                  </div>
-                )}
+                  {msg.replyTo && (
+                    <div
+                      className="text-xs mb-1 pl-2 border-l-2 opacity-80"
+                      style={{ borderColor: palette.primary, color: palette.secondaryText }}
+                    >
+                      Replying to {msg.replyTo.senderName}: {msg.replyTo.text}
+                    </div>
+                  )}
+                  {msg.image && <MediaMessage src={msg.image} radius={8} />}
+                  {msg.text && (
+                    <p
+                      className="whitespace-pre-wrap break-words"
+                      style={{ fontSize: "14.5px", lineHeight: 1.375, color: palette.text }}
+                    >
+                      {msg.text}
+                    </p>
+                  )}
+                  {msg.reaction && (
+                    <div className="mt-1">
+                      <ReactionGroup
+                        reaction={msg.reaction}
+                        backgroundColor={palette.surface}
+                        borderColor={palette.border}
+                      />
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Footer */}
-      <div className="p-3 pt-0 shrink-0">
-        <div className={`flex items-center gap-3 p-2 px-3 rounded-lg ${isDark ? "bg-[#383a40]" : "bg-[#ebedef]"}`}>
-          <PlusCircle size={18} className="text-[#b5bac1]" />
-          <div className="flex-1 text-xs text-[#949ba4]">Message @{data.contactName}</div>
-          <div className="flex gap-2.5 text-[#b5bac1]">
-            <Gift size={18} />
-            <Sticker size={18} />
-            <Smile size={18} />
-          </div>
+            );
+          })}
         </div>
-      </div>
-      <div className={`w-28 h-1 rounded-full mx-auto my-1.5 shrink-0 ${isDark ? "bg-white/90" : "bg-black/30"}`} />
+      </ConversationBody>
+
+      <MessageComposer
+        placeholder={`Message @${data.contactName}`}
+        backgroundColor={palette.background}
+        inputBackground={palette.secondarySurface!}
+        textColor={palette.text}
+        iconColor={palette.secondaryText}
+        accentColor={palette.primary}
+        borderColor={palette.border}
+        mode="send"
+      />
     </div>
   );
 };

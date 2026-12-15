@@ -371,4 +371,122 @@ Digital marketing agencies selling local SEO or reputation management services f
 *Reminder: Simulated mockups are for presentation proposals only. Real business listings must rely exclusively on genuine customer feedback.*
     `,
   },
+  {
+    slug: "uk-fake-reviews-law-cma-guide-for-designers",
+    title: "UK Fake Review Law (DMCC Act & CMA 2025): What Designers Need to Know",
+    description:
+      "How UK product teams, agencies, and UX designers can prototype review UI cards ethically under the Digital Markets, Competition and Consumers Act and CMA guidance.",
+    category: "Compliance",
+    publishedAt: "2026-12-15",
+    readTime: "7 min read",
+    coverImage: "/blog/featured-1.png",
+    tags: ["UK CMA", "DMCC Act", "en-GB", "Ethical UI Design"],
+    author: {
+      name: "ReviewCraft Editorial",
+      role: "Design & Compliance Research",
+      avatar: "/logo/logo.png",
+    },
+    keyTakeaways: [
+      "UK consumer protection provisions under the DMCC Act took effect in April 2025, banning commissioned and concealed fake consumer reviews.",
+      "Using fictional review UI mockups strictly inside Figma frames, client pitch decks, and staging tests remains normal design practice.",
+      "Always replace wireframe sample reviews with genuine verified customer feedback before pushing any UK site live.",
+    ],
+    relatedTools: [
+      { name: "United Kingdom UX Hub", href: "/gb" },
+      { name: "Trustpilot Review Mockup", href: "/platform/trustpilot" },
+      { name: "Google Review Mockup", href: "/google-review-mockup" },
+    ],
+    content: `
+In April 2025, new UK provisions under the **Digital Markets, Competition and Consumers (DMCC) Act** and updated **Competition and Markets Authority (CMA)** guidance explicitly categorised submitting, commissioning, or hosting fake consumer reviews as banned commercial practices.
+
+### What Is Prohibited vs Permitted for UK Product Teams?
+
+1. **Banned in Commerce:** Publishing fabricated 5-star testimonials, cherry-picking ratings without transparent disclosure, or posting AI-generated feedback to live storefronts.
+2. **Standard in UI/UX Design:** Building internal review card prototypes, testing responsive line wrapping in staging environments, or showing client deck wireframes clearly labelled as simulated examples.
+
+### Best Practices for UK Agencies & Designers
+
+- Mark wireframe testimonials clearly as sample data in handover notes so live copywriters swap in genuine Trustpilot or verified customer quotes prior to launch.
+- Include negative 1-star and 3-star UI states during design QA to verify moderation and merchant-reply layout behaviour.
+- Test accessibility against UK public-sector and Equality Act WCAG 2.1 AA expectations.
+
+Explore our dedicated [United Kingdom UX & Compliance Hub](/gb) for localised examples and UK workflow guidance.
+    `,
+  },
+  {
+    slug: "australia-accc-fake-review-rules-designers",
+    title: "Australia ACCC Fake Review Rules: Safe Prototyping for AU Teams",
+    description:
+      "A practical guide for Australian digital agencies, SaaS teams, and web designers on building ProductReview and Google AU mockups without crossing ACCC rules.",
+    category: "Compliance",
+    publishedAt: "2026-12-15",
+    readTime: "6 min read",
+    coverImage: "/blog/featured-2.png",
+    tags: ["ACCC", "Australia", "Google AU", "ProductReview"],
+    author: {
+      name: "ReviewCraft Editorial",
+      role: "Design & Compliance Research",
+      avatar: "/logo/logo.png",
+    },
+    keyTakeaways: [
+      "The Australian Competition & Consumer Commission (ACCC) prohibits creating, arranging, or publishing misleading reviews—including AI-generated reviews.",
+      "Australian UX teams should isolate sample feedback strictly in prototyping tools and staging fixtures.",
+      "ReviewCraft offers localised Google AU, ProductReview.com.au, hipages, and Airtasker layout mockups strictly for UI design and QA.",
+    ],
+    relatedTools: [
+      { name: "Australia UX Hub", href: "/au" },
+      { name: "Google AU Mockup Generator", href: "/platform/google-au" },
+      { name: "ProductReview AU Mockup", href: "/platform/productreview" },
+    ],
+    content: `
+Australian consumer law enforced by the **ACCC** is clear: businesses must not publish fake or misleading reviews, nor commission third parties or AI models to misrepresent real customer experiences.
+
+### Prototyping AU Interfaces Responsibly
+
+When designing websites for Sydney tradies, Melbourne dental clinics, or Brisbane hospitality groups, designers still need realistic feedback layouts before collecting genuine customer stories.
+
+- Use Australian-shaped placeholders (suburb lengths, AUD quotes, and concise trade copy) exclusively inside design frames and client review decks.
+- Verify card legibility on 390px mobile screens where most Australian local search traffic lands.
+- Never deploy placeholder reviews or PayID/bank transfer screenshots onto live listings or marketplaces.
+
+Visit our [Australia Prototyping & Integrity Hub](/au) to test Google AU, ProductReview.com.au, and hipages templates safely.
+    `,
+  },
+  {
+    slug: "canada-review-ui-accessibility-aoda-wcag",
+    title: "Canada Review UI Accessibility: AODA & WCAG 2.1 AA Checklist",
+    description:
+      "How Canadian SaaS teams and agencies structure accessible star ratings, contrast ratios, and Competition Bureau compliant review interfaces.",
+    category: "UI/UX",
+    publishedAt: "2026-12-15",
+    readTime: "6 min read",
+    coverImage: "/blog/featured-3.png",
+    tags: ["Canada", "AODA", "WCAG", "Accessible UI"],
+    author: {
+      name: "ReviewCraft Accessibility Team",
+      role: "WCAG & Inclusive Design",
+      avatar: "/logo/logo.png",
+    },
+    keyTakeaways: [
+      "Ontario AODA and federal Accessible Canada Act standards align closely with WCAG 2.1 Level AA.",
+      "Review widgets require programmatic star-rating labels, high-contrast timestamps, and full keyboard operability.",
+      "Keep all prototype and staging review fixtures clearly flagged to satisfy Canadian Competition Bureau transparency standards.",
+    ],
+    relatedTools: [
+      { name: "Canada UX Hub", href: "/ca" },
+      { name: "Star Rating Component Generator", href: "/star-rating-component-generator" },
+      { name: "WCAG Star Rating Guide", href: "/guides/accessible-star-rating-components-wcag" },
+    ],
+    content: `
+For Canadian SaaS companies and digital agencies, review sections must satisfy two pillars at once: **inclusive accessibility (AODA / WCAG 2.1 AA)** and **transparent consumer representation** under Competition Bureau Canada standards.
+
+### Accessibility Checks for Canadian Product Teams
+
+1. **Programmatic Star Announcing:** Pair visual stars with \`role="img"\` and an explicit \`aria-label\` announcing exact score and maximum scale.
+2. **Muted Grey Contrast Traps:** Dates and "Verified Customer" captions frequently use light grey text that fails the 4.5:1 AA ratio—darken secondary metadata tokens to \`#475569\` or darker on light cards.
+3. **Bilingual Copy Expansion QA:** Canadian interfaces supporting English and French copy often expand 20–30% in string length; stress-test longer review titles and badge labels before engineering handoff.
+
+Open the [Canada Prototyping Hub](/ca) or test live edge-case lengths in our [Review UI Testing workspace](/review-ui-testing).
+    `,
+  },
 ];

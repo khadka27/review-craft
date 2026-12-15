@@ -66,29 +66,110 @@ const PRIORITY_US_PLATFORMS = new Set([
   "testimonial",
 ]);
 
+const REGIONAL_HREFLANG = {
+  languages: {
+    "en-US": `${baseUrl}/us`,
+    "en-GB": `${baseUrl}/gb`,
+    "en-CA": `${baseUrl}/ca`,
+    "en-AU": `${baseUrl}/au`,
+    "x-default": `${baseUrl}/`,
+  },
+};
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}/`,
-      lastModified: new Date("2026-11-29"),
+      lastModified: new Date("2026-12-15"),
       changeFrequency: "weekly",
       priority: 1,
+      alternates: REGIONAL_HREFLANG,
+    },
+    {
+      url: `${baseUrl}/us`,
+      lastModified: new Date("2026-12-15"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+      alternates: REGIONAL_HREFLANG,
+    },
+    {
+      url: `${baseUrl}/gb`,
+      lastModified: new Date("2026-12-15"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+      alternates: REGIONAL_HREFLANG,
+    },
+    {
+      url: `${baseUrl}/ca`,
+      lastModified: new Date("2026-12-15"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+      alternates: REGIONAL_HREFLANG,
+    },
+    {
+      url: `${baseUrl}/au`,
+      lastModified: new Date("2026-12-15"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+      alternates: REGIONAL_HREFLANG,
+    },
+    {
+      url: `${baseUrl}/review-card-generator`,
+      lastModified: new Date("2026-12-15"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/google-review-mockup`,
+      lastModified: new Date("2026-12-15"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/testimonial-card-generator`,
+      lastModified: new Date("2026-12-15"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/star-rating-component-generator`,
+      lastModified: new Date("2026-12-15"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/review-ui-testing`,
+      lastModified: new Date("2026-12-15"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/review-design-system`,
+      lastModified: new Date("2026-12-15"),
+      changeFrequency: "weekly",
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/about`,
-      lastModified: new Date("2026-11-15"),
+      lastModified: new Date("2026-12-15"),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/editorial-policy`,
+      lastModified: new Date("2026-12-15"),
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${baseUrl}/guides`,
-      lastModified: new Date("2026-11-29"),
+      lastModified: new Date("2026-12-15"),
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/blog`,
-      lastModified: new Date("2026-11-29"),
+      lastModified: new Date("2026-12-15"),
       changeFrequency: "weekly",
       priority: 0.8,
     },

@@ -507,5 +507,346 @@ Passes WCAG 2.1 AA: Use role="img" and aria-label="Rated 4 out of 5 stars" on st
 - Ensure all interactive controls (e.g., Filter by Rating, Helpful Vote, Expand Review) are reachable via Tab key.
 - Trigger actions on both Enter and Space key presses.
 `
+  },
+  {
+    slug: "review-ui-design-testing-guide",
+    title: "Review UI Design & Testing Guide: Complete Pillar for Product Teams",
+    seoTitle: "Review UI Design & Testing Guide — Mockups, Accessibility & QA | ReviewCraft",
+    seoDescription:
+      "The complete pillar guide to designing, building, stress-testing, and ethically labeling customer review UI components across web, mobile, and Figma systems.",
+    category: "UI/UX Prototyping",
+    description:
+      "The hub guide connecting accessible star-rating architecture, React & Tailwind review cards, mobile QA checklists, and FTC/UK/ACCC compliance.",
+    readTime: "15 min read",
+    date: "2026-12-15",
+    lastUpdated: "2026-12-15",
+    author: {
+      name: "ReviewCraft Design Systems Team",
+      role: "UI Architecture & UX Research",
+    },
+    relatedTools: [
+      { name: "Review Card Generator", href: "/review-card-generator", slug: "review-card-generator" },
+      { name: "Review UI Testing Tool", href: "/review-ui-testing", slug: "review-ui-testing" },
+      { name: "Review Design System", href: "/review-design-system", slug: "review-design-system" },
+    ],
+    content: `
+# Review UI Design & Testing Guide: Complete Pillar for Product Teams
+
+Customer review cards are one of the highest-impact patterns on modern SaaS pricing pages, local service websites, and ecommerce product pages. Yet teams frequently design them with two lines of ideal "Lorem ipsum" and ship broken wrapping, inaccessible star ratings, and missing disclosures.
+
+This pillar guide maps the complete workflow from early wireframing to production QA and legal review integrity.
+
+---
+
+## 1. Visual Anatomy & Platform Patterns
+
+Across Google, Amazon, Trustpilot, Yelp, G2, and the App Store, strong review cards separate four layers:
+
+1. **Identity & Context:** Avatar, display name, relative timestamp, and verified context tag.
+2. **Score Signal:** Crisp star glyphs backed by screen-reader ARIA labels and numeric text (e.g., \`4.8 / 5\`).
+3. **Narrative Body:** Scannable headline (when supported) and expandable multi-line body copy.
+4. **Action & Moderation:** Helpful votes, owner reply blocks, and accessible filter controls.
+
+---
+
+## 2. Accessibility & WCAG 2.1 AA Foundations
+
+- Pair decorative star SVGs with explicit screen-reader text (\`aria-label="Rated 4.5 out of 5 stars"\`).
+- Maintain at least **3:1 contrast** for star fills and **4.5:1 contrast** for metadata timestamps and muted attribution copy.
+- Ensure helpful-vote toggles and "Read more" buttons support keyboard focus rings and \`Enter\`/\`Space\` activation.
+
+---
+
+## 3. Stress-Testing Edge Cases Before Shipping
+
+Never approve a review card layout with only a 5-star, 12-word English example:
+
+- **1-star vs 3-star vs 5-star states:** Check alert tones, negative badge contrast, and business reply spacing.
+- **Long reviewer names & CJK / accented text:** Test truncation (\`truncate\` / \`min-w-0\`) without pushing stars off-screen on 390px mobile viewports.
+- **Photo grid variance:** Verify 0, 1, and 3+ review images across both light and dark surface containers.
+
+---
+
+## 4. Disclosure, Ethics & International Compliance
+
+Whether prototyping in the **United States (FTC Consumer Reviews Rule)**, **United Kingdom (DMCC Act / CMA April 2025)**, **Canada (Competition Bureau)**, or **Australia (ACCC)**, simulated review visuals belong strictly in wireframes, staging tests, pitch decks, and classrooms—never live commercial listings.
+
+Use ReviewCraft's browser-based generators to prototype cards fast, stress-test real text wrapping, and keep every internal deck transparently labeled as a simulated UI example.
+`
+  },
+  {
+    slug: "accessible-star-rating-components-wcag",
+    title: "Accessible Star Rating Components: WCAG Design Guide",
+    seoTitle: "Accessible Star Rating Components — WCAG 2.1 AA Design Guide | ReviewCraft",
+    seoDescription:
+      "Learn how to build accessible static and interactive 5-star rating components in HTML & React with proper ARIA labels, contrast ratios, and keyboard focus.",
+    category: "Accessibility",
+    description:
+      "Build screen-reader friendly, keyboard-navigable, WCAG AA compliant 5-star rating components without sacrificing clean visual design.",
+    readTime: "10 min read",
+    date: "2026-12-15",
+    lastUpdated: "2026-12-15",
+    author: {
+      name: "ReviewCraft Accessibility Team",
+      role: "WCAG & Inclusive Design Lead",
+    },
+    relatedTools: [
+      { name: "Star Rating Component Generator", href: "/star-rating-component-generator", slug: "star-rating-component-generator" },
+      { name: "Review Card Generator", href: "/review-card-generator", slug: "review-card-generator" },
+      { name: "Google Review Mockup", href: "/google-review-mockup", slug: "google-review-mockup" },
+    ],
+    content: `
+# Accessible Star Rating Components: WCAG Design Guide
+
+Star ratings look effortless visually, yet they are among the most commonly broken UI widgets for screen-reader and keyboard users.
+
+---
+
+## 1. Static Display Ratings (Read-Only Cards)
+
+Avoid wrapping five separate SVG icons in bare divs—screen readers either announce nothing or read "graphic graphic graphic graphic graphic".
+
+Recommended structure:
+- Put \`role="img"\` and \`aria-label="Rated 4 out of 5 stars"\` on the star-row wrapper.
+- Set \`aria-hidden="true"\` on every visual star SVG.
+- Pair with visible numeric text like \`4.0 / 5\` so users with cognitive or low-vision needs do not rely on counting glyphs.
+
+---
+
+## 2. Interactive Rating Selectors
+
+For review submission forms, use native semantic radio inputs (\`<fieldset>\` + \`<legend>\` + 5 \`<input type="radio">\`) styled visually as stars:
+- Users can arrow seamlessly between 1 and 5 stars.
+- \`aria-checked\` and form submission work natively without custom JavaScript hacks.
+
+---
+
+## 3. Non-Text Color Contrast (WCAG 1.4.11)
+
+Bright yellow stars on white cards frequently fail WCAG 3:1 non-text contrast! Aim for rich amber/gold (\`#D97706\` or \`#F59E0B\` with a crisp 1px darker stroke) on white backgrounds, or high-luminance gold (\`#FACC15\`) on dark surfaces.
+`
+  },
+  {
+    slug: "build-review-card-component-react",
+    title: "How to Build a Review Card Component in React & Tailwind",
+    seoTitle: "Build a Review Card Component in React & Tailwind CSS | ReviewCraft",
+    seoDescription:
+      "Step-by-step TypeScript, React, and Tailwind CSS architecture for responsive, accessible customer review cards with avatars, ratings, and truncation.",
+    category: "UI/UX Design",
+    description:
+      "Practical React + TypeScript + Tailwind pattern for reusable review cards supporting light/dark modes, badges, and responsive photo grids.",
+    readTime: "11 min read",
+    date: "2026-12-15",
+    lastUpdated: "2026-12-15",
+    author: {
+      name: "ReviewCraft Engineering",
+      role: "Frontend Architecture",
+    },
+    relatedTools: [
+      { name: "Review Design System", href: "/review-design-system", slug: "review-design-system" },
+      { name: "Review Card Generator", href: "/review-card-generator", slug: "review-card-generator" },
+      { name: "Testimonial Card Generator", href: "/testimonial-card-generator", slug: "testimonial-card-generator" },
+    ],
+    content: `
+# How to Build a Review Card Component in React & Tailwind
+
+A maintainable review card component relies on clean separation between domain data (\`ReviewItem\`), responsive Tailwind layout primitives, and zero hard-coded platform assumptions.
+
+---
+
+## 1. Define a Clean TypeScript Interface
+
+Include fields for \`authorName\`, \`avatarUrl\`, \`rating\`, \`publishedAt\`, \`headline\`, \`body\`, \`verifiedLabel\`, \`helpfulCount\`, and optional \`photos\`. Keeping fields optional avoids breaking when rendering title-free Google cards alongside headline-first Amazon cards.
+
+---
+
+## 2. Prevent Mobile Horizontal Overflow
+
+On 390px screens, long unbroken usernames or badges inside flex rows commonly blow past viewport edges:
+- Always apply \`min-w-0\` to the flex child wrapping name and metadata.
+- Use \`flex-wrap\` between identity and rating badges on narrow screens.
+- Apply \`break-words\` on user-submitted review body paragraphs.
+
+---
+
+## 3. Test Real String Lengths in a Prototype Before Coding
+
+Use ReviewCraft's Large Text QA and desktop/mobile toggles to preview 15-character vs 400-character copy before locking CSS line-clamp rules in production.
+`
+  },
+  {
+    slug: "review-ui-testing-checklist",
+    title: "Review UI Testing Checklist for Product Teams",
+    seoTitle: "Review UI Testing Checklist for Product & QA Teams | ReviewCraft",
+    seoDescription:
+      "A comprehensive QA checklist covering 1-star states, responsive wrapping at 390px, empty avatars, image failures, and accessibility checks for review widgets.",
+    category: "Product Management",
+    description:
+      "Pre-launch QA checklist to catch broken avatars, truncation bugs, contrast failures, and layout shifts across review and testimonial modules.",
+    readTime: "9 min read",
+    date: "2026-12-15",
+    lastUpdated: "2026-12-15",
+    author: {
+      name: "ReviewCraft QA Guild",
+      role: "Product Quality & Release Testing",
+    },
+    relatedTools: [
+      { name: "Review UI Testing", href: "/review-ui-testing", slug: "review-ui-testing" },
+      { name: "Generic 1-Star Template", href: "/platform/generic-1-star", slug: "generic-1-star" },
+      { name: "Generic 5-Star Template", href: "/platform/generic-5-star", slug: "generic-5-star" },
+    ],
+    content: `
+# Review UI Testing Checklist for Product Teams
+
+Before releasing any customer review carousel, grid, or PDP feedback tab, verify these critical edge cases:
+
+---
+
+## 1. Rating & Copy Extremes
+- **1-Star & Low Ratings:** Confirm critical copy wraps gracefully and merchant reply containers maintain visual separation.
+- **Short vs 500-Character Reviews:** Test both two-word praise and multi-paragraph feedback inside fixed-height cards to verify alignment.
+
+---
+
+## 2. Media & Avatar Fallbacks
+- **Broken or Missing Avatars:** Confirm crisp initials fallback renders instantly without layout shift (\`CLS\`).
+- **Multiple Uploaded Photos:** Verify thumbnail rows stack or wrap cleanly at 390px width.
+
+---
+
+## 3. Accessibility, Contrast & Simulation Hygiene
+- Verify keyboard focus rings, ARIA labels, and contrast on dates/subtitles.
+- Confirm any placeholder or simulated staging seed data is clearly flagged and isolated from production databases.
+`
+  },
+  {
+    slug: "customer-review-card-ux-patterns",
+    title: "Customer Review Card Design: 20 UX Patterns",
+    seoTitle: "Customer Review Card Design: 20 UX Patterns & Examples | ReviewCraft",
+    seoDescription:
+      "Explore 20 proven UX patterns across Google, Amazon, Trustpilot, G2, Airbnb, and App Store review cards to improve scannability and hierarchy.",
+    category: "Design Strategy",
+    description:
+      "Compare 20 layout patterns across B2B SaaS, ecommerce, travel, and local service review cards to choose the right hierarchy for your product.",
+    readTime: "14 min read",
+    date: "2026-12-15",
+    lastUpdated: "2026-12-15",
+    author: {
+      name: "ReviewCraft Design Systems Team",
+      role: "UI Pattern Research",
+    },
+    relatedTools: [
+      { name: "Review Design System", href: "/review-design-system", slug: "review-design-system" },
+      { name: "G2 Review Mockup", href: "/platform/g2", slug: "g2" },
+      { name: "Trustpilot Review Mockup", href: "/platform/trustpilot", slug: "trustpilot" },
+    ],
+    content: `
+# Customer Review Card Design: 20 UX Patterns
+
+Different buyer decisions demand different visual proof structures.
+
+---
+
+## 1. High-Scannability Patterns (B2C & Local)
+1. **Title-Free Local Cards (Google style):** Rapid reading inside maps and sidebars.
+2. **Headline-Anchored Lists (Amazon style):** Lets shoppers skim five reviews in three seconds.
+3. **Sub-Score Matrix (Airbnb & Trip.com):** Splits Cleanliness, Accuracy, Location, and Value.
+4. **Recommendation Ratio Badges:** Instant clarity above long paragraphs.
+
+---
+
+## 2. Structured B2B SaaS & Enterprise Patterns
+5. **Pros vs Cons Split Columns (G2 / Capterra style):** Surfaces trade-offs honestly.
+6. **Company Size & Role Attribution:** Helps buyers match feedback to their own team scale.
+7. **Project Budget & Rate Pills (Clutch style):** Critical for agency procurement.
+
+Explore these structures interactively across 50+ mockup presets in our generator workspace.
+`
+  },
+  {
+    slug: "simulated-reviews-ui-prototypes",
+    title: "How to Use Simulated Reviews Safely in UI Prototypes",
+    seoTitle: "How to Use Simulated Reviews Safely in UI Prototypes | ReviewCraft",
+    seoDescription:
+      "Best practices for labeling fictional feedback mockups in Figma frames, staging builds, client decks, and classroom demos.",
+    category: "Ethics & Compliance",
+    description:
+      "Practical workflow safeguards ensuring fictional review mockups stay strictly inside prototyping, QA, and educational environments.",
+    readTime: "8 min read",
+    date: "2026-12-15",
+    lastUpdated: "2026-12-15",
+    author: {
+      name: "ReviewCraft Trust & Safety",
+      role: "Compliance & Prototyping Guidance",
+    },
+    relatedTools: [
+      { name: "Testimonial Card Generator", href: "/testimonial-card-generator", slug: "testimonial-card-generator" },
+      { name: "Review UI Testing", href: "/review-ui-testing", slug: "review-ui-testing" },
+      { name: "Editorial Policy", href: "/editorial-policy", slug: "editorial-policy" },
+    ],
+    content: `
+# How to Use Simulated Reviews Safely in UI Prototypes
+
+Designers need realistic-shaped cards long before customer interviews or post-launch orders produce live feedback. Following simple team safeguards keeps prototypes compliant everywhere.
+
+---
+
+## 1. Keep Fictional Seeds Isolated From Production
+- Store placeholder copy in dedicated \`*.mock.ts\` or Figma prototype layers, never in production CMS collections.
+- Name files clearly (e.g., \`mockup-sample-testimonial.png\`) so marketing teams do not accidentally publish wireframe assets.
+
+---
+
+## 2. Label Pitch Decks & Client Approvals Transparently
+- Add a clear footnote on design slides: *"Simulated review layout for UI hierarchy demonstration — replace with verified customer feedback prior to launch."*
+- Avoid impersonating real private individuals or naming actual competitors in comparative sample quotes.
+`
+  },
+  {
+    slug: "review-mockups-vs-real-reviews-ethics",
+    title: "Review Mockups vs Real Reviews: Ethical Design Guidelines",
+    seoTitle: "Review Mockups vs Real Reviews — Ethical Design Guidelines | ReviewCraft",
+    seoDescription:
+      "Understand the bright line between UX review prototyping and prohibited fake consumer reviews under US FTC, UK CMA, Canadian, and Australian ACCC standards.",
+    category: "Ethics & Compliance",
+    description:
+      "A practical comparison for founders, agencies, and UX teams clarifying what is legal prototyping versus deceptive endorsement publishing.",
+    readTime: "9 min read",
+    date: "2026-12-15",
+    lastUpdated: "2026-12-15",
+    author: {
+      name: "ReviewCraft Trust & Safety",
+      role: "Global Review Integrity Team",
+    },
+    relatedTools: [
+      { name: "Google AU Mockup", href: "/platform/google-au", slug: "google-au" },
+      { name: "Acceptable Use Policy", href: "/acceptable-use", slug: "acceptable-use" },
+      { name: "US FTC Blog Guide", href: "/blog/are-fake-reviews-illegal-us-ftc-rule", slug: "ftc" },
+    ],
+    content: `
+# Review Mockups vs Real Reviews: Ethical Design Guidelines
+
+Modern consumer protection agencies enforce strict penalties against fabricated consumer feedback, making clarity essential for agencies and SaaS builders.
+
+---
+
+## 1. Permitted UX Prototyping vs Prohibited Publishing
+
+| Practice | Permitted? | Why |
+|---|---|---|
+| Testing spacing & typography in Figma/React | **Yes** | Internal UX validation before live data exists |
+| Presenting wireframe slides to a client | **Yes** | Illustrates UI layout; clearly labeled as sample |
+| Publishing fictional 5-star cards on a live checkout page | **No** | Violates US FTC Rule, UK DMCC Act, and ACCC law |
+| Submitting AI or mock reviews to Google/Trustpilot | **No** | Prohibited commercial deception |
+
+---
+
+## 2. Regional Regulatory Benchmarks
+- **United States (FTC):** Prohibits buying, selling, or disseminating fake consumer reviews or testimonials in commerce.
+- **United Kingdom (CMA / DMCC Act 2025):** Treats submitting or commissioning fake reviews as a banned unfair commercial practice.
+- **Australia (ACCC):** Prohibits fake or misleading reviews, including fabricated AI testimonials.
+
+For regional UX hubs, explore our [US Guide](/us), [UK Guide](/gb), [Canada Guide](/ca), and [Australia Guide](/au).
+`
   }
 ];

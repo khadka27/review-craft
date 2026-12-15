@@ -6,25 +6,32 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Free Review Generator & Review Mockup Tool | ReviewCraft",
+    absolute: "Free Review UI Mockup & Testimonial Card Generator | ReviewCraft",
   },
   description:
-    "Create realistic review screenshots for Google, Amazon, Trustpilot and 35+ platforms. Free, no sign-up, in your browser - for design, demos and presentations.",
+    "Create realistic review UI mockups and testimonial cards for Google, Amazon, Trustpilot and 50+ platforms. Free, no sign-up, in your browser — for UI/UX design, QA testing, and demos.",
   alternates: {
     canonical: "/",
+    languages: {
+      "en-US": "https://www.fakereviewgenerator.com/us",
+      "en-GB": "https://www.fakereviewgenerator.com/gb",
+      "en-CA": "https://www.fakereviewgenerator.com/ca",
+      "en-AU": "https://www.fakereviewgenerator.com/au",
+      "x-default": "https://www.fakereviewgenerator.com/",
+    },
   },
   openGraph: {
-    title: "Free Review Generator & Review Mockup Tool | ReviewCraft",
+    title: "Free Review UI Mockup & Testimonial Card Generator | ReviewCraft",
     description:
-      "Create realistic review screenshots for Google, Amazon, Trustpilot and 35+ platforms. Free, no sign-up, in your browser - for design, demos and presentations.",
+      "Create realistic review UI mockups and testimonial cards for Google, Amazon, Trustpilot and 50+ platforms. Free, no sign-up, in your browser — for UI/UX design, QA testing, and demos.",
     url: "https://www.fakereviewgenerator.com",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Free Review Generator & Review Mockup Tool | ReviewCraft",
+    title: "Free Review UI Mockup & Testimonial Card Generator | ReviewCraft",
     description:
-      "Create realistic review screenshots for Google, Amazon, Trustpilot and 35+ platforms. Free, no sign-up, in your browser - for design, demos and presentations.",
+      "Create realistic review UI mockups and testimonial cards for Google, Amazon, Trustpilot and 50+ platforms. Free, no sign-up, in your browser — for UI/UX design, QA testing, and demos.",
   },
 };
 
@@ -34,10 +41,10 @@ const faqSchema = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "What is a fake review generator?",
+      name: "What is a review UI mockup generator?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "On this site, it is a design tool that creates fictional, platform-style review screenshots for mockups, prototypes, demos and education. The reviews are simulated and must never be posted as genuine customer feedback.",
+        text: "ReviewCraft is a browser-based design tool that creates fictional, platform-style review cards and screenshots for UI/UX mockups, prototypes, QA testing, demos, and education. Generated samples are simulated and must never be posted as genuine customer feedback.",
       },
     },
     {
