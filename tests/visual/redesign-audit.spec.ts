@@ -55,6 +55,7 @@ test.describe("Redesigned Editor Multi-Viewport Screenshot & UX Audit", () => {
     await expect(page.locator('[data-studio-ready="true"]')).toBeVisible();
 
     const acceptCookies = page.getByRole("button", { name: /Essential Only/i });
+    await acceptCookies.waitFor({ state: "visible", timeout: 2500 }).catch(() => {});
     if (await acceptCookies.isVisible().catch(() => false)) {
       await acceptCookies.click();
     }
@@ -66,5 +67,200 @@ test.describe("Redesigned Editor Multi-Viewport Screenshot & UX Audit", () => {
     // Test zoom controls
     await page.getByRole("button", { name: "Zoom in" }).click();
     await page.getByRole("button", { name: "Fit", exact: true }).click();
+  });
+
+  test("verifies 3-column editorial article UI across blog & guide slugs (desktop 1440px)", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+
+    // Guide slug with markdown tables & structured headings
+    await page.goto("/guides/mobile-ui-dimensions-for-ios-and-android", {
+      waitUntil: "domcontentloaded",
+    });
+    const acceptCookies = page.getByRole("button", { name: /Essential Only/i });
+    await acceptCookies.waitFor({ state: "visible", timeout: 2500 }).catch(() => {});
+    if (await acceptCookies.isVisible().catch(() => false)) {
+      await acceptCookies.click();
+    }
+
+    await expect(page.getByRole("navigation", { name: "Article table of contents" })).toBeVisible();
+    await expect(page.locator("table")).toBeVisible();
+    await expect(page.getByText("Related Mockup Tools")).toBeVisible();
+    const guideOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 2
+    );
+    expect(guideOverflow).toBeFalsy();
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "article-guide-desktop.png"),
+      fullPage: false,
+    });
+
+    // Blog slug with key takeaways, cover image, and sticky TOC
+    await page.goto("/blog/are-fake-reviews-illegal-us-ftc-rule", {
+      waitUntil: "domcontentloaded",
+    });
+    await expect(page.getByRole("navigation", { name: "Article table of contents" })).toBeVisible();
+    await expect(page.getByText("Key Takeaways")).toBeVisible();
+    const blogOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 2
+    );
+    expect(blogOverflow).toBeFalsy();
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "article-blog-desktop.png"),
+      fullPage: false,
+    });
+  });
+
+  test("verifies responsive editorial article mobile layout & floating TOC drawer (390px)", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/guides/how-to-design-a-mobile-chat-interface", {
+      waitUntil: "domcontentloaded",
+    });
+    const acceptCookies = page.getByRole("button", { name: /Essential Only/i });
+    await acceptCookies.waitFor({ state: "visible", timeout: 2500 }).catch(() => {});
+    if (await acceptCookies.isVisible().catch(() => false)) {
+      await acceptCookies.click();
+    }
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 2
+    );
+    expect(overflow).toBeFalsy();
+
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "article-mobile-390x844.png"),
+      fullPage: false,
+    });
+
+    const tocBtn = page.getByRole("button", { name: "Open table of contents" });
+    await expect(tocBtn).toBeVisible();
+    await tocBtn.click();
+    await expect(page.getByText("Table of Contents")).toBeVisible();
+  });
+
+  const PILOT_CONTENT_ROUTES = [
+    "/platform/amazon",
+    "/platform/google",
+    "/chat/messenger",
+    "/platform/discord",
+    "/platform/instagram",
+    "/platform/shopify",
+  ];
+
+  test("verifies redesigned below-generator 21st.dev platform content on 6 core routes", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+
+    for (const route of PILOT_CONTENT_ROUTES) {
+      await page.goto(route, { waitUntil: "domcontentloaded" });
+      const acceptCookies = page.getByRole("button", { name: /Essential Only/i });
+      if (await acceptCookies.isVisible().catch(() => false)) {
+        await acceptCookies.click();
+      }
+
+      await expect(page.locator("#seo-overview-heading")).toBeVisible();
+      await expect(page.locator("#platform-anatomy-heading")).toBeVisible();
+      await expect(page.locator("#seo-howto-heading")).toBeVisible();
+      await expect(page.locator("#related-tools-heading")).toBeVisible();
+      await expect(page.locator("#platform-faq-heading")).toBeVisible();
+      await expect(page.getByText(/Generator control:/i)).toHaveCount(0);
+
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth + 2
+      );
+      expect(overflow).toBeFalsy();
+
+      if (route === "/platform/amazon") {
+        // Test interactive anatomy marker & capture desktop anatomy section screenshot
+        const anatomyHeading = page.locator("#platform-anatomy-heading");
+        await anatomyHeading.scrollIntoViewIfNeeded();
+        await page.getByRole("button", { name: /2/ }).first().click();
+        await page.screenshot({
+          path: path.join(SCREENSHOT_DIR, "amazon-content-desktop.png"),
+          fullPage: false,
+        });
+      }
+
+      if (route === "/chat/messenger") {
+        await page.locator("#platform-anatomy-heading").scrollIntoViewIfNeeded();
+        await page.screenshot({
+          path: path.join(SCREENSHOT_DIR, "messenger-content-desktop.png"),
+          fullPage: false,
+        });
+      }
+    }
+
+    // Mobile content verification on Amazon at 390px
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/platform/amazon", { waitUntil: "domcontentloaded" });
+    await page.locator("#platform-anatomy-heading").scrollIntoViewIfNeeded();
+    const mobOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 2
+    );
+    expect(mobOverflow).toBeFalsy();
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "amazon-content-mobile.png"),
+      fullPage: false,
+    });
+  });
+
+  test("verifies global 21st.dev dark mega footer on desktop (1440px) and mobile (390px)", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    const acceptCookies = page.getByRole("button", { name: /Essential Only/i });
+    await acceptCookies.waitFor({ state: "visible", timeout: 2500 }).catch(() => {});
+    if (await acceptCookies.isVisible().catch(() => false)) {
+      await acceptCookies.click();
+    }
+
+    const footer = page.locator("footer").last();
+    await footer.scrollIntoViewIfNeeded();
+
+    // Confirm zero internal scrollbars in navigation columns
+    const hasInternalScrollbars = await page.evaluate(() => {
+      const lists = Array.from(document.querySelectorAll("footer ul"));
+      return lists.some((ul) => ul.scrollHeight > ul.clientHeight + 2 && getComputedStyle(ul).overflowY === "auto");
+    });
+    expect(hasInternalScrollbars).toBeFalsy();
+
+    // Expandable platform directory & Cookie settings check
+    await expect(footer.getByText("Your next design starts here.")).toBeVisible();
+    await footer.getByRole("button", { name: /Explore all platforms/i }).click();
+    await expect(footer.getByText("Business reviews")).toBeVisible();
+
+    const desktopOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 2
+    );
+    expect(desktopOverflow).toBeFalsy();
+
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "footer-desktop.png"),
+      fullPage: false,
+    });
+
+    // Mobile 390px footer accordion & wordmark scaling
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    const reviewAccordion = footer.getByRole("button", { name: "Review tools" });
+    await expect(reviewAccordion).toBeVisible();
+    await reviewAccordion.click();
+    await expect(reviewAccordion).toHaveAttribute("aria-expanded", "true");
+
+    const mobileOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 2
+    );
+    expect(mobileOverflow).toBeFalsy();
+
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "footer-mobile.png"),
+      fullPage: false,
+    });
   });
 });

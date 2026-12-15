@@ -40,6 +40,8 @@ import {
   trackCustomizeReview,
   trackOutboundTemplateClick,
 } from "@/utils/analytics";
+import { adaptReviewSeoContent } from "@/lib/platform-content-adapter";
+import { PlatformContent } from "@/components/platform-content/PlatformContent";
 import type { PlatformSeoContent } from "@/lib/platform-seo-data";
 import { useToast } from "@/components/ui/Toast";
 import AdUnit from "@/components/AdUnit";
@@ -591,7 +593,7 @@ export function ReviewGeneratorPage({
     : [];
 
   return (
-    <div className={`min-h-screen ${activeTheme.pageGradient}`}>
+    <div className="min-h-screen bg-white text-[#18181B]">
       {platformSchemas.map((schema, idx) => (
         <script
           key={idx}
@@ -762,331 +764,32 @@ export function ReviewGeneratorPage({
         {/* Adsterra 4:1 Native Banner */}
         <AdUnit variant="native" className="mt-8" />
 
-        {/* Section 11/12 Structured Unique Content for Platform Pages */}
-        {seoContent && (
-          <div className="mt-12 space-y-12">
-            {/* Anatomy Section */}
-            <section className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-sm">
-              <h2 className="text-2xl font-bold text-gray-950 mb-3">
-                Anatomy of a {seoContent.displayName} Review Card
-              </h2>
-              <p className="text-gray-700 leading-relaxed mb-6">
-                {seoContent.anatomyIntro}
-              </p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {seoContent.anatomyParts.map((part) => (
-                  <div
-                    key={part.element}
-                    className="rounded-xl border border-gray-200 bg-gray-50/70 p-4"
-                  >
-                    <h3 className="font-bold text-gray-900 text-sm sm:text-base mb-1.5">
-                      {part.element}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-gray-600 mb-2 leading-relaxed">
-                      {part.realRole}
-                    </p>
-                    <p className="text-xs font-medium text-indigo-700 bg-indigo-50 rounded-lg px-2.5 py-1.5">
-                      Generator control: {part.control}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* Design Use Cases */}
-            <section className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-sm">
-              <h2 className="text-2xl font-bold text-gray-950 mb-6">
-                Design Use Cases for {seoContent.displayName} Mockups
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {seoContent.detailedUseCases.map((item) => (
-                  <div
-                    key={item.title}
-                    className="rounded-xl border border-gray-100 bg-slate-50 p-5"
-                  >
-                    <h3 className="font-bold text-gray-900 text-base mb-2 flex items-center gap-2">
-                      <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-gray-600 leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* 4-Step How-To */}
-            <section className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-sm">
-              <h2 className="text-2xl font-bold text-gray-950 mb-6">
-                How to Create a {seoContent.displayName} Review Mockup
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                {seoContent.howToSteps.map((step, idx) => (
-                  <div
-                    key={step.name}
-                    className="rounded-xl border border-gray-200 bg-gray-50/60 p-5"
-                  >
-                    <div className="w-8 h-8 rounded-full bg-indigo-600 text-white text-sm font-bold flex items-center justify-center mb-3">
-                      {idx + 1}
-                    </div>
-                    <h3 className="font-bold text-gray-900 text-sm sm:text-base mb-2">
-                      {step.name}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                      {step.text}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* Examples Gallery with Descriptive Alt Text & Filenames */}
-            <section className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-sm">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6">
-                <div>
-                  <h2 className="text-2xl font-bold text-gray-950">
-                    {seoContent.displayName} Review Screenshot Mockup Examples
-                  </h2>
-                  <p className="text-sm text-gray-600 mt-1">
-                    Preview common {seoContent.displayName} mockup scenarios and load any pattern directly into the editor above.
-                  </p>
-                </div>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                {seoContent.examples.map((ex) => (
-                  <figure
-                    key={ex.filename}
-                    className="rounded-xl border border-gray-200 bg-gray-50 p-5 flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2 mb-3">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full">
-                          {ex.context}
-                        </span>
-                        <span className="text-xs font-bold text-amber-500">
-                          {"★".repeat(ex.rating)}
-                          {"☆".repeat(5 - ex.rating)}
-                        </span>
-                      </div>
-                      <h3 className="font-bold text-gray-900 text-sm mb-2">
-                        {ex.title}
-                      </h3>
-                      <blockquote className="text-xs sm:text-sm text-gray-700 bg-white border border-gray-200 rounded-lg p-3 mb-3 leading-relaxed">
-                        &ldquo;{ex.quote}&rdquo;
-                        <footer className="mt-2 text-[11px] font-semibold text-gray-500">
-                          - {ex.reviewer} ({seoContent.displayName}-style mockup)
-                        </footer>
-                      </blockquote>
-                    </div>
-                    <figcaption className="space-y-2 pt-2 border-t border-gray-200/80">
-                      <p className="text-[11px] text-gray-500" aria-label={ex.alt}>
-                        {ex.alt}
-                      </p>
-                      <div className="flex items-center justify-between gap-2">
-                        <code className="text-[10px] text-gray-500 truncate">
-                          {ex.filename}
-                        </code>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            updateReviewData({
-                              name: ex.reviewer,
-                              title: ex.title,
-                              content: ex.quote,
-                              rating: ex.rating,
-                            });
-                            window.scrollTo({ top: 0, behavior: "smooth" });
-                          }}
-                          className="text-xs font-semibold text-indigo-600 hover:text-indigo-700 shrink-0 cursor-pointer"
-                        >
-                          Use Example ↑
-                        </button>
-                      </div>
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            </section>
-
-            {/* Unique Platform FAQs (All Visible in DOM) */}
-            <section className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200 shadow-sm">
-              <h2 className="text-2xl font-bold text-gray-950 mb-6 text-center">
-                {seoContent.displayName} Review Mockup FAQs
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {seoContent.faqs.map((faq) => (
-                  <div
-                    key={faq.q}
-                    className="rounded-xl border border-gray-100 bg-gray-50/70 p-5"
-                  >
-                    <h3 className="font-bold text-gray-900 text-base mb-2">
-                      {faq.q}
-                    </h3>
-                    <p className="text-sm text-gray-600 leading-relaxed">
-                      {faq.a}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* Internal Linking: 2 Sibling Platforms + 1 Guide + Testimonial Hub */}
-            <section className="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-sm">
-              <h2 className="text-xl font-bold mb-2">
-                Related Mockup Templates &amp; Design Guides
-              </h2>
-              <p className="text-sm text-slate-300 mb-5">
-                Explore sibling review layouts, our custom testimonial wall tool, and UX guidelines for responsible social proof.
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                {seoContent.siblings.map((sibling) => (
-                  <Link
-                    key={sibling}
-                    href={`/platform/${sibling === "generic5star" ? "generic-5-star" : sibling === "generic1star" ? "generic-1-star" : sibling}`}
-                    onClick={() =>
-                      trackOutboundTemplateClick(
-                        `platform_${seoContent.slug}`,
-                        sibling
-                      )
-                    }
-                    className="flex items-center justify-between rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 px-4 py-3 text-sm font-semibold transition-colors"
-                  >
-                    <span className="capitalize">{sibling} Review Mockup</span>
-                    <ChevronRight size={15} className="text-indigo-300" />
-                  </Link>
-                ))}
-                <Link
-                  href="/platform/testimonial"
-                  onClick={() =>
-                    trackOutboundTemplateClick(
-                      `platform_${seoContent.slug}`,
-                      "testimonial"
-                    )
-                  }
-                  className="flex items-center justify-between rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 px-4 py-3 text-sm font-semibold transition-colors"
-                >
-                  <span className="flex items-center gap-2">
-                    <Layers size={15} className="text-emerald-300" />
-                    Testimonial Hub
-                  </span>
-                  <ChevronRight size={15} className="text-indigo-300" />
-                </Link>
-                <Link
-                  href={`/guides/${seoContent.guide.slug}`}
-                  onClick={() =>
-                    trackOutboundTemplateClick(
-                      `platform_${seoContent.slug}`,
-                      seoContent.guide.slug
-                    )
-                  }
-                  className="flex items-center justify-between rounded-xl bg-indigo-600 hover:bg-indigo-500 px-4 py-3 text-sm font-semibold transition-colors"
-                >
-                  <span className="flex items-center gap-2 truncate">
-                    <BookOpen size={15} className="shrink-0" />
-                    <span className="truncate">{seoContent.guide.title}</span>
-                  </span>
-                  <ChevronRight size={15} className="shrink-0" />
-                </Link>
-              </div>
-            </section>
-          </div>
-        )}
-
-        <div
-          className={`mt-8 sm:mt-10 lg:mt-12 ${activeTheme.disclaimerCard} rounded-lg sm:rounded-lg p-3 sm:p-4 lg:p-6`}
-        >
-          <div className="flex items-start gap-2 sm:gap-3">
-            <Shield
-              className={`${activeTheme.disclaimerIcon} mt-1 flex-shrink-0`}
-              size={16}
-            />
-            <div className="min-w-0">
-              <h3
-                className={`font-semibold ${activeTheme.disclaimerHeading} mb-1 sm:mb-2 text-sm sm:text-base`}
-              >
-                Important Disclaimer
-              </h3>
-              <p
-                className={`${activeTheme.disclaimerText} text-xs sm:text-sm leading-relaxed`}
-              >
-                ReviewCraft is an independent visual prototyping tool and is not
-                affiliated with, sponsored by, or endorsed by Google, Amazon,
-                Meta, Trustpilot, Yelp, Apple, or any platform shown in its
-                templates. Generated screenshots are fictional design assets for
-                mockups, prototypes, presentations, testing, and education -
-                never post simulated reviews to live listings or represent them
-                as genuine customer feedback.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Dynamic SEO Content Sections (legacy fallback if seoContent not passed) */}
-        {!seoContent && (features || useCases || faqs) && (
-          <div className="mt-12 sm:mt-16 lg:mt-24 space-y-12 sm:space-y-16">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-              {features && (
-                <div className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-100 shadow-sm">
-                  <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3">
-                    <span className="p-2 bg-indigo-50 rounded-lg text-indigo-600">✨</span>
-                    Key Features
-                  </h2>
-                  <ul className="space-y-4">
-                    {features.map((feature, i) => (
-                      <li key={i} className="flex items-start gap-3 text-gray-600">
-                        <div className="mt-1.5 h-1.5 w-1.5 rounded-full bg-indigo-400 shrink-0" />
-                        <span className="leading-relaxed">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              {useCases && (
-                <div className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-100 shadow-sm">
-                  <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3">
-                    <span className="p-2 bg-emerald-50 rounded-lg text-emerald-600">🚀</span>
-                    Best Use Cases
-                  </h2>
-                  <ul className="space-y-4">
-                    {useCases.map((useCase, i) => (
-                      <li key={i} className="flex items-start gap-3 text-gray-600">
-                        <div className="mt-1.5 h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0" />
-                        <span className="leading-relaxed">{useCase}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-
-            {faqs && (
-              <div className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-100 shadow-sm">
-                <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">
-                  Frequently Asked Questions
-                </h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
-                  {faqs.map((faq, i) => (
-                    <div key={i} className="space-y-3">
-                      <h3 className="font-bold text-gray-900 text-lg leading-snug">
-                        {faq.q}
-                      </h3>
-                      <p className="text-gray-600 leading-relaxed">{faq.a}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-
-        {extraContent && (
-          <div className="mt-12 sm:mt-16 lg:mt-24 border-t border-gray-200/50 pt-8 sm:pt-12">
+        {/* Legacy / Homepage Extra Content (only rendered when seoContent is absent) */}
+        {!seoContent && extraContent && (
+          <div className="mt-12 sm:mt-16 border-t border-gray-200/50 pt-8 sm:pt-12">
             {extraContent}
           </div>
         )}
       </main>
+
+      {/* Redesigned Editorial Platform Content System below generator */}
+      {seoContent && (
+        <PlatformContent
+          content={adaptReviewSeoContent(seoContent)}
+          onFocusControl={(tab) => {
+            setActiveTab(tab);
+            document.getElementById("generator-top")?.scrollIntoView({ behavior: "smooth" });
+          }}
+          onApplyExample={(payload) => {
+            updateReviewData({
+              ...(payload.name ? { name: payload.name } : {}),
+              ...(payload.title ? { title: payload.title } : {}),
+              ...(payload.content ? { content: payload.content } : {}),
+              ...(typeof payload.rating === "number" ? { rating: payload.rating } : {}),
+            });
+          }}
+        />
+      )}
     </div>
   );
 }

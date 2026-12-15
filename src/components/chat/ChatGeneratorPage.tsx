@@ -308,7 +308,7 @@ export function ChatGeneratorPage({
       ))}
 
       {/* Slim SEO Header Strip */}
-      <div className="border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 sm:px-6 lg:px-8 py-4">
+      <div id="generator-top" className="border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 sm:px-6 lg:px-8 py-4">
         <div className="max-w-7xl mx-auto">
           {lockPlatform && (
             <nav aria-label="Breadcrumb" className="mb-2 flex items-center gap-1.5 text-xs text-[#64748B]">
@@ -397,53 +397,27 @@ export function ChatGeneratorPage({
         onCopyPng={handleCopy}
       />
 
-      {/* Below-the-Fold Adsterra Placements & Server-Rendered SEO Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      {/* Below-the-Fold Adsterra Placements */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <AdUnit variant="native" className="mb-6" />
-        <AdUnit variant="banner-300x250" className="mb-8" />
-
-        <div className="bg-amber-50 border border-amber-200 rounded-xl p-5 mb-8 flex gap-3">
-          <Shield className="text-amber-600 shrink-0 w-5 h-5 mt-0.5" />
-          <div>
-            <h3 className="font-bold text-amber-950 text-sm">Ethical Use Disclaimer</h3>
-            <p className="text-amber-900 text-xs sm:text-sm mt-1">
-              This tool runs strictly inside your browser for UI prototyping, creative storytelling, and software QA. Never fabricate legal evidence or impersonate individuals.
-            </p>
-          </div>
-        </div>
-
-        {lockPlatform && (
-          <div className="mb-8 bg-slate-900 text-white rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div>
-              <h3 className="font-bold text-base">Explore More Chat &amp; Review Mockups</h3>
-              <p className="text-xs text-slate-300 mt-1">
-                Compare messaging UI proportions or open the multi-device Studio workspace.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <Link
-                href={initialPlatform === "whatsapp" ? "/chat/imessage" : "/chat/whatsapp"}
-                onClick={() => trackOutboundTemplateClick(`chat_${initialPlatform}`, "chat_sibling")}
-                className="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold transition-colors"
-              >
-                {initialPlatform === "whatsapp" ? "iMessage Mockup" : "WhatsApp Mockup"}
-              </Link>
-              <Link
-                href="/studio"
-                className="px-3.5 py-2 rounded-lg bg-[#059669] hover:bg-[#047857] text-xs font-semibold transition-colors"
-              >
-                Multi-Device Studio
-              </Link>
-            </div>
-          </div>
-        )}
-
-        {seoContent && <PlatformSeoSection content={seoContent} surface="light" />}
-
-        {extraContent && (
-          <div className="mt-12 border-t border-[#E2E8F0] pt-10">{extraContent}</div>
-        )}
+        <AdUnit variant="banner-300x250" />
       </div>
+
+      {seoContent && (
+        <PlatformSeoSection
+          content={seoContent}
+          onFocusControl={(tab) => {
+            setActiveTab(tab);
+            document.getElementById("generator-top")?.scrollIntoView({ behavior: "smooth" });
+          }}
+        />
+      )}
+
+      {extraContent && (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-[#E4E4E7]">
+          {extraContent}
+        </div>
+      )}
     </div>
   );
 }

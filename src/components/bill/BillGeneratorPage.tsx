@@ -344,7 +344,7 @@ export function BillGeneratorPage({
         }}
       />
 
-      <main className="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-6">
+      <main id="generator-top" className="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-6">
         {seoContent && buildPlatformJsonLd(seoContent).map((schema, i) => (
           <script
             key={i}
@@ -536,37 +536,25 @@ export function BillGeneratorPage({
         <AdUnit variant="native" surface="card" className="mt-10" />
         <AdUnit variant="banner-300x250" className="mt-6" />
         <AdUnit variant="banner-468x60" minViewportWidth={520} className="mt-4" />
-
-        {/* ────────────  Notice ──────────── */}
-        <div
-          className="mt-12 rounded-2xl p-5 bg-amber-500/5 border border-amber-500/15"
-        >
-          <div className="flex gap-4">
-            <div
-              className="flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center bg-amber-500/10 border border-amber-500/25"
-            >
-              <Shield size={18} className="text-[#fbbf24]" />
-            </div>
-            <div>
-              <h3 className="font-bold text-sm mb-1 text-[#fcd34d]">
-                ⚠️ Ethical & Design Material Disclaimer
-              </h3>
-              <p className="text-sm leading-relaxed text-[#fcd34d]/60">
-                This receipt mockup editor is designed solely for **UI/UX prototyping, design demonstrations, and  design purposes**. Producing mock invoices or bills to masquerade as authentic vendor papers, claiming unpaid transactions, or deceiving financial organizations is **strictly prohibited**. Please review local state and federal codes regarding invoice representation.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {seoContent && <PlatformSeoSection content={seoContent} surface="dark" />}
-
-        {/* ──────────── Extra Guide Content ──────────── */}
-        {extraContent && (
-          <div className="mt-16 border-t border-[#1E293B] pt-12">
-            {extraContent}
-          </div>
-        )}
       </main>
+
+      {seoContent && (
+        <div className="relative z-10">
+          <PlatformSeoSection
+            content={seoContent}
+            onFocusControl={(tab) => {
+              setActiveTab(tab);
+              document.getElementById("generator-top")?.scrollIntoView({ behavior: "smooth" });
+            }}
+          />
+        </div>
+      )}
+
+      {extraContent && (
+        <div className="relative z-10 bg-white border-t border-[#E4E4E7] py-12">
+          <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">{extraContent}</div>
+        </div>
+      )}
     </div>
   );
 }
