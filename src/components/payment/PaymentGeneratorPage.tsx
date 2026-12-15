@@ -1,19 +1,24 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { TransactionData, PaymentPlatform } from "@/types/payment";
-import { PaymentForm } from "./PaymentForm";
 import { PaymentPreview } from "./PaymentPreview";
-import { Shield, ShieldAlert, Download, Copy, Loader2, Sparkles, Zap, Lock, ChevronRight } from "lucide-react";
-import { downloadComponentAsImage, copyComponentToClipboard } from "@/utils/export";
-import { CustomDropdown, DropdownOption } from "@/components/ui/CustomDropdown";
-
-const exportFormatOptions: DropdownOption[] = [
-  { value: "png", label: "PNG Image", badge: "HD" },
-  { value: "webp", label: "WEBP Image", badge: "Web" },
-  { value: "jpg", label: "JPG Image", badge: "Fast" },
-  { value: "pdf", label: "PDF Document", badge: "Doc" },
-];
+import { getDeviceConfig } from "@/config/devices";
+import { getPlatformTokens } from "@/design-tokens/platforms";
+import { exportCanvasToFile, copyCanvasToClipboard } from "@/lib/screenshot-export/exportCanvas";
+import { SharedEditorShell } from "@/components/studio-shell/SharedEditorShell";
+import { PlatformCommandDialog } from "@/components/studio-shell/PlatformCommandDialog";
+import { SimpleExportModal } from "@/components/studio-shell/SimpleExportModal";
+import {
+  DesignTabPanel,
+  DeviceTabPanel,
+  FieldLabel,
+  SettingsTabPanel,
+} from "@/components/studio-shell/PlatformPropertyTabs";
+import type { EditorTabId } from "@/components/studio-shell/tokens";
+import type { ExportOptionsConfig, PresentationMode } from "@/types/editor";
+import { Shield, ShieldAlert, Sparkles, Zap, Lock, ChevronRight } from "lucide-react";
 import { useToast } from "@/components/ui/Toast";
 import AdUnit from "@/components/AdUnit";
 import { trackPaymentGenerate, trackExportDownload } from "@/utils/analytics";
@@ -119,42 +124,88 @@ export function PaymentGeneratorPage({
     }));
   }, []);
 
+  const router = useRouter();
+  const [deviceId, setDeviceId] = useState<string>("iphone-13");
+  const [previewTheme, setPreviewTheme] = useState<"light" | "dark">("light");
+  const [presentationMode, setPresentationMode] = useState<PresentationMode>("device-framed");
+  const [showStatusBar, setShowStatusBar] = useState<boolean>(true);
+  const [activeTab, setActiveTab] = useState<EditorTabId>("content");
+  const [commandOpen, setCommandOpen] = useState<boolean>(false);
+  const [exportOpen, setExportOpen] = useState<boolean>(false);
+  const [hydrated, setHydrated] = useState<boolean>(false);
+  const [past, setPast] = useState<TransactionData[]>([]);
+  const [future, setFuture] = useState<TransactionData[]>([]);
   const { success, error: toastError } = useToast();
-  const [isDownloading, setIsDownloading] = useState(false);
-  const [isCopying, setIsCopying] = useState(false);
-  const [exportFormat, setExportFormat] = useState<'png' | 'jpeg' | 'jpg' | 'webp' | 'pdf'>('png');
-  const [includeExif, setIncludeExif] = useState(false);
 
-  const handleDownload = async () => {
-    setIsDownloading(true);
-    await downloadComponentAsImage(
-      "payment-receipt-capture",
-      `payment-${paymentData.platform}-${Date.now()}`,
-      { format: exportFormat, includeExif, isMobile: true }
-    );
-    trackExportDownload(`payment_${paymentData.platform}`, exportFormat);
-    const finalFormat = exportFormat.toUpperCase();
-    success(`${finalFormat} downloaded successfully!${includeExif ? " (with EXIF metadata)" : ""}`);
-    setTimeout(() => setIsDownloading(false), 1500);
-  };
+  useEffect(() => {
+    setHydrated(true);
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCommandOpen((v) => !v);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
-  const handleCopy = async () => {
-    if (isCopying) return;
-    setIsCopying(true);
+  const handleExportFile = async (config: ExportOptionsConfig & { fileName: string }) => {
     try {
-      await copyComponentToClipboard("payment-receipt-capture", { includeExif, isMobile: true });
-      success(`Payment receipt copied to clipboard!${includeExif ? " (with EXIF metadata)" : ""}`);
-    } catch (err) {
-      console.error("Failed to copy receipt:", err);
-      toastError("Failed to copy receipt to clipboard.");
-    } finally {
-      setIsCopying(false);
+      await exportCanvasToFile({
+        elementId: "payment-receipt-capture",
+        fileName: config.fileName,
+        format: config.format,
+        pixelRatio: config.pixelRatio,
+        quality: config.quality,
+        transparentBackground: config.transparentBackground,
+        customWidth: config.customWidth,
+        customHeight: config.customHeight,
+        disclosureMode: config.disclosureMode,
+        disclosureText: "FICTIONAL FINANCIAL SANDBOX •  DEMO ONLY",
+        includeExif: config.includeExif,
+        isMobile: true,
+      });
+      trackExportDownload(`payment_${paymentData.platform}`, config.format);
+      success(`${config.format.toUpperCase()} exported cleanly!`);
+    } catch {
+      toastError("Failed to export payment sandbox image.");
     }
   };
 
+  const handleCopy = async () => {
+    const ok = await copyCanvasToClipboard("payment-receipt-capture", {
+      isMobile: true,
+      pixelRatio: 2,
+    });
+    if (ok) success("Copied PNG to clipboard!");
+    else toastError("Clipboard access denied.");
+  };
+
   const updatePaymentData = (updates: Partial<TransactionData>) => {
+    setPast((p) => [...p.slice(-15), paymentData]);
+    setFuture([]);
     setPaymentData((prev) => ({ ...prev, ...updates }));
     trackPaymentGenerate(updates.platform || paymentData.platform);
+  };
+
+  const handleUndo = () => {
+    if (past.length === 0) return;
+    const prev = past[past.length - 1];
+    setFuture((f) => [paymentData, ...f]);
+    setPast((p) => p.slice(0, -1));
+    setPaymentData(prev);
+  };
+
+  const handleRedo = () => {
+    if (future.length === 0) return;
+    const next = future[0];
+    setPast((p) => [...p, paymentData]);
+    setFuture((f) => f.slice(1));
+    setPaymentData(next);
+  };
+
+  const handleReset = () => {
+    updatePaymentData(getInitialTransactionDefaults(paymentData.platform));
   };
 
   const platformDisplayNames: Record<string, string> = {
@@ -297,7 +348,7 @@ export function PaymentGeneratorPage({
             {[
               { icon: Zap, label: "Instant Generation", color: "#facc15" },
               { icon: Lock, label: "100% Private", color: "#34d399" },
-              { icon: Shield, label: "Educational Use", color: "#60a5fa" },
+              { icon: Shield, label: " Use", color: "#60a5fa" },
             ].map(({ icon: Icon, label, color }) => (
               <div
                 key={label}
@@ -341,163 +392,179 @@ export function PaymentGeneratorPage({
           </div>
         )}
 
-        {/* ──────────── 2-Column Layout ──────────── */}
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 items-start">
-
-          {/* ── LEFT: Form Card ── */}
-          <div
-            className="rounded-2xl overflow-hidden"
-            style={{
-              background: "#111827",
-              border: "1px solid #1E293B",
-              boxShadow: "0 0 0 1px rgba(37,99,235,0.08), 0 8px 32px rgba(0,0,0,0.4)",
-            }}
-          >
-            {/* Card header */}
-            <div
-              className="px-6 pt-6 pb-5"
-              style={{ borderBottom: "1px solid #1E293B" }}
-            >
-              <div className="flex items-center gap-3">
-                <div
-                  className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
-                  style={{
-                    background: "rgba(37,99,235,0.15)",
-                    border: "1px solid rgba(37,99,235,0.3)",
-                  }}
-                >
-                  <Sparkles size={16} style={{ color: "#60a5fa" }} />
-                </div>
-                <div>
-                  <h2 className="text-base font-bold" style={{ color: "#F8FAFC" }}>
-                    Transaction Details
-                  </h2>
-                  <p className="text-xs" style={{ color: "#94A3B8" }}>
-                    Customize your receipt below
+        {/* Unified Preview-First Emerald Workspace */}
+        <div className="rounded-xl overflow-hidden border border-[#E2E8F0] shadow-xl bg-white mb-10">
+          <SharedEditorShell
+            platformId={`payment-${paymentData.platform}`}
+            platformName={`${platformName} Sandbox`}
+            templateLabel="Payment Sandbox"
+            tokens={getPlatformTokens(`payment-${paymentData.platform}`)}
+            deviceId={deviceId}
+            theme={previewTheme}
+            presentationMode={presentationMode}
+            showStatusBar={showStatusBar}
+            canUndo={past.length > 0}
+            canRedo={future.length > 0}
+            exportElementId="payment-receipt-capture"
+            disclosureLabel="FICTIONAL FINANCIAL SANDBOX •  DEMO ONLY"
+            activeTab={activeTab}
+            onActiveTabChange={setActiveTab}
+            onOpenPlatformSwitcher={() => setCommandOpen(true)}
+            onUndo={handleUndo}
+            onRedo={handleRedo}
+            onReset={handleReset}
+            onOpenExport={() => setExportOpen(true)}
+            onDeviceChange={setDeviceId}
+            onThemeChange={setPreviewTheme}
+            onPresentationModeChange={setPresentationMode}
+            readyAttr={hydrated}
+            renderTabPanel={(tab) => {
+              if (tab === "design") {
+                return (
+                  <DesignTabPanel
+                    theme={previewTheme}
+                    showStatusBar={showStatusBar}
+                    onThemeChange={setPreviewTheme}
+                    onStatusBarChange={setShowStatusBar}
+                  />
+                );
+              }
+              if (tab === "device") {
+                return (
+                  <DeviceTabPanel
+                    deviceId={deviceId}
+                    presentationMode={presentationMode}
+                    onDeviceChange={setDeviceId}
+                    onPresentationModeChange={setPresentationMode}
+                  />
+                );
+              }
+              if (tab === "settings") {
+                return <SettingsTabPanel onReset={handleReset} />;
+              }
+              if (tab === "media") {
+                return (
+                  <p className="text-xs text-[#64748B]">
+                    Payment sandboxes use platform-authentic system badges rather than photo uploads.
                   </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Form body */}
-            <div className="p-6">
-              <PaymentForm
-                paymentData={paymentData}
-                onUpdate={updatePaymentData}
-                showPlatformSelector={!lockPlatform}
-              />
-            </div>
-          </div>
-
-          {/* ── RIGHT: Preview Card ── */}
-          <div
-            className="rounded-2xl overflow-hidden xl:sticky xl:top-20"
-            style={{
-              background: "#111827",
-              border: "1px solid #1E293B",
-              boxShadow: "0 0 0 1px rgba(37,99,235,0.08), 0 8px 32px rgba(0,0,0,0.4)",
-            }}
-          >
-            {/* Card header */}
-            <div
-              className="px-5 py-4 space-y-3"
-              style={{ borderBottom: "1px solid #1E293B" }}
-            >
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3 flex-shrink-0">
-                  <div
-                    className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
-                    style={{
-                      background: "rgba(37,99,235,0.15)",
-                      border: "1px solid rgba(37,99,235,0.3)",
-                    }}
-                  >
-                    <Download size={16} style={{ color: "#60a5fa" }} />
+                );
+              }
+              return (
+                <div className="space-y-4">
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <FieldLabel htmlFor="pay-amount">Amount</FieldLabel>
+                      <input
+                        id="pay-amount"
+                        type="text"
+                        value={paymentData.amount}
+                        onChange={(e) => updatePaymentData({ amount: e.target.value })}
+                        className="w-full h-11 rounded-lg border border-[#E2E8F0] bg-white px-3 text-sm text-[#111827]"
+                      />
+                    </div>
+                    <div>
+                      <FieldLabel htmlFor="pay-currency">Currency</FieldLabel>
+                      <input
+                        id="pay-currency"
+                        type="text"
+                        value={paymentData.currency}
+                        onChange={(e) => updatePaymentData({ currency: e.target.value })}
+                        className="w-full h-11 rounded-lg border border-[#E2E8F0] bg-white px-3 text-sm text-[#111827]"
+                      />
+                    </div>
                   </div>
                   <div>
-                    <h2 className="text-base font-bold" style={{ color: "#F8FAFC" }}>
-                      Live Preview
-                    </h2>
-                    <p className="text-xs" style={{ color: "#94A3B8" }}>
-                      Changes reflect instantly
-                    </p>
+                    <FieldLabel htmlFor="pay-receiver">Recipient / Merchant</FieldLabel>
+                    <input
+                      id="pay-receiver"
+                      type="text"
+                      value={paymentData.receiverName}
+                      onChange={(e) => updatePaymentData({ receiverName: e.target.value })}
+                      className="w-full h-11 rounded-lg border border-[#E2E8F0] bg-white px-3 text-sm text-[#111827]"
+                    />
+                  </div>
+                  <div>
+                    <FieldLabel htmlFor="pay-sender">Sender Name</FieldLabel>
+                    <input
+                      id="pay-sender"
+                      type="text"
+                      value={paymentData.senderName}
+                      onChange={(e) => updatePaymentData({ senderName: e.target.value })}
+                      className="w-full h-11 rounded-lg border border-[#E2E8F0] bg-white px-3 text-sm text-[#111827]"
+                    />
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <FieldLabel htmlFor="pay-txn">Reference ID</FieldLabel>
+                      <input
+                        id="pay-txn"
+                        type="text"
+                        value={paymentData.transactionId}
+                        onChange={(e) => updatePaymentData({ transactionId: e.target.value })}
+                        className="w-full h-10 rounded-lg border border-[#E2E8F0] bg-white px-3 text-sm text-[#111827]"
+                      />
+                    </div>
+                    <div>
+                      <FieldLabel htmlFor="pay-status">Status</FieldLabel>
+                      <select
+                        id="pay-status"
+                        value={paymentData.status}
+                        onChange={(e) =>
+                          updatePaymentData({
+                            status: e.target.value as TransactionData["status"],
+                          })
+                        }
+                        className="w-full h-10 rounded-lg border border-[#E2E8F0] bg-white px-3 text-sm text-[#111827]"
+                      >
+                        <option value="success">Completed</option>
+                        <option value="pending">Pending</option>
+                        <option value="failed">Failed</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div>
+                    <FieldLabel htmlFor="pay-time">Timestamp</FieldLabel>
+                    <input
+                      id="pay-time"
+                      type="text"
+                      value={paymentData.timestamp}
+                      onChange={(e) => updatePaymentData({ timestamp: e.target.value })}
+                      className="w-full h-10 rounded-lg border border-[#E2E8F0] bg-white px-3 text-sm text-[#111827]"
+                    />
                   </div>
                 </div>
-              </div>
-
-              {/* Export Options & Button — unified balanced toolbar across all viewports */}
-              <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-between gap-2 rounded-xl bg-[#0B0F14]/80 border border-[#1E293B] p-2">
-                <div className="col-span-2 sm:col-span-1 flex items-center gap-2">
-                  <CustomDropdown
-                    value={exportFormat}
-                    onChange={(val) => setExportFormat(val as any)}
-                    options={exportFormatOptions}
-                    ariaLabel="Export Format"
-                  />
-
-                  <label className="flex-1 sm:flex-initial flex items-center justify-center sm:justify-start gap-1.5 cursor-pointer bg-[#111827] border border-[#1E293B] hover:border-blue-500/50 text-[#E2E8F0] px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold select-none transition-all duration-200">
-                    <input
-                      type="checkbox"
-                      checked={includeExif}
-                      onChange={(e) => setIncludeExif(e.target.checked)}
-                      className="w-4 h-4 text-blue-600 border-[#1E293B] bg-transparent rounded focus:ring-blue-500 cursor-pointer"
-                    />
-                    <span className="font-semibold whitespace-nowrap text-[#F8FAFC]">Add EXIF</span>
-                  </label>
-                </div>
-
-                <div className="col-span-2 sm:col-span-1 flex items-center gap-2 sm:ml-auto">
-                  <button
-                    onClick={handleCopy}
-                    disabled={isCopying}
-                    className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 disabled:opacity-60 text-white cursor-pointer bg-[#334155] hover:bg-[#475569]"
-                  >
-                    {isCopying ? <Loader2 size={14} className="animate-spin" /> : <Copy size={14} />}
-                    {isCopying ? "Copying..." : "Copy"}
-                  </button>
-
-                  <button
-                    id="download-receipt-btn"
-                    onClick={handleDownload}
-                    disabled={isDownloading}
-                    className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 disabled:opacity-60 text-white cursor-pointer whitespace-nowrap"
-                    style={{
-                      background: isDownloading ? "#1D4ED8" : "linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)",
-                      boxShadow: "0 2px 12px rgba(37,99,235,0.35)",
-                    }}
-                  >
-                    <Download size={14} className={isDownloading ? "animate-bounce" : ""} />
-                    {isDownloading ? "Generating..." : `Download ${exportFormat.toUpperCase()}`}
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* Preview area */}
-            <div className="p-1 sm:p-4 md:p-6">
-              <div
-                className="rounded-xl overflow-hidden"
-                style={{
-                  background:
-                    "radial-gradient(ellipse at 50% 0%, rgba(37,99,235,0.07) 0%, rgba(11,15,20,0.6) 70%)",
-                  border: "1px solid #1E293B",
-                }}
-              >
-                <div className="flex justify-center p-1 sm:p-4 md:p-8 overflow-visible">
-                  <PaymentPreview paymentData={paymentData} />
-                </div>
-              </div>
-
-              <div
-                className="mt-4 flex items-center justify-center gap-1.5 text-xs"
-                style={{ color: "#94A3B8" }}
-              >
-                <ChevronRight size={11} />
-                <span>High-quality {exportFormat.toUpperCase()} • Mobile size • No watermark</span>
-              </div>
-            </div>
-          </div>
+              );
+            }}
+          >
+            <PaymentPreview paymentData={paymentData} bareSurface />
+          </SharedEditorShell>
         </div>
+
+        <PlatformCommandDialog
+          open={commandOpen}
+          currentPlatformId={`payment-${paymentData.platform}`}
+          hasUnsavedChanges={past.length > 0}
+          onClose={() => setCommandOpen(false)}
+          onSelectPlatform={(entry) => {
+            if (!lockPlatform && entry.kind === "payment") {
+              updatePaymentData({ platform: entry.id.replace(/^payment-/, "") as PaymentPlatform });
+            } else {
+              router.push(entry.route);
+            }
+          }}
+        />
+
+        <SimpleExportModal
+          open={exportOpen}
+          onClose={() => setExportOpen(false)}
+          exportElementId="payment-receipt-capture"
+          device={getDeviceConfig(deviceId)}
+          defaultFileName={`reviewcraft-${paymentData.platform}-sandbox`}
+          platformName={`${platformName} Sandbox`}
+          isFinancialSandbox
+          onExport={handleExportFile}
+          onCopyPng={handleCopy}
+        />
 
         {/* Adsterra 4:1 Native Banner + Responsive Mid Banner */}
         <AdUnit variant="native" surface="card" className="mt-10" />
@@ -529,7 +596,7 @@ export function PaymentGeneratorPage({
               <p className="text-sm leading-relaxed" style={{ color: "rgba(253,211,77,0.55)" }}>
                 This tool is strictly for{" "}
                 <strong style={{ color: "rgba(253,211,77,0.8)" }}>
-                  educational and professional design purposes
+                  and professional design purposes
                 </strong>
                 . Creating fake payment receipts to deceive others or for fraudulent activities is
                 illegal and strictly prohibited. Always use these mockups responsibly.

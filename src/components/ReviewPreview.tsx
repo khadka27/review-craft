@@ -65,12 +65,14 @@ interface ReviewPreviewProps {
   reviewData: ReviewData;
   onRefresh: () => void;
   largeTextMode?: boolean;
+  hideControls?: boolean;
 }
 
 export const ReviewPreview = ({
   reviewData,
   onRefresh,
   largeTextMode = false,
+  hideControls = false,
 }: ReviewPreviewProps) => {
   const { success, error: toastError } = useToast();
   const [isDownloading, setIsDownloading] = useState(false);
@@ -287,6 +289,7 @@ export const ReviewPreview = ({
 
   return (
     <div className="w-full">
+      {!hideControls && (
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 mb-4 sm:mb-6">
         <div className="flex items-center justify-center sm:justify-start gap-2.5">
           <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-gray-900">
@@ -388,8 +391,9 @@ export const ReviewPreview = ({
           </div>
         </div>
       </div>
+      )}
 
-      <div className="flex justify-center items-center w-full min-h-[300px]">
+      <div className={`flex justify-center items-center w-full ${hideControls ? "p-2" : "min-h-[300px]"}`}>
         <div
           id="review-preview"
           className={`w-full overflow-hidden rounded-xl border border-slate-200/80 bg-white ${

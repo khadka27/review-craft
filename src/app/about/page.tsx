@@ -115,7 +115,7 @@ export default function AboutPage() {
             <div className="bg-amber-50/80 border border-amber-200 rounded-xl p-5 text-amber-900 text-sm leading-relaxed">
               <p className="font-bold mb-2 text-base text-amber-950">Important Notice for All Users:</p>
               <p className="mb-3">
-                ReviewCraft is intended strictly for <strong>educational purposes, design wireframing, client presentations, UI/UX prototyping, and software demos</strong>.
+                ReviewCraft is intended strictly for <strong> purposes, design wireframing, client presentations, UI/UX prototyping, and software demos</strong>.
               </p>
               <p>
                 Generated screenshots must <strong>never</strong> be used to fabricate public trust signals, post fake reviews on live business listings, deceive customers, or violate third-party trademark terms. For full details on acceptable usage, please review our{" "}
@@ -145,7 +145,7 @@ export default function AboutPage() {
             <div>
               <h3 className="font-bold text-gray-900 text-lg mb-1">Is ReviewCraft free to use?</h3>
               <p className="text-gray-600 leading-relaxed text-sm">
-                Yes. ReviewCraft is 100% free for educational use, design mockups, and client demos. No registration or credit card is required.
+                Yes. ReviewCraft is 100% free for  use, design mockups, and client demos. No registration or credit card is required.
               </p>
             </div>
             <div className="border-t border-gray-100 pt-4">

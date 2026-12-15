@@ -73,7 +73,7 @@ export function AirbnbReviewGuide() {
       desc: "Download review screenshots or copy sample data for use in Figma, Storybook, and presentation projects.",
     },
     {
-      title: "Educational Use Labels",
+      title: " Use Labels",
       desc: "Add automatic 'Mockup,' 'Demo,' or 'Fictional Review' badges to keep usage transparent.",
     },
   ];
@@ -108,7 +108,7 @@ export function AirbnbReviewGuide() {
   const faqs = [
     {
       q: "Is this generator connected to Airbnb?",
-      a: "No. It is an independent design and educational tool and is not affiliated with, endorsed by, or connected to Airbnb.",
+      a: "No. It is an independent design and  tool and is not affiliated with, endorsed by, or connected to Airbnb.",
     },
     {
       q: "Are these reviews based on real guests?",
@@ -126,11 +126,11 @@ export function AirbnbReviewGuide() {
 
   return (
     <div className="space-y-16 py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-      
+
       {/* Hero Banner with Airbnb Rose/Coral Styling */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-rose-950 via-slate-900 to-red-950 p-8 sm:p-12 shadow-2xl border border-rose-500/20">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,56,92,0.15),transparent_45%)]" />
-        
+
         {/* Top brand header accent bar */}
         <div className="absolute top-0 left-0 w-full h-1.5 bg-[#FF385C]" />
 
@@ -149,7 +149,7 @@ export function AirbnbReviewGuide() {
 
       {/* Grid: What This Tool Does & Why Use Airbnb Host Review Mockups */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-        
+
         {/* What This Airbnb Review Tool Does */}
         <div className="lg:col-span-6 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 flex flex-col justify-between">
           <div className="space-y-4">
@@ -240,7 +240,7 @@ export function AirbnbReviewGuide() {
 
       {/* Grid: Features & Target Audience */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-        
+
         {/* Features */}
         <div className="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 flex flex-col justify-between">
           <div className="space-y-5">
@@ -250,7 +250,7 @@ export function AirbnbReviewGuide() {
               </div>
               <h3 className="text-xl font-bold text-slate-900">Features Of This Generator</h3>
             </div>
-            
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
               {features.map((feat, idx) => (
                 <div key={idx} className="space-y-1">
@@ -274,7 +274,7 @@ export function AirbnbReviewGuide() {
               </div>
               <h3 className="text-xl font-bold text-slate-900">Who This Fake Airbnb Review Generator Is For</h3>
             </div>
-            
+
             <div className="space-y-4 pt-1">
               {[
                 { title: "UI and UX Designers", desc: "Make rental and travel app screens feel complete with believable guest reviews." },
@@ -386,7 +386,7 @@ export function AirbnbReviewGuide() {
                 <span className="font-bold text-slate-900 text-sm sm:text-base leading-snug">{faq.q}</span>
                 <HelpCircle size={18} className="text-slate-400 shrink-0 ml-2" />
               </button>
-              
+
               {activeFaq === idx && (
                 <div className="p-4 border-t border-slate-100 bg-white text-slate-600 text-xs sm:text-sm leading-relaxed">
                   {faq.a}

@@ -89,7 +89,7 @@ export default function BillPlatformsPage() {
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold tracking-wider uppercase mb-4">
             <Sparkles size={12} />
-            <span>Educational Tool Studio</span>
+            <span> Tool Studio</span>
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-6">
             E-Commerce{" "}
@@ -172,7 +172,7 @@ export default function BillPlatformsPage() {
                 ⚠️ Responsible & Ethical Usage Notice
               </h3>
               <p className="text-sm text-[#94A3B8] leading-relaxed">
-                ReviewCraft's Invoice and Bill generators are engineered strictly for design presentations, product UI/UX mockups, and educational purposes. Generating fake billing confirmations or receipt screenshots to deceive, bypass verification, avoid taxes, or for fraudulent activities is strictly illegal. Always act ethically and follow local laws regarding design materials.
+                ReviewCraft's Invoice and Bill generators are engineered strictly for design presentations, product UI/UX mockups, and  purposes. Generating fake billing confirmations or receipt screenshots to deceive, bypass verification, avoid taxes, or for fraudulent activities is strictly illegal. Always act ethically and follow local laws regarding design materials.
               </p>
             </div>
           </div>

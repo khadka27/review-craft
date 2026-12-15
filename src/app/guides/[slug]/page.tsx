@@ -146,7 +146,7 @@ export default async function GuideSinglePage({ params }: GuidePageProps) {
         <div className="mb-10 bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs sm:text-sm text-amber-900 flex items-start gap-3">
           <ShieldCheck className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
           <div>
-            <strong>Educational & Design Notice:</strong> This article is published for educational, prototyping, and WCAG accessibility purposes. Simulated visual components should be used responsibly for wireframes and design systems.
+            <strong> & Design Notice:</strong> This article is published for , prototyping, and WCAG accessibility purposes. Simulated visual components should be used responsibly for wireframes and design systems.
           </div>
         </div>
 

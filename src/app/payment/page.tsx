@@ -549,7 +549,7 @@ export default function PaymentPlatformsPage() {
             <div>
               <h3 className="text-base font-bold text-yellow-500 mb-1">⚠️ Responsible & Ethical Usage Notice</h3>
               <p className="text-sm text-[#94A3B8] leading-relaxed">
-                ReviewCraft's payment receipt generators are for design presentations, product mockups, and educational purposes only. Generating fake billing confirmations to deceive, defraud, or bypass verification is strictly illegal. Always act ethically and follow local laws regarding design materials.
+                ReviewCraft's payment receipt generators are for design presentations, product mockups, and  purposes only. Generating fake billing confirmations to deceive, defraud, or bypass verification is strictly illegal. Always act ethically and follow local laws regarding design materials.
               </p>
             </div>
           </div>

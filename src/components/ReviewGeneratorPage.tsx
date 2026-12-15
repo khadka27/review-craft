@@ -2,10 +2,26 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ReviewData, Platform } from "@/types/review";
 import { generateRandomReviewData } from "@/utils/dataGenerator";
-import { ReviewForm } from "@/components/ReviewForm";
 import { ReviewPreview } from "@/components/ReviewPreview";
+import { getDeviceConfig } from "@/config/devices";
+import { getPlatformTokens } from "@/design-tokens/platforms";
+import { getPlatformEntry } from "@/config/platforms";
+import { exportCanvasToFile, copyCanvasToClipboard } from "@/lib/screenshot-export/exportCanvas";
+import { SharedEditorShell } from "@/components/studio-shell/SharedEditorShell";
+import { PlatformCommandDialog } from "@/components/studio-shell/PlatformCommandDialog";
+import { SimpleExportModal } from "@/components/studio-shell/SimpleExportModal";
+import {
+  DesignTabPanel,
+  DeviceTabPanel,
+  FieldLabel,
+  MediaTabPanel,
+  SettingsTabPanel,
+} from "@/components/studio-shell/PlatformPropertyTabs";
+import type { EditorTabId } from "@/components/studio-shell/tokens";
+import type { ExportOptionsConfig, PresentationMode } from "@/types/editor";
 import {
   Shield,
   Sparkles,
@@ -15,6 +31,7 @@ import {
   BookOpen,
   Layers,
   CheckCircle2,
+  RefreshCw,
 } from "lucide-react";
 import {
   trackPageView,
@@ -97,7 +114,7 @@ export function ReviewGeneratorPage({
   lockPlatform = false,
   pageViewName = "home_review_generator",
   heroTitle = "Create Review & Social Proof UI Mockups in Seconds",
-  heroDescription = "Design realistic interface prototypes for presentations, product demos, landing pages, usability testing, and educational projects - without representing simulated content as genuine customer feedback.",
+  heroDescription = "Design realistic interface prototypes for presentations, product demos, landing pages, usability testing, and  projects - without representing simulated content as genuine customer feedback.",
   theme,
   platformCategory,
   features,
@@ -106,8 +123,18 @@ export function ReviewGeneratorPage({
   extraContent,
   seoContent,
 }: ReviewGeneratorPageProps) {
-  const { success } = useToast();
+  const router = useRouter();
+  const { success, error: toastError } = useToast();
   const [largeTextMode, setLargeTextMode] = useState(false);
+  const [deviceId, setDeviceId] = useState<string>("tablet");
+  const [previewTheme, setPreviewTheme] = useState<"light" | "dark">("light");
+  const [presentationMode, setPresentationMode] = useState<PresentationMode>("device-framed");
+  const [activeTab, setActiveTab] = useState<EditorTabId>("content");
+  const [commandOpen, setCommandOpen] = useState(false);
+  const [exportOpen, setExportOpen] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
+  const [past, setPast] = useState<ReviewData[]>([]);
+  const [future, setFuture] = useState<ReviewData[]>([]);
 
   const [reviewData, setReviewData] = useState<ReviewData>({
     id: "initial-review-1",
@@ -169,7 +196,21 @@ export function ReviewGeneratorPage({
     );
   };
 
+  useEffect(() => {
+    setHydrated(true);
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCommandOpen((v) => !v);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   const updateReviewData = (updates: Partial<ReviewData>) => {
+    setPast((p) => [...p.slice(-15), reviewData]);
+    setFuture([]);
     setReviewData((prev) => ({ ...prev, ...updates }));
 
     // Track customized fields (debounced per field to avoid flooding GA4 on keystrokes)
@@ -182,6 +223,231 @@ export function ReviewGeneratorPage({
         trackCustomizeReview(reviewData.platform, field);
       }
     });
+  };
+
+  const handleUndo = () => {
+    if (past.length === 0) return;
+    const prev = past[past.length - 1];
+    setFuture((f) => [reviewData, ...f]);
+    setPast((p) => p.slice(0, -1));
+    setReviewData(prev);
+  };
+
+  const handleRedo = () => {
+    if (future.length === 0) return;
+    const next = future[0];
+    setPast((p) => [...p, reviewData]);
+    setFuture((f) => f.slice(1));
+    setReviewData(next);
+  };
+
+  const handleExportFile = async (config: ExportOptionsConfig & { fileName: string }) => {
+    try {
+      await exportCanvasToFile({
+        elementId: "review-preview",
+        fileName: config.fileName,
+        format: config.format,
+        pixelRatio: config.pixelRatio,
+        quality: config.quality,
+        transparentBackground: config.transparentBackground,
+        customWidth: config.customWidth,
+        customHeight: config.customHeight,
+        disclosureMode: config.disclosureMode,
+        includeExif: config.includeExif,
+        isMobile: (reviewData.deviceViewMode || "desktop") === "mobile",
+      });
+      success(`Downloaded ${config.format.toUpperCase()} mockup cleanly!`);
+    } catch {
+      toastError("Failed to export review screenshot.");
+    }
+  };
+
+  const handleCopyPng = async () => {
+    const ok = await copyCanvasToClipboard("review-preview", {
+      isMobile: (reviewData.deviceViewMode || "desktop") === "mobile",
+      pixelRatio: 2,
+    });
+    if (ok) success("Copied mockup PNG to clipboard!");
+    else toastError("Clipboard access denied.");
+  };
+
+  const currentDevice = getDeviceConfig(deviceId);
+  const currentTokens = getPlatformTokens(reviewData.platform);
+  const currentEntry = getPlatformEntry(reviewData.platform);
+
+  const renderTabPanel = (tab: EditorTabId) => {
+    if (tab === "design") {
+      return (
+        <DesignTabPanel
+          theme={previewTheme}
+          showStatusBar={false}
+          onThemeChange={setPreviewTheme}
+          extraDesignControls={
+            <label className="flex items-center justify-between text-sm text-[#111827] cursor-pointer">
+              <span>Large Text QA (+15%)</span>
+              <input
+                type="checkbox"
+                checked={largeTextMode}
+                onChange={(e) => setLargeTextMode(e.target.checked)}
+                className="w-4 h-4 rounded border-[#E2E8F0] text-[#059669]"
+              />
+            </label>
+          }
+        />
+      );
+    }
+    if (tab === "device") {
+      return (
+        <DeviceTabPanel
+          deviceId={deviceId}
+          presentationMode={presentationMode}
+          onDeviceChange={(id) => {
+            setDeviceId(id);
+            const dev = getDeviceConfig(id);
+            updateReviewData({ deviceViewMode: dev.category === "desktop" ? "desktop" : "mobile" });
+          }}
+          onPresentationModeChange={setPresentationMode}
+        />
+      );
+    }
+    if (tab === "media") {
+      return (
+        <MediaTabPanel
+          avatarUrl={reviewData.avatar}
+          attachmentUrl={reviewData.images?.[0] || ""}
+          onAvatarChange={(url) => updateReviewData({ avatar: url })}
+          onAttachmentChange={(url) => updateReviewData({ images: url ? [url] : [] })}
+          onGenerateRandomAvatar={() =>
+            updateReviewData({
+              avatar: `https://api.dicebear.com/9.x/initials/svg?seed=${Math.floor(Math.random() * 999)}`,
+            })
+          }
+        />
+      );
+    }
+    if (tab === "settings") {
+      return (
+        <SettingsTabPanel
+          verifiedFlag={reviewData.verified}
+          onVerifiedFlagChange={(val) => updateReviewData({ verified: val })}
+          onReset={generateCompleteRandomReview}
+        />
+      );
+    }
+
+    return (
+      <div className="space-y-4">
+        <div className="flex items-center justify-between">
+          <span className="text-xs text-[#64748B]">Fill with fictional sample</span>
+          <button
+            type="button"
+            onClick={generateCompleteRandomReview}
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#059669] hover:underline"
+          >
+            <RefreshCw className="w-3.5 h-3.5" />
+            <span>Randomize</span>
+          </button>
+        </div>
+
+        <div>
+          <FieldLabel htmlFor="rev-author-name">Reviewer / Author Name</FieldLabel>
+          <input
+            id="rev-author-name"
+            type="text"
+            value={reviewData.name}
+            onChange={(e) => updateReviewData({ name: e.target.value })}
+            className="w-full h-11 rounded-lg border border-[#E2E8F0] bg-white px-3 text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#059669]"
+          />
+        </div>
+
+        <div>
+          <FieldLabel htmlFor="rev-username">Username / Role</FieldLabel>
+          <input
+            id="rev-username"
+            type="text"
+            value={reviewData.username}
+            onChange={(e) => updateReviewData({ username: e.target.value })}
+            className="w-full h-11 rounded-lg border border-[#E2E8F0] bg-white px-3 text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#059669]"
+          />
+        </div>
+
+        {currentEntry?.hasRatings !== false && (
+          <div>
+            <div className="flex justify-between text-[13px] font-medium text-[#111827] mb-1.5">
+              <span>Rating</span>
+              <span>{reviewData.rating} / 5</span>
+            </div>
+            <input
+              type="range"
+              min={1}
+              max={5}
+              step={0.5}
+              value={reviewData.rating}
+              onChange={(e) => updateReviewData({ rating: Number(e.target.value) })}
+              className="w-full accent-[#059669]"
+            />
+          </div>
+        )}
+
+        <div>
+          <FieldLabel htmlFor="rev-title">Headline / Title</FieldLabel>
+          <input
+            id="rev-title"
+            type="text"
+            value={reviewData.title}
+            onChange={(e) => updateReviewData({ title: e.target.value })}
+            className="w-full h-11 rounded-lg border border-[#E2E8F0] bg-white px-3 text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#059669]"
+          />
+        </div>
+
+        <div>
+          <FieldLabel htmlFor="rev-body">Review / Post Body</FieldLabel>
+          <textarea
+            id="rev-body"
+            rows={4}
+            value={reviewData.content}
+            onChange={(e) => updateReviewData({ content: e.target.value })}
+            className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#059669]"
+          />
+        </div>
+
+        <div className="grid grid-cols-3 gap-2 border-t border-[#E2E8F0] pt-3">
+          <div>
+            <FieldLabel htmlFor="rev-likes">Likes</FieldLabel>
+            <input
+              id="rev-likes"
+              type="number"
+              min={0}
+              value={reviewData.likes}
+              onChange={(e) => updateReviewData({ likes: Number(e.target.value) || 0 })}
+              className="w-full h-10 rounded-lg border border-[#E2E8F0] bg-white px-2.5 text-sm text-[#111827]"
+            />
+          </div>
+          <div>
+            <FieldLabel htmlFor="rev-replies">Replies</FieldLabel>
+            <input
+              id="rev-replies"
+              type="number"
+              min={0}
+              value={reviewData.replies}
+              onChange={(e) => updateReviewData({ replies: Number(e.target.value) || 0 })}
+              className="w-full h-10 rounded-lg border border-[#E2E8F0] bg-white px-2.5 text-sm text-[#111827]"
+            />
+          </div>
+          <div>
+            <FieldLabel htmlFor="rev-shares">Shares</FieldLabel>
+            <input
+              id="rev-shares"
+              type="number"
+              min={0}
+              value={reviewData.shares}
+              onChange={(e) => updateReviewData({ shares: Number(e.target.value) || 0 })}
+              className="w-full h-10 rounded-lg border border-[#E2E8F0] bg-white px-2.5 text-sm text-[#111827]"
+            />
+          </div>
+        </div>
+      </div>
+    );
   };
 
   const applyPreset = (presetKey: keyof typeof INDUSTRY_PRESETS) => {
@@ -404,8 +670,8 @@ export function ReviewGeneratorPage({
               onClick={() => setLargeTextMode((prev) => !prev)}
               aria-pressed={largeTextMode}
               className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${largeTextMode
-                  ? "bg-indigo-600 text-white border-indigo-600"
-                  : "bg-white text-gray-700 border-gray-200 hover:bg-gray-50"
+                ? "bg-indigo-600 text-white border-indigo-600"
+                : "bg-white text-gray-700 border-gray-200 hover:bg-gray-50"
                 }`}
             >
               <Type size={12} />
@@ -422,92 +688,76 @@ export function ReviewGeneratorPage({
           </div>
         </div>
 
-        {/* Adsterra 468x60 Banner */}
-        <AdUnit variant="banner" />
-
-        <div className="space-y-4 sm:space-y-6 lg:space-y-8">
-          <div className="w-full">
-            <div className="bg-white rounded-lg sm:rounded-xl shadow-sm border border-gray-200 p-3 sm:p-4 lg:p-6">
-              <div
-                className={`overflow-x-auto flex justify-center min-h-[300px] sm:min-h-[340px] ${largeTextMode ? "scale-[1.03] origin-top transition-transform" : ""
-                  }`}
-              >
-                <ReviewPreview
-                  reviewData={reviewData}
-                  onRefresh={generateCompleteRandomReview}
-                  largeTextMode={largeTextMode}
-                />
-              </div>
+        {/* Unified Preview-First Emerald Workspace */}
+        <div className="rounded-xl overflow-hidden border border-[#E2E8F0] shadow-xs bg-white mb-8">
+          <SharedEditorShell
+            platformId={reviewData.platform}
+            platformName={seoContent?.displayName || currentEntry?.name || reviewData.platform}
+            templateLabel="UI Mockup"
+            tokens={currentTokens}
+            deviceId={deviceId}
+            theme={previewTheme}
+            presentationMode={presentationMode}
+            showStatusBar={false}
+            canUndo={past.length > 0}
+            canRedo={future.length > 0}
+            viewportId="review-viewport-shell"
+            activeTab={activeTab}
+            onActiveTabChange={setActiveTab}
+            onOpenPlatformSwitcher={() => setCommandOpen(true)}
+            onUndo={handleUndo}
+            onRedo={handleRedo}
+            onReset={generateCompleteRandomReview}
+            onOpenExport={() => setExportOpen(true)}
+            onDeviceChange={(id) => {
+              setDeviceId(id);
+              const dev = getDeviceConfig(id);
+              updateReviewData({ deviceViewMode: dev.category === "desktop" ? "desktop" : "mobile" });
+            }}
+            onThemeChange={setPreviewTheme}
+            onPresentationModeChange={setPresentationMode}
+            renderTabPanel={renderTabPanel}
+            readyAttr={hydrated}
+          >
+            <div className="p-4 sm:p-6 pt-6 flex-1 flex items-start justify-center">
+              <ReviewPreview
+                reviewData={reviewData}
+                onRefresh={generateCompleteRandomReview}
+                largeTextMode={largeTextMode}
+                hideControls
+              />
             </div>
-          </div>
-
-          <div className="grid grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
-            <div className="xl:col-span-2">
-              <div className="bg-white rounded-lg sm:rounded-xl shadow-sm border border-gray-200 p-3 sm:p-4 lg:p-6">
-                <h2 className="text-lg sm:text-xl font-semibold text-gray-900 mb-4 sm:mb-6 text-center xl:text-left">
-                  Generate Review
-                </h2>
-                <div className="w-full">
-                  <ReviewForm
-                    reviewData={reviewData}
-                    onUpdate={updateReviewData}
-                    onGenerateRandom={generateCompleteRandomReview}
-                    showPlatformSelector={!lockPlatform}
-                    platformCategory={platformCategory}
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="xl:col-span-1">
-              <div
-                className={`${activeTheme.tipsCard} rounded-lg sm:rounded-xl p-3 sm:p-4 lg:p-6`}
-              >
-                <h3
-                  className={`font-semibold ${activeTheme.tipsHeading} mb-3 sm:mb-4 flex items-center text-sm sm:text-base`}
-                >
-                  <span className="text-xl sm:text-2xl mr-2">💡</span> Tips for
-                  Realistic Review Mockups
-                </h3>
-                <ul
-                  className={`text-xs sm:text-sm ${activeTheme.tipsText} space-y-2 sm:space-y-3`}
-                >
-                  <li className="flex items-start">
-                    <span className={`${activeTheme.tipsBullet} mr-2 mt-1 text-xs`}>•</span>
-                    <span className="leading-relaxed">
-                      Keep content natural and test realistic short and long lengths
-                    </span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className={`${activeTheme.tipsBullet} mr-2 mt-1 text-xs`}>•</span>
-                    <span className="leading-relaxed">
-                      Match star scores with balanced copy for honest UX wireframes
-                    </span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className={`${activeTheme.tipsBullet} mr-2 mt-1 text-xs`}>•</span>
-                    <span className="leading-relaxed">
-                      Adjust engagement metrics to realistic levels for the layout
-                    </span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className={`${activeTheme.tipsBullet} mr-2 mt-1 text-xs`}>•</span>
-                    <span className="leading-relaxed">
-                      Toggle Desktop vs Mobile view to check wrapping before exporting
-                    </span>
-                  </li>
-                </ul>
-              </div>
-
-              {/* Adsterra Sidebar Formats (300x250 all viewports + 160x300 / 160x600 on xl desktop) */}
-              <AdUnit variant="banner-300x250" className="mt-4" />
-              <div className="hidden xl:flex items-start justify-center gap-3 mt-4">
-                <AdUnit variant="banner-160x300" minViewportWidth={1280} />
-                <AdUnit variant="banner-160x600" minViewportWidth={1280} />
-              </div>
-            </div>
-          </div>
+          </SharedEditorShell>
         </div>
+
+        <PlatformCommandDialog
+          open={commandOpen}
+          currentPlatformId={reviewData.platform}
+          hasUnsavedChanges={past.length > 0}
+          onClose={() => setCommandOpen(false)}
+          onSelectPlatform={(entry) => {
+            if (!lockPlatform && entry.kind === "review") {
+              updateReviewData({ platform: entry.id as Platform });
+            } else {
+              router.push(entry.route);
+            }
+          }}
+        />
+
+        <SimpleExportModal
+          open={exportOpen}
+          onClose={() => setExportOpen(false)}
+          exportElementId="review-preview"
+          device={currentDevice}
+          defaultFileName={`reviewcraft-${reviewData.platform}-mockup`}
+          platformName={seoContent?.displayName || currentEntry?.name || reviewData.platform}
+          onExport={handleExportFile}
+          onCopyPng={handleCopyPng}
+        />
+
+        {/* Below-the-Fold Adsterra Units */}
+        <AdUnit variant="banner" />
+        <AdUnit variant="banner-300x250" className="mt-4" />
 
         {/* Adsterra 4:1 Native Banner */}
         <AdUnit variant="native" className="mt-8" />

@@ -4,11 +4,11 @@ import AdUnit from "@/components/AdUnit";
 export const metadata: Metadata = {
   title: "Legal Disclaimer - Simulated Content & Platform Non-Affiliation",
   description:
-    "Official legal disclaimer regarding simulated review mockups, independent educational use, trademark non-endorsement, and prohibited deceptive practices.",
+    "Official legal disclaimer regarding simulated review mockups, independent  use, trademark non-endorsement, and prohibited deceptive practices.",
   openGraph: {
     title: "Legal Disclaimer - Simulated Content & Platform Non-Affiliation | ReviewCraft",
     description:
-      "Official legal disclaimer regarding simulated review mockups, independent educational use, trademark non-endorsement, and prohibited deceptive practices.",
+      "Official legal disclaimer regarding simulated review mockups, independent  use, trademark non-endorsement, and prohibited deceptive practices.",
     url: "/disclaimer",
     type: "website",
   },
@@ -62,7 +62,7 @@ export default function DisclaimerPage() {
               </h2>
               <p className="mb-4">
                 This website and its generated content are provided exclusively
-                for mockup, testing, and educational purposes. This includes:
+                for mockup, testing, and  purposes. This includes:
               </p>
               <ul className="list-disc pl-6 mb-6 space-y-2">
                 <li>

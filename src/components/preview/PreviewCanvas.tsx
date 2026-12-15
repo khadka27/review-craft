@@ -15,6 +15,7 @@ interface PreviewCanvasProps {
   canvasBackground?: CanvasBackground;
   zoom?: number | "fit";
   exportId?: string;
+  viewportId?: string;
   showStatusBar?: boolean;
   showHomeIndicator?: boolean;
   disclosureLabel?: string;
@@ -41,6 +42,7 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({
   canvasBackground = "grid",
   zoom = "fit",
   exportId,
+  viewportId,
   showStatusBar = true,
   showHomeIndicator = true,
   disclosureLabel,
@@ -80,6 +82,7 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({
           showStatusBar={showStatusBar}
           showHomeIndicator={showHomeIndicator}
           exportId={exportId}
+          viewportId={viewportId}
         >
           <div
             className="rc-platform-scope w-full h-full flex flex-col justify-between overflow-y-auto"
@@ -104,6 +107,7 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({
             <div className="flex-1 min-h-0 flex flex-col">{children}</div>
             {disclosureLabel && (
               <div
+                data-disclosure-bar="true"
                 className="shrink-0 w-full px-3 py-1.5 text-center border-t"
                 style={{
                   borderColor: palette.border,

@@ -96,7 +96,7 @@ export const MESSAGING_SEO_CONTENT: Record<ChatPlatform, SeoPlatformContent> = {
         note: "Verifies overflow-wrap prevents horizontal page shifting.",
       },
     ],
-    educationalSection: {
+    Section: {
       heading: "Designing Scannable Channel & DM Streams on Dark Surfaces",
       paragraphs: [
         "Unlike iMessage or WhatsApp where spatial alignment (left vs. right bubbles) separates speakers, Discord uses persistent left-edge avatars paired with clear baseline timestamps and weight contrast so high-velocity multi-person threads remain effortless to scan.",
@@ -244,7 +244,7 @@ export const MESSAGING_SEO_CONTENT: Record<ChatPlatform, SeoPlatformContent> = {
         note: "Tests bottom-corner reaction badge overlap margin.",
       },
     ],
-    educationalSection: {
+    Section: {
       heading: "How Consecutive Bubble Grouping Improves Conversation Scannability",
       paragraphs: [
         "When users read fast-paced chat threads, visual noise drops dramatically when adjacent messages from the same participant merge into one cohesive visual block with tighter vertical gap (2px vs. 8px between speakers).",
@@ -390,7 +390,7 @@ export const MESSAGING_SEO_CONTENT: Record<ChatPlatform, SeoPlatformContent> = {
         note: "Ensures attached images do not push the composer off-screen.",
       },
     ],
-    educationalSection: {
+    Section: {
       heading: "Typography and Contrast Considerations on Pure Black Surfaces",
       paragraphs: [
         "Instagram's dark mode sits closer to pure black (#000000) with dark gray secondary bubbles (#262626), creating maximum contrast for attached photography while demanding careful secondary-text contrast for timestamps.",
@@ -454,7 +454,7 @@ export const MESSAGING_SEO_CONTENT: Record<ChatPlatform, SeoPlatformContent> = {
       "Design WhatsApp-style conversation UI layouts with read ticks, date separators, reply quotes, and light/dark wallpapers for UX demos and QA.",
     h1: "WhatsApp Chat Mockup Tool for Designers",
     heroDescription:
-      "Explore mobile conversation layouts and create fictional messaging examples with reply quotes, read ticks, and light/dark themes for educational and design projects.",
+      "Explore mobile conversation layouts and create fictional messaging examples with reply quotes, read ticks, and light/dark themes for  and design projects.",
     primaryTopic: "Global Mobile Messaging Layout",
     secondaryTopics: ["Double-Check Read Ticks", "Wallpaper Contrast", "Reply Quotes"],
     platformIntro: [
@@ -534,7 +534,7 @@ export const MESSAGING_SEO_CONTENT: Record<ChatPlatform, SeoPlatformContent> = {
         note: "Checks quote border alignment with 11px sender labels.",
       },
     ],
-    educationalSection: {
+    Section: {
       heading: "Inline Timestamps & Text-Wrap Engineering in WhatsApp-Style UI",
       paragraphs: [
         "One subtle engineering challenge in WhatsApp-style bubbles is keeping the timestamp and double-checkmarks tucked cleanly in the bottom-right corner without colliding with the final word of multi-line text.",
@@ -543,7 +543,7 @@ export const MESSAGING_SEO_CONTENT: Record<ChatPlatform, SeoPlatformContent> = {
       guidanceTitle: "Safe & Ethical Messaging Prototypes",
       guidancePoints: [
         "Do not use messaging mockups to fabricate chat evidence, impersonate contacts, or create deceptive customer reviews.",
-        "Always disclose simulated screenshots in published educational materials.",
+        "Always disclose simulated screenshots in published  materials.",
       ],
     },
     relatedPlatforms: [
@@ -662,7 +662,7 @@ export const MESSAGING_SEO_CONTENT: Record<ChatPlatform, SeoPlatformContent> = {
         note: "Validates centered pill date badges over textured backgrounds.",
       },
     ],
-    educationalSection: {
+    Section: {
       heading: "Balancing Compact Density with Legible Hierarchy in Telegram-Style Threads",
       paragraphs: [
         "Telegram keeps avatar sizes restrained (38px in headers) and trims internal composer height to 50px so more conversation history fits above the fold on smaller Android and iOS screens.",
@@ -789,7 +789,7 @@ export const MESSAGING_SEO_CONTENT: Record<ChatPlatform, SeoPlatformContent> = {
         note: "Validates 50px bottom bar alignment with 18px vector icons.",
       },
     ],
-    educationalSection: {
+    Section: {
       heading: "Minimalist Divider Hierarchy in X-Style Direct Messages",
       paragraphs: [
         "Because X Direct Messages avoid heavy shadows or patterned backgrounds, visual structure relies entirely on subtle 1px hairline borders (#eff3f4 / #2f3336) and generous internal bubble padding.",
@@ -916,7 +916,7 @@ export const MESSAGING_SEO_CONTENT: Record<ChatPlatform, SeoPlatformContent> = {
         note: "Validates rounded media bubble corners without horizontal clip.",
       },
     ],
-    educationalSection: {
+    Section: {
       heading: "Respecting iOS Safe Areas & 11pt Floor in Mobile Messaging Prototypes",
       paragraphs: [
         "Apple Human Interface Guidelines establish clear minimum readable typography floors (11pt / 11px for auxiliary captions, 17pt standard body or 15–16px dense conversation text) alongside generous safe-area insets at the top status bar (47–62pt on modern iPhones) and bottom home indicator (34pt).",

@@ -73,7 +73,7 @@ export function LinkedinRecommendationGuide() {
       color: "border-slate-200 bg-slate-50 text-slate-805",
     },
     {
-      title: "Educational and Training Projects",
+      title: " and Training Projects",
       desc: "Use fake LinkedIn testimonials in workshops, tutorials, classroom projects, and professional networking demos.",
       badge: "Education",
       color: "border-sky-200 bg-sky-50 text-sky-800",
@@ -83,7 +83,7 @@ export function LinkedinRecommendationGuide() {
   const faqs = [
     {
       q: "Is this tool connected to LinkedIn?",
-      a: "No. This is an independent mockup and educational tool and is not affiliated with or endorsed by LinkedIn.",
+      a: "No. This is an independent mockup and  tool and is not affiliated with or endorsed by LinkedIn.",
     },
     {
       q: "Are these LinkedIn recommendations real?",
@@ -101,11 +101,11 @@ export function LinkedinRecommendationGuide() {
 
   return (
     <div className="space-y-16 py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-      
+
       {/* Hero Banner with LinkedIn Brand Blue Styling */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-tr from-[#004182] via-[#0A66C2] to-sky-950 p-8 sm:p-12 shadow-2xl">
         <div className="absolute inset-0 bg-black/10 mix-blend-overlay" />
-        
+
         {/* Top brand header accent bar */}
         <div className="absolute top-0 left-0 w-full h-1.5 bg-[#0A66C2]" />
 
@@ -117,14 +117,14 @@ export function LinkedinRecommendationGuide() {
             LinkedIn Recommendation Generator
           </h2>
           <p className="text-base sm:text-lg text-white/90 leading-relaxed font-normal">
-            LinkedIn is one of the most trusted professional networking platforms for showcasing skills, experience, endorsements, and recommendations. This generator helps you instantly create believable LinkedIn-style recommendation and testimonial mockups for demos, prototypes, educational projects, and design showcases.
+            LinkedIn is one of the most trusted professional networking platforms for showcasing skills, experience, endorsements, and recommendations. This generator helps you instantly create believable LinkedIn-style recommendation and testimonial mockups for demos, prototypes,  projects, and design showcases.
           </p>
         </div>
       </div>
 
       {/* Grid: What This LinkedIn Recommendation Tool Does & Why Use LinkedIn Review Mockups */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-        
+
         {/* What This LinkedIn Recommendation Tool Does */}
         <div className="lg:col-span-6 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 flex flex-col justify-between">
           <div className="space-y-4">
@@ -214,7 +214,7 @@ export function LinkedinRecommendationGuide() {
 
       {/* Grid: Features & Target Audience */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-        
+
         {/* Features */}
         <div className="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 flex flex-col justify-between">
           <div className="space-y-5">
@@ -224,7 +224,7 @@ export function LinkedinRecommendationGuide() {
               </div>
               <h3 className="text-xl font-bold text-slate-900">Features Of This Generator</h3>
             </div>
-            
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
               {features.map((feat, idx) => (
                 <div key={idx} className="flex gap-2 items-start">
@@ -245,7 +245,7 @@ export function LinkedinRecommendationGuide() {
               </div>
               <h3 className="text-xl font-bold text-slate-900">Who This Generator Is For</h3>
             </div>
-            
+
             <div className="space-y-4 pt-1">
               {[
                 { title: "UI and UX Designers", desc: "Create professional networking platform mockups with believable recommendations." },
@@ -275,7 +275,7 @@ export function LinkedinRecommendationGuide() {
             Practical Ways to Use Fake LinkedIn Testimonials
           </h3>
           <p className="text-slate-500 text-sm">
-            LinkedIn recommendation visuals fit perfectly across corporate, educational, and design development paths.
+            LinkedIn recommendation visuals fit perfectly across corporate, , and design development paths.
           </p>
         </div>
 
@@ -335,7 +335,7 @@ export function LinkedinRecommendationGuide() {
         <div className="space-y-2">
           <h4 className="font-bold text-slate-900 text-base">Honest and Responsible Use</h4>
           <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-            This fake LinkedIn recommendation generator is intended for educational, design, and development purposes only. You can use it for UI mockups, case studies, and tutorials. It should never be used for posting fake recommendations on real profiles or misleading employers, recruiters, or clients.
+            This fake LinkedIn recommendation generator is intended for , design, and development purposes only. You can use it for UI mockups, case studies, and tutorials. It should never be used for posting fake recommendations on real profiles or misleading employers, recruiters, or clients.
           </p>
         </div>
       </div>
@@ -361,7 +361,7 @@ export function LinkedinRecommendationGuide() {
                 <span className="font-bold text-slate-900 text-sm sm:text-base leading-snug">{faq.q}</span>
                 <HelpCircle size={18} className="text-slate-400 shrink-0 ml-2" />
               </button>
-              
+
               {activeFaq === idx && (
                 <div className="p-4 border-t border-slate-100 bg-white text-slate-600 text-xs sm:text-sm leading-relaxed">
                   {faq.a}

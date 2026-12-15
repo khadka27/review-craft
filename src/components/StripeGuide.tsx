@@ -66,7 +66,7 @@ export function StripeGuide() {
     },
     {
       q: "Can I use generated Stripe receipts for actual billing?",
-      a: "No. All generated receipts are strictly fictional and intended exclusively for visual design mockups, educational presentations, and software testing.",
+      a: "No. All generated receipts are strictly fictional and intended exclusively for visual design mockups,  presentations, and software testing.",
     },
   ];
 
@@ -182,7 +182,7 @@ export function StripeGuide() {
         <div className="space-y-2">
           <h4 className="font-extrabold text-[#F8FAFC] text-base">Ethical Usage Policy</h4>
           <p className="text-[#94A3B8] text-xs sm:text-sm leading-relaxed">
-            This Stripe receipt builder is strictly intended for UI/UX wireframes, educational workshops, and software demonstrations. Generated receipts are fictional and must not be used for illegal billing deception.
+            This Stripe receipt builder is strictly intended for UI/UX wireframes,  workshops, and software demonstrations. Generated receipts are fictional and must not be used for illegal billing deception.
           </p>
         </div>
       </div>

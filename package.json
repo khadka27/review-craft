@@ -1,7 +1,7 @@
 {
   "name": "review-craft",
   "version": "2.0.0",
-  "description": "AI-Powered Social Media Review Generator - Create realistic reviews for educational purposes",
+  "description": "AI-Powered Social Media Review Generator - Create realistic reviews for  purposes",
   "author": {
     "name": "Abishek Khadka",
     "email": "abishekkhadka90@gmail.com",
@@ -22,7 +22,7 @@
     "nextjs",
     "react",
     "typescript",
-    "educational",
+    "",
     "design-tools"
   ],
   "license": "MIT",

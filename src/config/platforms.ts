@@ -612,21 +612,21 @@ const BILL_SEEDS = [
     slug: "bill-amazon",
     name: "Amazon-Style Sample Invoice",
     referenceUrl: "https://www.amazon.com/",
-    summary: "Educational sample retail order invoice layout using fictional merchant and buyer records.",
+    summary: " sample retail order invoice layout using fictional merchant and buyer records.",
   },
   {
     id: "walmart",
     slug: "bill-walmart",
     name: "Walmart-Style Sample Invoice",
     referenceUrl: "https://www.walmart.com/",
-    summary: "Educational sample big-box retail receipt/invoice mockup with itemized fictional SKUs.",
+    summary: " sample big-box retail receipt/invoice mockup with itemized fictional SKUs.",
   },
   {
     id: "supplement",
     slug: "bill-supplement",
     name: "Custom Product Sample Bill",
     referenceUrl: "https://fakereviewgenerator.com/bill-generator",
-    summary: "Customizable educational billing sheet template with clear sample watermark labeling.",
+    summary: "Customizable  billing sheet template with clear sample watermark labeling.",
   },
 ];
 

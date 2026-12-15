@@ -21,7 +21,7 @@ export function buildPlatformJsonLd(content: SeoPlatformContent) {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       name: `${content.name} - ReviewCraft`,
-      applicationCategory: isFinancial ? "EducationalApplication" : "DesignApplication",
+      applicationCategory: isFinancial ? "Application" : "DesignApplication",
       operatingSystem: "Web",
       url: canonicalUrl,
       offers: {
@@ -169,7 +169,7 @@ export const PlatformSeoSection: React.FC<{
         <div className={cardClass}>
           <h2 className={`${headingClass} mb-4 flex items-center gap-2`}>
             <Layers className="w-5 h-5 text-indigo-500 shrink-0" />
-            <span>Design, QA &amp; Educational Use Cases</span>
+            <span>Design, QA &amp;  Use Cases</span>
           </h2>
           <div className="space-y-3">
             {content.useCases.map((uc) => (
@@ -223,26 +223,26 @@ export const PlatformSeoSection: React.FC<{
         </div>
       </section>
 
-      {/* 9. Educational Deep-Dive & Technical Reference Table */}
+      {/* 9.  Deep-Dive & Technical Reference Table */}
       <section className={cardClass} aria-labelledby="seo-education-heading">
         <h2 id="seo-education-heading" className={`${headingClass} mb-4`}>
-          {content.educationalSection.heading}
+          {content.Section.heading}
         </h2>
         <div className="space-y-3 mb-6">
-          {content.educationalSection.paragraphs.map((p, i) => (
+          {content.Section.paragraphs.map((p, i) => (
             <p key={i} className={bodyClass}>
               {p}
             </p>
           ))}
         </div>
 
-        {content.educationalSection.table && (
+        {content.Section.table && (
           <div className="overflow-x-auto mb-6 rounded-xl border border-slate-200/20">
             <table className="w-full text-left border-collapse text-xs sm:text-sm">
-              <caption className="sr-only">{content.educationalSection.table.caption}</caption>
+              <caption className="sr-only">{content.Section.table.caption}</caption>
               <thead>
                 <tr className={isDark ? "bg-slate-800/90 text-slate-100" : "bg-slate-100 text-slate-900"}>
-                  {content.educationalSection.table.headers.map((h) => (
+                  {content.Section.table.headers.map((h) => (
                     <th key={h} className="py-2.5 px-3.5 font-semibold border-b border-slate-200/20">
                       {h}
                     </th>
@@ -250,7 +250,7 @@ export const PlatformSeoSection: React.FC<{
                 </tr>
               </thead>
               <tbody className={isDark ? "divide-y divide-slate-800 text-slate-300" : "divide-y divide-slate-200 text-slate-700"}>
-                {content.educationalSection.table.rows.map((row, idx) => (
+                {content.Section.table.rows.map((row, idx) => (
                   <tr key={idx}>
                     {row.map((cell, cIdx) => (
                       <td key={cIdx} className="py-2.5 px-3.5 align-top">
@@ -267,10 +267,10 @@ export const PlatformSeoSection: React.FC<{
         <div className={subCardClass}>
           <h3 className={`text-sm font-bold mb-2.5 flex items-center gap-2 ${isDark ? "text-white" : "text-slate-900"}`}>
             <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
-            <span>{content.educationalSection.guidanceTitle}</span>
+            <span>{content.Section.guidanceTitle}</span>
           </h3>
           <ul className="space-y-1.5">
-            {content.educationalSection.guidancePoints.map((pt) => (
+            {content.Section.guidancePoints.map((pt) => (
               <li key={pt} className={`text-xs sm:text-sm leading-relaxed ${isDark ? "text-slate-300" : "text-slate-600"}`}>
                 • {pt}
               </li>
@@ -291,8 +291,8 @@ export const PlatformSeoSection: React.FC<{
                 key={rel.href}
                 href={rel.href}
                 className={`flex items-center justify-between gap-3 rounded-xl px-4 py-3 border transition-colors ${isDark
-                    ? "border-slate-800 bg-slate-950/50 hover:border-indigo-500/60 text-slate-200"
-                    : "border-slate-200 bg-slate-50 hover:border-indigo-300 hover:bg-indigo-50/40 text-slate-800"
+                  ? "border-slate-800 bg-slate-950/50 hover:border-indigo-500/60 text-slate-200"
+                  : "border-slate-200 bg-slate-50 hover:border-indigo-300 hover:bg-indigo-50/40 text-slate-800"
                   }`}
               >
                 <div className="min-w-0">
@@ -320,8 +320,8 @@ export const PlatformSeoSection: React.FC<{
                 key={art.href}
                 href={art.href}
                 className={`flex items-center justify-between gap-3 rounded-xl px-4 py-3 border transition-colors ${isDark
-                    ? "border-slate-800 bg-slate-950/50 hover:border-indigo-500/60 text-slate-200"
-                    : "border-slate-200 bg-slate-50 hover:border-indigo-300 hover:bg-indigo-50/40 text-slate-800"
+                  ? "border-slate-800 bg-slate-950/50 hover:border-indigo-500/60 text-slate-200"
+                  : "border-slate-200 bg-slate-50 hover:border-indigo-300 hover:bg-indigo-50/40 text-slate-800"
                   }`}
               >
                 <div className="min-w-0">
@@ -364,7 +364,7 @@ export const PlatformSeoSection: React.FC<{
         <div className={`mt-5 pt-4 border-t text-xs flex flex-wrap items-center justify-between gap-2 ${isDark ? "border-slate-800 text-slate-400" : "border-slate-200 text-slate-500"}`}>
           <span>Last reviewed: {content.lastReviewed}</span>
           <span>
-            Educational UI prototyping resource - see{" "}
+            UI prototyping resource - see{" "}
             <Link href="/acceptable-use" className="underline hover:text-indigo-500">
               Acceptable Use Policy
             </Link>

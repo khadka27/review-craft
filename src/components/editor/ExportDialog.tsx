@@ -103,11 +103,10 @@ export const ExportDialog: React.FC<ExportDialogProps> = ({
                   key={f}
                   type="button"
                   onClick={() => setFormat(f)}
-                  className={`py-2 px-3 rounded-lg text-xs font-semibold uppercase border transition-colors min-h-[38px] ${
-                    format === f
+                  className={`py-2 px-3 rounded-lg text-xs font-semibold uppercase border transition-colors min-h-[38px] ${format === f
                       ? "bg-indigo-600 text-white border-indigo-600"
                       : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
-                  }`}
+                    }`}
                 >
                   {f}
                 </button>
@@ -127,11 +126,10 @@ export const ExportDialog: React.FC<ExportDialogProps> = ({
                   type="button"
                   disabled={useCustomDimensions}
                   onClick={() => setPixelRatio(ratio)}
-                  className={`py-2 px-3 rounded-lg text-xs font-semibold border transition-colors min-h-[38px] ${
-                    !useCustomDimensions && pixelRatio === ratio
+                  className={`py-2 px-3 rounded-lg text-xs font-semibold border transition-colors min-h-[38px] ${!useCustomDimensions && pixelRatio === ratio
                       ? "bg-indigo-600 text-white border-indigo-600"
                       : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 disabled:opacity-50"
-                  }`}
+                    }`}
                 >
                   {ratio}x
                 </button>
@@ -148,7 +146,7 @@ export const ExportDialog: React.FC<ExportDialogProps> = ({
               <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 flex items-start gap-2.5 text-xs text-amber-900">
                 <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                 <span>
-                  Financial sandbox exports always retain a visible educational sample footer so mockups cannot be confused with real payment records.
+                  Financial sandbox exports always retain a visible  sample footer so mockups cannot be confused with real payment records.
                 </span>
               </div>
             ) : (
@@ -164,11 +162,10 @@ export const ExportDialog: React.FC<ExportDialogProps> = ({
                     key={opt.id}
                     type="button"
                     onClick={() => setDisclosureMode(opt.id)}
-                    className={`py-2 px-2 rounded-lg text-xs font-medium border transition-colors min-h-[38px] ${
-                      disclosureMode === opt.id
+                    className={`py-2 px-2 rounded-lg text-xs font-medium border transition-colors min-h-[38px] ${disclosureMode === opt.id
                         ? "bg-indigo-50 text-indigo-700 border-indigo-300"
                         : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
-                    }`}
+                      }`}
                   >
                     {opt.label}
                   </button>

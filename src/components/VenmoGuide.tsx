@@ -58,7 +58,7 @@ export function VenmoGuide() {
   const faqs = [
     {
       q: "What is a Venmo receipt generator?",
-      a: "A Venmo receipt generator is a web tool that creates simulated Venmo transaction screenshots and feed mockups for design presentations, marketing wireframes, and educational software demos.",
+      a: "A Venmo receipt generator is a web tool that creates simulated Venmo transaction screenshots and feed mockups for design presentations, marketing wireframes, and  software demos.",
     },
     {
       q: "Is this Venmo mockup tool free?",
@@ -178,7 +178,7 @@ export function VenmoGuide() {
         <div className="space-y-2">
           <h4 className="font-extrabold text-[#F8FAFC] text-base">Ethical Usage Policy</h4>
           <p className="text-[#94A3B8] text-xs sm:text-sm leading-relaxed">
-            This Venmo generator is strictly intended for UI design, educational presentations, and software demonstrations. Generated receipts are fictional. Do not use for fraudulent claims.
+            This Venmo generator is strictly intended for UI design,  presentations, and software demonstrations. Generated receipts are fictional. Do not use for fraudulent claims.
           </p>
         </div>
       </div>

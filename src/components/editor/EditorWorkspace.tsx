@@ -3,28 +3,30 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { SlidersHorizontal, Layers, Search, ShieldAlert, ExternalLink } from "lucide-react";
+import { ExternalLink, ShieldAlert } from "lucide-react";
 import { getDeviceConfig } from "@/config/devices";
-import { PLATFORM_REGISTRY, getPlatformEntry } from "@/config/platforms";
+import { CATEGORY_LABELS, PLATFORM_REGISTRY, getPlatformEntry } from "@/config/platforms";
 import { getPlatformTokens } from "@/design-tokens/platforms";
-import { PreviewCanvas } from "@/components/preview/PreviewCanvas";
-import { EditorToolbar } from "./EditorToolbar";
-import { PlatformSidebar } from "./PlatformSidebar";
-import { PropertiesPanel, type StudioSampleFields } from "./PropertiesPanel";
-import { MobileEditorSheet } from "./MobileEditorSheet";
-import { ExportDialog } from "./ExportDialog";
-import { exportCanvasToFile, copyCanvasToClipboard } from "@/lib/screenshot-export/exportCanvas";
 import { formatLocalizedDate } from "@/lib/i18n/formatters";
-import type {
-  CanvasBackground,
-  ExportOptionsConfig,
-  PresentationMode,
-  StudioLocale,
-} from "@/types/editor";
+import { exportCanvasToFile, copyCanvasToClipboard } from "@/lib/screenshot-export/exportCanvas";
+import { SharedEditorShell } from "@/components/studio-shell/SharedEditorShell";
+import { PlatformCommandDialog } from "@/components/studio-shell/PlatformCommandDialog";
+import { SimpleExportModal } from "@/components/studio-shell/SimpleExportModal";
+import { MessageListEditor } from "@/components/studio-shell/MessageListEditor";
+import {
+  DesignTabPanel,
+  DeviceTabPanel,
+  FieldLabel,
+  MediaTabPanel,
+  SettingsTabPanel,
+} from "@/components/studio-shell/PlatformPropertyTabs";
+import type { EditorTabId } from "@/components/studio-shell/tokens";
+import type { ExportOptionsConfig, PresentationMode, StudioLocale } from "@/types/editor";
 import type { ReviewData, Platform } from "@/types/review";
-import type { ChatData, ChatPlatform } from "@/types/chat";
+import type { ChatData, ChatMessage, ChatPlatform } from "@/types/chat";
 import type { TransactionData, PaymentPlatform } from "@/types/payment";
 import type { BillData, BillPlatform } from "@/types/bill";
+import type { PlatformRegistryEntry } from "@/types/platform";
 
 const GoogleReview = dynamic(() => import("@/components/platforms/GoogleReview").then((m) => m.GoogleReview));
 const TrustpilotReview = dynamic(() => import("@/components/platforms/TrustpilotReview").then((m) => m.TrustpilotReview));
@@ -51,28 +53,61 @@ const ReviewPreviewLazy = dynamic(() => import("@/components/ReviewPreview").the
 const PaymentPreviewLazy = dynamic(() => import("@/components/payment/PaymentPreview").then((m) => m.PaymentPreview));
 const BillPreviewLazy = dynamic(() => import("@/components/bill/BillPreview").then((m) => m.BillPreview));
 
-const DEFAULT_FIELDS: StudioSampleFields = {
+interface StudioFields {
+  authorName: string;
+  handleOrSubtext: string;
+  headline: string;
+  bodyText: string;
+  rating: number;
+  likesCount: number;
+  amount: string;
+  currency: string;
+  avatarUrl: string;
+  mediaUrl: string;
+  verifiedSampleFlag: boolean;
+  dateIso: string;
+  chatMessages: ChatMessage[];
+}
+
+const DEFAULT_CHAT_MESSAGES: ChatMessage[] = [
+  {
+    id: "m1",
+    sender: "them",
+    text: "Hey! Ready to review the new mobile spacing?",
+    timestamp: "09:41 AM",
+    dateGroup: "Dec 15, 2026",
+  },
+  {
+    id: "m2",
+    sender: "me",
+    text: "Yes — bubble padding and dark contrast look crisp across 390px and 1440px!",
+    timestamp: "09:42 AM",
+    status: "read",
+  },
+];
+
+const DEFAULT_FIELDS: StudioFields = {
   authorName: "Jordan Mercer",
   handleOrSubtext: "@jordan.ux · Design Systems QA",
   headline: "Crisp layout hierarchy across breakpoints",
   bodyText:
     "Testing multi-line wrapping, safe-area alignment, and dark mode contrast across 390px and 1440px reference frames.",
-  replyText: "Thanks for testing the updated component spacing!",
   rating: 5,
   likesCount: 42,
   amount: "48.00",
   currency: "USD",
-  avatarUrl: "https://api.dicebear.com/9.x/initials/svg?seed=JM",
+  avatarUrl: "/images/default-avatar.svg",
   mediaUrl: "",
   verifiedSampleFlag: false,
   dateIso: "2026-12-15",
+  chatMessages: DEFAULT_CHAT_MESSAGES,
 };
 
-interface WorkspaceHistoryItem {
+interface HistorySnapshot {
   platformId: string;
   deviceId: string;
   theme: "light" | "dark";
-  fields: StudioSampleFields;
+  fields: StudioFields;
 }
 
 export const EditorWorkspace: React.FC<{ initialPlatformId?: string }> = ({
@@ -81,52 +116,39 @@ export const EditorWorkspace: React.FC<{ initialPlatformId?: string }> = ({
   const [platformId, setPlatformId] = useState<string>(initialPlatformId);
   const [deviceId, setDeviceId] = useState<string>("iphone-13");
   const [theme, setTheme] = useState<"light" | "dark">("light");
-  const [presentationMode, setPresentationMode] = useState<PresentationMode>("screen-only");
-  const [canvasBackground, setCanvasBackground] = useState<CanvasBackground>("grid");
+  const [presentationMode, setPresentationMode] = useState<PresentationMode>("device-framed");
   const [locale, setLocale] = useState<StudioLocale>("en-US");
-  const [zoom, setZoom] = useState<number | "fit">("fit");
-  const [effectiveScale, setEffectiveScale] = useState<number>(1);
   const [showStatusBar, setShowStatusBar] = useState<boolean>(true);
-  const [fields, setFields] = useState<StudioSampleFields>(DEFAULT_FIELDS);
-
-  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false);
-  const [leftWidth, setLeftWidth] = useState<number>(256);
-  const [rightWidth, setRightWidth] = useState<number>(308);
-  const [mobileSheet, setMobileSheet] = useState<"platforms" | "properties" | null>(null);
-  const [exportOpen, setExportOpen] = useState<boolean>(false);
+  const [fields, setFields] = useState<StudioFields>(DEFAULT_FIELDS);
+  const [activeTab, setActiveTab] = useState<EditorTabId>("content");
   const [commandOpen, setCommandOpen] = useState<boolean>(false);
-  const [commandQuery, setCommandQuery] = useState<string>("");
+  const [exportOpen, setExportOpen] = useState<boolean>(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [hydrated, setHydrated] = useState<boolean>(false);
-
-  const [favorites, setFavorites] = useState<string[]>(["google", "chat-whatsapp", "trustpilot"]);
-  const [recentIds, setRecentIds] = useState<string[]>(["google"]);
-  const [past, setPast] = useState<WorkspaceHistoryItem[]>([]);
-  const [future, setFuture] = useState<WorkspaceHistoryItem[]>([]);
+  const [recentIds, setRecentIds] = useState<string[]>(["google", "chat-whatsapp"]);
+  const [past, setPast] = useState<HistorySnapshot[]>([]);
+  const [future, setFuture] = useState<HistorySnapshot[]>([]);
 
   const platform = useMemo(
     () => getPlatformEntry(platformId) ?? PLATFORM_REGISTRY[0],
     [platformId]
   );
+  const isFullscreenApp = platform.kind === "chat" || platform.kind === "payment";
+  const exportTargetId = isFullscreenApp ? "studio-logical-canvas" : "studio-card-capture";
   const device = useMemo(() => getDeviceConfig(deviceId), [deviceId]);
   const tokens = useMemo(() => getPlatformTokens(platform.id), [platform.id]);
 
-  // Restore saved favorites/recents and wire Cmd/Ctrl+K shortcut
   useEffect(() => {
     setHydrated(true);
     try {
-      const savedFavs = localStorage.getItem("rc_studio_favorites");
-      if (savedFavs) setFavorites(JSON.parse(savedFavs));
       const savedRecents = localStorage.getItem("rc_studio_recents");
       if (savedRecents) setRecentIds(JSON.parse(savedRecents));
-    } catch {
-      // Ignore storage errors
-    }
+    } catch { }
 
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setCommandOpen((o) => !o);
+        setCommandOpen((v) => !v);
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -134,32 +156,26 @@ export const EditorWorkspace: React.FC<{ initialPlatformId?: string }> = ({
   }, []);
 
   const pushHistory = useCallback(() => {
-    setPast((prev) => [...prev.slice(-19), { platformId, deviceId, theme, fields }]);
+    setPast((p) => [...p.slice(-19), { platformId, deviceId, theme, fields }]);
     setFuture([]);
   }, [platformId, deviceId, theme, fields]);
 
-  const handleSelectPlatform = useCallback(
-    (nextId: string) => {
-      const entry = getPlatformEntry(nextId);
-      if (!entry) return;
-      pushHistory();
-      setPlatformId(nextId);
-      setDeviceId(entry.defaultDeviceId);
-      setTheme(entry.supportedThemes.includes(theme) ? theme : entry.supportedThemes[0]);
-      setMobileSheet(null);
-      setCommandOpen(false);
-      setRecentIds((prev) => {
-        const next = [nextId, ...prev.filter((id) => id !== nextId)].slice(0, 6);
-        try {
-          localStorage.setItem("rc_studio_recents", JSON.stringify(next));
-        } catch {}
-        return next;
-      });
-    },
-    [pushHistory, theme]
-  );
+  const handleSelectPlatform = (entry: PlatformRegistryEntry) => {
+    pushHistory();
+    setPlatformId(entry.id);
+    setDeviceId(entry.kind === "review" ? "tablet" : entry.defaultDeviceId);
+    setTheme(entry.supportedThemes.includes(theme) ? theme : entry.supportedThemes[0]);
+    setActiveTab("content");
+    setRecentIds((prev) => {
+      const next = [entry.id, ...prev.filter((x) => x !== entry.id)].slice(0, 6);
+      try {
+        localStorage.setItem("rc_studio_recents", JSON.stringify(next));
+      } catch { }
+      return next;
+    });
+  };
 
-  const handleFieldsChange = (patch: Partial<StudioSampleFields>) => {
+  const updateFields = (patch: Partial<StudioFields>) => {
     pushHistory();
     setFields((prev) => ({ ...prev, ...patch }));
   };
@@ -191,25 +207,15 @@ export const EditorWorkspace: React.FC<{ initialPlatformId?: string }> = ({
     setFields(DEFAULT_FIELDS);
   };
 
-  const toggleFavorite = (id: string) => {
-    setFavorites((prev) => {
-      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
-      try {
-        localStorage.setItem("rc_studio_favorites", JSON.stringify(next));
-      } catch {}
-      return next;
-    });
-  };
-
   const showToast = (msg: string) => {
     setToastMsg(msg);
     setTimeout(() => setToastMsg(null), 2600);
   };
 
-  const handleExport = async (config: ExportOptionsConfig) => {
+  const handleExport = async (config: ExportOptionsConfig & { fileName: string }) => {
     const res = await exportCanvasToFile({
-      elementId: "studio-logical-canvas",
-      fileName: `reviewcraft-${platform.slug}-${device.id}`,
+      elementId: exportTargetId,
+      fileName: config.fileName,
       format: config.format,
       pixelRatio: config.pixelRatio,
       quality: config.quality,
@@ -218,51 +224,237 @@ export const EditorWorkspace: React.FC<{ initialPlatformId?: string }> = ({
       customHeight: config.customHeight,
       disclosureMode: config.disclosureMode,
       disclosureText: platform.isFinancialSandbox
-        ? "FICTIONAL FINANCIAL SANDBOX • NOT REAL TRANSACTION PROOF"
-        : "SIMULATED PROTOTYPE • EDUCATIONAL MOCKUP",
+        ? "FICTIONAL FINANCIAL SANDBOX •  DEMO ONLY"
+        : "SIMULATED PROTOTYPE •  MOCKUP",
       includeExif: config.includeExif,
       isMobile: device.category === "mobile",
     });
     showToast(`Exported ${res.width}×${res.height} ${res.format.toUpperCase()}`);
   };
 
-  const handleCopy = async () => {
-    const ok = await copyCanvasToClipboard("studio-logical-canvas", {
+  const handleCopyPng = async () => {
+    const ok = await copyCanvasToClipboard(exportTargetId, {
       isMobile: device.category === "mobile",
       pixelRatio: 2,
     });
-    showToast(ok ? "Copied logical canvas PNG to clipboard" : "Clipboard blocked by browser");
+    showToast(ok ? "Copied PNG to clipboard" : "Clipboard access denied");
   };
 
-  // Drag resize handlers for desktop 3-panel split
-  const startLeftDrag = (e: React.MouseEvent) => {
-    e.preventDefault();
-    const startX = e.clientX;
-    const startW = leftWidth;
-    const onMove = (ev: MouseEvent) => {
-      setLeftWidth(Math.max(200, Math.min(360, startW + (ev.clientX - startX))));
-    };
-    const onUp = () => {
-      window.removeEventListener("mousemove", onMove);
-      window.removeEventListener("mouseup", onUp);
-    };
-    window.addEventListener("mousemove", onMove);
-    window.addEventListener("mouseup", onUp);
-  };
+  const renderTabPanel = (tab: EditorTabId) => {
+    if (tab === "design") {
+      return (
+        <DesignTabPanel
+          theme={theme}
+          showStatusBar={showStatusBar}
+          onThemeChange={setTheme}
+          onStatusBarChange={setShowStatusBar}
+          extraDesignControls={
+            <div className="flex items-center justify-between text-xs text-[#64748B]">
+              <span>Dedicated guide page</span>
+              <Link href={platform.route} className="inline-flex items-center gap-1 text-[#059669] font-medium hover:underline">
+                <span>Open route</span>
+                <ExternalLink className="w-3 h-3" />
+              </Link>
+            </div>
+          }
+        />
+      );
+    }
 
-  const startRightDrag = (e: React.MouseEvent) => {
-    e.preventDefault();
-    const startX = e.clientX;
-    const startW = rightWidth;
-    const onMove = (ev: MouseEvent) => {
-      setRightWidth(Math.max(260, Math.min(420, startW - (ev.clientX - startX))));
-    };
-    const onUp = () => {
-      window.removeEventListener("mousemove", onMove);
-      window.removeEventListener("mouseup", onUp);
-    };
-    window.addEventListener("mousemove", onMove);
-    window.addEventListener("mouseup", onUp);
+    if (tab === "device") {
+      return (
+        <DeviceTabPanel
+          deviceId={deviceId}
+          presentationMode={presentationMode}
+          onDeviceChange={setDeviceId}
+          onPresentationModeChange={setPresentationMode}
+        />
+      );
+    }
+
+    if (tab === "media") {
+      return (
+        <MediaTabPanel
+          avatarUrl={fields.avatarUrl}
+          attachmentUrl={fields.mediaUrl}
+          onAvatarChange={(url) => updateFields({ avatarUrl: url })}
+          onAttachmentChange={
+            platform.hasMedia ? (url) => updateFields({ mediaUrl: url }) : undefined
+          }
+          onGenerateRandomAvatar={() =>
+            updateFields({
+              avatarUrl: `https://api.dicebear.com/9.x/initials/svg?seed=${Math.floor(Math.random() * 999)}`,
+            })
+          }
+        />
+      );
+    }
+
+    if (tab === "settings") {
+      return (
+        <SettingsTabPanel
+          locale={locale}
+          onLocaleChange={setLocale}
+          verifiedFlag={fields.verifiedSampleFlag}
+          onVerifiedFlagChange={(val) => updateFields({ verifiedSampleFlag: val })}
+          onReset={handleReset}
+        />
+      );
+    }
+
+    // Active Content tab adapts cleanly to the selected platform family
+    return (
+      <div className="space-y-4">
+        {platform.isFinancialSandbox && (
+          <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 flex items-start gap-2 text-xs text-amber-900">
+            <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+            <span> UI sandbox only — never use exports as payment proof.</span>
+          </div>
+        )}
+
+        <div>
+          <FieldLabel htmlFor="studio-author-name">
+            {platform.kind === "payment"
+              ? "Recipient / Merchant"
+              : platform.kind === "chat"
+                ? "Contact Name"
+                : "Display Name"}
+          </FieldLabel>
+          <input
+            id="studio-author-name"
+            type="text"
+            value={fields.authorName}
+            onChange={(e) => updateFields({ authorName: e.target.value })}
+            className="w-full h-11 rounded-lg border border-[#E2E8F0] bg-white px-3 text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#059669]"
+          />
+        </div>
+
+        <div>
+          <FieldLabel htmlFor="studio-handle">
+            {platform.kind === "chat"
+              ? "Header Status"
+              : platform.kind === "payment"
+                ? "Sender / Account Handle"
+                : "Handle / Subtitle"}
+          </FieldLabel>
+          <input
+            id="studio-handle"
+            type="text"
+            value={fields.handleOrSubtext}
+            onChange={(e) => updateFields({ handleOrSubtext: e.target.value })}
+            className="w-full h-11 rounded-lg border border-[#E2E8F0] bg-white px-3 text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#059669]"
+          />
+        </div>
+
+        {platform.kind === "chat" ? (
+          <div className="border-t border-[#E2E8F0] pt-4">
+            <MessageListEditor
+              messages={fields.chatMessages}
+              onChange={(next) => updateFields({ chatMessages: next })}
+            />
+          </div>
+        ) : platform.kind === "payment" ? (
+          <div className="grid grid-cols-2 gap-3 border-t border-[#E2E8F0] pt-4">
+            <div>
+              <FieldLabel htmlFor="studio-amount">Amount</FieldLabel>
+              <input
+                id="studio-amount"
+                type="text"
+                value={fields.amount}
+                onChange={(e) => updateFields({ amount: e.target.value })}
+                className="w-full h-11 rounded-lg border border-[#E2E8F0] bg-white px-3 text-sm text-[#111827]"
+              />
+            </div>
+            <div>
+              <FieldLabel htmlFor="studio-currency">Currency</FieldLabel>
+              <input
+                id="studio-currency"
+                type="text"
+                value={fields.currency}
+                onChange={(e) => updateFields({ currency: e.target.value })}
+                className="w-full h-11 rounded-lg border border-[#E2E8F0] bg-white px-3 text-sm text-[#111827]"
+              />
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-4 border-t border-[#E2E8F0] pt-4">
+            {platform.hasRatings !== false && platform.kind !== "bill" && (
+              <div>
+                <div className="flex justify-between text-[13px] font-medium text-[#111827] mb-1.5">
+                  <span>Rating</span>
+                  <span>{fields.rating} / 5</span>
+                </div>
+                <input
+                  type="range"
+                  min={1}
+                  max={5}
+                  step={0.5}
+                  value={fields.rating}
+                  onChange={(e) => updateFields({ rating: Number(e.target.value) })}
+                  className="w-full accent-[#059669]"
+                />
+              </div>
+            )}
+
+            <div>
+              <FieldLabel htmlFor="studio-headline">
+                {platform.kind === "bill" ? "Sample Item Title" : "Headline"}
+              </FieldLabel>
+              <input
+                id="studio-headline"
+                type="text"
+                value={fields.headline}
+                onChange={(e) => updateFields({ headline: e.target.value })}
+                className="w-full h-11 rounded-lg border border-[#E2E8F0] bg-white px-3 text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#059669]"
+              />
+            </div>
+
+            {platform.kind !== "bill" && (
+              <div>
+                <FieldLabel htmlFor="studio-body">Body Copy</FieldLabel>
+                <textarea
+                  id="studio-body"
+                  rows={4}
+                  value={fields.bodyText}
+                  onChange={(e) => updateFields({ bodyText: e.target.value })}
+                  className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#059669]"
+                />
+              </div>
+            )}
+
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <FieldLabel htmlFor="studio-likes">
+                  {platform.kind === "bill" ? "Price" : "Helpful / Likes"}
+                </FieldLabel>
+                <input
+                  id="studio-likes"
+                  type="number"
+                  min={0}
+                  value={platform.kind === "bill" ? Number(fields.amount) || 48 : fields.likesCount}
+                  onChange={(e) =>
+                    platform.kind === "bill"
+                      ? updateFields({ amount: e.target.value })
+                      : updateFields({ likesCount: Number(e.target.value) || 0 })
+                  }
+                  className="w-full h-10 rounded-lg border border-[#E2E8F0] bg-white px-3 text-sm text-[#111827]"
+                />
+              </div>
+              <div>
+                <FieldLabel htmlFor="studio-date">Date</FieldLabel>
+                <input
+                  id="studio-date"
+                  type="date"
+                  value={fields.dateIso}
+                  onChange={(e) => updateFields({ dateIso: e.target.value })}
+                  className="w-full h-10 rounded-lg border border-[#E2E8F0] bg-white px-3 text-sm text-[#111827]"
+                />
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    );
   };
 
   const renderCanvasContent = () => {
@@ -278,28 +470,8 @@ export const EditorWorkspace: React.FC<{ initialPlatformId?: string }> = ({
         contactStatus: fields.handleOrSubtext || "Online",
         deviceMode: device.category === "desktop" ? "desktop" : "mobile",
         theme,
-        messages: [
-          {
-            id: "m1",
-            sender: "them",
-            text: fields.headline,
-            timestamp: "09:41 AM",
-            dateGroup: formatLocalizedDate(parsedDate, locale),
-          },
-          {
-            id: "m2",
-            sender: "me",
-            text: fields.bodyText,
-            timestamp: "09:42 AM",
-            status: "read",
-            replyTo: {
-              senderName: fields.authorName,
-              text: fields.headline,
-            },
-          },
-        ],
+        messages: fields.chatMessages,
       };
-
       switch (chatPlatform) {
         case "whatsapp":
           return <WhatsAppChat data={chatData} />;
@@ -332,7 +504,7 @@ export const EditorWorkspace: React.FC<{ initialPlatformId?: string }> = ({
         status: "success",
         note: "Fictional sandbox demo",
       };
-      return <PaymentPreviewLazy paymentData={paymentData} />;
+      return <PaymentPreviewLazy paymentData={paymentData} bareSurface />;
     }
 
     if (platform.kind === "bill") {
@@ -356,10 +528,15 @@ export const EditorWorkspace: React.FC<{ initialPlatformId?: string }> = ({
         currencySymbol: "$",
         currencyCode: fields.currency || "USD",
         items: [
-          { id: "1", name: fields.headline, quantity: 1, price: String(Number(fields.amount) || 48) },
+          {
+            id: "1",
+            name: fields.headline,
+            quantity: 1,
+            price: String(Number(fields.amount) || 48),
+          },
         ],
       };
-      return <BillPreviewLazy billData={billData} />;
+      return <BillPreviewLazy billData={billData} bareSurface />;
     }
 
     const reviewData: ReviewData = {
@@ -410,259 +587,84 @@ export const EditorWorkspace: React.FC<{ initialPlatformId?: string }> = ({
       default:
         return (
           <div className="p-3">
-            <ReviewPreviewLazy reviewData={reviewData} onRefresh={handleReset} />
+            <ReviewPreviewLazy reviewData={reviewData} onRefresh={handleReset} hideControls />
           </div>
         );
     }
   };
 
-  const commandResults = useMemo(() => {
-    const q = commandQuery.trim().toLowerCase();
-    return PLATFORM_REGISTRY.filter(
-      (p) => !q || p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q)
-    ).slice(0, 12);
-  }, [commandQuery]);
-
   return (
-    <div
-      data-studio-ready={hydrated ? "true" : "false"}
-      className="min-h-screen flex flex-col bg-slate-50 text-slate-900"
-    >
-      <EditorToolbar
-        projectTitle="ReviewCraft Studio"
+    <>
+      <SharedEditorShell
+        platformId={platform.id}
         platformName={platform.name}
+        appTitle="Studio"
+        templateLabel={CATEGORY_LABELS[platform.category]}
+        tokens={tokens}
         deviceId={deviceId}
         theme={theme}
         presentationMode={presentationMode}
-        canvasBackground={canvasBackground}
-        zoom={zoom}
-        effectiveScale={effectiveScale}
+        showStatusBar={showStatusBar}
         canUndo={past.length > 0}
         canRedo={future.length > 0}
+        exportElementId={isFullscreenApp ? "studio-logical-canvas" : undefined}
+        viewportId="studio-logical-canvas"
+        disclosureLabel={
+          platform.isFinancialSandbox
+            ? "FICTIONAL FINANCIAL SANDBOX •  DEMO ONLY"
+            : undefined
+        }
+        activeTab={activeTab}
+        onActiveTabChange={setActiveTab}
+        onOpenPlatformSwitcher={() => setCommandOpen(true)}
         onUndo={handleUndo}
         onRedo={handleRedo}
-        onDeviceChange={setDeviceId}
-        onThemeToggle={() => setTheme((t) => (t === "light" ? "dark" : "light"))}
-        onPresentationModeChange={setPresentationMode}
-        onBackgroundChange={setCanvasBackground}
-        onZoomChange={setZoom}
-        onOpenCommandMenu={() => setCommandOpen(true)}
-        onCopy={handleCopy}
         onReset={handleReset}
         onOpenExport={() => setExportOpen(true)}
+        onDeviceChange={setDeviceId}
+        onThemeChange={setTheme}
+        onPresentationModeChange={setPresentationMode}
+        renderTabPanel={renderTabPanel}
+        readyAttr={hydrated}
+      >
+        <h1 className="sr-only">{platform.name} Workspace</h1>
+        {isFullscreenApp ? (
+          renderCanvasContent()
+        ) : (
+          <div className={platform.kind === "bill" ? "p-2 sm:p-4" : "p-2.5 sm:p-3"}>
+            <div id="studio-card-capture" className="w-full">
+              {renderCanvasContent()}
+            </div>
+          </div>
+        )}
+      </SharedEditorShell>
+
+      <PlatformCommandDialog
+        open={commandOpen}
+        currentPlatformId={platform.id}
+        recentIds={recentIds}
+        hasUnsavedChanges={past.length > 0}
+        onClose={() => setCommandOpen(false)}
+        onSelectPlatform={handleSelectPlatform}
       />
 
-      {/* Three-Panel Desktop / Responsive Studio */}
-      <div className="flex-1 min-h-0 flex relative">
-        {/* Left Library Panel (Desktop) */}
-        <div
-          className="hidden lg:block shrink-0"
-          style={{ width: sidebarCollapsed ? "48px" : `${leftWidth}px` }}
-        >
-          <PlatformSidebar
-            selectedPlatformId={platform.id}
-            favorites={favorites}
-            recentIds={recentIds}
-            collapsed={sidebarCollapsed}
-            onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
-            onSelectPlatform={handleSelectPlatform}
-            onToggleFavorite={toggleFavorite}
-          />
-        </div>
-
-        {!sidebarCollapsed && (
-          <div
-            onMouseDown={startLeftDrag}
-            role="separator"
-            aria-orientation="vertical"
-            title="Drag to resize platform library"
-            className="hidden lg:block w-1 cursor-col-resize hover:bg-indigo-400/70 transition-colors bg-transparent"
-          />
-        )}
-
-        {/* Center Live Logical Viewport */}
-        <main className="flex-1 min-w-0 p-3 sm:p-5 flex flex-col gap-3 overflow-y-auto pb-24 lg:pb-6">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-            <div className="flex items-center gap-2">
-              <span className="font-semibold text-slate-900">{device.displayName}</span>
-              <span className="text-slate-400">•</span>
-              <span>
-                {device.logicalWidth}×{device.logicalHeight} @ {device.devicePixelRatio}x
-              </span>
-              <span className="hidden sm:inline text-slate-400">•</span>
-              <span className="hidden sm:inline capitalize">{tokens.measurementSource}</span>
-            </div>
-            <Link
-              href={platform.route}
-              className="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-700"
-            >
-              <span>Dedicated SEO Page</span>
-              <ExternalLink className="w-3 h-3" />
-            </Link>
-          </div>
-
-          {platform.isFinancialSandbox && (
-            <div className="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 flex items-center gap-2.5 text-xs text-amber-900">
-              <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0" />
-              <span>
-                <strong>Financial Sandbox Mode:</strong> Displays fictional payment layout data strictly for software testing and UI demonstrations. Never use as transaction proof.
-              </span>
-            </div>
-          )}
-
-          <PreviewCanvas
-            device={device}
-            tokens={tokens}
-            theme={theme}
-            presentationMode={presentationMode}
-            canvasBackground={canvasBackground}
-            zoom={zoom}
-            exportId="studio-logical-canvas"
-            showStatusBar={showStatusBar}
-            disclosureLabel={
-              platform.isFinancialSandbox
-                ? "FICTIONAL FINANCIAL SANDBOX • EDUCATIONAL DEMO ONLY"
-                : undefined
-            }
-            onScaleChange={setEffectiveScale}
-          >
-            {renderCanvasContent()}
-          </PreviewCanvas>
-        </main>
-
-        {/* Right Drag Handle & Properties Panel (Desktop) */}
-        <div
-          onMouseDown={startRightDrag}
-          role="separator"
-          aria-orientation="vertical"
-          title="Drag to resize properties panel"
-          className="hidden lg:block w-1 cursor-col-resize hover:bg-indigo-400/70 transition-colors bg-transparent"
-        />
-        <div className="hidden lg:block shrink-0" style={{ width: `${rightWidth}px` }}>
-          <PropertiesPanel
-            platform={platform}
-            fields={fields}
-            locale={locale}
-            theme={theme}
-            showStatusBar={showStatusBar}
-            onFieldsChange={handleFieldsChange}
-            onLocaleChange={setLocale}
-            onThemeChange={setTheme}
-            onStatusBarChange={setShowStatusBar}
-            onReset={handleReset}
-          />
-        </div>
-      </div>
-
-      {/* Mobile / Tablet Bottom Dock */}
-      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 lg:hidden flex items-center gap-2 px-3 py-2 rounded-full bg-slate-900/95 text-white shadow-xl border border-slate-700">
-        <button
-          type="button"
-          onClick={() => setMobileSheet("platforms")}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold hover:bg-white/10 min-h-[36px]"
-        >
-          <Layers className="w-3.5 h-3.5" />
-          <span>Platforms</span>
-        </button>
-        <div className="w-px h-4 bg-slate-700" />
-        <button
-          type="button"
-          onClick={() => setMobileSheet("properties")}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold hover:bg-white/10 min-h-[36px]"
-        >
-          <SlidersHorizontal className="w-3.5 h-3.5" />
-          <span>Edit Props</span>
-        </button>
-      </div>
-
-      {/* Mobile Bottom Sheets */}
-      <MobileEditorSheet
-        open={mobileSheet === "platforms"}
-        title="Platform Library"
-        onClose={() => setMobileSheet(null)}
-      >
-        <div className="h-[65vh]">
-          <PlatformSidebar
-            selectedPlatformId={platform.id}
-            favorites={favorites}
-            recentIds={recentIds}
-            onSelectPlatform={handleSelectPlatform}
-            onToggleFavorite={toggleFavorite}
-          />
-        </div>
-      </MobileEditorSheet>
-
-      <MobileEditorSheet
-        open={mobileSheet === "properties"}
-        title={`Edit ${platform.name}`}
-        onClose={() => setMobileSheet(null)}
-      >
-        <PropertiesPanel
-          platform={platform}
-          fields={fields}
-          locale={locale}
-          theme={theme}
-          showStatusBar={showStatusBar}
-          onFieldsChange={handleFieldsChange}
-          onLocaleChange={setLocale}
-          onThemeChange={setTheme}
-          onStatusBarChange={setShowStatusBar}
-          onReset={handleReset}
-        />
-      </MobileEditorSheet>
-
-      {/* Command Palette (⌘K) */}
-      {commandOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-slate-950/50 backdrop-blur-xs"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setCommandOpen(false);
-          }}
-        >
-          <div className="w-full max-w-lg rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden">
-            <div className="flex items-center gap-2 px-4 py-3 border-b border-slate-100">
-              <Search className="w-4 h-4 text-slate-400" />
-              <input
-                type="text"
-                autoFocus
-                value={commandQuery}
-                onChange={(e) => setCommandQuery(e.target.value)}
-                placeholder="Jump to any platform (Google, WhatsApp, Trustpilot, Stripe…)"
-                className="flex-1 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
-              />
-            </div>
-            <div className="max-h-72 overflow-y-auto p-2 space-y-1">
-              {commandResults.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleSelectPlatform(item.id)}
-                  className="w-full text-left px-3 py-2 rounded-lg hover:bg-indigo-50 flex items-center justify-between text-xs"
-                >
-                  <span className="font-semibold text-slate-900">{item.name}</span>
-                  <span className="text-slate-400">{item.route}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Export Dialog */}
-      <ExportDialog
+      <SimpleExportModal
         open={exportOpen}
         onClose={() => setExportOpen(false)}
+        exportElementId={exportTargetId}
         device={device}
+        defaultFileName={`reviewcraft-${platform.slug}-${device.id}`}
         platformName={platform.name}
         isFinancialSandbox={platform.isFinancialSandbox}
         onExport={handleExport}
+        onCopyPng={handleCopyPng}
       />
 
       {toastMsg && (
-        <div className="fixed bottom-16 lg:bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-lg">
+        <div className="fixed bottom-20 lg:bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg bg-[#111827] text-white text-xs font-semibold shadow-lg">
           {toastMsg}
         </div>
       )}
-    </div>
+    </>
   );
 };

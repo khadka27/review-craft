@@ -269,7 +269,7 @@ const Footer = () => {
               </button>
               <AdsterraSmartlink />
               <span>
-                All generated content is simulated for educational purposes only
+                All generated content is simulated for  purposes only
               </span>
             </div>
           </div>

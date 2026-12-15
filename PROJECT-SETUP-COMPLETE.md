@@ -48,7 +48,7 @@
 ✅ **Export Functionality**: PNG download and clipboard copy
 ✅ **Responsive Design**: Mobile-first approach
 ✅ **TypeScript**: Full type safety
-✅ **Educational Focus**: Clear ethical guidelines
+✅ ** Focus**: Clear ethical guidelines
 
 ## 📋 Next Steps
 

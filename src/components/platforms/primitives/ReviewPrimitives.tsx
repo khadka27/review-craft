@@ -31,30 +31,30 @@ export const ReviewerAvatar: React.FC<{
   backgroundColor = "#e2e8f0",
   textColor = "#334155",
 }) => (
-  <div
-    className="shrink-0 rounded-full overflow-hidden flex items-center justify-center font-semibold select-none"
-    style={{
-      width: `${size}px`,
-      height: `${size}px`,
-      backgroundColor,
-      color: textColor,
-      fontSize: `${Math.round(size * 0.36)}px`,
-    }}
-  >
-    {src ? (
-      <img
-        src={src}
-        alt={name}
-        className="w-full h-full object-cover"
-        onError={(e) => {
-          (e.currentTarget as HTMLImageElement).style.display = "none";
-        }}
-      />
-    ) : (
-      <span>{initialsFrom(name)}</span>
-    )}
-  </div>
-);
+    <div
+      className="shrink-0 rounded-full overflow-hidden flex items-center justify-center font-semibold select-none"
+      style={{
+        width: `${size}px`,
+        height: `${size}px`,
+        backgroundColor,
+        color: textColor,
+        fontSize: `${Math.round(size * 0.36)}px`,
+      }}
+    >
+      {src ? (
+        <img
+          src={src}
+          alt={name}
+          className="w-full h-full object-cover"
+          onError={(e) => {
+            (e.currentTarget as HTMLImageElement).style.display = "none";
+          }}
+        />
+      ) : (
+        <span>{initialsFrom(name)}</span>
+      )}
+    </div>
+  );
 
 export const ReviewerInformation: React.FC<{
   name: string;
@@ -69,36 +69,36 @@ export const ReviewerInformation: React.FC<{
   textColor = "#111827",
   secondaryColor = "#6b7280",
 }) => (
-  <div className="min-w-0 flex-1">
-    <div className="flex items-center gap-1.5 flex-wrap">
-      <span
-        className="truncate"
-        style={{ fontSize: "14px", fontWeight: 600, color: textColor, lineHeight: 1.3 }}
-      >
-        {name}
-      </span>
-      {badgeText && (
+    <div className="min-w-0 flex-1">
+      <div className="flex items-center gap-1.5 flex-wrap">
         <span
-          className="px-1.5 py-0.5 rounded text-[10px] font-semibold"
-          style={{
-            backgroundColor: "rgba(99, 102, 241, 0.1)",
-            color: "#4338ca",
-          }}
+          className="truncate"
+          style={{ fontSize: "14px", fontWeight: 600, color: textColor, lineHeight: 1.3 }}
         >
-          {badgeText}
+          {name}
         </span>
+        {badgeText && (
+          <span
+            className="px-1.5 py-0.5 rounded text-[10px] font-semibold"
+            style={{
+              backgroundColor: "rgba(99, 102, 241, 0.1)",
+              color: "#4338ca",
+            }}
+          >
+            {badgeText}
+          </span>
+        )}
+      </div>
+      {subtitle && (
+        <div
+          className="truncate"
+          style={{ fontSize: "12px", color: secondaryColor, lineHeight: 1.3, marginTop: "2px" }}
+        >
+          {subtitle}
+        </div>
       )}
     </div>
-    {subtitle && (
-      <div
-        className="truncate"
-        style={{ fontSize: "12px", color: secondaryColor, lineHeight: 1.3, marginTop: "2px" }}
-      >
-        {subtitle}
-      </div>
-    )}
-  </div>
-);
+  );
 
 export const ReviewHeader: React.FC<{
   name: string;
@@ -119,24 +119,24 @@ export const ReviewHeader: React.FC<{
   textColor = "#111827",
   secondaryColor = "#6b7280",
 }) => (
-  <div className="flex items-start justify-between gap-3">
-    <div className="flex items-center gap-2.5 min-w-0">
-      <ReviewerAvatar name={name} src={avatar} size={avatarSize} />
-      <ReviewerInformation
-        name={name}
-        subtitle={subtitle}
-        badgeText={badgeText}
-        textColor={textColor}
-        secondaryColor={secondaryColor}
-      />
+    <div className="flex items-start justify-between gap-3">
+      <div className="flex items-center gap-2.5 min-w-0">
+        <ReviewerAvatar name={name} src={avatar} size={avatarSize} />
+        <ReviewerInformation
+          name={name}
+          subtitle={subtitle}
+          badgeText={badgeText}
+          textColor={textColor}
+          secondaryColor={secondaryColor}
+        />
+      </div>
+      {rightLabel && (
+        <span style={{ fontSize: "12px", color: secondaryColor, whiteSpace: "nowrap" }}>
+          {rightLabel}
+        </span>
+      )}
     </div>
-    {rightLabel && (
-      <span style={{ fontSize: "12px", color: secondaryColor, whiteSpace: "nowrap" }}>
-        {rightLabel}
-      </span>
-    )}
-  </div>
-);
+  );
 
 export const RatingDisplay: React.FC<{
   rating: number;
@@ -339,19 +339,19 @@ export const BusinessResponse: React.FC<{
   borderColor = "#1a73e8",
   textColor = "#374151",
 }) => (
-  <div
-    className="mt-2 rounded-lg p-3 border-l-[3px]"
-    style={{ backgroundColor, borderLeftColor: borderColor }}
-  >
-    <div className="flex items-center justify-between gap-2 mb-1">
-      <span style={{ fontSize: "12.5px", fontWeight: 600, color: textColor }}>{authorLabel}</span>
-      {dateLabel && (
-        <span style={{ fontSize: "11px", color: textColor, opacity: 0.7 }}>{dateLabel}</span>
-      )}
+    <div
+      className="mt-2 rounded-lg p-3 border-l-[3px]"
+      style={{ backgroundColor, borderLeftColor: borderColor }}
+    >
+      <div className="flex items-center justify-between gap-2 mb-1">
+        <span style={{ fontSize: "12.5px", fontWeight: 600, color: textColor }}>{authorLabel}</span>
+        {dateLabel && (
+          <span style={{ fontSize: "11px", color: textColor, opacity: 0.7 }}>{dateLabel}</span>
+        )}
+      </div>
+      <p style={{ fontSize: "13px", color: textColor, lineHeight: 1.4, margin: 0 }}>{body}</p>
     </div>
-    <p style={{ fontSize: "13px", color: textColor, lineHeight: 1.4, margin: 0 }}>{body}</p>
-  </div>
-);
+  );
 
 export const ProductInformation: React.FC<{
   label: string;
@@ -363,6 +363,6 @@ export const ProductInformation: React.FC<{
 export const ReviewDisclosure: React.FC<{
   text?: string;
   color?: string;
-}> = ({ text = "Sample UI mockup for educational demonstration", color = "#64748b" }) => (
+}> = ({ text = "Sample UI mockup for  demonstration", color = "#64748b" }) => (
   <div style={{ fontSize: "10.5px", color, lineHeight: 1.3 }}>{text}</div>
 );

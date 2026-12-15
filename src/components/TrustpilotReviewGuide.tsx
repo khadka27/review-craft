@@ -62,7 +62,7 @@ export function TrustpilotReviewGuide() {
   const faqs = [
     {
       q: "Is this generator connected to Trustpilot?",
-      a: "No. This is an independent design and educational tool. It is not affiliated with Trustpilot.",
+      a: "No. This is an independent design and  tool. It is not affiliated with Trustpilot.",
     },
     {
       q: "Are the reviews real?",
@@ -88,11 +88,11 @@ export function TrustpilotReviewGuide() {
 
   return (
     <div className="space-y-16 py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-      
+
       {/* Hero Banner with Trustpilot Green Styling */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-emerald-950 via-slate-900 to-teal-950 p-8 sm:p-12 shadow-2xl border border-emerald-500/20">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(0,182,122,0.15),transparent_45%)]" />
-        
+
         {/* Top brand header accent bar */}
         <div className="absolute top-0 left-0 w-full h-1.5 bg-[#00B67A]" />
 
@@ -104,14 +104,14 @@ export function TrustpilotReviewGuide() {
             Trustpilot-Style Review Mockup Builder
           </h2>
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
-            If you are designing a business app, testimonial section, or marketing mockup, empty layouts never tell the full story. What makes a screen feel “real” is the content inside it-names, ratings, and opinions. This generator is built exactly to give you fast, realistic reviews for mockups, demos, and educational projects.
+            If you are designing a business app, testimonial section, or marketing mockup, empty layouts never tell the full story. What makes a screen feel “real” is the content inside it-names, ratings, and opinions. This generator is built exactly to give you fast, realistic reviews for mockups, demos, and  projects.
           </p>
         </div>
       </div>
 
       {/* Grid: What is a Trustpilot Review Mockup Builder? & Why Use a Trustpilot Review Mockup? */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-        
+
         {/* What is a Trustpilot Review Mockup Builder? */}
         <div className="lg:col-span-6 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 flex flex-col justify-between">
           <div className="space-y-4">
@@ -176,7 +176,7 @@ export function TrustpilotReviewGuide() {
 
       {/* Who This Tool Is For & How the Trustpilot Review Generator Works */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-        
+
         {/* Who This Tool Is For */}
         <div className="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 flex flex-col justify-between">
           <div className="space-y-5">
@@ -211,7 +211,7 @@ export function TrustpilotReviewGuide() {
               </div>
               <h3 className="text-xl font-bold text-slate-900">How the Trustpilot Review Generator Works</h3>
             </div>
-            
+
             <div className="space-y-4">
               {toolSteps.map((ts, idx) => (
                 <div key={idx} className="flex gap-4 items-start bg-white p-4 rounded-xl border border-slate-200/40">
@@ -223,7 +223,7 @@ export function TrustpilotReviewGuide() {
                 </div>
               ))}
             </div>
-            
+
             <p className="text-slate-500 text-xs italic mt-2">
               If you don’t like the current review, simply refresh again until it fits your project’s mood.
             </p>
@@ -240,16 +240,16 @@ export function TrustpilotReviewGuide() {
             <span className="font-extrabold text-xs uppercase tracking-wider">Honest & Responsible Use</span>
           </div>
           <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-            This tool is designed for mockups, prototypes, internal demos, educational work, design previews, and presentation materials. Generated review content should be treated as simulated material and clearly identified as mockup content rather than real customer feedback. It should not be used to mislead customers, impersonate real people, or publish deceptive review content as if it were genuine.
+            This tool is designed for mockups, prototypes, internal demos,  work, design previews, and presentation materials. Generated review content should be treated as simulated material and clearly identified as mockup content rather than real customer feedback. It should not be used to mislead customers, impersonate real people, or publish deceptive review content as if it were genuine.
           </p>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
             <div className="bg-white/5 border border-white/10 p-4 rounded-xl">
               <span className="text-emerald-400 font-extrabold text-xs block mb-2 uppercase">Is Meant For:</span>
               <ul className="text-xs text-slate-300 space-y-1 list-disc pl-4">
                 <li>Design mockups and UI demos</li>
                 <li>Presentations and portfolios</li>
-                <li>Educational projects</li>
+                <li> projects</li>
               </ul>
             </div>
             <div className="bg-white/5 border border-white/10 p-4 rounded-xl">
@@ -260,7 +260,7 @@ export function TrustpilotReviewGuide() {
               </ul>
             </div>
           </div>
-          
+
           <p className="text-[#00B67A] text-xs font-semibold">
             Whenever you share a mockup publicly, label it clearly as “Mockup,” “Demo,” or “Fictional review.”
           </p>
@@ -268,7 +268,7 @@ export function TrustpilotReviewGuide() {
       </div>
 
       {/* --- Second Phase Content: Deep Dive & Builder Mechanisms --- */}
-      
+
       {/* 2. Benefits of Trustpilot Review Mockups for UI Design */}
       <div className="space-y-8 border-t border-slate-150 pt-16">
         <div className="text-center max-w-2xl mx-auto space-y-2">
@@ -289,7 +289,7 @@ export function TrustpilotReviewGuide() {
                 <PlusCircle size={20} />
                 <span className="font-bold text-sm uppercase tracking-wider">Pros & Benefits</span>
               </div>
-              
+
               <div className="space-y-3">
                 {pros.map((pro, idx) => (
                   <div key={idx} className="flex gap-2.5 items-start">
@@ -329,7 +329,7 @@ export function TrustpilotReviewGuide() {
             How to Generate Reviews for Trustpilot
           </h3>
           <p className="text-slate-500 text-sm">
-            Building a trustworthy review profile doesn’t require shortcuts-it requires a simple, repeatable system. 
+            Building a trustworthy review profile doesn’t require shortcuts-it requires a simple, repeatable system.
           </p>
         </div>
 
@@ -438,7 +438,7 @@ export function TrustpilotReviewGuide() {
                 <span className="font-bold text-slate-900 text-sm sm:text-base leading-snug">{faq.q}</span>
                 <HelpCircle size={18} className="text-slate-400 shrink-0 ml-2" />
               </button>
-              
+
               {activeFaq === idx && (
                 <div className="p-4 border-t border-slate-100 bg-white text-slate-600 text-xs sm:text-sm leading-relaxed">
                   {faq.a}

@@ -47,9 +47,10 @@ import MobileStatusBar from "@/components/ui/MobileStatusBar";
 
 interface PaymentPreviewProps {
   paymentData: TransactionData;
+  bareSurface?: boolean;
 }
 
-export const PaymentPreview = ({ paymentData }: PaymentPreviewProps) => {
+export const PaymentPreview = ({ paymentData, bareSurface = false }: PaymentPreviewProps) => {
   // Determine if the platform has a dark header to adjust status bar text color
   const darkHeaderPlatforms = [
     "paytm",
@@ -172,6 +173,14 @@ export const PaymentPreview = ({ paymentData }: PaymentPreviewProps) => {
         return <PaytmReceipt data={paymentData} />;
     }
   };
+
+  if (bareSurface) {
+    return (
+      <div className="w-full bg-white relative flex flex-col">
+        {renderPlatformReceipt()}
+      </div>
+    );
+  }
 
   return (
     <div className="w-full flex justify-center p-0 sm:p-2 md:p-4">

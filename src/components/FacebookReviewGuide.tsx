@@ -28,11 +28,11 @@ export function FacebookReviewGuide() {
 
   return (
     <div className="space-y-16 py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-      
+
       {/* Hero Banner with Facebook Blue Styling */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-950 via-slate-900 to-sky-950 p-8 sm:p-12 shadow-2xl border border-blue-500/20">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(24,119,242,0.15),transparent_45%)]" />
-        
+
         {/* Top brand header accent bar */}
         <div className="absolute top-0 left-0 w-full h-1.5 bg-[#1877F2]" />
 
@@ -51,7 +51,7 @@ export function FacebookReviewGuide() {
 
       {/* Grid: Overview & Prototyping Use Cases */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-        
+
         {/* What is a Facebook Review Prototype */}
         <div className="lg:col-span-6 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 flex flex-col justify-between">
           <div className="space-y-4">
@@ -79,7 +79,7 @@ export function FacebookReviewGuide() {
               </div>
               <h3 className="text-xl font-bold text-slate-900">Benefits for UI Designers & Product Teams</h3>
             </div>
-            
+
             <div className="space-y-3 pt-2">
               <div className="flex gap-2.5 items-start">
                 <ChevronRight size={16} className="text-[#1877F2] mt-0.5 shrink-0" />
@@ -160,7 +160,7 @@ export function FacebookReviewGuide() {
           <ShieldCheck size={18} /> Responsible Prototyping Notice
         </div>
         <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-          ReviewCraft is an independent design tool and is not affiliated with or endorsed by Meta or Facebook. All generated visual assets are simulated mockups intended exclusively for UI/UX wireframing, client presentations, and educational projects. Do not present simulated content as authentic customer feedback.
+          ReviewCraft is an independent design tool and is not affiliated with or endorsed by Meta or Facebook. All generated visual assets are simulated mockups intended exclusively for UI/UX wireframing, client presentations, and  projects. Do not present simulated content as authentic customer feedback.
         </p>
       </div>
 

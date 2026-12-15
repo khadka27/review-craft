@@ -58,7 +58,7 @@ export function CashAppGuide() {
   const faqs = [
     {
       q: "What is a Cash App receipt generator?",
-      a: "A Cash App receipt generator is a design tool for creating simulated Cash App payment confirmation screenshots for app prototyping, marketing materials, and educational workshops.",
+      a: "A Cash App receipt generator is a design tool for creating simulated Cash App payment confirmation screenshots for app prototyping, marketing materials, and  workshops.",
     },
     {
       q: "Is this Cash App generator free?",
@@ -178,7 +178,7 @@ export function CashAppGuide() {
         <div className="space-y-2">
           <h4 className="font-extrabold text-[#F8FAFC] text-base">Ethical Usage Policy</h4>
           <p className="text-[#94A3B8] text-xs sm:text-sm leading-relaxed">
-            This Cash App generator is strictly intended for UI design, educational presentations, and software demonstrations. Generated receipts are fictional. Do not use for fraudulent claims.
+            This Cash App generator is strictly intended for UI design,  presentations, and software demonstrations. Generated receipts are fictional. Do not use for fraudulent claims.
           </p>
         </div>
       </div>

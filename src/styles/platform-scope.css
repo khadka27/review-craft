@@ -35,3 +35,19 @@
 .rc-canvas-paper-bg {
   background-color: #f1f5f9;
 }
+
+.rc-emerald-dot-grid {
+  background-color: #f4f5f7;
+  background-image: radial-gradient(#cbd5e1 0.85px, transparent 0.85px);
+  background-size: 18px 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

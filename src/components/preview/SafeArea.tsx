@@ -63,10 +63,11 @@ export const SafeArea: React.FC<SafeAreaProps> = ({
             {timeLabel}
           </span>
 
-          {/* Center Cutout */}
+          {/* Center Cutout (hardware bezel overlay — hidden during clean screenshot export) */}
           {device.navigationStyle === "dynamic-island" && (
             <div
               aria-hidden="true"
+              data-editor-only="true"
               style={{
                 width: "92px",
                 height: "24px",
@@ -79,6 +80,7 @@ export const SafeArea: React.FC<SafeAreaProps> = ({
           {device.navigationStyle === "notch" && (
             <div
               aria-hidden="true"
+              data-editor-only="true"
               style={{
                 position: "absolute",
                 top: 0,
@@ -95,6 +97,7 @@ export const SafeArea: React.FC<SafeAreaProps> = ({
           {device.navigationStyle === "punch-hole" && (
             <div
               aria-hidden="true"
+              data-editor-only="true"
               style={{
                 position: "absolute",
                 top: "10px",

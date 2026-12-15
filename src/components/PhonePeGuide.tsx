@@ -69,7 +69,7 @@ export function PhonePeGuide() {
       color: "border-indigo-500/30 bg-indigo-500/10 text-indigo-300",
     },
     {
-      title: "Educational Workshops",
+      title: " Workshops",
       desc: "Digital literacy educators use simulated payment visuals to teach online security and UPI transaction safety.",
       badge: "Education",
       color: "border-violet-500/30 bg-violet-500/10 text-violet-300",
@@ -150,7 +150,7 @@ export function PhonePeGuide() {
             PhonePe Receipt Generator
           </h2>
           <p className="text-base sm:text-lg text-purple-100 leading-relaxed font-normal">
-            Create realistic PhonePe payment success screenshots and UPI transaction receipt mockups in seconds. Replicate PhonePe's transaction confirmation UI with customizable amounts, recipient names, bank details, UTR reference numbers, and timestamps for UI/UX presentations, client demos, and educational workshops.
+            Create realistic PhonePe payment success screenshots and UPI transaction receipt mockups in seconds. Replicate PhonePe's transaction confirmation UI with customizable amounts, recipient names, bank details, UTR reference numbers, and timestamps for UI/UX presentations, client demos, and  workshops.
           </p>
         </div>
       </div>
@@ -185,7 +185,7 @@ export function PhonePeGuide() {
               <h3 className="text-xl font-extrabold text-[#F8FAFC]">Prototyping Capabilities</h3>
             </div>
             <p className="text-[#94A3B8] text-sm leading-relaxed">
-              Our PhonePe UI builder supports multiple design and educational workflows:
+              Our PhonePe UI builder supports multiple design and  workflows:
             </p>
             <div className="space-y-3 pt-1">
               {[
@@ -310,7 +310,7 @@ export function PhonePeGuide() {
         <div className="space-y-2">
           <h4 className="font-extrabold text-[#F8FAFC] text-base">Ethical Usage Policy & Disclaimer</h4>
           <p className="text-[#94A3B8] text-xs sm:text-sm leading-relaxed">
-            This PhonePe receipt generator is built exclusively for visual prototyping, user interface testing, client pitch presentations, software demonstrations, and educational workshops. All generated content is fictional. Do not use generated receipts to commit fraud, misrepresent financial transactions, or engage in deceptive activities.
+            This PhonePe receipt generator is built exclusively for visual prototyping, user interface testing, client pitch presentations, software demonstrations, and  workshops. All generated content is fictional. Do not use generated receipts to commit fraud, misrepresent financial transactions, or engage in deceptive activities.
           </p>
         </div>
       </div>

@@ -7,9 +7,10 @@ import { ZoomIn, ZoomOut, RotateCcw } from "lucide-react";
 
 interface BillPreviewProps {
   billData: BillData;
+  bareSurface?: boolean;
 }
 
-export const BillPreview = ({ billData }: BillPreviewProps) => {
+export const BillPreview = ({ billData, bareSurface = false }: BillPreviewProps) => {
   const [scale, setScale] = useState<number>(0.85);
   const [isManualZoom, setIsManualZoom] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -72,6 +73,14 @@ export const BillPreview = ({ billData }: BillPreviewProps) => {
     setIsManualZoom(false); // return to auto-fitting
     setTimeout(updateScaleToFit, 0);
   };
+
+  if (bareSurface) {
+    return (
+      <div id="bill-invoice-capture" className="w-full bg-white overflow-x-auto">
+        {renderPlatformInvoice()}
+      </div>
+    );
+  }
 
   return (
     <div className="w-full flex flex-col items-center">

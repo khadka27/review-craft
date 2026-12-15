@@ -384,7 +384,7 @@ The FTC strictly regulates commercial endorsements, reviews, and testimonials:
 ### Permissible Legitimate Uses:
 - UI/UX Prototyping: Testing layout placement and typography in wireframes and Figma files.
 - Client & Pitch Deck Demonstrations: Showing prospective clients how a landing page section will look once launched.
-- Software QA & Educational Testing: Training design students and testing mobile responsive breakpoints.
+- Software QA &  Testing: Training design students and testing mobile responsive breakpoints.
 
 ### Prohibited Deceptive Uses:
 - Publishing generated review cards on a live commercial site to fake customer satisfaction.
@@ -773,7 +773,7 @@ Explore these structures interactively across 50+ mockup presets in our generato
       "Best practices for labeling fictional feedback mockups in Figma frames, staging builds, client decks, and classroom demos.",
     category: "Ethics & Compliance",
     description:
-      "Practical workflow safeguards ensuring fictional review mockups stay strictly inside prototyping, QA, and educational environments.",
+      "Practical workflow safeguards ensuring fictional review mockups stay strictly inside prototyping, QA, and  environments.",
     readTime: "8 min read",
     date: "2026-12-15",
     lastUpdated: "2026-12-15",

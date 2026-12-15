@@ -118,7 +118,7 @@ export default function GuidesHubPage() {
             Responsible Prototyping Pledge
           </h3>
           <p className="text-sm text-slate-600 leading-relaxed">
-            All educational resources published on ReviewCraft advocate for transparent visual design and responsible UI/UX testing. Generated visual components should be used for wireframes, internal demos, and educational research, and must never be published to misrepresent genuine customer feedback.
+            All  resources published on ReviewCraft advocate for transparent visual design and responsible UI/UX testing. Generated visual components should be used for wireframes, internal demos, and  research, and must never be published to misrepresent genuine customer feedback.
           </p>
         </div>
       </div>

@@ -46,7 +46,7 @@ export function GoogleReviewGuide() {
     },
     {
       q: "Is This for Posting Real Reviews on Google?",
-      a: "No, the page is positioned for simulated, educational, internal, and presentation-focused use rather than deceptive publishing. Any generated content should be treated as mockup material, not as authentic customer feedback to be presented as real.",
+      a: "No, the page is positioned for simulated, , internal, and presentation-focused use rather than deceptive publishing. Any generated content should be treated as mockup material, not as authentic customer feedback to be presented as real.",
     },
     {
       q: "What Makes This Better Than Using a Static Template?",
@@ -111,11 +111,11 @@ export function GoogleReviewGuide() {
 
   return (
     <div className="space-y-16 py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-      
+
       {/* 1. Header Hero Panel with Google styling */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-950 via-slate-900 to-indigo-950 p-8 sm:p-12 shadow-2xl border border-blue-500/20">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(66,133,244,0.15),transparent_45%)]" />
-        
+
         {/* Decorative corner Google color bars */}
         <div className="absolute top-0 left-0 w-full h-1.5 flex">
           <div className="w-1/4 h-full bg-[#4285F4]" />
@@ -132,7 +132,7 @@ export function GoogleReviewGuide() {
             Google-Style Review Mockup Generator
           </h2>
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
-            Create realistic Google review-style mockups in seconds. Customize star ratings, reviewer names, profile photos, review text, business details, review dates, uploaded images, and owner responses to generate polished Google-style screenshots for demos, landing pages, UI testing, client presentations, marketing creatives, and educational projects.
+            Create realistic Google review-style mockups in seconds. Customize star ratings, reviewer names, profile photos, review text, business details, review dates, uploaded images, and owner responses to generate polished Google-style screenshots for demos, landing pages, UI testing, client presentations, marketing creatives, and  projects.
           </p>
           <div className="mt-6 flex flex-wrap gap-2 text-xs text-slate-400">
             <span className="bg-slate-800/80 px-3 py-1 rounded-md border border-slate-700">UI Testing</span>
@@ -143,7 +143,7 @@ export function GoogleReviewGuide() {
 
       {/* Grid: Overview & What You Can Customize */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-        
+
         {/* Left Card: Features */}
         <div className="lg:col-span-6 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-150 flex flex-col justify-between">
           <div className="space-y-5">
@@ -156,7 +156,7 @@ export function GoogleReviewGuide() {
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
               Perfect for designers, marketers, agencies, developers, and SaaS teams who need clean, presentation-ready review mockups without using real customer data.
             </p>
-            
+
             <div className="space-y-3 pt-2">
               {[
                 "Generate realistic Google review-style mockups",
@@ -307,7 +307,7 @@ export function GoogleReviewGuide() {
         <div className="space-y-2">
           <h4 className="font-bold text-slate-900 text-base">Responsible Use and Limitations</h4>
           <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-            This tool is designed for mockups, prototypes, internal demos, educational work, design previews, and presentation materials. Generated review content should be treated as simulated material and should not be presented as real customer feedback. It should not be used to mislead customers, impersonate real people, or publish deceptive review content as if it were genuine.
+            This tool is designed for mockups, prototypes, internal demos,  work, design previews, and presentation materials. Generated review content should be treated as simulated material and should not be presented as real customer feedback. It should not be used to mislead customers, impersonate real people, or publish deceptive review content as if it were genuine.
           </p>
         </div>
       </div>
@@ -333,7 +333,7 @@ export function GoogleReviewGuide() {
                 <span className="font-bold text-slate-900 text-sm sm:text-base leading-snug">{faq.q}</span>
                 <HelpCircle size={18} className="text-slate-400 shrink-0 ml-2" />
               </button>
-              
+
               {activeFaq === idx && (
                 <div className="p-4 border-t border-slate-100 bg-white text-slate-600 text-xs sm:text-sm leading-relaxed">
                   {faq.a}

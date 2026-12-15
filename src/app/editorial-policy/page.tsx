@@ -6,7 +6,7 @@ import AdUnit from "@/components/AdUnit";
 export const metadata: Metadata = {
   title: "Editorial Policy & Review Integrity Standards | ReviewCraft",
   description:
-    "How ReviewCraft designs educational UI/UX prototyping documentation, verifies FTC, UK CMA, Canadian, and Australian ACCC compliance guidance, and separates simulated design mockups from deceptive practices.",
+    "How ReviewCraft designs  UI/UX prototyping documentation, verifies FTC, UK CMA, Canadian, and Australian ACCC compliance guidance, and separates simulated design mockups from deceptive practices.",
   openGraph: {
     title: "Editorial Policy & Review Integrity Standards | ReviewCraft",
     description:
@@ -31,7 +31,7 @@ export default function EditorialPolicyPage() {
             Editorial Policy &amp; Review Integrity Standards
           </h1>
           <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
-            How ReviewCraft researches, writes, updates, and safeguards UI/UX prototyping tools and educational guides for designers, developers, and educators.
+            How ReviewCraft researches, writes, updates, and safeguards UI/UX prototyping tools and  guides for designers, developers, and educators.
           </p>
         </div>
 
@@ -45,7 +45,7 @@ export default function EditorialPolicyPage() {
             </h2>
             <p className="mb-3">
               Every template, example gallery, and article on ReviewCraft is created strictly for{" "}
-              <strong>UI/UX wireframing, frontend component testing, accessibility QA, client presentations, and educational training</strong>. We explicitly reject publishing simulated feedback onto live merchant profiles, app stores, marketplace listings, or consumer directories.
+              <strong>UI/UX wireframing, frontend component testing, accessibility QA, client presentations, and  training</strong>. We explicitly reject publishing simulated feedback onto live merchant profiles, app stores, marketplace listings, or consumer directories.
             </p>
             <p>
               To preserve clarity for product teams across international jurisdictions, our guides reference primary regulatory guidance rather than vague summaries:

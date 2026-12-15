@@ -91,7 +91,7 @@ export function DiscordChatGuide() {
     },
     {
       q: "3. Is using a Discord DM mockup tool legal?",
-      a: "Using a Discord DM mockup tool no signup platform for demonstrations, educational content, UI testing, or design presentations is generally acceptable. However, deceptive use, impersonation, or misleading communication may violate laws or platform policies depending on intent.",
+      a: "Using a Discord DM mockup tool no signup platform for demonstrations,  content, UI testing, or design presentations is generally acceptable. However, deceptive use, impersonation, or misleading communication may violate laws or platform policies depending on intent.",
     },
     {
       q: "4. Can I customize usernames and profile pictures?",
@@ -103,7 +103,7 @@ export function DiscordChatGuide() {
     },
     {
       q: "6. Are Discord chat generators safe to use?",
-      a: "Reputable Discord messaging mockup generator platforms are generally safe when used responsibly. Users should avoid uploading sensitive personal information and should use generated mockups ethically for demonstrations, educational content, testing, or presentations only.",
+      a: "Reputable Discord messaging mockup generator platforms are generally safe when used responsibly. Users should avoid uploading sensitive personal information and should use generated mockups ethically for demonstrations,  content, testing, or presentations only.",
     },
     {
       q: "7. Can businesses use Discord chat mockups commercially?",
@@ -123,17 +123,17 @@ export function DiscordChatGuide() {
     },
     {
       q: "11. What limitations do fake Discord generators have?",
-      a: "Although these tools create highly realistic messaging previews, they do not connect to actual Discord accounts or send real messages. They are intended strictly for mockups, educational demonstrations, testing environments, design previews, and professional presentation workflows.",
+      a: "Although these tools create highly realistic messaging previews, they do not connect to actual Discord accounts or send real messages. They are intended strictly for mockups,  demonstrations, testing environments, design previews, and professional presentation workflows.",
     },
   ];
 
   return (
     <div className="space-y-16 py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-      
+
       {/* Hero Banner with Discord Blurple/Indigo Styling */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-tr from-[#313338] via-[#5865F2]/20 to-[#434ECF]/30 p-8 sm:p-12 shadow-2xl border border-indigo-500/20">
         <div className="absolute inset-0 bg-black/10 mix-blend-overlay" />
-        
+
         {/* Top brand header accent bar */}
         <div className="absolute top-0 left-0 w-full h-1.5 bg-[#5865F2]" />
 
@@ -152,7 +152,7 @@ export function DiscordChatGuide() {
 
       {/* Grid: What is it & Discord Comment Mockup Use */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-        
+
         {/* What is Fake Discord Chat Generator */}
         <div className="lg:col-span-6 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 flex flex-col justify-between">
           <div className="space-y-4">
@@ -226,7 +226,7 @@ export function DiscordChatGuide() {
 
       {/* Grid: Features & Platforms Supported */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-        
+
         {/* Features */}
         <div className="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 flex flex-col justify-between">
           <div className="space-y-5">
@@ -236,7 +236,7 @@ export function DiscordChatGuide() {
               </div>
               <h3 className="text-xl font-bold text-slate-900">Key Features</h3>
             </div>
-            
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
               {features.map((feat, idx) => (
                 <div key={idx} className="flex gap-2 items-start">
@@ -372,7 +372,7 @@ export function DiscordChatGuide() {
         <div className="space-y-2">
           <h4 className="font-bold text-slate-900 text-base">Important Disclaimer</h4>
           <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-            This fake discord chat generator and discord chat mockup style tool are intended strictly for mockups, demonstrations, educational examples, interface testing, design previews, and creative presentations only. Users must not use generated screenshots or simulated conversations to deceive individuals, impersonate real users, distribute misleading content, or create fake engagement.
+            This fake discord chat generator and discord chat mockup style tool are intended strictly for mockups, demonstrations,  examples, interface testing, design previews, and creative presentations only. Users must not use generated screenshots or simulated conversations to deceive individuals, impersonate real users, distribute misleading content, or create fake engagement.
           </p>
           <p className="text-slate-500 text-xs italic">
             Users assume full responsibility for how generated mockups, screenshots, and conversation previews are created, distributed, or presented.
@@ -401,7 +401,7 @@ export function DiscordChatGuide() {
                 <span className="font-bold text-slate-900 text-sm sm:text-base leading-snug">{faq.q}</span>
                 <HelpCircle size={18} className="text-slate-400 shrink-0 ml-2" />
               </button>
-              
+
               {activeFaq === idx && (
                 <div className="p-4 border-t border-slate-100 bg-white text-slate-600 text-xs sm:text-sm leading-relaxed">
                   {faq.a}

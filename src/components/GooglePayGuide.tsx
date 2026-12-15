@@ -58,7 +58,7 @@ export function GooglePayGuide() {
   const faqs = [
     {
       q: "What is a Google Pay receipt generator?",
-      a: "A Google Pay receipt generator is a web application that creates simulated GPay payment confirmation screenshots for app prototyping, design wireframing, and educational workshops.",
+      a: "A Google Pay receipt generator is a web application that creates simulated GPay payment confirmation screenshots for app prototyping, design wireframing, and  workshops.",
     },
     {
       q: "Is this GPay receipt generator free?",
@@ -66,7 +66,7 @@ export function GooglePayGuide() {
     },
     {
       q: "Can I use generated GPay screenshots for real payment verification?",
-      a: "No. All generated content is strictly fictional and intended for UI/UX wireframing, client presentations, and educational workshops only.",
+      a: "No. All generated content is strictly fictional and intended for UI/UX wireframing, client presentations, and  workshops only.",
     },
   ];
 
@@ -182,7 +182,7 @@ export function GooglePayGuide() {
         <div className="space-y-2">
           <h4 className="font-extrabold text-[#F8FAFC] text-base">Ethical Usage Policy</h4>
           <p className="text-[#94A3B8] text-xs sm:text-sm leading-relaxed">
-            This Google Pay receipt generator is designed strictly for UI design, educational presentations, and software demonstrations. Generated receipts are simulated. Do not use for fraudulent payment claims.
+            This Google Pay receipt generator is designed strictly for UI design,  presentations, and software demonstrations. Generated receipts are simulated. Do not use for fraudulent payment claims.
           </p>
         </div>
       </div>

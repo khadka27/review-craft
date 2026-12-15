@@ -216,7 +216,7 @@ Generating review-style graphics using tools like ReviewCraft is completely ethi
 - Internal design wireframes and Figma files.
 - Portfolio projects showcasing UI/UX design capabilities.
 - Pitch deck presentations for unreleased software concepts.
-- Educational materials and marketing training workshops.
+-  materials and marketing training workshops.
 
 #### Unlawful & Prohibited Uses
 It is strictly illegal and unethical to:

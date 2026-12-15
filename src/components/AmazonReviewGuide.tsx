@@ -46,7 +46,7 @@ export function AmazonReviewGuide() {
     },
     {
       q: "Is This for Posting Real Reviews on Amazon?",
-      a: "No, the page is positioned for simulated, educational, internal, and presentation-focused use rather than deceptive publishing. Any generated content should be treated as mockup material, not as authentic customer feedback to be presented as real.",
+      a: "No, the page is positioned for simulated, , internal, and presentation-focused use rather than deceptive publishing. Any generated content should be treated as mockup material, not as authentic customer feedback to be presented as real.",
     },
   ];
 
@@ -91,11 +91,11 @@ export function AmazonReviewGuide() {
 
   return (
     <div className="space-y-16 py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-      
+
       {/* Hero Banner with Amazon Styling */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-amber-950 via-slate-900 to-orange-950 p-8 sm:p-12 shadow-2xl border border-amber-500/20">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,153,0,0.15),transparent_45%)]" />
-        
+
         {/* Top brand header accent bar */}
         <div className="absolute top-0 left-0 w-full h-1.5 bg-[#FF9900]" />
 
@@ -107,7 +107,7 @@ export function AmazonReviewGuide() {
             Amazon-Style Review Mockup Builder
           </h2>
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
-            Create realistic Amazon review-style mockups in seconds. Customize star ratings, buyer feedback, reviewer names, verified purchase badges, helpful votes, review dates, and product images to generate polished Amazon-style screenshots for product pages, landing pages, demos, client presentations, UI testing, marketing creatives, and educational projects.
+            Create realistic Amazon review-style mockups in seconds. Customize star ratings, buyer feedback, reviewer names, verified purchase badges, helpful votes, review dates, and product images to generate polished Amazon-style screenshots for product pages, landing pages, demos, client presentations, UI testing, marketing creatives, and  projects.
           </p>
           <p className="text-sm text-slate-400 mt-4 leading-relaxed">
             Perfect for designers, marketers, ecommerce brands, agencies, and developers who need clean, presentation-ready review mockups without using real customer data.
@@ -117,7 +117,7 @@ export function AmazonReviewGuide() {
 
       {/* Grid: 2 columns for Features & Customizations */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-        
+
         {/* Left Card: Features */}
         <div className="lg:col-span-6 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 flex flex-col justify-between">
           <div className="space-y-5">
@@ -130,7 +130,7 @@ export function AmazonReviewGuide() {
             <p className="text-slate-600 text-sm leading-relaxed">
               Tailored controls for ecommerce listings, marketplaces, and detail page layouts where verified purchase badges and helpful votes are essential visual cues.
             </p>
-            
+
             <div className="space-y-3 pt-2">
               {[
                 "Generate realistic Amazon review-style mockups",
@@ -162,7 +162,7 @@ export function AmazonReviewGuide() {
             <p className="text-slate-600 text-sm leading-relaxed">
               You can edit the review text, star rating, reviewer information, posting date, verified purchase badge, helpful vote counts, review images, and visual layout to match the exact scenario you want to present. This makes the tool useful for flexible Amazon-style review screenshots in prototypes, mockups, product pages, and visual presentations.
             </p>
-            
+
             <div className="border-t border-slate-200 pt-4 space-y-2">
               <span className="text-xs font-bold text-orange-600 uppercase tracking-widest block">Flexible Editing Controls</span>
               <p className="text-slate-700 text-xs sm:text-sm leading-relaxed">
@@ -285,7 +285,7 @@ export function AmazonReviewGuide() {
         <div className="space-y-2">
           <h4 className="font-bold text-slate-900 text-base">Responsible Use and Limitations</h4>
           <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-            This tool is designed for mockups, prototypes, internal demos, educational work, design previews, and presentation materials. Generated review content should be treated as simulated material and clearly identified as mockup content rather than real customer feedback. It should not be used to mislead customers, impersonate real buyers, or publish deceptive review content as if it were genuine.
+            This tool is designed for mockups, prototypes, internal demos,  work, design previews, and presentation materials. Generated review content should be treated as simulated material and clearly identified as mockup content rather than real customer feedback. It should not be used to mislead customers, impersonate real buyers, or publish deceptive review content as if it were genuine.
           </p>
         </div>
       </div>
@@ -311,7 +311,7 @@ export function AmazonReviewGuide() {
                 <span className="font-bold text-slate-900 text-sm sm:text-base leading-snug">{faq.q}</span>
                 <HelpCircle size={18} className="text-slate-400 shrink-0 ml-2" />
               </button>
-              
+
               {activeFaq === idx && (
                 <div className="p-4 border-t border-slate-100 bg-white text-slate-600 text-xs sm:text-sm leading-relaxed">
                   {faq.a}

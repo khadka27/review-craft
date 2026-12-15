@@ -7,7 +7,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4.1-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
 
-Generate realistic, authentic-looking social media reviews, chat conversations, and payment receipts with platform-specific styling. Perfect for mockups, presentations, educational purposes, and design prototypes.
+Generate realistic, authentic-looking social media reviews, chat conversations, and payment receipts with platform-specific styling. Perfect for mockups, presentations,  purposes, and design prototypes.
 
 ![ReviewCraft Demo](public/logo/logo.png)
 
@@ -133,7 +133,7 @@ Paytm, Stripe, Google Pay, BHIM UPI, PhonePe, Google Wallet, Apple Pay, Venmo, F
 ### **✅ Approved Uses**
 
 - **Design Mockups**: UI/UX portfolio pieces
-- **Educational Content**: Teaching about social media
+- ** Content**: Teaching about social media
 - **Presentations**: Business and academic demos
 - **Testing**: UI component development
 - **Marketing Materials**: Product showcases
@@ -205,7 +205,7 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 
 ## ⚠️ Disclaimer
 
-**Important**: This tool is designed for **educational purposes, mockups, and presentations only**. Creating fake reviews, deceptive chat logs, or fraudulent payment receipts is unethical and may violate platform terms of service. Always use generated content responsibly and in compliance with applicable laws and regulations.
+**Important**: This tool is designed for ** purposes, mockups, and presentations only**. Creating fake reviews, deceptive chat logs, or fraudulent payment receipts is unethical and may violate platform terms of service. Always use generated content responsibly and in compliance with applicable laws and regulations.
 
 ## 🙏 Acknowledgments
 

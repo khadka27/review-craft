@@ -45,7 +45,7 @@ export function YelpReviewGuide() {
     },
     {
       q: "Is This for Posting Real Reviews on Yelp?",
-      a: "No, the page is positioned for simulated, educational, internal, and presentation-focused use rather than deceptive publishing. Any generated content should be treated as mockup material, not as authentic customer feedback to be presented as real.",
+      a: "No, the page is positioned for simulated, , internal, and presentation-focused use rather than deceptive publishing. Any generated content should be treated as mockup material, not as authentic customer feedback to be presented as real.",
     },
   ];
 
@@ -90,11 +90,11 @@ export function YelpReviewGuide() {
 
   return (
     <div className="space-y-16 py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-      
+
       {/* Hero Banner with Yelp Styling */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-red-950 via-slate-900 to-rose-950 p-8 sm:p-12 shadow-2xl border border-red-500/20">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(211,35,35,0.15),transparent_45%)]" />
-        
+
         {/* Top brand header accent bar */}
         <div className="absolute top-0 left-0 w-full h-1.5 bg-[#D32323]" />
 
@@ -116,7 +116,7 @@ export function YelpReviewGuide() {
 
       {/* Grid: 2 columns for Features & Customizations */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-        
+
         {/* Left Card: Features */}
         <div className="lg:col-span-6 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 flex flex-col justify-between">
           <div className="space-y-5">
@@ -129,7 +129,7 @@ export function YelpReviewGuide() {
             <p className="text-slate-600 text-sm leading-relaxed">
               Designed for agencies, mockups, and local listings design concepts where review formatting determines component aesthetics.
             </p>
-            
+
             <div className="space-y-3 pt-2">
               {[
                 "Generate realistic Yelp-style review mockups",
@@ -160,7 +160,7 @@ export function YelpReviewGuide() {
             <p className="text-slate-600 text-sm leading-relaxed">
               You can edit the review text, star rating, reviewer name, posting date, business details, photo count, and visual layout to match the exact scenario you want to present. This makes the tool useful for flexible Yelp-style review screenshots in prototypes, mockups, landing pages, and visual presentations.
             </p>
-            
+
             <div className="border-t border-slate-200 pt-4 space-y-2">
               <span className="text-xs font-bold text-red-600 uppercase tracking-widest block">Flexible Editing Controls</span>
               <p className="text-slate-700 text-xs sm:text-sm leading-relaxed">
@@ -283,7 +283,7 @@ export function YelpReviewGuide() {
         <div className="space-y-2">
           <h4 className="font-bold text-slate-900 text-base">Responsible Use and Limitations</h4>
           <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-            This tool is designed for mockups, prototypes, internal demos, educational work, design previews, and presentation materials. Generated review content should be treated as simulated material and clearly identified as mockup content rather than real customer feedback. It should not be used to mislead customers, impersonate real people, or publish deceptive review content as if it were genuine.
+            This tool is designed for mockups, prototypes, internal demos,  work, design previews, and presentation materials. Generated review content should be treated as simulated material and clearly identified as mockup content rather than real customer feedback. It should not be used to mislead customers, impersonate real people, or publish deceptive review content as if it were genuine.
           </p>
         </div>
       </div>
@@ -309,7 +309,7 @@ export function YelpReviewGuide() {
                 <span className="font-bold text-slate-900 text-sm sm:text-base leading-snug">{faq.q}</span>
                 <HelpCircle size={18} className="text-slate-400 shrink-0 ml-2" />
               </button>
-              
+
               {activeFaq === idx && (
                 <div className="p-4 border-t border-slate-100 bg-white text-slate-600 text-xs sm:text-sm leading-relaxed">
                   {faq.a}

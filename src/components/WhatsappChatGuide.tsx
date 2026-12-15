@@ -58,7 +58,7 @@ export function WhatsappChatGuide() {
   const faqs = [
     {
       q: "What is a WhatsApp chat generator?",
-      a: "A WhatsApp chat generator is a web-based mockup builder that allows users to create simulated WhatsApp conversation screenshots. Marketers, UX designers, and content creators use it to build social proof visual assets, landing page testimonials, and educational materials.",
+      a: "A WhatsApp chat generator is a web-based mockup builder that allows users to create simulated WhatsApp conversation screenshots. Marketers, UX designers, and content creators use it to build social proof visual assets, landing page testimonials, and  materials.",
     },
     {
       q: "Is this WhatsApp chat creator free?",
@@ -190,7 +190,7 @@ export function WhatsappChatGuide() {
         <div className="space-y-2">
           <h4 className="font-extrabold text-slate-900 text-base">Ethical Usage Policy</h4>
           <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-            This WhatsApp chat generator is strictly intended for UI design, social proof testimonials, and educational demonstrations. Generated chats are simulated. Do not use for impersonation or deceptive activity.
+            This WhatsApp chat generator is strictly intended for UI design, social proof testimonials, and  demonstrations. Generated chats are simulated. Do not use for impersonation or deceptive activity.
           </p>
         </div>
       </div>

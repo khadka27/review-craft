@@ -9,7 +9,7 @@ interface MetadataProps {
 
 export function constructMetadata({
   title = "ReviewCraft - AI-Powered Social Media Review Generator",
-  description = "Generate realistic, authentic-looking social media reviews for educational purposes, mockups, and presentations. Supports 40+ platforms including Reddit, Twitter, Instagram, Amazon, Google, App Store, and more.",
+  description = "Generate realistic, authentic-looking social media reviews for  purposes, mockups, and presentations. Supports 40+ platforms including Reddit, Twitter, Instagram, Amazon, Google, App Store, and more.",
   image = "/logo/logo.png",
   noIndex = false,
 }: MetadataProps = {}): Metadata {

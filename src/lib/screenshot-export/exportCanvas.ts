@@ -146,7 +146,10 @@ async function prepareLogicalClone(
     badge.textContent = options.disclosureText;
     clone.style.position = "relative";
     clone.appendChild(badge);
-  } else if (options.disclosureMode === "footer") {
+  } else if (
+    options.disclosureMode === "footer" &&
+    !clone.querySelector('[data-disclosure-bar="true"]')
+  ) {
     const footer = document.createElement("div");
     footer.style.width = "100%";
     footer.style.padding = "6px 12px";
@@ -228,7 +231,7 @@ export async function renderLogicalCanvasDataUrl(
   const transparentBackground = Boolean(request.transparentBackground && format !== "jpeg");
   const disclosureMode = request.disclosureMode ?? "clean";
   const disclosureText =
-    request.disclosureText || "SIMULATED PROTOTYPE • EDUCATIONAL MOCKUP";
+    request.disclosureText || "SIMULATED PROTOTYPE •  MOCKUP";
 
   const { target, width, height, cleanup } = await prepareLogicalClone(source, {
     transparentBackground,
@@ -260,24 +263,24 @@ export async function renderLogicalCanvasDataUrl(
         request.customWidth || request.customHeight
           ? outputCanvas.toDataURL("image/png")
           : await toPng(target, {
-              width,
-              height,
-              pixelRatio,
-              backgroundColor: captureBackground,
-              cacheBust: true,
-            });
+            width,
+            height,
+            pixelRatio,
+            backgroundColor: captureBackground,
+            cacheBust: true,
+          });
     } else if (format === "jpeg") {
       dataUrl =
         request.customWidth || request.customHeight
           ? outputCanvas.toDataURL("image/jpeg", quality)
           : await toJpeg(target, {
-              width,
-              height,
-              pixelRatio,
-              quality,
-              backgroundColor: "#ffffff",
-              cacheBust: true,
-            });
+            width,
+            height,
+            pixelRatio,
+            quality,
+            backgroundColor: "#ffffff",
+            cacheBust: true,
+          });
     } else if (format === "webp") {
       dataUrl = outputCanvas.toDataURL("image/webp", quality);
     } else {

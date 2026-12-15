@@ -13,6 +13,7 @@ interface ViewportContainerProps {
   showStatusBar?: boolean;
   showHomeIndicator?: boolean;
   exportId?: string;
+  viewportId?: string;
   children: React.ReactNode;
 }
 
@@ -28,12 +29,13 @@ export const ViewportContainer: React.FC<ViewportContainerProps> = ({
   showStatusBar = true,
   showHomeIndicator = true,
   exportId,
+  viewportId,
   children,
 }) => {
   return (
     <DeviceFrame device={device} presentationMode={presentationMode}>
       <div
-        id={exportId}
+        id={exportId ?? viewportId}
         data-logical-width={device.logicalWidth}
         data-logical-height={device.logicalHeight}
         data-device-id={device.id}

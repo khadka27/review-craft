@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     template: "%s | ReviewCraft",
   },
   description:
-    "Design realistic review interface mockups, social proof prototypes, and feedback component visuals for UI/UX testing, client presentations, product demos, and educational projects.",
+    "Design realistic review interface mockups, social proof prototypes, and feedback component visuals for UI/UX testing, client presentations, product demos, and  projects.",
   keywords: [
     "review UI mockup generator",
     "Google review mockup generator",
@@ -87,7 +87,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Review Mockup & Social Proof UI Prototype Generator | ReviewCraft",
     description:
-      "Design realistic review interface mockups and social proof prototypes for UI design, client presentations, and educational projects.",
+      "Design realistic review interface mockups and social proof prototypes for UI design, client presentations, and  projects.",
     images: ["/logo/logo.png"],
   },
   alternates: {

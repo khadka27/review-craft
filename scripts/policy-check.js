@@ -59,7 +59,7 @@ function scanDirectory(dirPath, violations = []) {
       lines.forEach((line, index) => {
         for (const item of FORBIDDEN_PATTERNS) {
           if (item.pattern.test(line)) {
-            // Check if line is inside an allowed educational/policy disclaimer line
+            // Check if line is inside an allowed /policy disclaimer line
             const isExempt = ALLOWED_CONTEXTS.some(ctx => ctx.test(line));
             if (!isExempt) {
               violations.push({

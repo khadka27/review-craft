@@ -65,7 +65,7 @@ export function ImessageChatGuide() {
       desc: "Download high-res PNG screenshots or copy structured data for seamless use in Figma, Sketch, presentations, and portfolio case studies.",
     },
     {
-      title: "Educational & Demo Labels",
+      title: " & Demo Labels",
       desc: "Automatically add 'Mockup,' 'Demo,' or 'Fictional Chat' badges to keep your imessage screenshot generator output transparent and responsible.",
     },
   ];
@@ -100,7 +100,7 @@ export function ImessageChatGuide() {
   const faqs = [
     {
       q: "Is this generator connected to Apple or iMessage?",
-      a: "No. It is an independent design and educational tool and is not affiliated with, endorsed by, or connected to Apple Inc.",
+      a: "No. It is an independent design and  tool and is not affiliated with, endorsed by, or connected to Apple Inc.",
     },
     {
       q: "Are these chats based on real conversations?",
@@ -118,11 +118,11 @@ export function ImessageChatGuide() {
 
   return (
     <div className="space-y-16 py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-      
+
       {/* Hero Banner with iOS Blue/Slate Styling */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-tr from-slate-900 via-sky-950 to-blue-950 p-8 sm:p-12 shadow-2xl border border-blue-500/20">
         <div className="absolute inset-0 bg-black/10 mix-blend-overlay" />
-        
+
         {/* Top brand header accent bar */}
         <div className="absolute top-0 left-0 w-full h-1.5 bg-[#007aff]" />
 
@@ -134,14 +134,14 @@ export function ImessageChatGuide() {
             iMessage Chat Generator
           </h2>
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
-            iMessage is Apple’s default messaging platform, known for its clean interface and signature blue/gray bubbles. This fake iPhone text message generator helps you instantly create believable iMessage conversations you can use in mockups, prototypes, and educational projects.
+            iMessage is Apple’s default messaging platform, known for its clean interface and signature blue/gray bubbles. This fake iPhone text message generator helps you instantly create believable iMessage conversations you can use in mockups, prototypes, and  projects.
           </p>
         </div>
       </div>
 
       {/* Grid: What is it & Why Use iPhone Chat Mockups? */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-        
+
         {/* What This iMessage Tool Does */}
         <div className="lg:col-span-6 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 flex flex-col justify-between">
           <div className="space-y-4">
@@ -232,7 +232,7 @@ export function ImessageChatGuide() {
 
       {/* Grid: Features & Target Audience */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-        
+
         {/* Features */}
         <div className="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 flex flex-col justify-between">
           <div className="space-y-5">
@@ -242,7 +242,7 @@ export function ImessageChatGuide() {
               </div>
               <h3 className="text-xl font-bold text-slate-900">Features Of This Generator</h3>
             </div>
-            
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
               {features.map((feat, idx) => (
                 <div key={idx} className="space-y-1">
@@ -266,7 +266,7 @@ export function ImessageChatGuide() {
               </div>
               <h3 className="text-xl font-bold text-slate-900">Who This Fake iMessage Chat Generator Is For</h3>
             </div>
-            
+
             <div className="space-y-4 pt-1">
               {[
                 { title: "UI and UX Designers", desc: "Fill messaging flows with realistic conversations. Turn plain wireframes into high-fidelity designs." },
@@ -378,7 +378,7 @@ export function ImessageChatGuide() {
                 <span className="font-bold text-slate-900 text-sm sm:text-base leading-snug">{faq.q}</span>
                 <HelpCircle size={18} className="text-slate-400 shrink-0 ml-2" />
               </button>
-              
+
               {activeFaq === idx && (
                 <div className="p-4 border-t border-slate-100 bg-white text-slate-600 text-xs sm:text-sm leading-relaxed">
                   {faq.a}

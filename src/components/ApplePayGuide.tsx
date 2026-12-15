@@ -66,7 +66,7 @@ export function ApplePayGuide() {
     },
     {
       q: "Can I use generated Apple Pay screenshots for real payment claims?",
-      a: "No. All generated content is strictly fictional and intended for UI/UX wireframing, client presentations, and educational workshops only.",
+      a: "No. All generated content is strictly fictional and intended for UI/UX wireframing, client presentations, and  workshops only.",
     },
   ];
 
@@ -182,7 +182,7 @@ export function ApplePayGuide() {
         <div className="space-y-2">
           <h4 className="font-extrabold text-[#F8FAFC] text-base">Ethical Usage Policy</h4>
           <p className="text-[#94A3B8] text-xs sm:text-sm leading-relaxed">
-            This Apple Pay generator is designed strictly for UI design, educational presentations, and software demonstrations. All generated content is fictional. Do not use for fraudulent claims.
+            This Apple Pay generator is designed strictly for UI design,  presentations, and software demonstrations. All generated content is fictional. Do not use for fraudulent claims.
           </p>
         </div>
       </div>

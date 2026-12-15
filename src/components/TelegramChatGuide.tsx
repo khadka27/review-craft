@@ -185,7 +185,7 @@ export function TelegramChatGuide() {
         <div className="space-y-2">
           <h4 className="font-extrabold text-slate-900 text-base">Ethical Usage Policy</h4>
           <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-            This Telegram chat generator is strictly intended for UI design, educational presentations, and marketing demonstrations. Generated chats are simulated. Do not use for deceptive activity.
+            This Telegram chat generator is strictly intended for UI design,  presentations, and marketing demonstrations. Generated chats are simulated. Do not use for deceptive activity.
           </p>
         </div>
       </div>

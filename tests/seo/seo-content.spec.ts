@@ -29,7 +29,7 @@ const SEO_AUDIT_ROUTES = [
   {
     route: "/payment/phonepe",
     expectedTitle: /PhonePe UPI Verification & Fraud Prevention Guide/i,
-    expectedSection: /How to Verify Authentic PhonePe Settlements Safely/i,
+    expectedSection: /How to Verify Authentic PhonePe UPI Settlements Safely/i,
   },
   {
     route: "/payment/cashapp",
@@ -72,7 +72,7 @@ test.describe("Technical SEO & Content Verification Suite", () => {
         JSON.parse(raw);
       }
 
-      // Verify educational/SEO body section rendered in DOM
+      // Verify /SEO body section rendered in DOM
       await expect(page.getByText(item.expectedSection).first()).toBeVisible();
 
       // Confirm zero horizontal overflow on mobile

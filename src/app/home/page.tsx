@@ -725,7 +725,7 @@ const HomePage = () => {
         <p className="max-w-7xl mx-auto flex items-center justify-center gap-2">
           <span className="inline-block w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
           <span>
-            <strong>Responsible-Use Notice:</strong> All generated content is simulated and intended exclusively for visual design, UI/UX prototyping, software testing, and educational purposes.
+            <strong>Responsible-Use Notice:</strong> All generated content is simulated and intended exclusively for visual design, UI/UX prototyping, software testing, and  purposes.
           </span>
         </p>
       </div>
@@ -891,8 +891,8 @@ const HomePage = () => {
                     type="button"
                     onClick={() => setActiveCategory(tab.key)}
                     className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${isActive
-                        ? "bg-[#6366F1] text-white border-[#6366F1] shadow-sm"
-                        : "bg-white text-gray-700 border-gray-200 hover:border-indigo-300 hover:text-indigo-700"
+                      ? "bg-[#6366F1] text-white border-[#6366F1] shadow-sm"
+                      : "bg-white text-gray-700 border-gray-200 hover:border-indigo-300 hover:text-indigo-700"
                       }`}
                   >
                     <span>{tab.label}</span>
@@ -920,8 +920,8 @@ const HomePage = () => {
                     type="button"
                     onClick={() => setRegionFilter(reg.key as "all" | "au" | "cn")}
                     className={`px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${active
-                        ? "bg-slate-900 text-white border-slate-900 shadow-sm"
-                        : "bg-white text-gray-700 border-gray-200 hover:border-slate-400"
+                      ? "bg-slate-900 text-white border-slate-900 shadow-sm"
+                      : "bg-white text-gray-700 border-gray-200 hover:border-slate-400"
                       }`}
                   >
                     {reg.label}
@@ -1161,7 +1161,7 @@ const HomePage = () => {
               Learn About Review UI Mockups & Social Proof Design
             </h2>
             <p className="mt-4 text-lg text-indigo-200">
-              Read our educational guides on UI component layout, accessibility standards, and responsible prototyping.
+              Read our  guides on UI component layout, accessibility standards, and responsible prototyping.
             </p>
           </div>
 

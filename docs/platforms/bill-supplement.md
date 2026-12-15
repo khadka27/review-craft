@@ -12,7 +12,7 @@
 
 ## Overview
 
-Customizable educational billing sheet template with clear sample watermark labeling.
+Customizable  billing sheet template with clear sample watermark labeling.
 
 ## Typography Tokens
 

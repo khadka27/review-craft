@@ -35,14 +35,14 @@ export default function AcceptableUsePage() {
           <div className="space-y-6 text-gray-700 leading-7">
             <section>
               <h2 className="text-2xl font-semibold text-gray-900 mb-3">
-                1. Permitted Prototyping & Educational Use
+                1. Permitted Prototyping &  Use
               </h2>
               <p className="mb-3">ReviewCraft strictly permits the use of its visual component generators for:</p>
               <ul className="list-disc pl-6 space-y-2">
                 <li><strong>UI/UX Prototyping & Wireframing</strong>: Designing layout components for landing pages, web applications, and mobile interfaces in design tools like Figma or Adobe XD.</li>
                 <li><strong>Design Presentations & Client Pitch Decks</strong>: Illustrating how user feedback card sections will appear in completed client projects.</li>
                 <li><strong>Software QA & Usability Testing</strong>: Evaluating font wrapping, line breaks, and responsive screen breakpoints across desktop and mobile devices.</li>
-                <li><strong>Educational & Training Demonstrations</strong>: Classroom instruction, design system benchmarking, and UX research exercises.</li>
+                <li><strong> & Training Demonstrations</strong>: Classroom instruction, design system benchmarking, and UX research exercises.</li>
                 <li><strong>Fictional Demos</strong>: Product walk-through videos and portfolio case studies featuring clearly labeled fictional feedback.</li>
               </ul>
             </section>

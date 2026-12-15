@@ -52,7 +52,7 @@ export interface SeoPlatformContent {
   features: string[];
   useCases: SeoUseCaseItem[];
   examples: SeoExampleItem[];
-  educationalSection: {
+  Section: {
     heading: string;
     paragraphs: string[];
     guidanceTitle: string;

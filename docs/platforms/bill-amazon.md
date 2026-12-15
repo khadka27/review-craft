@@ -12,7 +12,7 @@
 
 ## Overview
 
-Educational sample retail order invoice layout using fictional merchant and buyer records.
+ sample retail order invoice layout using fictional merchant and buyer records.
 
 ## Typography Tokens
 

@@ -49,7 +49,7 @@ Fictional UI sandbox demonstrating Google Wallet screen structure with simulated
 
 - Renders cleanly inside `ViewportContainer` and `CanvasScaler` across all 13 presets (`360px` mobile up to `1920px` Full HD).
 - Exports at `1x`, `2x`, `3x`, or `4x` DPR via `exportCanvasToFile` after `document.fonts.ready` and `img.decode()`.
-- **Financial Sandbox Safeguard:** Retains clear educational/prototype labeling on exports so financial layouts are never mistaken for transaction records.
+- **Financial Sandbox Safeguard:** Retains clear /prototype labeling on exports so financial layouts are never mistaken for transaction records.
 
 ## Limitations & Notes
 

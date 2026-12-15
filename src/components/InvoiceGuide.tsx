@@ -181,7 +181,7 @@ export function InvoiceGuide() {
         <div className="space-y-2">
           <h4 className="font-extrabold text-[#F8FAFC] text-base">Ethical Usage Policy</h4>
           <p className="text-[#94A3B8] text-xs sm:text-sm leading-relaxed">
-            This invoice generator is strictly intended for UI design, educational presentations, and software demonstrations. Generated invoices are fictional. Do not use for fraudulent tax claims or commercial deception.
+            This invoice generator is strictly intended for UI design,  presentations, and software demonstrations. Generated invoices are fictional. Do not use for fraudulent tax claims or commercial deception.
           </p>
         </div>
       </div>

@@ -114,7 +114,7 @@ export function Generic1StarReviewGuide() {
     },
     {
       q: "Is it ethical to use a bad review generator?",
-      a: "These tools are designed strictly for UI/UX design, educational purposes, and internal training. They should never be used to post fraudulent reviews on live platforms to harm competitors or deceive consumers.",
+      a: "These tools are designed strictly for UI/UX design,  purposes, and internal training. They should never be used to post fraudulent reviews on live platforms to harm competitors or deceive consumers.",
     },
     {
       q: "Which platforms does the 1 star rating maker support?",
@@ -124,11 +124,11 @@ export function Generic1StarReviewGuide() {
 
   return (
     <div className="space-y-16 py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-      
+
       {/* Hero Banner with Red Styling for 1-Star reviews */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-red-950 via-slate-900 to-rose-950 p-8 sm:p-12 shadow-2xl border border-red-500/20">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(239,68,68,0.15),transparent_45%)]" />
-        
+
         {/* Top brand header accent bar */}
         <div className="absolute top-0 left-0 w-full h-1.5 bg-[#EF4444]" />
 
@@ -171,7 +171,7 @@ export function Generic1StarReviewGuide() {
 
       {/* Grid: Features & Target Audience */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-        
+
         {/* Features list */}
         <div className="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 flex flex-col justify-between">
           <div className="space-y-5">
@@ -181,7 +181,7 @@ export function Generic1StarReviewGuide() {
               </div>
               <h3 className="text-xl font-bold text-slate-900">Features That Make It Faster</h3>
             </div>
-            
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               {features.map((feat, idx) => (
                 <div key={idx} className="space-y-1">
@@ -205,7 +205,7 @@ export function Generic1StarReviewGuide() {
               </div>
               <h3 className="text-xl font-bold text-slate-900">Who This Rating Maker Is For</h3>
             </div>
-            
+
             <div className="space-y-4 pt-1">
               {targetUsers.map((user, idx) => (
                 <div key={idx} className="flex gap-3 items-start">
@@ -283,7 +283,7 @@ export function Generic1StarReviewGuide() {
                 <span className="font-bold text-slate-900 text-sm sm:text-base leading-snug">{faq.q}</span>
                 <HelpCircle size={18} className="text-slate-400 shrink-0 ml-2" />
               </button>
-              
+
               {activeFaq === idx && (
                 <div className="p-4 border-t border-slate-100 bg-white text-slate-600 text-xs sm:text-sm leading-relaxed">
                   {faq.a}

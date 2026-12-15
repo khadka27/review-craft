@@ -110,7 +110,7 @@ const nextConfig = {
   // Environment variables
   env: {
     SITE_NAME: 'ReviewCraft',
-    SITE_DESCRIPTION: 'AI-Powered Social Media Review Generator for Educational Purposes'
+    SITE_DESCRIPTION: 'AI-Powered Social Media Review Generator for  Purposes'
   },
 
   // Compression

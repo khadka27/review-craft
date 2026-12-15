@@ -66,7 +66,7 @@ export function PaytmGuide() {
     },
     {
       q: "Can I use generated Paytm receipts for real commercial transactions?",
-      a: "No. All generated receipts are strictly fictional and intended for UI/UX wireframing, client presentations, and educational workshops only.",
+      a: "No. All generated receipts are strictly fictional and intended for UI/UX wireframing, client presentations, and  workshops only.",
     },
     {
       q: "What export formats are supported?",
@@ -137,7 +137,7 @@ export function PaytmGuide() {
               <h3 className="text-xl font-extrabold text-[#F8FAFC]">Prototyping Workflows</h3>
             </div>
             <p className="text-[#94A3B8] text-sm leading-relaxed">
-              Ideal for fintech app wireframes, e-commerce checkout demos, client pitch presentations, and educational digital payment security demonstrations.
+              Ideal for fintech app wireframes, e-commerce checkout demos, client pitch presentations, and  digital payment security demonstrations.
             </p>
           </div>
         </div>
@@ -194,7 +194,7 @@ export function PaytmGuide() {
         <div className="space-y-2">
           <h4 className="font-extrabold text-[#F8FAFC] text-base">Ethical Usage Policy</h4>
           <p className="text-[#94A3B8] text-xs sm:text-sm leading-relaxed">
-            This Paytm receipt builder is designed strictly for UI design, educational demonstrations, and software presentations. All content is simulated. Do not use generated receipts for fraudulent activities.
+            This Paytm receipt builder is designed strictly for UI design,  demonstrations, and software presentations. All content is simulated. Do not use generated receipts for fraudulent activities.
           </p>
         </div>
       </div>

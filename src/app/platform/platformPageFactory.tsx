@@ -86,7 +86,7 @@ export const platformMeta: Record<
       "Social media marketing mockups",
       "Public relations crisis demos",
       "X-platform UI design testing",
-      "Educational social media safety content",
+      " social media safety content",
     ],
     faqs: [
       {
@@ -437,7 +437,7 @@ export const platformMeta: Record<
     useCases: [
       "Local restaurant & service business mockups",
       "Yelp page design prototypes for agencies",
-      "Reputation management educational demos",
+      "Reputation management  demos",
       "Pitch deck customer feedback visuals",
     ],
     faqs: [
@@ -730,7 +730,7 @@ export const platformMeta: Record<
       "Film and TV marketing mockups",
       "Entertainment news site prototypes",
       "Cinematic project proposals",
-      "Media study educational presentations",
+      "Media study  presentations",
     ],
     faqs: [
       {
@@ -1154,7 +1154,7 @@ export const platformMeta: Record<
   },
   ebay: {
     name: "eBay Review Generator - Create Buyer & Seller Feedback Mockups",
-    description: "Create realistic eBay buyer feedback and star rating screenshots for design mockups, presentations, and educational projects.",
+    description: "Create realistic eBay buyer feedback and star rating screenshots for design mockups, presentations, and  projects.",
     theme: {
       pageGradient: "bg-gradient-to-br from-zinc-50 via-white to-slate-50",
       heroGradient:
@@ -1235,7 +1235,7 @@ export const platformMeta: Record<
   },
   bestbuy: {
     name: "Best Buy Review Generator - Tech Product Review Screenshots",
-    description: "Create realistic Best Buy tech product review screenshots for electronics mockups, pitch decks, and educational projects.",
+    description: "Create realistic Best Buy tech product review screenshots for electronics mockups, pitch decks, and  projects.",
     theme: {
       pageGradient: "bg-gradient-to-br from-blue-50 via-white to-yellow-50",
       heroGradient: "bg-gradient-to-r from-[#0046be] to-[#fff200]",
@@ -1759,32 +1759,32 @@ export function renderPlatformPage(platform: Platform) {
       seoContent={seoContent}
       platformCategory={
         platform === "ecommerce" ||
-        [
-          "amazon",
-          "ebay",
-          "walmart",
-          "bestbuy",
-          "etsy",
-          "aliexpress",
-          "alibaba",
-          "daraz",
-          "flipkart",
-          "shopify",
-          "productreview",
-          "taobao",
-          "jd",
-        ].includes(platform)
+          [
+            "amazon",
+            "ebay",
+            "walmart",
+            "bestbuy",
+            "etsy",
+            "aliexpress",
+            "alibaba",
+            "daraz",
+            "flipkart",
+            "shopify",
+            "productreview",
+            "taobao",
+            "jd",
+          ].includes(platform)
           ? "ecommerce"
-          : platform === "testimonial" || 
+          : platform === "testimonial" ||
             ["generic5star", "generic1star", "linkedin"].includes(platform)
-          ? "professional"
-          : ["reddit", "twitter", "instagram", "facebook", "tiktok", "discord", "xiaohongshu"].includes(platform)
-          ? "social"
-          : ["steam", "imdb", "youtube", "playstore", "appstore"].includes(platform)
-          ? "entertainment"
-          : ["clutch", "bbb", "consumerreports", "g2", "capterra", "angi", "hipages", "airtasker", "oneflare"].includes(platform)
-          ? "business"
-          : undefined
+            ? "professional"
+            : ["reddit", "twitter", "instagram", "facebook", "tiktok", "discord", "xiaohongshu"].includes(platform)
+              ? "social"
+              : ["steam", "imdb", "youtube", "playstore", "appstore"].includes(platform)
+                ? "entertainment"
+                : ["clutch", "bbb", "consumerreports", "g2", "capterra", "angi", "hipages", "airtasker", "oneflare"].includes(platform)
+                  ? "business"
+                  : undefined
       }
       extraContent={
         platform === "testimonial" ? (

@@ -13,7 +13,7 @@
 3. **Studio Functional Suite (`1 / 1` Passed):**
    - Verified switching device presets (`iPhone 13` `390x844` -> `iPhone 16 Pro Max` `440x956`), filtering & switching platforms to `WhatsApp Chat`, and toggling light/dark themes.
 4. **Logical Canvas Export Suite (`1 / 1` Passed):**
-   - Verified DPR scale computation (`2x` -> `780 × 1688px`, `3x` -> `1170 × 2532px`) and enforced educational footer disclosure lock on financial sandbox exports (`PayID Australia Sandbox`).
+   - Verified DPR scale computation (`2x` -> `780 × 1688px`, `3x` -> `1170 × 2532px`) and enforced  footer disclosure lock on financial sandbox exports (`PayID Australia Sandbox`).
 
 ## SEO & Build Verification
 

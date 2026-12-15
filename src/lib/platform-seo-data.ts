@@ -97,7 +97,7 @@ function defaultUseCases(displayName: string, audienceLabel: string): { title: s
       description: `Test how 1-star complaints, 5-star praise, long usernames, and multi-line review bodies behave across desktop and mobile breakpoints without breaking grid alignment.`,
     },
     {
-      title: "Educational Case Studies & Design Systems",
+      title: " Case Studies & Design Systems",
       description: `Compare visual hierarchy, star placement, and badge contrast in classroom UX critiques and internal design-system documentation.`,
     },
   ];
@@ -264,7 +264,7 @@ const SEEDS: Record<Platform, PlatformSeed> = {
       },
       {
         q: "Can I post generated reviews to my Google listing?",
-        a: "No - that violates Google policy and US FTC rules against fake or misleading reviews. Use generated cards strictly as design mockups, prototypes, demos, and educational examples.",
+        a: "No - that violates Google policy and US FTC rules against fake or misleading reviews. Use generated cards strictly as design mockups, prototypes, demos, and  examples.",
       },
       {
         q: "Is it free?",

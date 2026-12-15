@@ -91,7 +91,7 @@ export function TwitterChatGuide() {
     },
     {
       q: "Is using a Twitter DM mockup tool legal?",
-      a: "Using a Twitter DM mockup tool no signup platform for demonstrations, educational content, interface testing, or creative presentations is generally acceptable. However, deceptive use, impersonation, or misleading communication may violate laws or platform policies depending on usage intent.",
+      a: "Using a Twitter DM mockup tool no signup platform for demonstrations,  content, interface testing, or creative presentations is generally acceptable. However, deceptive use, impersonation, or misleading communication may violate laws or platform policies depending on usage intent.",
     },
     {
       q: "Can I customize usernames and profile pictures?",
@@ -103,7 +103,7 @@ export function TwitterChatGuide() {
     },
     {
       q: "Are Twitter chat generators safe to use?",
-      a: "Reputable Twitter messaging mockup generator platforms are generally safe when used responsibly. Users should avoid uploading sensitive information and should only use generated mockups ethically for demonstrations, presentations, educational content, or design testing purposes.",
+      a: "Reputable Twitter messaging mockup generator platforms are generally safe when used responsibly. Users should avoid uploading sensitive information and should only use generated mockups ethically for demonstrations, presentations,  content, or design testing purposes.",
     },
     {
       q: "Can businesses use Twitter chat mockups commercially?",
@@ -123,17 +123,17 @@ export function TwitterChatGuide() {
     },
     {
       q: "What limitations do fake Twitter generators have?",
-      a: "Although these tools create highly realistic messaging previews, they do not connect to real Twitter accounts or send actual messages. They are intended strictly for mockups, design previews, educational demonstrations, testing environments, and professional presentation workflows.",
+      a: "Although these tools create highly realistic messaging previews, they do not connect to real Twitter accounts or send actual messages. They are intended strictly for mockups, design previews,  demonstrations, testing environments, and professional presentation workflows.",
     },
   ];
 
   return (
     <div className="space-y-16 py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-      
+
       {/* Hero Banner with Twitter Black/Slate Theme */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-tr from-black via-slate-900 to-[#1DA1F2]/10 p-8 sm:p-12 shadow-2xl border border-slate-800">
         <div className="absolute inset-0 bg-slate-950/20 mix-blend-overlay" />
-        
+
         {/* Top brand header accent bar */}
         <div className="absolute top-0 left-0 w-full h-1.5 bg-[#1DA1F2]" />
 
@@ -145,14 +145,14 @@ export function TwitterChatGuide() {
             Twitter Chat Generator
           </h2>
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
-            A fake Twitter chat generator allows you to create realistic Twitter DM screenshots and conversation previews within seconds. Replicate Twitter’s messaging interface to customize usernames, profile images, timestamps, and conversation layouts for storytelling, educational demonstrations, and design presentations.
+            A fake Twitter chat generator allows you to create realistic Twitter DM screenshots and conversation previews within seconds. Replicate Twitter’s messaging interface to customize usernames, profile images, timestamps, and conversation layouts for storytelling,  demonstrations, and design presentations.
           </p>
         </div>
       </div>
 
       {/* Grid: What is it & Twitter Chat Mockup Use */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-        
+
         {/* What is Fake Twitter Chat Generator */}
         <div className="lg:col-span-6 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 flex flex-col justify-between">
           <div className="space-y-4">
@@ -163,7 +163,7 @@ export function TwitterChatGuide() {
               <h3 className="text-xl font-bold text-slate-900">What is this Generator?</h3>
             </div>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              A fake Twitter chat generator is an online tool that allows users to create simulated Twitter direct message conversations and realistic messaging screenshots. 
+              A fake Twitter chat generator is an online tool that allows users to create simulated Twitter direct message conversations and realistic messaging screenshots.
             </p>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
               Replicate Twitter’s messaging interface by customizing message bubbles, avatars, names, handles, and timestamps. Use the output for UI testing, client demos, or visual layouts without requiring professional graphic design skills.
@@ -226,7 +226,7 @@ export function TwitterChatGuide() {
 
       {/* Grid: Features & Supported Platforms */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-        
+
         {/* Features */}
         <div className="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-100 flex flex-col justify-between">
           <div className="space-y-5">
@@ -236,7 +236,7 @@ export function TwitterChatGuide() {
               </div>
               <h3 className="text-xl font-bold text-slate-900">Key Features</h3>
             </div>
-            
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
               {features.map((feat, idx) => (
                 <div key={idx} className="flex gap-2 items-start">
@@ -372,7 +372,7 @@ export function TwitterChatGuide() {
         <div className="space-y-2">
           <h4 className="font-bold text-slate-900 text-base">Important Disclaimer</h4>
           <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-            This fake chat generator and DM mockup style tool are intended strictly for mockups, demonstrations, educational examples, interface testing, design previews, and creative presentations only. Users must not use generated screenshots or simulated conversations to deceive individuals, impersonate users, distribute misleading information, or create fake engagement.
+            This fake chat generator and DM mockup style tool are intended strictly for mockups, demonstrations,  examples, interface testing, design previews, and creative presentations only. Users must not use generated screenshots or simulated conversations to deceive individuals, impersonate users, distribute misleading information, or create fake engagement.
           </p>
           <p className="text-slate-500 text-xs italic">
             Users assume full responsibility for how generated mockups, screenshots, and messaging previews are used, shared, or distributed.
@@ -401,7 +401,7 @@ export function TwitterChatGuide() {
                 <span className="font-bold text-slate-900 text-sm sm:text-base leading-snug">{faq.q}</span>
                 <HelpCircle size={18} className="text-slate-400 shrink-0 ml-2" />
               </button>
-              
+
               {activeFaq === idx && (
                 <div className="p-4 border-t border-slate-100 bg-white text-slate-600 text-xs sm:text-sm leading-relaxed">
                   {faq.a}

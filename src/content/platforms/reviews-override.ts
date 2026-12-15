@@ -145,7 +145,7 @@ export const RICH_PLATFORM_SEO_OVERRIDES: Partial<Record<Platform, RichPlatformS
       },
       {
         q: "Is this connected to any live Fiverr seller profile?",
-        a: "No. All data is fictional and processed strictly in your local browser session for design and educational use.",
+        a: "No. All data is fictional and processed strictly in your local browser session for design and  use.",
       },
     ],
   },
@@ -182,7 +182,7 @@ export const RICH_PLATFORM_SEO_OVERRIDES: Partial<Record<Platform, RichPlatformS
   trustpilot: {
     seoTitle: "Trustpilot Review Layout & UI Mockup Tool | ReviewCraft",
     seoDescription:
-      "Study Trustpilot emerald star-tile rating components, review titles, and company reply layouts in clearly labeled educational UI prototypes.",
+      "Study Trustpilot emerald star-tile rating components, review titles, and company reply layouts in clearly labeled  UI prototypes.",
     h1: "Trustpilot Review Layout & UI Mockup Tool",
     useCases: [
       {

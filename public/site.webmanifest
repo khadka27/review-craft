@@ -1,14 +1,18 @@
 {
   "name": "ReviewCraft",
   "short_name": "ReviewCraft",
-  "description": "AI-Powered Social Media Review Generator for Educational Purposes",
+  "description": "AI-Powered Social Media Review Generator for  Purposes",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#6366f1",
   "orientation": "portrait-primary",
   "icons": [],
-  "categories": ["education", "productivity", "utilities"],
+  "categories": [
+    "education",
+    "productivity",
+    "utilities"
+  ],
   "lang": "en",
   "scope": "/",
   "id": "reviewcraft-app"

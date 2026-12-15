@@ -12,7 +12,7 @@
 
 ## Overview
 
-Educational sample big-box retail receipt/invoice mockup with itemized fictional SKUs.
+ sample big-box retail receipt/invoice mockup with itemized fictional SKUs.
 
 ## Typography Tokens
 

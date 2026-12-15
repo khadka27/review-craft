@@ -361,7 +361,7 @@ export default async function BlogPostPage({ params }: Props) {
                     <ShieldCheck size={16} /> Ethical Design Disclosure
                   </p>
                   <p className="text-xs text-amber-900 leading-relaxed">
-                    ReviewCraft is intended strictly for <strong>wireframing, client pitches, UI prototypes, and educational demos</strong>. Never publish simulated reviews as real customer feedback on live commercial storefronts.
+                    ReviewCraft is intended strictly for <strong>wireframing, client pitches, UI prototypes, and  demos</strong>. Never publish simulated reviews as real customer feedback on live commercial storefronts.
                   </p>
                 </div>
               </article>

@@ -58,7 +58,7 @@ export function UpiGuide() {
   const faqs = [
     {
       q: "What is a BHIM UPI receipt generator?",
-      a: "A BHIM UPI receipt generator is a web-based design tool that creates simulated UPI payment confirmation screenshots. Designers, developers, and educators use it for wireframing, presentations, and educational workshops.",
+      a: "A BHIM UPI receipt generator is a web-based design tool that creates simulated UPI payment confirmation screenshots. Designers, developers, and educators use it for wireframing, presentations, and  workshops.",
     },
     {
       q: "Is this UPI payment generator free to use?",
@@ -66,7 +66,7 @@ export function UpiGuide() {
     },
     {
       q: "Can I use generated UPI receipts for real payment proof?",
-      a: "No. All generated content is strictly fictional and intended exclusively for visual design mockups, educational presentations, and software testing.",
+      a: "No. All generated content is strictly fictional and intended exclusively for visual design mockups,  presentations, and software testing.",
     },
   ];
 
@@ -182,7 +182,7 @@ export function UpiGuide() {
         <div className="space-y-2">
           <h4 className="font-extrabold text-[#F8FAFC] text-base">Ethical Usage Policy</h4>
           <p className="text-[#94A3B8] text-xs sm:text-sm leading-relaxed">
-            This UPI receipt builder is strictly intended for UI design, educational presentations, and software demonstrations. Generated receipts are fictional. Do not use for fraudulent payment claims.
+            This UPI receipt builder is strictly intended for UI design,  presentations, and software demonstrations. Generated receipts are fictional. Do not use for fraudulent payment claims.
           </p>
         </div>
       </div>

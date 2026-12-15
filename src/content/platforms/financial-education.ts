@@ -37,10 +37,10 @@ const FINANCIAL_SEEDS: Record<PaymentPlatform, FinancialSeed> = {
     name: "PhonePe UPI Settlement & Safety Guide",
     seoTitle: "PhonePe UPI Verification & Fraud Prevention Guide | ReviewCraft",
     metaDescription:
-      "Verify genuine PhonePe UPI payments, spot common tampered screenshot tricks using NPCI UTR checks, and build safe educational fintech UI prototypes.",
+      "Verify genuine PhonePe UPI payments, spot common tampered screenshot tricks using NPCI UTR checks, and build safe  fintech UI prototypes.",
     h1: "PhonePe UPI Verification & Fraud Prevention Guide",
     heroDescription:
-      "Step-by-step guide to verifying genuine PhonePe UPI credits, checking 12-digit NPCI UTR numbers, and designing educational fintech sandbox screens.",
+      "Step-by-step guide to verifying genuine PhonePe UPI credits, checking 12-digit NPCI UTR numbers, and designing  fintech sandbox screens.",
     regionLabel: "India (NPCI / UPI)",
     officialVerificationChannel: "Direct Bank Statement or PhonePe Soundbox / Merchant Dashboard",
     referenceFieldLabel: "12-digit NPCI UTR Reference",
@@ -52,7 +52,7 @@ const FINANCIAL_SEEDS: Record<PaymentPlatform, FinancialSeed> = {
     name: "Paytm Transaction Verification Guide",
     seoTitle: "Paytm Transaction Verification & Safety Guide | ReviewCraft",
     metaDescription:
-      "Understand how to verify legitimate Paytm UPI and Wallet settlements using Order IDs and build educational payment UX mockups responsibly.",
+      "Understand how to verify legitimate Paytm UPI and Wallet settlements using Order IDs and build  payment UX mockups responsibly.",
     h1: "Paytm Transaction Verification & UI Guide",
     heroDescription:
       "Learn how to authenticate Paytm settlements using Order IDs and bank SMS alerts, while testing sample wallet confirmation states in UI design.",
@@ -157,7 +157,7 @@ const FINANCIAL_SEEDS: Record<PaymentPlatform, FinancialSeed> = {
     name: "Cash App Payment Verification & Safety",
     seoTitle: "Cash App Payment Verification & Fraud Awareness Guide | ReviewCraft",
     metaDescription:
-      "Learn how to spot fake Cash App screenshots, verify real $cashtag settlements in the Activity tab, and test educational fintech layouts safely.",
+      "Learn how to spot fake Cash App screenshots, verify real $cashtag settlements in the Activity tab, and test  fintech layouts safely.",
     h1: "Cash App Payment Verification & Safety Guide",
     heroDescription:
       "Identify red flags in suspicious Cash App payment images, verify genuine $cashtag credits, and explore clean emerald fintech UI states in a sandbox.",
@@ -202,7 +202,7 @@ const FINANCIAL_SEEDS: Record<PaymentPlatform, FinancialSeed> = {
     name: "Fonepay Transaction Verification Guide",
     seoTitle: "Fonepay QR Verification & Fintech UI Guide | ReviewCraft",
     metaDescription:
-      "Understand Fonepay NPR merchant QR settlement verification, check trace IDs in banking apps, and design educational Nepal fintech UI states.",
+      "Understand Fonepay NPR merchant QR settlement verification, check trace IDs in banking apps, and design  Nepal fintech UI states.",
     h1: "Fonepay QR Transaction Verification Guide",
     heroDescription:
       "Learn how Nepalese merchants confirm Fonepay NPR QR settlements via live trace IDs and bank SMS alerts while prototyping clean fintech layouts.",
@@ -250,7 +250,7 @@ const FINANCIAL_SEEDS: Record<PaymentPlatform, FinancialSeed> = {
       "Learn how Australian New Payments Platform (NPP) PayID transfers verify inside real banking apps and how to avoid common marketplace PayID scams.",
     h1: "PayID Australia Verification & Scam Prevention Guide",
     heroDescription:
-      "Understand how real Australian PayID NPP transfers settle inside bank apps, spot 'business upgrade' scam scripts, and design educational warnings safely.",
+      "Understand how real Australian PayID NPP transfers settle inside bank apps, spot 'business upgrade' scam scripts, and design  warnings safely.",
     regionLabel: "Australia (NPP / AUD)",
     officialVerificationChannel: "Australian Online Banking / NPP Transaction History",
     referenceFieldLabel: "NPP Reference & Cleared AUD Balance",
@@ -325,7 +325,7 @@ const FINANCIAL_SEEDS: Record<PaymentPlatform, FinancialSeed> = {
       "Learn how Australian Beem @handle transfers confirm in-app and inspect clean mobile P2P confirmation typography for fintech UX demos.",
     h1: "Beem Payment Safety & Interface Guide",
     heroDescription:
-      "Review Beem Australian P2P @handle settlement confirmations and consumer fraud-prevention tips alongside educational sandbox states.",
+      "Review Beem Australian P2P @handle settlement confirmations and consumer fraud-prevention tips alongside  sandbox states.",
     regionLabel: "Australia (P2P)",
     officialVerificationChannel: "Beem App Activity Feed",
     referenceFieldLabel: "Beem Transfer Reference",
@@ -535,7 +535,7 @@ const FINANCIAL_SEEDS: Record<PaymentPlatform, FinancialSeed> = {
       "Confirm authentic Norwegian NOK Vipps payments cleanly in-app and study Nordic mobile wallet confirmation layouts.",
     h1: "Vipps Payment Verification & Safety Guide",
     heroDescription:
-      "Review Norwegian Vipps NOK transfer verification workflows and educational sandbox UI layouts.",
+      "Review Norwegian Vipps NOK transfer verification workflows and  sandbox UI layouts.",
     regionLabel: "Norway (NOK)",
     officialVerificationChannel: "Vipps App History / Business Portal",
     referenceFieldLabel: "Vipps Order ID",
@@ -605,8 +605,51 @@ const FINANCIAL_SEEDS: Record<PaymentPlatform, FinancialSeed> = {
   },
 };
 
+const PAYMENT_BRAND_LABELS: Record<PaymentPlatform, string> = {
+  phonepay: "PhonePe",
+  phonepe: "PhonePe UPI",
+  paytm: "Paytm",
+  upi: "BHIM UPI",
+  googlepay: "Google Pay",
+  gpay: "GPay India",
+  bhim: "BHIM",
+  googlewallet: "Google Wallet",
+  applepay: "Apple Pay",
+  cashapp: "Cash App",
+  venmo: "Venmo",
+  stripe: "Stripe",
+  fonepay: "Fonepay",
+  paypal: "PayPal",
+  zelle: "Zelle",
+  payid: "PayID",
+  afterpay: "Afterpay",
+  zip: "Zip Pay",
+  osko: "Osko",
+  bpay: "BPAY",
+  beem: "Beem",
+  alipay: "Alipay",
+  wechatpay: "WeChat Pay",
+  unionpay: "UnionPay",
+  interac: "Interac e-Transfer",
+  wero: "Wero",
+  ideal: "iDEAL",
+  bancontact: "Bancontact",
+  bizum: "Bizum",
+  satispay: "Satispay",
+  blik: "BLIK",
+  mbway: "MB WAY",
+  twint: "TWINT",
+  swish: "Swish",
+  vipps: "Vipps",
+  mobilepay: "MobilePay",
+  stcpay: "stc pay",
+  knet: "KNET",
+  payshap: "PayShap",
+};
+
 function buildFinancialContent(platform: PaymentPlatform): SeoPlatformContent {
   const s = FINANCIAL_SEEDS[platform];
+  const brandLabel = PAYMENT_BRAND_LABELS[platform];
   const [sib1, sib2] = s.siblingSlugs;
   const s1 = FINANCIAL_SEEDS[sib1];
   const s2 = FINANCIAL_SEEDS[sib2];
@@ -634,7 +677,7 @@ function buildFinancialContent(platform: PaymentPlatform): SeoPlatformContent {
         text: `Review how merchant names, ${s.referenceFieldLabel} codes, and status states render on mobile viewports.`,
       },
       {
-        name: "Populate Sample Educational Data",
+        name: "Populate Sample  Data",
         text: "Use clearly fictional sender/recipient labels (never real financial account credentials) to test long names or decimal wrapping.",
       },
       {
@@ -642,7 +685,7 @@ function buildFinancialContent(platform: PaymentPlatform): SeoPlatformContent {
         text: `Review the verification table below showing what separates authentic ${s.officialVerificationChannel} records from unverified images.`,
       },
       {
-        name: "Export With Educational Safeguards",
+        name: "Export With  Safeguards",
         text: "Download prototype screenshots cleanly for cybersecurity training slides or fintech design reviews.",
       },
     ],
@@ -700,8 +743,8 @@ function buildFinancialContent(platform: PaymentPlatform): SeoPlatformContent {
         note: "Ensures tabular numbers remain effortless to cross-check.",
       },
     ],
-    educationalSection: {
-      heading: `How to Verify Authentic ${s.name.split(" ")[0]} Settlements Safely`,
+    Section: {
+      heading: `How to Verify Authentic ${brandLabel} Settlements Safely`,
       paragraphs: [
         s.scamRedFlagNote,
         `Legitimate ${s.regionLabel} transfers always leave an auditable record inside ${s.officialVerificationChannel} backed by a unique ${s.referenceFieldLabel}. Training teams to match that live reference number stops virtually all edited-screenshot fraud attempts.`,
@@ -745,7 +788,7 @@ function buildFinancialContent(platform: PaymentPlatform): SeoPlatformContent {
       },
       {
         q: "Does ReviewCraft connect to real banking APIs or store transaction numbers?",
-        a: "No. Everything runs locally as an educational browser UI prototype with fictional inputs and zero payment network integration.",
+        a: "No. Everything runs locally as an  browser UI prototype with fictional inputs and zero payment network integration.",
       },
       {
         q: "Who uses these payment UI sandboxes legitimately?",
@@ -781,7 +824,7 @@ export const BILL_SEO_CONTENT: Record<BillPlatform, SeoPlatformContent> = {
       "ReviewCraft provides an interactive invoice layout sandbox using fictional merchant and buyer records so engineers, students, and designers can test receipt formatting cleanly.",
     ],
     howToSteps: [
-      { name: "Enter Fictional Seller & Buyer Info", text: "Populate sample merchant names, fictional street addresses, and an educational order identifier." },
+      { name: "Enter Fictional Seller & Buyer Info", text: "Populate sample merchant names, fictional street addresses, and an  order identifier." },
       { name: "Add Itemized SKU Rows", text: "Test single or multi-item product names, quantities, unit prices, and tax percentage math." },
       { name: "Check Responsive Canvas Scale", text: "Verify table columns never clip or overlap on desktop and narrow mobile previews." },
       { name: "Export Sample Image or PDF", text: "Save crisp PDF or PNG sample documents for software QA or UI coursework." },
@@ -807,7 +850,7 @@ export const BILL_SEO_CONTENT: Record<BillPlatform, SeoPlatformContent> = {
       {
         title: "Classroom Accounting Exercise",
         label: "Fictional Sample",
-        context: "Educational Bill",
+        context: " Bill",
         lines: ["Merchant: Northwind Sample Supply", "Payment: Fictional Card •••• 0000"],
         note: "Used in bookkeeping courses with zero real financial data.",
       },
@@ -819,7 +862,7 @@ export const BILL_SEO_CONTENT: Record<BillPlatform, SeoPlatformContent> = {
         note: "Verifies negative line-item sign formatting.",
       },
     ],
-    educationalSection: {
+    Section: {
       heading: "Designing Accessible, Print-Safe E-Commerce Invoices",
       paragraphs: [
         "Right-aligned tabular numerals, generous padding inside address boxes, and explicit currency codes prevent ambiguity when customers review digital or printed retail summaries.",
@@ -901,12 +944,12 @@ export const BILL_SEO_CONTENT: Record<BillPlatform, SeoPlatformContent> = {
         note: "Tests two-decimal currency rounding cleanly.",
       },
     ],
-    educationalSection: {
+    Section: {
       heading: "Structuring Clear Omnichannel Retail Summaries",
       paragraphs: [
         "Separating fulfillment status, itemized costs, and tender summaries into clearly delineated cards helps shoppers verify order accuracy rapidly without squinting at dense monospaced blocks.",
       ],
-      guidanceTitle: "Educational & Testing Scope",
+      guidanceTitle: " & Testing Scope",
       guidancePoints: [
         "Simulated receipts are exclusively for design mockups, coursework, and software testing - never real commercial claims.",
       ],
@@ -982,7 +1025,7 @@ export const BILL_SEO_CONTENT: Record<BillPlatform, SeoPlatformContent> = {
         note: "Confirms footer totals alignment.",
       },
     ],
-    educationalSection: {
+    Section: {
       heading: "Presenting Clear SKU Attributes in Digital Invoices",
       paragraphs: [
         "Grouping variant attributes (pack size, color, SKU) on a muted secondary line beneath the primary item title lets buyers scan multi-item invoices rapidly without widening table columns.",

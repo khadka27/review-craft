@@ -145,7 +145,7 @@ ${t.darkColors ? `\n### Dark Theme Colors\n- **Background:** \`${t.darkColors.ba
 
 - Renders cleanly inside \`ViewportContainer\` and \`CanvasScaler\` across all 13 presets (\`360px\` mobile up to \`1920px\` Full HD).
 - Exports at \`1x\`, \`2x\`, \`3x\`, or \`4x\` DPR via \`exportCanvasToFile\` after \`document.fonts.ready\` and \`img.decode()\`.
-${entry.isFinancialSandbox ? "- **Financial Sandbox Safeguard:** Retains clear educational/prototype labeling on exports so financial layouts are never mistaken for transaction records.\n" : ""}
+${entry.isFinancialSandbox ? "- **Financial Sandbox Safeguard:** Retains clear /prototype labeling on exports so financial layouts are never mistaken for transaction records.\n" : ""}
 ## Limitations & Notes
 
 - Native proprietary system fonts (SF Pro / Google Sans) fall back gracefully to local OS equivalents when rendered outside their native OS.

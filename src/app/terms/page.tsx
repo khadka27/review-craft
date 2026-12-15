@@ -64,7 +64,7 @@ const TermsPage = () => {
                 interfaces, or demo applications with placeholder review text.
               </li>
               <li>
-                <strong>Educational Use:</strong> understanding natural language
+                <strong> Use:</strong> understanding natural language
                 generation, studying AI outputs, or teaching content moderation.
               </li>
               <li>
