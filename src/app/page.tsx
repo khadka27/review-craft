@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     absolute: "Free Review UI Mockup & Testimonial Card Generator | ReviewCraft",
   },
   description:
-    "Create realistic review UI mockups and testimonial cards for Google, Amazon, Trustpilot and 50+ platforms. Free, no sign-up, in your browser — for UI/UX design, QA testing, and demos.",
+    "Create realistic review UI mockups and testimonial cards for Google, Amazon, Trustpilot and 50+ platforms. Free, no sign-up, in your browser - for UI/UX design, QA testing, and demos.",
   alternates: {
     canonical: "/",
     languages: {
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Free Review UI Mockup & Testimonial Card Generator | ReviewCraft",
     description:
-      "Create realistic review UI mockups and testimonial cards for Google, Amazon, Trustpilot and 50+ platforms. Free, no sign-up, in your browser — for UI/UX design, QA testing, and demos.",
+      "Create realistic review UI mockups and testimonial cards for Google, Amazon, Trustpilot and 50+ platforms. Free, no sign-up, in your browser - for UI/UX design, QA testing, and demos.",
     url: "https://www.fakereviewgenerator.com",
     type: "website",
   },
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Free Review UI Mockup & Testimonial Card Generator | ReviewCraft",
     description:
-      "Create realistic review UI mockups and testimonial cards for Google, Amazon, Trustpilot and 50+ platforms. Free, no sign-up, in your browser — for UI/UX design, QA testing, and demos.",
+      "Create realistic review UI mockups and testimonial cards for Google, Amazon, Trustpilot and 50+ platforms. Free, no sign-up, in your browser - for UI/UX design, QA testing, and demos.",
   },
 };
 

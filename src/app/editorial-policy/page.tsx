@@ -115,7 +115,7 @@ export default function EditorialPolicyPage() {
               <Link href="/gb" className="text-indigo-600 font-semibold hover:underline">United Kingdom</Link>,{" "}
               <Link href="/ca" className="text-indigo-600 font-semibold hover:underline">Canada</Link>, and{" "}
               <Link href="/au" className="text-indigo-600 font-semibold hover:underline">Australia</Link>
-              ) are written separately with local legal references, currency formats, and real regional examples—never auto-redirected by IP or duplicated as thin doorway pages.
+              ) are written separately with local legal references, currency formats, and real regional examples-never auto-redirected by IP or duplicated as thin doorway pages.
             </p>
           </section>
 

@@ -5,11 +5,11 @@ import { BookOpen, Sparkles, Layers } from "lucide-react";
 import AdUnit from "@/components/AdUnit";
 
 export const metadata: Metadata = {
-  title: "UI Design & Social Proof Blog — CRO Insights & Component Anatomy",
+  title: "UI Design & Social Proof Blog - CRO Insights & Component Anatomy",
   description:
     "Explore actionable guides on customer review component design, e-commerce trust signals, landing page wireframes, and social proof optimization.",
   openGraph: {
-    title: "UI Design & Social Proof Blog — CRO Insights & Component Anatomy | ReviewCraft",
+    title: "UI Design & Social Proof Blog - CRO Insights & Component Anatomy | ReviewCraft",
     description:
       "Explore actionable guides on customer review component design, e-commerce trust signals, landing page wireframes, and social proof optimization.",
     url: "/blog",

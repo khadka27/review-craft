@@ -151,40 +151,40 @@ export const PaymentForm = ({ paymentData, onUpdate, showPlatformSelector }: Pay
     icon: React.ElementType;
     activeStyle: React.CSSProperties;
   }[] = [
-    {
-      id: "success",
-      label: "Success",
-      icon: CheckCircle2,
-      activeStyle: {
-        background: "rgba(52,211,153,0.12)",
-        border: "1px solid rgba(52,211,153,0.4)",
-        color: "#34d399",
-        boxShadow: "0 0 0 2px rgba(52,211,153,0.15)",
+      {
+        id: "success",
+        label: "Success",
+        icon: CheckCircle2,
+        activeStyle: {
+          background: "rgba(52,211,153,0.12)",
+          border: "1px solid rgba(52,211,153,0.4)",
+          color: "#34d399",
+          boxShadow: "0 0 0 2px rgba(52,211,153,0.15)",
+        },
       },
-    },
-    {
-      id: "pending",
-      label: "Pending",
-      icon: Clock,
-      activeStyle: {
-        background: "rgba(251,191,36,0.12)",
-        border: "1px solid rgba(251,191,36,0.4)",
-        color: "#fbbf24",
-        boxShadow: "0 0 0 2px rgba(251,191,36,0.15)",
+      {
+        id: "pending",
+        label: "Pending",
+        icon: Clock,
+        activeStyle: {
+          background: "rgba(251,191,36,0.12)",
+          border: "1px solid rgba(251,191,36,0.4)",
+          color: "#fbbf24",
+          boxShadow: "0 0 0 2px rgba(251,191,36,0.15)",
+        },
       },
-    },
-    {
-      id: "failed",
-      label: "Failed",
-      icon: AlertCircle,
-      activeStyle: {
-        background: "rgba(248,113,113,0.12)",
-        border: "1px solid rgba(248,113,113,0.4)",
-        color: "#f87171",
-        boxShadow: "0 0 0 2px rgba(248,113,113,0.15)",
+      {
+        id: "failed",
+        label: "Failed",
+        icon: AlertCircle,
+        activeStyle: {
+          background: "rgba(248,113,113,0.12)",
+          border: "1px solid rgba(248,113,113,0.4)",
+          color: "#f87171",
+          boxShadow: "0 0 0 2px rgba(248,113,113,0.15)",
+        },
       },
-    },
-  ];
+    ];
 
   const inactiveStatusStyle: React.CSSProperties = {
     background: "#0B0F14",
@@ -239,9 +239,8 @@ export const PaymentForm = ({ paymentData, onUpdate, showPlatformSelector }: Pay
                           onUpdate({ platform: opt.value });
                           setPlatformOpen(false);
                         }}
-                        className={`w-full flex items-center justify-between px-3 py-2 text-xs text-left cursor-pointer ${
-                          selected ? "bg-blue-600/20 text-blue-300 font-bold" : "text-slate-200 hover:bg-slate-800/70"
-                        }`}
+                        className={`w-full flex items-center justify-between px-3 py-2 text-xs text-left cursor-pointer ${selected ? "bg-blue-600/20 text-blue-300 font-bold" : "text-slate-200 hover:bg-slate-800/70"
+                          }`}
                       >
                         <span className="flex items-center gap-2">
                           {getPlatformIcon(opt.value, 16)}
@@ -317,22 +316,22 @@ export const PaymentForm = ({ paymentData, onUpdate, showPlatformSelector }: Pay
             onChange={(e) => onUpdate({ currency: e.target.value })}
             className={`${INPUT_CLASS} cursor-pointer`}
           >
-            <option value="INR" style={{ background: "#111827" }}>INR (₹) — Indian Rupee</option>
-            <option value="USD" style={{ background: "#111827" }}>USD ($) — US Dollar</option>
-            <option value="EUR" style={{ background: "#111827" }}>EUR (€) — Euro</option>
-            <option value="GBP" style={{ background: "#111827" }}>GBP (£) — British Pound</option>
-            <option value="CAD" style={{ background: "#111827" }}>CAD (C$) — Canadian Dollar</option>
-            <option value="AUD" style={{ background: "#111827" }}>AUD (A$) — Australian Dollar</option>
-            <option value="CNY" style={{ background: "#111827" }}>CNY (¥) — Chinese Yuan (RMB)</option>
-            <option value="CHF" style={{ background: "#111827" }}>CHF (Fr) — Swiss Franc</option>
-            <option value="SEK" style={{ background: "#111827" }}>SEK (kr) — Swedish Krona</option>
-            <option value="NOK" style={{ background: "#111827" }}>NOK (kr) — Norwegian Krone</option>
-            <option value="DKK" style={{ background: "#111827" }}>DKK (kr.) — Danish Krone</option>
-            <option value="PLN" style={{ background: "#111827" }}>PLN (zł) — Polish Złoty</option>
-            <option value="SAR" style={{ background: "#111827" }}>SAR (﷼) — Saudi Riyal</option>
-            <option value="KWD" style={{ background: "#111827" }}>KWD (KD) — Kuwaiti Dinar</option>
-            <option value="ZAR" style={{ background: "#111827" }}>ZAR (R) — South African Rand</option>
-            <option value="NPR" style={{ background: "#111827" }}>NPR (Rs.) — Nepalese Rupee</option>
+            <option value="INR" style={{ background: "#111827" }}>INR (₹) - Indian Rupee</option>
+            <option value="USD" style={{ background: "#111827" }}>USD ($) - US Dollar</option>
+            <option value="EUR" style={{ background: "#111827" }}>EUR (€) - Euro</option>
+            <option value="GBP" style={{ background: "#111827" }}>GBP (£) - British Pound</option>
+            <option value="CAD" style={{ background: "#111827" }}>CAD (C$) - Canadian Dollar</option>
+            <option value="AUD" style={{ background: "#111827" }}>AUD (A$) - Australian Dollar</option>
+            <option value="CNY" style={{ background: "#111827" }}>CNY (¥) - Chinese Yuan (RMB)</option>
+            <option value="CHF" style={{ background: "#111827" }}>CHF (Fr) - Swiss Franc</option>
+            <option value="SEK" style={{ background: "#111827" }}>SEK (kr) - Swedish Krona</option>
+            <option value="NOK" style={{ background: "#111827" }}>NOK (kr) - Norwegian Krone</option>
+            <option value="DKK" style={{ background: "#111827" }}>DKK (kr.) - Danish Krone</option>
+            <option value="PLN" style={{ background: "#111827" }}>PLN (zł) - Polish Złoty</option>
+            <option value="SAR" style={{ background: "#111827" }}>SAR (﷼) - Saudi Riyal</option>
+            <option value="KWD" style={{ background: "#111827" }}>KWD (KD) - Kuwaiti Dinar</option>
+            <option value="ZAR" style={{ background: "#111827" }}>ZAR (R) - South African Rand</option>
+            <option value="NPR" style={{ background: "#111827" }}>NPR (Rs.) - Nepalese Rupee</option>
           </select>
         </div>
       </div>

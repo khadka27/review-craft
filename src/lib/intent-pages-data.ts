@@ -29,7 +29,7 @@ export const INTENT_PAGES: Record<IntentSlug, IntentPageConfig> = {
   "review-card-generator": {
     slug: "review-card-generator",
     initialPlatform: "google",
-    seoTitle: "Review Card Generator — Free Customer Feedback UI Mockups | ReviewCraft",
+    seoTitle: "Review Card Generator - Free Customer Feedback UI Mockups | ReviewCraft",
     seoDescription:
       "Design realistic customer review card mockups in seconds. Customise avatars, star ratings, titles, badges, and mobile/desktop layouts for Figma, React, and decks.",
     badge: "UI Component Prototyping",
@@ -39,7 +39,7 @@ export const INTENT_PAGES: Record<IntentSlug, IntentPageConfig> = {
     overviewHeading: "Why Build Review Cards Before Live Reviews Arrive?",
     overviewParagraphs: [
       "Using generic Lorem ipsum placeholders hides real wrapping issues inside review cards: overflowing reviewer names, cramped rating badges on 390px screens, and unpredictable vertical card heights when customer photos are present.",
-      "ReviewCraft lets UI/UX designers and frontend engineers generate realistic review card screenshots in PNG, JPEG, or WEBP directly in the browser—completely private and built strictly for design prototyping and QA testing.",
+      "ReviewCraft lets UI/UX designers and frontend engineers generate realistic review card screenshots in PNG, JPEG, or WEBP directly in the browser-completely private and built strictly for design prototyping and QA testing.",
     ],
     checklistHeading: "Core Anatomy of High-Converting Review Card Components",
     checklistItems: [
@@ -76,7 +76,7 @@ export const INTENT_PAGES: Record<IntentSlug, IntentPageConfig> = {
       },
       {
         q: "Can generated cards be uploaded to live business listings?",
-        a: "No. Generated cards are simulated design assets strictly for mockups, QA, and education—never for posting as genuine customer feedback.",
+        a: "No. Generated cards are simulated design assets strictly for mockups, QA, and education-never for posting as genuine customer feedback.",
       },
     ],
   },
@@ -84,16 +84,16 @@ export const INTENT_PAGES: Record<IntentSlug, IntentPageConfig> = {
     slug: "google-review-mockup",
     initialPlatform: "google",
     lockPlatform: true,
-    seoTitle: "Google Review Mockup Generator — Local Business & Maps UI | ReviewCraft",
+    seoTitle: "Google Review Mockup Generator - Local Business & Maps UI | ReviewCraft",
     seoDescription:
       "Create Google-style review card mockups for local service wireframes, agency pitch decks, and mobile Maps UI testing. Free browser-based PNG/JPEG export.",
     badge: "Google Maps & GBP UI",
     h1: "Google Review Mockup Generator for Wireframes & Agency Decks",
     heroDescription:
-      "Prototype authentic Google Business Profile & Maps review cards with Local Guide tags, star ratings, photo strips, and mobile/desktop framing—for UX design and demos.",
+      "Prototype authentic Google Business Profile & Maps review cards with Local Guide tags, star ratings, photo strips, and mobile/desktop framing-for UX design and demos.",
     overviewHeading: "Prototyping Google Business Profile Card Layouts",
     overviewParagraphs: [
-      "Google review cards omit separate headlines and open directly with reviewer identity, Local Guide metadata, five gold stars, relative timing, and multi-line review body—making accurate vertical spacing crucial on local service websites.",
+      "Google review cards omit separate headlines and open directly with reviewer identity, Local Guide metadata, five gold stars, relative timing, and multi-line review body-making accurate vertical spacing crucial on local service websites.",
       "Need Australian examples? Open our dedicated Google AU mockup tool (/platform/google-au) or switch between single-card view and summary rating badges right inside the form.",
     ],
     checklistHeading: "Key Elements Tested in Google Review UI Mockups",
@@ -112,7 +112,7 @@ export const INTENT_PAGES: Record<IntentSlug, IntentPageConfig> = {
       },
       {
         title: "US, UK, CA & AU Ethics Alignment",
-        detail: "Designed strictly for agency pitch decks and wireframe layouts—never for posting fake reviews to Google Maps.",
+        detail: "Designed strictly for agency pitch decks and wireframe layouts-never for posting fake reviews to Google Maps.",
       },
     ],
     relatedLinks: [
@@ -138,7 +138,7 @@ export const INTENT_PAGES: Record<IntentSlug, IntentPageConfig> = {
   "testimonial-card-generator": {
     slug: "testimonial-card-generator",
     initialPlatform: "testimonial",
-    seoTitle: "Testimonial Card Generator — SaaS Social Proof UI Mockups | ReviewCraft",
+    seoTitle: "Testimonial Card Generator - SaaS Social Proof UI Mockups | ReviewCraft",
     seoDescription:
       "Build clean B2B SaaS & agency testimonial card mockups for pricing pages, hero banners, and Figma wireframes. Editable avatars, roles, quotes & star cards.",
     badge: "SaaS & Agency Wireframing",
@@ -188,7 +188,7 @@ export const INTENT_PAGES: Record<IntentSlug, IntentPageConfig> = {
   "star-rating-component-generator": {
     slug: "star-rating-component-generator",
     initialPlatform: "generic5star",
-    seoTitle: "Star Rating Component Generator — Accessible UI Mockups | ReviewCraft",
+    seoTitle: "Star Rating Component Generator - Accessible UI Mockups | ReviewCraft",
     seoDescription:
       "Prototype 1-star to 5-star UI rating components across ecommerce, SaaS, and app store styles. Test color contrast, WCAG accessibility, and responsive wrapping.",
     badge: "Rating Systems & WCAG",
@@ -204,7 +204,7 @@ export const INTENT_PAGES: Record<IntentSlug, IntentPageConfig> = {
     checklistItems: [
       {
         title: "Minimum 3:1 Non-Text Contrast",
-        detail: "Ensure star fill colours meet WCAG 1.4.11 contrast against light card backgrounds—avoid pale pastel yellows.",
+        detail: "Ensure star fill colours meet WCAG 1.4.11 contrast against light card backgrounds-avoid pale pastel yellows.",
       },
       {
         title: "Programmatic ARIA Announcements",
@@ -238,7 +238,7 @@ export const INTENT_PAGES: Record<IntentSlug, IntentPageConfig> = {
   "review-ui-testing": {
     slug: "review-ui-testing",
     initialPlatform: "generic1star",
-    seoTitle: "Review UI Testing Tool — Stress-Test Edge Cases & 390px Layouts | ReviewCraft",
+    seoTitle: "Review UI Testing Tool - Stress-Test Edge Cases & 390px Layouts | ReviewCraft",
     seoDescription:
       "Stress-test review UI components with 1-star complaints, 500-character blocks, CJK text, Large Text QA scaling, and 390px mobile frames before release.",
     badge: "QA & Usability Testing",

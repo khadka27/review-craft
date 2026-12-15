@@ -315,7 +315,7 @@ export const PropertiesPanel: React.FC<PropertiesPanelProps> = ({
               >
                 {STUDIO_LOCALES.map((loc) => (
                   <option key={loc.code} value={loc.code}>
-                    {loc.flag} — {loc.label}
+                    {loc.flag} - {loc.label}
                   </option>
                 ))}
               </select>
@@ -331,11 +331,10 @@ export const PropertiesPanel: React.FC<PropertiesPanelProps> = ({
                     key={mode}
                     type="button"
                     onClick={() => onThemeChange(mode)}
-                    className={`py-1.5 rounded-lg text-xs font-semibold capitalize border min-h-[34px] ${
-                      theme === mode
+                    className={`py-1.5 rounded-lg text-xs font-semibold capitalize border min-h-[34px] ${theme === mode
                         ? "bg-indigo-600 text-white border-indigo-600"
                         : "bg-slate-50 text-slate-700 border-slate-200"
-                    }`}
+                      }`}
                   >
                     {mode}
                   </button>

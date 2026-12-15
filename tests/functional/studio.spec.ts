@@ -4,6 +4,12 @@ test.describe("Studio Functional Suite", () => {
   test("switches platforms, devices, themes, and edits content live", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/studio", { waitUntil: "domcontentloaded" });
+    await expect(page.locator('[data-studio-ready="true"]')).toBeVisible();
+
+    const acceptCookies = page.getByRole("button", { name: /Essential Only/i });
+    if (await acceptCookies.isVisible().catch(() => false)) {
+      await acceptCookies.click();
+    }
 
     // Switch device preset to iPhone 16 Pro Max
     const deviceSelect = page.getByLabel("Logical Device Preset");

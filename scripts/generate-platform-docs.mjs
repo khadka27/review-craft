@@ -65,7 +65,7 @@ const deviceDocLines = [
   "|---|---|---|---|---|---|---|---|---|",
   ...DEVICE_REGISTRY.map(
     (d) =>
-      `| \`${d.id}\` | ${d.displayName} | ${d.os} | ${d.category} | ${d.logicalWidth}×${d.logicalHeight} | ${d.devicePixelRatio}x${d.dprConfigurable ? " (configurable)" : ""} | ${d.safeArea.top}px / ${d.safeArea.bottom}px | ${d.navigationStyle} | ${d.notes || "—"} |`
+      `| \`${d.id}\` | ${d.displayName} | ${d.os} | ${d.category} | ${d.logicalWidth}×${d.logicalHeight} | ${d.devicePixelRatio}x${d.dprConfigurable ? " (configurable)" : ""} | ${d.safeArea.top}px / ${d.safeArea.bottom}px | ${d.navigationStyle} | ${d.notes || "-"} |`
   ),
   "",
   "All views render at the selected logical viewport width and height, with uniform scaling via `CanvasScaler`.",

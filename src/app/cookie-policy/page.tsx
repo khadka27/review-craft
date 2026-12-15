@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import AdUnit from "@/components/AdUnit";
 
 export const metadata: Metadata = {
-  title: "Cookie Policy — Tracking Technologies & Ad Choices",
+  title: "Cookie Policy - Tracking Technologies & Ad Choices",
   description:
     "ReviewCraft Cookie Policy outlining essential session storage, third-party advertising cookies, web analytics, and your opt-out preferences.",
   openGraph: {
-    title: "Cookie Policy — Tracking Technologies & Ad Choices | ReviewCraft",
+    title: "Cookie Policy - Tracking Technologies & Ad Choices | ReviewCraft",
     description:
       "ReviewCraft Cookie Policy outlining essential session storage, third-party advertising cookies, web analytics, and your opt-out preferences.",
     url: "/cookie-policy",

@@ -19,7 +19,7 @@ export const SteamReview: React.FC<SteamReviewProps> = ({ data }) => {
   let postedDate = "Dec 15";
   try {
     postedDate = format(data.date || new Date(), "MMM d");
-  } catch {}
+  } catch { }
 
   return (
     <div
@@ -40,7 +40,7 @@ export const SteamReview: React.FC<SteamReviewProps> = ({ data }) => {
           border: `1px solid ${tokens.colors.border}`,
         }}
       >
-        {/* Left author column — responsive instead of hardcoded 300px */}
+        {/* Left author column - responsive instead of hardcoded 300px */}
         <aside className="w-full sm:w-[190px] shrink-0 flex items-center sm:items-start gap-2.5">
           <ReviewerAvatar
             name={data.username || data.name || "Player"}

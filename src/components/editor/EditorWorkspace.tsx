@@ -97,6 +97,7 @@ export const EditorWorkspace: React.FC<{ initialPlatformId?: string }> = ({
   const [commandOpen, setCommandOpen] = useState<boolean>(false);
   const [commandQuery, setCommandQuery] = useState<string>("");
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const [hydrated, setHydrated] = useState<boolean>(false);
 
   const [favorites, setFavorites] = useState<string[]>(["google", "chat-whatsapp", "trustpilot"]);
   const [recentIds, setRecentIds] = useState<string[]>(["google"]);
@@ -112,6 +113,7 @@ export const EditorWorkspace: React.FC<{ initialPlatformId?: string }> = ({
 
   // Restore saved favorites/recents and wire Cmd/Ctrl+K shortcut
   useEffect(() => {
+    setHydrated(true);
     try {
       const savedFavs = localStorage.getItem("rc_studio_favorites");
       if (savedFavs) setFavorites(JSON.parse(savedFavs));
@@ -422,7 +424,10 @@ export const EditorWorkspace: React.FC<{ initialPlatformId?: string }> = ({
   }, [commandQuery]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div
+      data-studio-ready={hydrated ? "true" : "false"}
+      className="min-h-screen flex flex-col bg-slate-50 text-slate-900"
+    >
       <EditorToolbar
         projectTitle="ReviewCraft Studio"
         platformName={platform.name}

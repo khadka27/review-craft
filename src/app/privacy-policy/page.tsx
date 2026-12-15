@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import AdUnit from "@/components/AdUnit";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Data Protection, GDPR & Cookie Disclosures",
+  title: "Privacy Policy - Data Protection, GDPR & Cookie Disclosures",
   description:
     "ReviewCraft Privacy Policy explaining local in-browser mockup generation, client-side data safety, GDPR/CCPA compliance, and advertising cookie disclosures.",
   openGraph: {
-    title: "Privacy Policy — Data Protection, GDPR & Cookie Disclosures | ReviewCraft",
+    title: "Privacy Policy - Data Protection, GDPR & Cookie Disclosures | ReviewCraft",
     description:
       "ReviewCraft Privacy Policy explaining local in-browser mockup generation, client-side data safety, GDPR/CCPA compliance, and advertising cookie disclosures.",
     url: "/privacy-policy",
@@ -327,8 +327,8 @@ export default function PrivacyPolicyPage() {
                   </ul>
                   <p className="mt-2 text-sm">
                     To submit a request, email us at support@fakereviewgenerator.com or info@fakereviewgenerator.com
-                  with “California Privacy Request” in the subject. We may need to
-                  verify your identity.
+                    with “California Privacy Request” in the subject. We may need to
+                    verify your identity.
                   </p>
                 </div>
 

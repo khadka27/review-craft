@@ -683,7 +683,7 @@ const HomePage = () => {
     {
       question: "Can I customize the name, rating and date?",
       answer:
-        "Yes — name, username, avatar, stars, date, title, review text, images and engagement counts are all editable, with light and dark screen modes.",
+        "Yes - name, username, avatar, stars, date, title, review text, images and engagement counts are all editable, with light and dark screen modes.",
     },
     {
       question: "What formats can I export?",
@@ -732,7 +732,7 @@ const HomePage = () => {
 
       <ReviewGeneratorPage
         heroTitle="Create Review & Social Proof UI Mockups in Seconds"
-        heroDescription="Design realistic review cards for landing pages, product demos, pitch decks and usability tests — without designing UI components from scratch, and without ever passing a mockup off as a real customer review."
+        heroDescription="Design realistic review cards for landing pages, product demos, pitch decks and usability tests - without designing UI components from scratch, and without ever passing a mockup off as a real customer review."
       />
 
       {/* Section 6: What Is ReviewCraft? */}
@@ -746,7 +746,7 @@ const HomePage = () => {
               What Is ReviewCraft?
             </h2>
             <p className="mt-5 text-base sm:text-lg text-gray-700 leading-relaxed max-w-3xl mx-auto">
-              ReviewCraft is a free, browser-based review generator for designers, marketers, developers and educators. Pick from 38 platform-inspired templates — Google, Amazon, Trustpilot, Yelp, Airbnb, the App Store and more — customize the name, avatar, star rating, date and review text, and export a polished PNG, JPEG or WEBP screenshot in seconds. Everything runs in your browser. Nothing you type is stored on our servers.
+              ReviewCraft is a free, browser-based review generator for designers, marketers, developers and educators. Pick from 38 platform-inspired templates - Google, Amazon, Trustpilot, Yelp, Airbnb, the App Store and more - customize the name, avatar, star rating, date and review text, and export a polished PNG, JPEG or WEBP screenshot in seconds. Everything runs in your browser. Nothing you type is stored on our servers.
             </p>
           </div>
 
@@ -764,7 +764,7 @@ const HomePage = () => {
                 Built for responsible use
               </h3>
               <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
-                Generated reviews are fictional design assets. They are for mockups, prototypes, presentations, testing and education — never for posting to a live business listing or presenting as genuine customer feedback. Every export carries a simulation disclaimer on preview, and ReviewCraft is not affiliated with Google, Amazon, Meta, Trustpilot, Yelp, Apple or any platform shown in its templates.
+                Generated reviews are fictional design assets. They are for mockups, prototypes, presentations, testing and education - never for posting to a live business listing or presenting as genuine customer feedback. Every export carries a simulation disclaimer on preview, and ReviewCraft is not affiliated with Google, Amazon, Meta, Trustpilot, Yelp, Apple or any platform shown in its templates.
               </p>
             </div>
           </div>
@@ -890,17 +890,15 @@ const HomePage = () => {
                     key={tab.key}
                     type="button"
                     onClick={() => setActiveCategory(tab.key)}
-                    className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
-                      isActive
+                    className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${isActive
                         ? "bg-[#6366F1] text-white border-[#6366F1] shadow-sm"
                         : "bg-white text-gray-700 border-gray-200 hover:border-indigo-300 hover:text-indigo-700"
-                    }`}
+                      }`}
                   >
                     <span>{tab.label}</span>
                     <span
-                      className={`rounded-full px-1.5 py-0.5 text-[11px] ${
-                        isActive ? "bg-white/20 text-white" : "bg-slate-100 text-gray-600"
-                      }`}
+                      className={`rounded-full px-1.5 py-0.5 text-[11px] ${isActive ? "bg-white/20 text-white" : "bg-slate-100 text-gray-600"
+                        }`}
                     >
                       {tab.count}
                     </span>
@@ -921,11 +919,10 @@ const HomePage = () => {
                     key={reg.key}
                     type="button"
                     onClick={() => setRegionFilter(reg.key as "all" | "au" | "cn")}
-                    className={`px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
-                      active
+                    className={`px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${active
                         ? "bg-slate-900 text-white border-slate-900 shadow-sm"
                         : "bg-white text-gray-700 border-gray-200 hover:border-slate-400"
-                    }`}
+                      }`}
                   >
                     {reg.label}
                   </button>
@@ -1299,7 +1296,7 @@ const HomePage = () => {
               Ready to Design Your Review or Social Proof Mockup?
             </h2>
             <p className="mt-3 text-sm sm:text-base text-indigo-100 max-w-2xl mx-auto leading-relaxed">
-              Customize avatars, star ratings, and desktop or mobile layouts in seconds — free, private, and built right in your browser.
+              Customize avatars, star ratings, and desktop or mobile layouts in seconds - free, private, and built right in your browser.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <a

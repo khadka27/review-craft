@@ -40,7 +40,7 @@ export const REGIONAL_HUBS: Record<RegionCode, RegionalHubConfig> = {
     countryName: "United States",
     flagLabel: "United States (en-US)",
     currencyLabel: "USD ($)",
-    seoTitle: "Review UI Mockup Generator USA — FTC-Safe Prototyping & UX Hub | ReviewCraft",
+    seoTitle: "Review UI Mockup Generator USA - FTC-Safe Prototyping & UX Hub | ReviewCraft",
     seoDescription:
       "United States hub for review UI card generators, Google and Amazon mockup tools, FTC Consumer Reviews Rule compliance guidance, and ADA/WCAG component QA.",
     h1: "United States Review UI Mockup & Prototyping Hub",
@@ -100,7 +100,7 @@ export const REGIONAL_HUBS: Record<RegionCode, RegionalHubConfig> = {
     countryName: "United Kingdom",
     flagLabel: "United Kingdom (en-GB)",
     currencyLabel: "GBP (£)",
-    seoTitle: "Review Mockup Generator UK — Ethical UI Prototyping & CMA Guide | ReviewCraft",
+    seoTitle: "Review Mockup Generator UK - Ethical UI Prototyping & CMA Guide | ReviewCraft",
     seoDescription:
       "United Kingdom UI prototyping hub for Trustpilot and Google review card mockups, British English UX guides, DMCC Act & CMA April 2025 compliance, and WCAG testing.",
     h1: "United Kingdom Review UI Mockup & Compliance Hub",
@@ -160,7 +160,7 @@ export const REGIONAL_HUBS: Record<RegionCode, RegionalHubConfig> = {
     countryName: "Canada",
     flagLabel: "Canada (en-CA)",
     currencyLabel: "CAD (C$)",
-    seoTitle: "Review Mockup Generator Canada — AODA Accessibility & UX Hub | ReviewCraft",
+    seoTitle: "Review Mockup Generator Canada - AODA Accessibility & UX Hub | ReviewCraft",
     seoDescription:
       "Canadian UI prototyping hub featuring accessible review card builders, CAD Interac payment mockups, AODA/ACA WCAG AA guidance, and Competition Bureau integrity rules.",
     h1: "Canada Review UI Mockup & Accessibility Prototyping Hub",
@@ -220,15 +220,15 @@ export const REGIONAL_HUBS: Record<RegionCode, RegionalHubConfig> = {
     countryName: "Australia",
     flagLabel: "Australia (en-AU)",
     currencyLabel: "AUD (A$)",
-    seoTitle: "Review & Payment UI Mockups Australia — Google AU, PayID & Afterpay | ReviewCraft",
+    seoTitle: "Review & Payment UI Mockups Australia - Google AU, PayID & Afterpay | ReviewCraft",
     seoDescription:
       "Australian UI prototyping hub featuring Google AU, ProductReview.com.au, hipages, Airtasker, PayID, Afterpay & Zip mockups, plus ACCC integrity and scam-awareness guidance.",
     h1: "Australia Review & Fintech UI Prototyping Hub",
     intro:
-      "Dedicated to Australian agencies, tradie directories, ecommerce designers, and fintech teams building AUD mockups for Google AU, ProductReview.com.au, hipages, Afterpay, Zip, and PayID—paired with strict ACCC compliance and Australian PayID anti-scam warnings.",
+      "Dedicated to Australian agencies, tradie directories, ecommerce designers, and fintech teams building AUD mockups for Google AU, ProductReview.com.au, hipages, Afterpay, Zip, and PayID-paired with strict ACCC compliance and Australian PayID anti-scam warnings.",
     regulatorName: "ACCC Consumer Law Rules & PayID Anti-Scam Warning",
     regulatorSummary:
-      "The ACCC strictly prohibits fake or misleading reviews, including AI-generated testimonials. Furthermore, fake PayID transfer screenshots are a widespread scam pattern in Australia—every Australian bank rail page carries prominent fraud-prevention warnings.",
+      "The ACCC strictly prohibits fake or misleading reviews, including AI-generated testimonials. Furthermore, fake PayID transfer screenshots are a widespread scam pattern in Australia-every Australian bank rail page carries prominent fraud-prevention warnings.",
     regulatorLink: {
       label: "Read the Australia ACCC Prototyping Guide",
       href: "/blog/australia-accc-fake-review-rules-designers",

@@ -97,7 +97,7 @@ export function ReviewGeneratorPage({
   lockPlatform = false,
   pageViewName = "home_review_generator",
   heroTitle = "Create Review & Social Proof UI Mockups in Seconds",
-  heroDescription = "Design realistic interface prototypes for presentations, product demos, landing pages, usability testing, and educational projects — without representing simulated content as genuine customer feedback.",
+  heroDescription = "Design realistic interface prototypes for presentations, product demos, landing pages, usability testing, and educational projects - without representing simulated content as genuine customer feedback.",
   theme,
   platformCategory,
   features,
@@ -255,73 +255,73 @@ export function ReviewGeneratorPage({
   // Structured data for platform pages (SoftwareApplication, BreadcrumbList, HowTo, FAQPage)
   const platformSchemas = seoContent
     ? [
-        {
-          "@context": "https://schema.org",
-          "@type": "SoftwareApplication",
-          name: `${seoContent.displayName} Review Mockup Generator - ReviewCraft`,
-          applicationCategory: "DesignApplication",
-          operatingSystem: "Web",
-          url: canonicalUrl,
-          offers: {
-            "@type": "Offer",
-            price: "0",
-            priceCurrency: "USD",
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        name: `${seoContent.displayName} Review Mockup Generator - ReviewCraft`,
+        applicationCategory: "DesignApplication",
+        operatingSystem: "Web",
+        url: canonicalUrl,
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+        },
+        description: seoContent.seoDescription,
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://www.fakereviewgenerator.com/",
           },
-          description: seoContent.seoDescription,
-        },
-        {
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: "Home",
-              item: "https://www.fakereviewgenerator.com/",
-            },
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: "Platforms",
-              item: "https://www.fakereviewgenerator.com/#platforms",
-            },
-            {
-              "@type": "ListItem",
-              position: 3,
-              name: seoContent.displayName,
-              item: canonicalUrl,
-            },
-          ],
-        },
-        {
-          "@context": "https://schema.org",
-          "@type": "HowTo",
-          name: `How to Create a ${seoContent.displayName} Review Mockup`,
-          description: seoContent.definition,
-          step: seoContent.howToSteps.map((step, idx) => ({
-            "@type": "HowToStep",
-            position: idx + 1,
-            name: step.name,
-            text: step.text,
-          })),
-        },
-        ...(effectiveFaqs.length > 0
-          ? [
-              {
-                "@context": "https://schema.org",
-                "@type": "FAQPage",
-                mainEntity: effectiveFaqs.map((item) => ({
-                  "@type": "Question",
-                  name: item.q,
-                  acceptedAnswer: {
-                    "@type": "Answer",
-                    text: item.a,
-                  },
-                })),
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Platforms",
+            item: "https://www.fakereviewgenerator.com/#platforms",
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: seoContent.displayName,
+            item: canonicalUrl,
+          },
+        ],
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        name: `How to Create a ${seoContent.displayName} Review Mockup`,
+        description: seoContent.definition,
+        step: seoContent.howToSteps.map((step, idx) => ({
+          "@type": "HowToStep",
+          position: idx + 1,
+          name: step.name,
+          text: step.text,
+        })),
+      },
+      ...(effectiveFaqs.length > 0
+        ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: effectiveFaqs.map((item) => ({
+              "@type": "Question",
+              name: item.q,
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: item.a,
               },
-            ]
-          : []),
-      ]
+            })),
+          },
+        ]
+        : []),
+    ]
     : [];
 
   return (
@@ -358,7 +358,7 @@ export function ReviewGeneratorPage({
         {/* Short above-the-fold Responsible-Use Notice on Platform Pages */}
         {seoContent && (
           <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50/90 px-4 py-2 text-center text-xs text-amber-900">
-            <strong>Mockups Only:</strong> Generates fictional {seoContent.displayName}-style UI screenshots in your browser for design, demos, and testing — never post to live listings.
+            <strong>Mockups Only:</strong> Generates fictional {seoContent.displayName}-style UI screenshots in your browser for design, demos, and testing - never post to live listings.
           </div>
         )}
 
@@ -403,11 +403,10 @@ export function ReviewGeneratorPage({
               type="button"
               onClick={() => setLargeTextMode((prev) => !prev)}
               aria-pressed={largeTextMode}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
-                largeTextMode
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${largeTextMode
                   ? "bg-indigo-600 text-white border-indigo-600"
                   : "bg-white text-gray-700 border-gray-200 hover:bg-gray-50"
-              }`}
+                }`}
             >
               <Type size={12} />
               Large Text QA
@@ -430,9 +429,8 @@ export function ReviewGeneratorPage({
           <div className="w-full">
             <div className="bg-white rounded-lg sm:rounded-xl shadow-sm border border-gray-200 p-3 sm:p-4 lg:p-6">
               <div
-                className={`overflow-x-auto flex justify-center min-h-[300px] sm:min-h-[340px] ${
-                  largeTextMode ? "scale-[1.03] origin-top transition-transform" : ""
-                }`}
+                className={`overflow-x-auto flex justify-center min-h-[300px] sm:min-h-[340px] ${largeTextMode ? "scale-[1.03] origin-top transition-transform" : ""
+                  }`}
               >
                 <ReviewPreview
                   reviewData={reviewData}
@@ -627,7 +625,7 @@ export function ReviewGeneratorPage({
                       <blockquote className="text-xs sm:text-sm text-gray-700 bg-white border border-gray-200 rounded-lg p-3 mb-3 leading-relaxed">
                         &ldquo;{ex.quote}&rdquo;
                         <footer className="mt-2 text-[11px] font-semibold text-gray-500">
-                          — {ex.reviewer} ({seoContent.displayName}-style mockup)
+                          - {ex.reviewer} ({seoContent.displayName}-style mockup)
                         </footer>
                       </blockquote>
                     </div>
@@ -766,7 +764,7 @@ export function ReviewGeneratorPage({
                 affiliated with, sponsored by, or endorsed by Google, Amazon,
                 Meta, Trustpilot, Yelp, Apple, or any platform shown in its
                 templates. Generated screenshots are fictional design assets for
-                mockups, prototypes, presentations, testing, and education —
+                mockups, prototypes, presentations, testing, and education -
                 never post simulated reviews to live listings or represent them
                 as genuine customer feedback.
               </p>

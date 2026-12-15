@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 import { platformMeta } from "./platform/platformPageFactory";
+import { getPlatformSeoContent } from "@/lib/platform-seo-data";
+import type { Platform } from "@/types/review";
 import { BLOG_POSTS } from "@/lib/blog-data";
 import { GUIDES } from "@/lib/guides-data";
 
@@ -210,6 +212,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
     {
+      url: `${baseUrl}/studio`,
+      lastModified: new Date("2026-12-15"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/ai-generator`,
       lastModified: new Date("2026-11-29"),
       changeFrequency: "weekly",
@@ -235,19 +243,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const chatRoutes: MetadataRoute.Sitemap = chatPlatforms.map((platform, idx) => ({
+  const chatRoutes: MetadataRoute.Sitemap = chatPlatforms.map((platform) => ({
     url: `${baseUrl}/chat/${platform}`,
-    lastModified: new Date(idx < 3 ? "2026-11-29" : "2026-10-18"),
+    lastModified: new Date("2026-12-15"),
     changeFrequency: "weekly",
-    priority: 0.8,
+    priority: 0.9,
   }));
 
   const paymentRoutes: MetadataRoute.Sitemap = paymentPlatforms.map(
-    (platform, idx) => ({
+    (platform) => ({
       url: `${baseUrl}/payment/${platform}`,
-      lastModified: new Date(
-        idx % 2 === 0 ? "2026-11-29" : "2026-10-22"
-      ),
+      lastModified: new Date("2026-12-15"),
       changeFrequency: "weekly",
       priority: 0.8,
     })
@@ -255,14 +261,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const billRoutes: MetadataRoute.Sitemap = billPlatforms.map((platform) => ({
     url: `${baseUrl}/bill-generator/${platform}`,
-    lastModified: new Date("2026-10-12"),
+    lastModified: new Date("2026-12-15"),
     changeFrequency: "weekly",
     priority: 0.8,
   }));
 
   const guideRoutes: MetadataRoute.Sitemap = GUIDES.map((guide) => ({
     url: `${baseUrl}/guides/${guide.slug}`,
-    lastModified: new Date(guide.date),
+    lastModified: new Date(guide.lastUpdated || guide.date),
     changeFrequency: "monthly",
     priority: 0.8,
   }));
@@ -275,14 +281,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const platformRoutes: MetadataRoute.Sitemap = Object.keys(platformMeta).map(
-    (platform) => ({
-      url: `${baseUrl}/platform/${platform}`,
-      lastModified: new Date(
-        PRIORITY_US_PLATFORMS.has(platform) ? "2026-11-29" : "2026-11-28"
-      ),
-      changeFrequency: "weekly",
-      priority: PRIORITY_US_PLATFORMS.has(platform) ? 0.9 : 0.8,
-    })
+    (platform) => {
+      const seoSlug = getPlatformSeoContent(platform as Platform).slug;
+      return {
+        url: `${baseUrl}/platform/${seoSlug}`,
+        lastModified: new Date("2026-12-15"),
+        changeFrequency: "weekly",
+        priority: PRIORITY_US_PLATFORMS.has(platform) ? 0.9 : 0.8,
+      };
+    }
   );
 
   return [

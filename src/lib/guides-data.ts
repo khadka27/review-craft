@@ -17,7 +17,9 @@ export interface GuidePost {
   content: string;
 }
 
-export const GUIDES: GuidePost[] = [
+import { SUPPORTING_SEO_GUIDES } from "@/content/articles/supporting-articles";
+
+const CORE_GUIDES: GuidePost[] = [
   {
     slug: "review-mockups",
     title: "The Complete Guide to Designing Review UI Mockups for Web & Mobile",
@@ -511,7 +513,7 @@ Passes WCAG 2.1 AA: Use role="img" and aria-label="Rated 4 out of 5 stars" on st
   {
     slug: "review-ui-design-testing-guide",
     title: "Review UI Design & Testing Guide: Complete Pillar for Product Teams",
-    seoTitle: "Review UI Design & Testing Guide — Mockups, Accessibility & QA | ReviewCraft",
+    seoTitle: "Review UI Design & Testing Guide - Mockups, Accessibility & QA | ReviewCraft",
     seoDescription:
       "The complete pillar guide to designing, building, stress-testing, and ethically labeling customer review UI components across web, mobile, and Figma systems.",
     category: "UI/UX Prototyping",
@@ -569,7 +571,7 @@ Never approve a review card layout with only a 5-star, 12-word English example:
 
 ## 4. Disclosure, Ethics & International Compliance
 
-Whether prototyping in the **United States (FTC Consumer Reviews Rule)**, **United Kingdom (DMCC Act / CMA April 2025)**, **Canada (Competition Bureau)**, or **Australia (ACCC)**, simulated review visuals belong strictly in wireframes, staging tests, pitch decks, and classrooms—never live commercial listings.
+Whether prototyping in the **United States (FTC Consumer Reviews Rule)**, **United Kingdom (DMCC Act / CMA April 2025)**, **Canada (Competition Bureau)**, or **Australia (ACCC)**, simulated review visuals belong strictly in wireframes, staging tests, pitch decks, and classrooms-never live commercial listings.
 
 Use ReviewCraft's browser-based generators to prototype cards fast, stress-test real text wrapping, and keep every internal deck transparently labeled as a simulated UI example.
 `
@@ -577,7 +579,7 @@ Use ReviewCraft's browser-based generators to prototype cards fast, stress-test 
   {
     slug: "accessible-star-rating-components-wcag",
     title: "Accessible Star Rating Components: WCAG Design Guide",
-    seoTitle: "Accessible Star Rating Components — WCAG 2.1 AA Design Guide | ReviewCraft",
+    seoTitle: "Accessible Star Rating Components - WCAG 2.1 AA Design Guide | ReviewCraft",
     seoDescription:
       "Learn how to build accessible static and interactive 5-star rating components in HTML & React with proper ARIA labels, contrast ratios, and keyboard focus.",
     category: "Accessibility",
@@ -604,7 +606,7 @@ Star ratings look effortless visually, yet they are among the most commonly brok
 
 ## 1. Static Display Ratings (Read-Only Cards)
 
-Avoid wrapping five separate SVG icons in bare divs—screen readers either announce nothing or read "graphic graphic graphic graphic graphic".
+Avoid wrapping five separate SVG icons in bare divs-screen readers either announce nothing or read "graphic graphic graphic graphic graphic".
 
 Recommended structure:
 - Put \`role="img"\` and \`aria-label="Rated 4 out of 5 stars"\` on the star-row wrapper.
@@ -798,14 +800,14 @@ Designers need realistic-shaped cards long before customer interviews or post-la
 ---
 
 ## 2. Label Pitch Decks & Client Approvals Transparently
-- Add a clear footnote on design slides: *"Simulated review layout for UI hierarchy demonstration — replace with verified customer feedback prior to launch."*
+- Add a clear footnote on design slides: *"Simulated review layout for UI hierarchy demonstration - replace with verified customer feedback prior to launch."*
 - Avoid impersonating real private individuals or naming actual competitors in comparative sample quotes.
 `
   },
   {
     slug: "review-mockups-vs-real-reviews-ethics",
     title: "Review Mockups vs Real Reviews: Ethical Design Guidelines",
-    seoTitle: "Review Mockups vs Real Reviews — Ethical Design Guidelines | ReviewCraft",
+    seoTitle: "Review Mockups vs Real Reviews - Ethical Design Guidelines | ReviewCraft",
     seoDescription:
       "Understand the bright line between UX review prototyping and prohibited fake consumer reviews under US FTC, UK CMA, Canadian, and Australian ACCC standards.",
     category: "Ethics & Compliance",
@@ -850,3 +852,5 @@ For regional UX hubs, explore our [US Guide](/us), [UK Guide](/gb), [Canada Guid
 `
   }
 ];
+
+export const GUIDES: GuidePost[] = [...CORE_GUIDES, ...SUPPORTING_SEO_GUIDES];

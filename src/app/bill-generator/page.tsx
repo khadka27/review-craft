@@ -5,14 +5,14 @@ import { Sparkles, FileText, ChevronRight, Check } from "lucide-react";
 import AdUnit from "@/components/AdUnit";
 
 export const metadata: Metadata = {
-  title: "E-Commerce Invoice & Bill Generator — Amazon, Walmart & Store Receipts",
+  title: "E-Commerce Invoice & Bill Generator - Amazon, Walmart & Store Receipts",
   description:
     "Generate realistic e-commerce order invoices and receipts for UI mockups and design presentations. Customize order items, taxes, shipping, and billing details.",
   alternates: {
     canonical: "/bill-generator",
   },
   openGraph: {
-    title: "E-Commerce Invoice & Bill Generator — Amazon, Walmart & Store Receipts | ReviewCraft",
+    title: "E-Commerce Invoice & Bill Generator - Amazon, Walmart & Store Receipts | ReviewCraft",
     description:
       "Generate realistic e-commerce order invoices and receipts for UI mockups and design presentations. Customize order items, taxes, shipping, and billing details.",
     url: "/bill-generator",
@@ -84,7 +84,7 @@ export default function BillPlatformsPage() {
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 relative z-10">
-        
+
         {/* Header section */}
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold tracking-wider uppercase mb-4">
@@ -118,7 +118,7 @@ export default function BillPlatformsPage() {
               }}
             >
               {/* Inner card light glow on hover */}
-              <div 
+              <div
                 className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
                 style={{
                   background: `radial-gradient(circle at 50% 50%, ${platform.hoverGlow} 0%, transparent 60%)`,

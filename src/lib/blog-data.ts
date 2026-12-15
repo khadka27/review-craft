@@ -46,7 +46,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { name: "Testimonial Mockup Generator", href: "/platform/testimonial" },
     ],
     content: `
-Short answer: yes — fake reviews presented as genuine customer feedback are illegal in the United States. The Federal Trade Commission's rule on consumer reviews and testimonials bans creating, buying, selling, or posting fake or misleading reviews, and businesses caught using them face civil penalties per violation.
+Short answer: yes - fake reviews presented as genuine customer feedback are illegal in the United States. The Federal Trade Commission's rule on consumer reviews and testimonials bans creating, buying, selling, or posting fake or misleading reviews, and businesses caught using them face civil penalties per violation.
 
 Platform rules point the same way: Google, Amazon, Yelp, and Trustpilot all prohibit fabricated reviews and actively remove them.
 
@@ -62,7 +62,7 @@ Under the FTC rule, businesses and marketers cannot use deceptive review tactics
 
 ### What Is Still Completely Fine: Mockups, Prototypes & Design Testing
 
-Compliance rules target **deceptive commercial representation** — trying to pass fabricated feedback off to consumers as real buyer experience. Internal and creative design work remains completely legitimate:
+Compliance rules target **deceptive commercial representation** - trying to pass fabricated feedback off to consumers as real buyer experience. Internal and creative design work remains completely legitimate:
 
 - **Design mockups and UI prototypes** that are never published as real feedback on a live site.
 - **Placeholder review cards** in Figma wireframes, pitch decks, and investor demos before a product has real customers.
@@ -74,7 +74,7 @@ That legal, design-side use is exactly what ReviewCraft is built for, which is w
 
 ### How to Move from Mockups to Compliant Live Social Proof
 
-If your team needs review-shaped content for design, demos, or testing, build it as a clearly fictional mockup — and put your real energy into earning genuine reviews. Try the [free review mockup generator](/) for wireframes, and read our [complete guide to ethical social proof design](/guides/ethical-social-proof) before launching live storefronts.
+If your team needs review-shaped content for design, demos, or testing, build it as a clearly fictional mockup - and put your real energy into earning genuine reviews. Try the [free review mockup generator](/) for wireframes, and read our [complete guide to ethical social proof design](/guides/ethical-social-proof) before launching live storefronts.
     `,
   },
   {
@@ -110,7 +110,7 @@ Using placeholder text like "Lorem ipsum dolor sit amet" inside review cards det
 
 ### Why Visual Fidelity Matters in Wireframes
 
-High-fidelity review mockups bridge the gap between abstract design wireframes and final production interfaces. When stakeholders evaluate a prototype, seeing recognizable platform elements—such as verified-style badges, realistic timestamps, reviewer profile avatars, and star rating distributions—helps them evaluate:
+High-fidelity review mockups bridge the gap between abstract design wireframes and final production interfaces. When stakeholders evaluate a prototype, seeing recognizable platform elements-such as verified-style badges, realistic timestamps, reviewer profile avatars, and star rating distributions-helps them evaluate:
 
 1. **Hierarchy & Spacing**: How review cards flow alongside main product call-to-actions (CTAs).
 2. **Visual Contrast**: How badge colors (e.g. Amazon's orange verified tag or Google's Local Guide icon) interact with your color scheme.
@@ -429,7 +429,7 @@ Explore our dedicated [United Kingdom UX & Compliance Hub](/gb) for localised ex
       avatar: "/logo/logo.png",
     },
     keyTakeaways: [
-      "The Australian Competition & Consumer Commission (ACCC) prohibits creating, arranging, or publishing misleading reviews—including AI-generated reviews.",
+      "The Australian Competition & Consumer Commission (ACCC) prohibits creating, arranging, or publishing misleading reviews-including AI-generated reviews.",
       "Australian UX teams should isolate sample feedback strictly in prototyping tools and staging fixtures.",
       "ReviewCraft offers localised Google AU, ProductReview.com.au, hipages, and Airtasker layout mockups strictly for UI design and QA.",
     ],
@@ -483,7 +483,7 @@ For Canadian SaaS companies and digital agencies, review sections must satisfy t
 ### Accessibility Checks for Canadian Product Teams
 
 1. **Programmatic Star Announcing:** Pair visual stars with \`role="img"\` and an explicit \`aria-label\` announcing exact score and maximum scale.
-2. **Muted Grey Contrast Traps:** Dates and "Verified Customer" captions frequently use light grey text that fails the 4.5:1 AA ratio—darken secondary metadata tokens to \`#475569\` or darker on light cards.
+2. **Muted Grey Contrast Traps:** Dates and "Verified Customer" captions frequently use light grey text that fails the 4.5:1 AA ratio-darken secondary metadata tokens to \`#475569\` or darker on light cards.
 3. **Bilingual Copy Expansion QA:** Canadian interfaces supporting English and French copy often expand 20–30% in string length; stress-test longer review titles and badge labels before engineering handoff.
 
 Open the [Canada Prototyping Hub](/ca) or test live edge-case lengths in our [Review UI Testing workspace](/review-ui-testing).

@@ -10,6 +10,8 @@ import { downloadComponentAsImage, copyComponentToClipboard } from "@/utils/expo
 import { CustomDropdown, DropdownOption } from "@/components/ui/CustomDropdown";
 import { useToast } from "@/components/ui/Toast";
 import AdUnit from "@/components/AdUnit";
+import type { SeoPlatformContent } from "@/content/types";
+import { PlatformSeoSection, buildPlatformJsonLd } from "@/components/seo/PlatformSeoSection";
 import {
   trackChatGenerate,
   trackExportDownload,
@@ -33,6 +35,7 @@ interface ChatGeneratorPageProps {
     heroGradient: string;
     heroDescriptionColor: string;
   };
+  seoContent?: SeoPlatformContent;
   extraContent?: React.ReactNode;
 }
 
@@ -42,6 +45,7 @@ export function ChatGeneratorPage({
   heroTitle = "Chat Generator",
   heroDescription = "Create realistic chat mockups for WhatsApp, iMessage, Messenger, Instagram, Telegram, and Discord.",
   theme,
+  seoContent,
   extraContent,
 }: ChatGeneratorPageProps) {
   const [chatData, setChatData] = useState<ChatData>({
@@ -140,7 +144,9 @@ export function ChatGeneratorPage({
           : chatData.platform.charAt(0).toUpperCase() + chatData.platform.slice(1);
 
   const chatSchemas = lockPlatform
-    ? [
+    ? seoContent
+      ? buildPlatformJsonLd(seoContent)
+      : [
         {
           "@context": "https://schema.org",
           "@type": "SoftwareApplication",
@@ -206,7 +212,7 @@ export function ChatGeneratorPage({
         )}
 
         <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50/90 px-4 py-2 text-center text-xs text-amber-900">
-          <strong>Mockups Only:</strong> Simulated chat UI screens run in your browser for design, demos, and creative storytelling — never fabricate evidence.
+          <strong>Mockups Only:</strong> Simulated chat UI screens run in your browser for design, demos, and creative storytelling - never fabricate evidence.
         </div>
 
         <div className="text-center mb-6">
@@ -228,69 +234,69 @@ export function ChatGeneratorPage({
           {/* Left: Form */}
           <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
             <h2 className="text-2xl font-bold text-gray-900 mb-6">Customize Chat</h2>
-            <ChatForm 
-              chatData={chatData} 
-              onUpdate={updateChatData} 
+            <ChatForm
+              chatData={chatData}
+              onUpdate={updateChatData}
               showPlatformSelector={!lockPlatform}
             />
           </div>
 
           {/* Right: Preview */}
           <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 sm:p-6 xl:sticky xl:top-20">
-             <div className="flex flex-col gap-3 mb-6">
-                <div className="flex items-center justify-between">
-                  <h2 className="text-xl sm:text-2xl font-bold text-gray-900">Preview</h2>
-                  <span className="text-xs font-medium text-gray-600">Live mobile capture</span>
-                </div>
-                
-                {/* Export Options & Button — responsive across 390px, 768px, 1920px */}
-                <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-between gap-2 bg-gray-50 border border-gray-200 rounded-xl p-2.5">
-                  <div className="col-span-2 sm:col-span-1 flex items-center gap-2">
-                    <CustomDropdown
-                      value={exportFormat}
-                      onChange={(val) => setExportFormat(val as any)}
-                      options={exportFormatOptions}
-                      ariaLabel="Export Format"
+            <div className="flex flex-col gap-3 mb-6">
+              <div className="flex items-center justify-between">
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-900">Preview</h2>
+                <span className="text-xs font-medium text-gray-600">Live mobile capture</span>
+              </div>
+
+              {/* Export Options & Button - responsive across 390px, 768px, 1920px */}
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-between gap-2 bg-gray-50 border border-gray-200 rounded-xl p-2.5">
+                <div className="col-span-2 sm:col-span-1 flex items-center gap-2">
+                  <CustomDropdown
+                    value={exportFormat}
+                    onChange={(val) => setExportFormat(val as any)}
+                    options={exportFormatOptions}
+                    ariaLabel="Export Format"
+                  />
+
+                  <label className="flex-1 sm:flex-initial flex items-center justify-center sm:justify-start gap-2 cursor-pointer bg-white border border-gray-300 hover:border-green-500/50 text-gray-800 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold select-none transition-all duration-200">
+                    <input
+                      type="checkbox"
+                      checked={includeExif}
+                      onChange={(e) => setIncludeExif(e.target.checked)}
+                      className="w-4 h-4 text-green-600 border-gray-300 rounded focus:ring-green-500 cursor-pointer"
                     />
-
-                    <label className="flex-1 sm:flex-initial flex items-center justify-center sm:justify-start gap-2 cursor-pointer bg-white border border-gray-300 hover:border-green-500/50 text-gray-800 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold select-none transition-all duration-200">
-                      <input
-                        type="checkbox"
-                        checked={includeExif}
-                        onChange={(e) => setIncludeExif(e.target.checked)}
-                        className="w-4 h-4 text-green-600 border-gray-300 rounded focus:ring-green-500 cursor-pointer"
-                      />
-                      <span className="font-semibold whitespace-nowrap text-gray-800">Add EXIF</span>
-                    </label>
-                  </div>
-
-                  <div className="col-span-2 sm:col-span-1 flex items-center gap-2 sm:ml-auto">
-                    <button
-                      onClick={handleCopy}
-                      disabled={isCopying}
-                      className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-2 bg-gray-700 text-white rounded-lg hover:bg-gray-800 disabled:opacity-60 transition-colors shadow-sm text-xs sm:text-sm font-semibold cursor-pointer"
-                    >
-                      {isCopying ? <Loader2 size={15} className="animate-spin" /> : <Copy size={15} />}
-                      {isCopying ? "Copying..." : "Copy"}
-                    </button>
-
-                    <button
-                      onClick={handleDownload}
-                      disabled={isDownloading}
-                      className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:opacity-60 transition-colors shadow-sm text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap"
-                    >
-                      <Download size={15} />
-                      {isDownloading ? "Downloading..." : `Download ${exportFormat.toUpperCase()}`}
-                    </button>
-                  </div>
+                    <span className="font-semibold whitespace-nowrap text-gray-800">Add EXIF</span>
+                  </label>
                 </div>
-             </div>
-             <ChatPreview chatData={chatData} />
-             
-             {/* Download Info */}
-             <div className="mt-8 text-center text-xs text-gray-400 italic">
-               <p>Note: Downloads may not include some background patterns due to browser restrictions.</p>
-             </div>
+
+                <div className="col-span-2 sm:col-span-1 flex items-center gap-2 sm:ml-auto">
+                  <button
+                    onClick={handleCopy}
+                    disabled={isCopying}
+                    className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-2 bg-gray-700 text-white rounded-lg hover:bg-gray-800 disabled:opacity-60 transition-colors shadow-sm text-xs sm:text-sm font-semibold cursor-pointer"
+                  >
+                    {isCopying ? <Loader2 size={15} className="animate-spin" /> : <Copy size={15} />}
+                    {isCopying ? "Copying..." : "Copy"}
+                  </button>
+
+                  <button
+                    onClick={handleDownload}
+                    disabled={isDownloading}
+                    className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:opacity-60 transition-colors shadow-sm text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap"
+                  >
+                    <Download size={15} />
+                    {isDownloading ? "Downloading..." : `Download ${exportFormat.toUpperCase()}`}
+                  </button>
+                </div>
+              </div>
+            </div>
+            <ChatPreview chatData={chatData} />
+
+            {/* Download Info */}
+            <div className="mt-8 text-center text-xs text-gray-400 italic">
+              <p>Note: Downloads may not include some background patterns due to browser restrictions.</p>
+            </div>
           </div>
         </div>
 
@@ -306,8 +312,8 @@ export function ChatGeneratorPage({
             <div>
               <h3 className="font-bold text-yellow-900">Ethical Use Disclaimer</h3>
               <p className="text-yellow-800 text-sm mt-1">
-                This tool is strictly for educational, creative, and professional design purposes. 
-                Do not use this to fabricate evidence, spread misinformation, or impersonate others. 
+                This tool is strictly for educational, creative, and professional design purposes.
+                Do not use this to fabricate evidence, spread misinformation, or impersonate others.
                 Always disclose that generated images are for illustrative purposes only.
               </p>
             </div>
@@ -347,6 +353,8 @@ export function ChatGeneratorPage({
             </div>
           </div>
         )}
+
+        {seoContent && <PlatformSeoSection content={seoContent} surface="light" />}
 
         {extraContent && (
           <div className="mt-16 border-t border-gray-200/80 pt-12">

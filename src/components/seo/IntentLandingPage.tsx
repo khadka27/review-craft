@@ -83,7 +83,7 @@ export function IntentLandingPage({ slug }: { slug: IntentSlug }) {
         </nav>
 
         <div className="rounded-xl border border-amber-200 bg-amber-50/90 px-4 py-2 text-center text-xs text-amber-900">
-          <strong>UI Prototyping &amp; Testing Notice:</strong> Generates fictional sample review cards directly in your browser for Figma mockups, React QA, and decks — never post to live listings.
+          <strong>UI Prototyping &amp; Testing Notice:</strong> Generates fictional sample review cards directly in your browser for Figma mockups, React QA, and decks - never post to live listings.
         </div>
       </div>
 

@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import AdUnit from "@/components/AdUnit";
 
 export const metadata: Metadata = {
-  title: "Legal Disclaimer — Simulated Content & Platform Non-Affiliation",
+  title: "Legal Disclaimer - Simulated Content & Platform Non-Affiliation",
   description:
     "Official legal disclaimer regarding simulated review mockups, independent educational use, trademark non-endorsement, and prohibited deceptive practices.",
   openGraph: {
-    title: "Legal Disclaimer — Simulated Content & Platform Non-Affiliation | ReviewCraft",
+    title: "Legal Disclaimer - Simulated Content & Platform Non-Affiliation | ReviewCraft",
     description:
       "Official legal disclaimer regarding simulated review mockups, independent educational use, trademark non-endorsement, and prohibited deceptive practices.",
     url: "/disclaimer",
@@ -80,7 +80,7 @@ export default function DisclaimerPage() {
                   Developing and debugging software that displays user reviews.
                 </li>
               </ul>
-              
+
               <p className="mb-4 font-medium text-gray-900">
                 No content generated on this website may be used to:
               </p>

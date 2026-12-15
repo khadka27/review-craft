@@ -70,9 +70,9 @@ export const EditorToolbar: React.FC<EditorToolbarProps> = ({
     <header className="w-full border-b border-slate-200 bg-white/95 backdrop-blur px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2">
       {/* Left: Project & Platform Quick Picker */}
       <div className="flex items-center gap-2 min-w-0">
-        <span className="hidden sm:inline-block text-xs font-semibold text-slate-400">
+        <h1 className="text-xs font-bold text-slate-800 whitespace-nowrap">
           {projectTitle}
-        </span>
+        </h1>
         <span className="hidden sm:inline-block text-slate-300">/</span>
         <button
           type="button"

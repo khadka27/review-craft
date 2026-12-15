@@ -1528,7 +1528,7 @@ const generateTitle = (platform: Platform): string => {
       "Unbeatable central location for first-time visitors",
     ],
     xiaohongshu: [
-      "Honest 2-week skincare test — lightweight finish",
+      "Honest 2-week skincare test - lightweight finish",
       "Hidden minimalist coffee bar in Shanghai",
       "Packing checklist that saved carry-on space",
       "Travel photography spot guide with lighting tips",
@@ -1785,7 +1785,7 @@ const generateContent = (platform: Platform): string => {
       "Clean, quiet room with fast Wi-Fi and helpful English-speaking concierge staff who arranged early morning station transfer.",
     ],
     xiaohongshu: [
-      "Tested this daily for two weeks while travelling — lightweight texture, packs neatly in carry-on, and zero irritation even in dry cabin air. Worth bookmarking if you pack light.",
+      "Tested this daily for two weeks while travelling - lightweight texture, packs neatly in carry-on, and zero irritation even in dry cabin air. Worth bookmarking if you pack light.",
       "Found this quiet courtyard roastery away from the main shopping street. Natural window light is ideal for afternoon reading.",
     ],
     taobao: [
@@ -2346,92 +2346,92 @@ export const generateRandomReviewData = async (
     images: platform === "instagram" ? [getRandomItem(sampleInstagramPostImages)] : undefined,
     ...(["google-au", "productreview", "hipages", "airtasker", "oneflare", "wordofmouth"].includes(platform)
       ? {
-          location: {
-            city: getRandomItem(["Sydney", "Melbourne", "Brisbane", "Perth", "Adelaide"]),
-            state: getRandomItem(["NSW", "VIC", "QLD", "WA", "SA"]),
-            country: "AU",
-          },
-        }
+        location: {
+          city: getRandomItem(["Sydney", "Melbourne", "Brisbane", "Perth", "Adelaide"]),
+          state: getRandomItem(["NSW", "VIC", "QLD", "WA", "SA"]),
+          country: "AU",
+        },
+      }
       : {}),
     appstoreTemplate,
     productVariation,
     ...(platform === "steam"
       ? {
-          steamIsEarlyAccess: Math.random() > 0.8,
-          steamPlaytimeTotal: (Math.random() * 500 + 10).toFixed(1) + " hrs",
-          steamPlaytimeAtReview: (Math.random() * 100 + 5).toFixed(1) + " hrs",
-          steamPcSpecs:
-            Math.random() > 0.5
-              ? getRandomItem([
-                  "Windows 11\nAMD Ryzen 5 8500G w/ Radeon 740M Graphics - RAM: 15 GB\nNVIDIA GeForce RTX 3060 - VRAM: 12 GB",
-                  "Windows 10\nIntel Core i7-12700K - RAM: 32 GB\nNVIDIA GeForce RTX 3080 - VRAM: 10 GB",
-                  "Windows 11\nIntel Core i5-13600K - RAM: 16 GB\nNVIDIA GeForce RTX 4070 - VRAM: 12 GB",
-                ])
-              : undefined,
-          steamAwardCount: Math.floor(Math.random() * 5),
-          steamHelpfulCount: Math.floor(Math.random() * 50),
-          steamFunnyCount: Math.floor(Math.random() * 20),
-        }
+        steamIsEarlyAccess: Math.random() > 0.8,
+        steamPlaytimeTotal: (Math.random() * 500 + 10).toFixed(1) + " hrs",
+        steamPlaytimeAtReview: (Math.random() * 100 + 5).toFixed(1) + " hrs",
+        steamPcSpecs:
+          Math.random() > 0.5
+            ? getRandomItem([
+              "Windows 11\nAMD Ryzen 5 8500G w/ Radeon 740M Graphics - RAM: 15 GB\nNVIDIA GeForce RTX 3060 - VRAM: 12 GB",
+              "Windows 10\nIntel Core i7-12700K - RAM: 32 GB\nNVIDIA GeForce RTX 3080 - VRAM: 10 GB",
+              "Windows 11\nIntel Core i5-13600K - RAM: 16 GB\nNVIDIA GeForce RTX 4070 - VRAM: 12 GB",
+            ])
+            : undefined,
+        steamAwardCount: Math.floor(Math.random() * 5),
+        steamHelpfulCount: Math.floor(Math.random() * 50),
+        steamFunnyCount: Math.floor(Math.random() * 20),
+      }
       : {}),
     ...(platform === "clutch"
       ? {
-          clutchMinProjectSize: "$25,000+",
-          clutchAvgHourlyRate: "$50 - $99 / hr",
-          clutchEmployees: "250 - 999",
-          clutchServicesProvided: "20% Mobile App Development, 10% AI Agents, 10% AI Consulting, +6 services",
-          clutchReviewCount: 33,
-          clutchBottomTags: [
-            "Experienced",
-            "Reviewed 6 times in the past 6 months",
-            "4.8 out of 5.0 rating for cost",
-            "Completed projects in 3 countries"
-          ]
-        }
+        clutchMinProjectSize: "$25,000+",
+        clutchAvgHourlyRate: "$50 - $99 / hr",
+        clutchEmployees: "250 - 999",
+        clutchServicesProvided: "20% Mobile App Development, 10% AI Agents, 10% AI Consulting, +6 services",
+        clutchReviewCount: 33,
+        clutchBottomTags: [
+          "Experienced",
+          "Reviewed 6 times in the past 6 months",
+          "4.8 out of 5.0 rating for cost",
+          "Completed projects in 3 countries"
+        ]
+      }
       : {}),
     ...(platform === "bbb"
       ? {
-          bbbRating: "A+",
-          bbbYearsInBusiness: Math.floor(Math.random() * 20) + 3,
-          bbbComplaintsCount: Math.floor(Math.random() * 10),
-          bbbAccredited: true,
-          bbbCategory: "Professional Services",
-        }
+        bbbRating: "A+",
+        bbbYearsInBusiness: Math.floor(Math.random() * 20) + 3,
+        bbbComplaintsCount: Math.floor(Math.random() * 10),
+        bbbAccredited: true,
+        bbbCategory: "Professional Services",
+      }
       : {}),
     ...(platform === "consumerreports"
       ? {
-          b2bCategory: "Electronics",
-          b2bUsersCount: Math.floor(Math.random() * 5000) + 500,
-        }
+        b2bCategory: "Electronics",
+        b2bUsersCount: Math.floor(Math.random() * 5000) + 500,
+      }
       : {}),
     ...(platform === "g2"
       ? {
-          b2bCategory: "CRM Software",
-          b2bUsersCount: Math.floor(Math.random() * 8000) + 1000,
-          b2bBadge: ["Leader", "High Performer", "Momentum Leader", "Best Support"][Math.floor(Math.random() * 4)],
-          b2bPros: "Intuitive interface, excellent customer support, and seamless integrations.",
-          b2bCons: "Pricing can be steep for smaller teams. Some features have a learning curve.",
-          b2bCompanySize: "Mid-Market (51-1000 emp.)",
-          b2bIndustry: "Information Technology & Services",
-        }
+        b2bCategory: "CRM Software",
+        b2bUsersCount: Math.floor(Math.random() * 8000) + 1000,
+        b2bBadge: ["Leader", "High Performer", "Momentum Leader", "Best Support"][Math.floor(Math.random() * 4)],
+        b2bPros: "Intuitive interface, excellent customer support, and seamless integrations.",
+        b2bCons: "Pricing can be steep for smaller teams. Some features have a learning curve.",
+        b2bCompanySize: "Mid-Market (51-1000 emp.)",
+        b2bIndustry: "Information Technology & Services",
+      }
       : {}),
     ...(platform === "capterra"
       ? {
-          b2bCategory: "Project Management Software",
-          b2bUsersCount: Math.floor(Math.random() * 4000) + 500,
-          b2bBadge: "Top Rated",
-          b2bPros: "Very easy to onboard. Dashboard gives a clear overview and integrations work seamlessly.",
-          b2bCons: "Mobile app could use improvement. Some reporting features feel limited.",
-          b2bCompanySize: "Small Business (1-50 employees)",
-          b2bIndustry: "Marketing & Advertising",
-        }
+        b2bCategory: "Project Management Software",
+        b2bUsersCount: Math.floor(Math.random() * 4000) + 500,
+        b2bBadge: "Top Rated",
+        b2bPros: "Very easy to onboard. Dashboard gives a clear overview and integrations work seamlessly.",
+        b2bCons: "Mobile app could use improvement. Some reporting features feel limited.",
+        b2bCompanySize: "Small Business (1-50 employees)",
+        b2bIndustry: "Marketing & Advertising",
+      }
       : {}),
     ...(platform === "angi"
       ? {
-          angiGrade: ["A", "A", "A", "B", "A+"][Math.floor(Math.random() * 5)],
-          angiServiceCategory: ["General Contractor", "Plumber", "Electrician", "Painter", "Landscaper"][Math.floor(Math.random() * 5)],
-          angiCostPaid: ["$500 - $1,000", "$1,000 - $2,500", "$2,500 - $5,000", "$250 - $500"][Math.floor(Math.random() * 4)],
-          angiDateOfService: new Date(Date.now() - Math.random() * 90 * 24 * 60 * 60 * 1000).toLocaleDateString("en-US", { month: "long", year: "numeric" }),
-        }
+        angiGrade: ["A", "A", "A", "B", "A+"][Math.floor(Math.random() * 5)],
+        angiServiceCategory: ["General Contractor", "Plumber", "Electrician", "Painter", "Landscaper"][Math.floor(Math.random() * 5)],
+        angiCostPaid: ["$500 - $1,000", "$1,000 - $2,500", "$2,500 - $5,000", "$250 - $500"][Math.floor(Math.random() * 4)],
+        angiDateOfService: new Date(Date.now() - Math.random() * 90 * 24 * 60 * 60 * 1000).toLocaleDateString("en-US", { month: "long", year: "numeric" }),
+      }
       : {}),
     location: personData.location,
   };
@@ -2537,104 +2537,104 @@ export const generateRandomReviewDataSync = (
     images: platform === "instagram" ? [getRandomItem(sampleInstagramPostImages)] : undefined,
     ...(["google-au", "productreview", "hipages", "airtasker", "oneflare", "wordofmouth"].includes(platform)
       ? {
-          location: {
-            city: getRandomItem(["Sydney", "Melbourne", "Brisbane", "Perth", "Adelaide"]),
-            state: getRandomItem(["NSW", "VIC", "QLD", "WA", "SA"]),
-            country: "AU",
-          },
-        }
+        location: {
+          city: getRandomItem(["Sydney", "Melbourne", "Brisbane", "Perth", "Adelaide"]),
+          state: getRandomItem(["NSW", "VIC", "QLD", "WA", "SA"]),
+          country: "AU",
+        },
+      }
       : {}),
     appstoreTemplate,
     productVariation,
     ...(platform === "steam"
       ? {
-          steamIsEarlyAccess: Math.random() > 0.8,
-          steamPlaytimeTotal: (Math.random() * 500 + 10).toFixed(1) + " hrs",
-          steamPlaytimeAtReview: (Math.random() * 100 + 5).toFixed(1) + " hrs",
-          steamPcSpecs:
-            Math.random() > 0.5
-              ? getRandomItem([
-                  "Windows 11\nAMD Ryzen 5 8500G w/ Radeon 740M Graphics - RAM: 15 GB\nNVIDIA GeForce RTX 3060 - VRAM: 12 GB",
-                  "Windows 10\nIntel Core i7-12700K - RAM: 32 GB\nNVIDIA GeForce RTX 3080 - VRAM: 10 GB",
-                  "Windows 11\nIntel Core i5-13600K - RAM: 16 GB\nNVIDIA GeForce RTX 4070 - VRAM: 12 GB",
-                ])
-              : undefined,
-          steamAwardCount: Math.floor(Math.random() * 5),
-          steamHelpfulCount: Math.floor(Math.random() * 50),
-          steamFunnyCount: Math.floor(Math.random() * 20),
-        }
+        steamIsEarlyAccess: Math.random() > 0.8,
+        steamPlaytimeTotal: (Math.random() * 500 + 10).toFixed(1) + " hrs",
+        steamPlaytimeAtReview: (Math.random() * 100 + 5).toFixed(1) + " hrs",
+        steamPcSpecs:
+          Math.random() > 0.5
+            ? getRandomItem([
+              "Windows 11\nAMD Ryzen 5 8500G w/ Radeon 740M Graphics - RAM: 15 GB\nNVIDIA GeForce RTX 3060 - VRAM: 12 GB",
+              "Windows 10\nIntel Core i7-12700K - RAM: 32 GB\nNVIDIA GeForce RTX 3080 - VRAM: 10 GB",
+              "Windows 11\nIntel Core i5-13600K - RAM: 16 GB\nNVIDIA GeForce RTX 4070 - VRAM: 12 GB",
+            ])
+            : undefined,
+        steamAwardCount: Math.floor(Math.random() * 5),
+        steamHelpfulCount: Math.floor(Math.random() * 50),
+        steamFunnyCount: Math.floor(Math.random() * 20),
+      }
       : {}),
     ...(platform === "clutch"
       ? {
-          clutchMinProjectSize: "$25,000+",
-          clutchAvgHourlyRate: "$50 - $99 / hr",
-          clutchEmployees: "250 - 999",
-          clutchServicesProvided: "20% Mobile App Development, 10% AI Agents, 10% AI Consulting, +6 services",
-          clutchReviewCount: 33,
-          clutchBottomTags: [
-            "Experienced",
-            "Reviewed 6 times in the past 6 months",
-            "4.8 out of 5.0 rating for cost",
-            "Completed projects in 3 countries"
-          ]
-        }
+        clutchMinProjectSize: "$25,000+",
+        clutchAvgHourlyRate: "$50 - $99 / hr",
+        clutchEmployees: "250 - 999",
+        clutchServicesProvided: "20% Mobile App Development, 10% AI Agents, 10% AI Consulting, +6 services",
+        clutchReviewCount: 33,
+        clutchBottomTags: [
+          "Experienced",
+          "Reviewed 6 times in the past 6 months",
+          "4.8 out of 5.0 rating for cost",
+          "Completed projects in 3 countries"
+        ]
+      }
       : {}),
     ...(platform === "bbb"
       ? {
-          bbbRating: "A+",
-          bbbYearsInBusiness: Math.floor(Math.random() * 20) + 3,
-          bbbComplaintsCount: Math.floor(Math.random() * 10),
-          bbbAccredited: true,
-          bbbCategory: "Professional Services",
-        }
+        bbbRating: "A+",
+        bbbYearsInBusiness: Math.floor(Math.random() * 20) + 3,
+        bbbComplaintsCount: Math.floor(Math.random() * 10),
+        bbbAccredited: true,
+        bbbCategory: "Professional Services",
+      }
       : {}),
     ...(platform === "consumerreports"
       ? {
-          b2bCategory: "Electronics",
-          b2bUsersCount: Math.floor(Math.random() * 5000) + 500,
-        }
+        b2bCategory: "Electronics",
+        b2bUsersCount: Math.floor(Math.random() * 5000) + 500,
+      }
       : {}),
     ...(platform === "g2"
       ? {
-          b2bCategory: "CRM Software",
-          b2bUsersCount: Math.floor(Math.random() * 8000) + 1000,
-          b2bBadge: ["Leader", "High Performer", "Momentum Leader", "Best Support"][Math.floor(Math.random() * 4)],
-          b2bPros: "Intuitive interface, excellent customer support, and seamless integrations.",
-          b2bCons: "Pricing can be steep for smaller teams. Some features have a learning curve.",
-          b2bCompanySize: "Mid-Market (51-1000 emp.)",
-          b2bIndustry: "Information Technology & Services",
-        }
+        b2bCategory: "CRM Software",
+        b2bUsersCount: Math.floor(Math.random() * 8000) + 1000,
+        b2bBadge: ["Leader", "High Performer", "Momentum Leader", "Best Support"][Math.floor(Math.random() * 4)],
+        b2bPros: "Intuitive interface, excellent customer support, and seamless integrations.",
+        b2bCons: "Pricing can be steep for smaller teams. Some features have a learning curve.",
+        b2bCompanySize: "Mid-Market (51-1000 emp.)",
+        b2bIndustry: "Information Technology & Services",
+      }
       : {}),
     ...(platform === "capterra"
       ? {
-          b2bCategory: "Project Management Software",
-          b2bUsersCount: Math.floor(Math.random() * 4000) + 500,
-          b2bBadge: "Top Rated",
-          b2bPros: "Very easy to onboard. Dashboard gives a clear overview and integrations work seamlessly.",
-          b2bCons: "Mobile app could use improvement. Some reporting features feel limited.",
-          b2bCompanySize: "Small Business (1-50 employees)",
-          b2bIndustry: "Marketing & Advertising",
-        }
+        b2bCategory: "Project Management Software",
+        b2bUsersCount: Math.floor(Math.random() * 4000) + 500,
+        b2bBadge: "Top Rated",
+        b2bPros: "Very easy to onboard. Dashboard gives a clear overview and integrations work seamlessly.",
+        b2bCons: "Mobile app could use improvement. Some reporting features feel limited.",
+        b2bCompanySize: "Small Business (1-50 employees)",
+        b2bIndustry: "Marketing & Advertising",
+      }
       : {}),
     ...(platform === "angi"
       ? {
-          angiGrade: ["A", "A", "A", "B", "A+"][Math.floor(Math.random() * 5)],
-          angiServiceCategory: ["General Contractor", "Plumber", "Electrician", "Painter", "Landscaper"][Math.floor(Math.random() * 5)],
-          angiCostPaid: ["$500 - $1,000", "$1,000 - $2,500", "$2,500 - $5,000", "$250 - $500"][Math.floor(Math.random() * 4)],
-          angiDateOfService: new Date(Date.now() - Math.random() * 90 * 24 * 60 * 60 * 1000).toLocaleDateString("en-US", { month: "long", year: "numeric" }),
-        }
+        angiGrade: ["A", "A", "A", "B", "A+"][Math.floor(Math.random() * 5)],
+        angiServiceCategory: ["General Contractor", "Plumber", "Electrician", "Painter", "Landscaper"][Math.floor(Math.random() * 5)],
+        angiCostPaid: ["$500 - $1,000", "$1,000 - $2,500", "$2,500 - $5,000", "$250 - $500"][Math.floor(Math.random() * 4)],
+        angiDateOfService: new Date(Date.now() - Math.random() * 90 * 24 * 60 * 60 * 1000).toLocaleDateString("en-US", { month: "long", year: "numeric" }),
+      }
       : {}),
     location: ["google-au", "productreview", "hipages", "airtasker", "oneflare", "wordofmouth"].includes(platform)
       ? {
-          city: getRandomItem(["Sydney", "Melbourne", "Brisbane", "Perth", "Adelaide"]),
-          state: getRandomItem(["NSW", "VIC", "QLD", "WA", "SA"]),
-          country: "AU",
-        }
+        city: getRandomItem(["Sydney", "Melbourne", "Brisbane", "Perth", "Adelaide"]),
+        state: getRandomItem(["NSW", "VIC", "QLD", "WA", "SA"]),
+        country: "AU",
+      }
       : {
-          city: fakePerson.location.city,
-          state: fakePerson.location.state,
-          country: "US",
-        },
+        city: fakePerson.location.city,
+        state: fakePerson.location.state,
+        country: "US",
+      },
   };
 };
 

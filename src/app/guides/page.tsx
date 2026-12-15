@@ -5,14 +5,14 @@ import { BookOpen, Clock, ArrowRight, ShieldCheck, Sparkles, Layout, Code2, User
 import AdUnit from "@/components/AdUnit";
 
 export const metadata: Metadata = {
-  title: "UI Design Guides — Review Mockups & Social Proof Frameworks",
+  title: "UI Design Guides - Review Mockups & Social Proof Frameworks",
   description:
     "Comprehensive design guides on review card visual hierarchy, star rating component anatomy, WCAG accessibility, and ethical social proof prototyping.",
   alternates: {
     canonical: "/guides",
   },
   openGraph: {
-    title: "UI Design Guides — Review Mockups & Social Proof Frameworks | ReviewCraft",
+    title: "UI Design Guides - Review Mockups & Social Proof Frameworks | ReviewCraft",
     description:
       "Comprehensive design guides on review card visual hierarchy, star rating component anatomy, WCAG accessibility, and ethical social proof prototyping.",
     url: "/guides",

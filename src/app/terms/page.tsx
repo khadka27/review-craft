@@ -2,11 +2,11 @@ import { Metadata } from "next";
 import AdUnit from "@/components/AdUnit";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — User Agreement & Usage Conditions",
+  title: "Terms of Service - User Agreement & Usage Conditions",
   description:
     "ReviewCraft Terms of Service governing access to browser-based mockup tools, software licences, user responsibilities, and intellectual property terms.",
   openGraph: {
-    title: "Terms of Service — User Agreement & Usage Conditions | ReviewCraft",
+    title: "Terms of Service - User Agreement & Usage Conditions | ReviewCraft",
     description:
       "ReviewCraft Terms of Service governing access to browser-based mockup tools, software licences, user responsibilities, and intellectual property terms.",
     url: "/terms",

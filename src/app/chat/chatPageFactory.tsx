@@ -1,5 +1,6 @@
 import { ChatGeneratorPage } from "@/components/chat/ChatGeneratorPage";
 import { ChatPlatform } from "@/types/chat";
+import { MESSAGING_SEO_CONTENT } from "@/content/platforms/messaging";
 import { TwitterChatGuide } from "@/components/TwitterChatGuide";
 import { DiscordChatGuide } from "@/components/DiscordChatGuide";
 import { ImessageChatGuide } from "@/components/ImessageChatGuide";
@@ -85,6 +86,7 @@ const chatPlatformMeta: Record<
 
 export function renderChatPlatformPage(platform: ChatPlatform) {
   const selectedPlatform = chatPlatformMeta[platform];
+  const seoContent = MESSAGING_SEO_CONTENT[platform];
 
   const guideMap: Record<ChatPlatform, React.ReactNode> = {
     whatsapp: <WhatsappChatGuide />,
@@ -100,9 +102,10 @@ export function renderChatPlatformPage(platform: ChatPlatform) {
     <ChatGeneratorPage
       initialPlatform={platform}
       lockPlatform
-      heroTitle={`${selectedPlatform.name} Chat Generator`}
-      heroDescription={selectedPlatform.description}
+      heroTitle={seoContent?.h1 ?? `${selectedPlatform.name} Chat Generator`}
+      heroDescription={seoContent?.heroDescription ?? selectedPlatform.description}
       theme={selectedPlatform.theme}
+      seoContent={seoContent}
       extraContent={guideMap[platform]}
     />
   );

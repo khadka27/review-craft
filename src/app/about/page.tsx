@@ -4,11 +4,11 @@ import { ShieldCheck, Target, Sparkles, BookOpen, Layers } from "lucide-react";
 import AdUnit from "@/components/AdUnit";
 
 export const metadata: Metadata = {
-  title: "About ReviewCraft — Prototyping Mission & Visual Tool Standards",
+  title: "About ReviewCraft - Prototyping Mission & Visual Tool Standards",
   description:
     "Discover the story and principles behind ReviewCraft. We build browser-based visual prototyping tools for UX designers, product managers, and educators.",
   openGraph: {
-    title: "About ReviewCraft — Prototyping Mission & Visual Tool Standards",
+    title: "About ReviewCraft - Prototyping Mission & Visual Tool Standards",
     description:
       "Discover the story and principles behind ReviewCraft. We build browser-based visual prototyping tools for UX designers, product managers, and educators.",
     url: "/about",
@@ -51,7 +51,7 @@ export default function AboutPage() {
               ReviewCraft is an independent, browser-based visual prototyping tool created by product designers for UI/UX creators, developers, growth marketers, and educators. It provides customizable review card components, social proof wireframes, and interface screen mockups that accelerate design workflows.
             </p>
             <p className="text-gray-700 leading-relaxed mb-4">
-              With support for over 30 platform-inspired templates—including Amazon-style layouts, Google-style cards, Trustpilot-style components, and social feedback feeds—ReviewCraft enables teams to preview how user feedback cards interact with website landing pages and mobile interfaces before live customer content is aggregated.
+              With support for over 30 platform-inspired templates-including Amazon-style layouts, Google-style cards, Trustpilot-style components, and social feedback feeds-ReviewCraft enables teams to preview how user feedback cards interact with website landing pages and mobile interfaces before live customer content is aggregated.
             </p>
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-600 leading-relaxed">
               <strong>Third-Party Platform Independence:</strong> ReviewCraft is an independent design tool. It is not affiliated with, sponsored by, certified by, or endorsed by Google, Amazon, Meta, Trustpilot, Yelp, Apple, or any other platform shown in its design templates. All trademarks belong to their respective owners and are used purely for descriptive identification.

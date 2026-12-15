@@ -1,4 +1,5 @@
 import { Platform } from "@/types/review";
+import { RICH_PLATFORM_SEO_OVERRIDES } from "@/content/platforms/reviews-override";
 
 export interface PlatformAnatomyPart {
   element: string;
@@ -150,7 +151,7 @@ function defaultHowToSteps(displayName: string): PlatformHowToStep[] {
     },
     {
       name: "Export Your Mockup Screenshot",
-      text: `Download the finished ${displayName}-style mockup as PNG, JPEG, or WEBP—complete with a simulation notice on preview—for Figma, pitch decks, or QA testing.`,
+      text: `Download the finished ${displayName}-style mockup as PNG, JPEG, or WEBP-complete with a simulation notice on preview-for Figma, pitch decks, or QA testing.`,
     },
   ];
 }
@@ -171,7 +172,7 @@ function defaultFaqs(displayName: string): { q: string; a: string }[] {
     },
     {
       q: "Does any text or image I enter get stored on your servers?",
-      a: "No. Everything runs locally in your web browser—reviewer names, feedback text, and uploaded images stay on your device.",
+      a: "No. Everything runs locally in your web browser-reviewer names, feedback text, and uploaded images stay on your device.",
     },
   ];
 }
@@ -184,7 +185,7 @@ const SEEDS: Record<Platform, PlatformSeed> = {
       "Create Google-style review screenshots for landing page mockups and local business demos. Customize stars, name, avatar and text. Free, no sign-up.",
     h1: "Google Review Generator for Mockups & Screenshots",
     definition:
-      "A Google review generator for mockups creates a fictional, Google-style review card — reviewer name, avatar, star rating, date and review text in the familiar Google layout — so designers can prototype how reviews will look on a website, in a pitch deck or in a local business demo before real reviews are collected.",
+      "A Google review generator for mockups creates a fictional, Google-style review card - reviewer name, avatar, star rating, date and review text in the familiar Google layout - so designers can prototype how reviews will look on a website, in a pitch deck or in a local business demo before real reviews are collected.",
     anatomyIntro:
       "Google review cards follow a recognizable hierarchy: circular avatar and reviewer name at the top, five-star rating with a relative date (\"2 weeks ago\"), review text that truncates with \"More\" on longer entries, and owner-response space below. In the generator you control each element: name and username, avatar image, star rating from 1 to 5, date, title-free body text up to 500 characters, and like counts. Switch screen mode to test the card on light and dark backgrounds.",
     anatomyParts: [
@@ -263,7 +264,7 @@ const SEEDS: Record<Platform, PlatformSeed> = {
       },
       {
         q: "Can I post generated reviews to my Google listing?",
-        a: "No — that violates Google policy and US FTC rules against fake or misleading reviews. Use generated cards strictly as design mockups, prototypes, demos, and educational examples.",
+        a: "No - that violates Google policy and US FTC rules against fake or misleading reviews. Use generated cards strictly as design mockups, prototypes, demos, and educational examples.",
       },
       {
         q: "Is it free?",
@@ -284,9 +285,9 @@ const SEEDS: Record<Platform, PlatformSeed> = {
       "Build Amazon-style product review screenshots for ecommerce mockups and listing redesigns. Stars, headline, headline and body - free in your browser.",
     h1: "Amazon Review Generator for Product Page Mockups",
     definition:
-      "An Amazon review mockup generator builds a fictional product review in the Amazon layout — star rating, bold headline, review body, reviewer name and date — so ecommerce designers and sellers can prototype listing pages, A+ content and review sections before launch.",
+      "An Amazon review mockup generator builds a fictional product review in the Amazon layout - star rating, bold headline, review body, reviewer name and date - so ecommerce designers and sellers can prototype listing pages, A+ content and review sections before launch.",
     anatomyIntro:
-      "Amazon reviews lead with the headline, not the body — the generator's 100-character title field maps directly to that bold headline beside the five-star bar. Set the rating, write the headline, add body text that mentions a specific use (\"fits under my kitchen cabinet\") to test realistic wrapping, and use the image upload to preview how photo reviews change the layout height.",
+      "Amazon reviews lead with the headline, not the body - the generator's 100-character title field maps directly to that bold headline beside the five-star bar. Set the rating, write the headline, add body text that mentions a specific use (\"fits under my kitchen cabinet\") to test realistic wrapping, and use the image upload to preview how photo reviews change the layout height.",
     anatomyParts: [
       {
         element: "Reviewer Avatar & Display Name",
@@ -295,7 +296,7 @@ const SEEDS: Record<Platform, PlatformSeed> = {
       },
       {
         element: "Inline Star Bar + Bold 100-Character Headline",
-        realRole: "Amazon pairs the orange 5-star bar directly with a bold summary headline—the single most scanned element on product detail pages.",
+        realRole: "Amazon pairs the orange 5-star bar directly with a bold summary headline-the single most scanned element on product detail pages.",
         control: "Use the Star Rating selector and the 100-character Title field to test scannable headlines.",
       },
       {
@@ -316,7 +317,7 @@ const SEEDS: Record<Platform, PlatformSeed> = {
       },
       {
         title: "Shopify & WooCommerce Product-Page Redesigns",
-        description: "Borrow Amazon's proven review hierarchy—bold headline, rating summary, variant label, and helpful votes—when redesigning direct-to-consumer product pages.",
+        description: "Borrow Amazon's proven review hierarchy-bold headline, rating summary, variant label, and helpful votes-when redesigning direct-to-consumer product pages.",
       },
       {
         title: "QA Testing of 1-Star and 5-Star Extremes",
@@ -332,7 +333,7 @@ const SEEDS: Record<Platform, PlatformSeed> = {
         title: "Amazon 5-Star Appliance Photo Review Mockup",
         reviewer: "Hannah Miller",
         rating: 5,
-        quote: "Compact espresso grinder fits cleanly under my kitchen cabinet—bold headline + photo attachment example for product detail page mockups.",
+        quote: "Compact espresso grinder fits cleanly under my kitchen cabinet-bold headline + photo attachment example for product detail page mockups.",
         alt: "Amazon style 5-star product review mockup screenshot with photo example",
         filename: "amazon-review-mockup-example.png",
         context: "Pre-Launch Listing / A+ Content Mockup",
@@ -386,7 +387,7 @@ const SEEDS: Record<Platform, PlatformSeed> = {
     definition:
       "A Trustpilot review mockup generator creates fictional reviews in Trustpilot's green-star visual style, letting SaaS and service businesses prototype TrustBox widgets, testimonial sections and pricing-page social proof before they have live reviews to display.",
     anatomyIntro:
-      "Trustpilot's green star boxes are the most recognized trust signal in the set — test one single card versus a three-card row, short versus long titles, and five-star versus mixed-rating honesty (mixed sets consistently read as more credible in usability tests). Ideal for SaaS landing pages, agency case-study decks and checkout-page prototypes.",
+      "Trustpilot's green star boxes are the most recognized trust signal in the set - test one single card versus a three-card row, short versus long titles, and five-star versus mixed-rating honesty (mixed sets consistently read as more credible in usability tests). Ideal for SaaS landing pages, agency case-study decks and checkout-page prototypes.",
     anatomyParts: [
       {
         element: "Emerald Green 5-Star Box Bar",
@@ -424,7 +425,7 @@ const SEEDS: Record<Platform, PlatformSeed> = {
       },
       {
         title: "Mixed-Rating Usability Testing",
-        description: "Compare all-5-star rows against mixed 4-star and 5-star sets in user testing—mixed scores consistently feel more believable in UX research.",
+        description: "Compare all-5-star rows against mixed 4-star and 5-star sets in user testing-mixed scores consistently feel more believable in UX research.",
       },
     ],
     examples: [
@@ -484,7 +485,7 @@ const SEEDS: Record<Platform, PlatformSeed> = {
       "Design Yelp-style review screenshots for restaurant and local business mockups. Customize rating, text and photos - free in your browser.",
     h1: "Yelp Review Generator for Mockups & Screenshots",
     definition:
-      "A Yelp review mockup generator creates fictional, Yelp-style local business review cards — red/orange star blocks, reviewer location, photos, and check-in counters — so designers and hospitality teams can prototype restaurant, salon, and local service pages before live reviews are embedded.",
+      "A Yelp review mockup generator creates fictional, Yelp-style local business review cards - red/orange star blocks, reviewer location, photos, and check-in counters - so designers and hospitality teams can prototype restaurant, salon, and local service pages before live reviews are embedded.",
     anatomyIntro:
       "Yelp cards stand out with their rounded red-orange star squares, reviewer city/state metadata, friend/review counts, and prominent food or venue photo grids. Controlling these fields lets restaurant and agency designers test visual balance on both desktop and mobile viewports.",
     siblings: ["google", "tripadvisor"],
@@ -498,7 +499,7 @@ const SEEDS: Record<Platform, PlatformSeed> = {
       "Generate testimonial mockups for landing pages and pitch decks. Custom names, ratings and quotes for any industry. Free, no sign-up.",
     h1: "Testimonial Generator for Mockups & Screenshots",
     definition:
-      "A testimonial mockup generator creates clean, brand-neutral customer quote cards — avatar, name, role or company, star rating, and quote text — so SaaS, agency, and ecommerce teams can wireframe testimonial sections without third-party platform logos.",
+      "A testimonial mockup generator creates clean, brand-neutral customer quote cards - avatar, name, role or company, star rating, and quote text - so SaaS, agency, and ecommerce teams can wireframe testimonial sections without third-party platform logos.",
     anatomyIntro:
       "Brand-neutral testimonial cards focus on typography hierarchy: quotation marks or star ratings at the top, a readable customer quote in the middle, and circular avatar + name/role metadata below. Use industry preset examples (SaaS, Restaurant, Dental Clinic) to test real-world copy lengths in seconds.",
     siblings: ["generic5star", "g2"],
@@ -512,7 +513,7 @@ const SEEDS: Record<Platform, PlatformSeed> = {
       "Create Facebook-style recommendation and review screenshots for social proof mockups and ad creative tests. Free in your browser.",
     h1: "Facebook Review Generator for Mockups & Screenshots",
     definition:
-      "A Facebook review mockup generator builds fictional Facebook Recommendation and page-review cards — \"recommends\" header, profile photo, timestamp, reactions, and comment threads — for ad creative tests, social proof wireframes, and agency presentations.",
+      "A Facebook review mockup generator builds fictional Facebook Recommendation and page-review cards - \"recommends\" header, profile photo, timestamp, reactions, and comment threads - for ad creative tests, social proof wireframes, and agency presentations.",
     anatomyIntro:
       "Facebook page recommendations center on the \"recommends [Business]\" badge, circular avatar, relative timestamp, post-style copy, and reaction bar (Like, Comment, Share). Toggle between post and recommendation views plus desktop/mobile widths.",
     siblings: ["instagram", "google"],
@@ -526,7 +527,7 @@ const SEEDS: Record<Platform, PlatformSeed> = {
       "Create Airbnb-style guest review screenshots with ratings, stay summaries and traveler comments for rental design mockups. Free tool.",
     h1: "Airbnb Review Generator for Mockups & Screenshots",
     definition:
-      "An Airbnb review mockup generator creates fictional vacation-rental guest review cards — traveler avatar, stay date, star score, and hospitality comment — so property managers and travel UI designers can prototype booking pages and host dashboards.",
+      "An Airbnb review mockup generator creates fictional vacation-rental guest review cards - traveler avatar, stay date, star score, and hospitality comment - so property managers and travel UI designers can prototype booking pages and host dashboards.",
     anatomyIntro:
       "Airbnb's minimal card layout pairs a clean circular avatar and guest first name with stay-month timestamps, compact five-star markers, and generous white space around the traveler narrative.",
     siblings: ["booking", "tripadvisor"],
@@ -554,7 +555,7 @@ const SEEDS: Record<Platform, PlatformSeed> = {
       "Create App Store-style review screenshots for ASO creatives, app demos and investor decks. Customize stars, title and text - free.",
     h1: "App Store Review Generator for Mockups & Screenshots",
     definition:
-      "An Apple App Store review mockup generator creates fictional iOS review cards — San Francisco-style typography, gold stars, bold review title, date, and user nickname — for ASO creative tests, mobile app pitch decks, and iOS UI prototypes.",
+      "An Apple App Store review mockup generator creates fictional iOS review cards - San Francisco-style typography, gold stars, bold review title, date, and user nickname - for ASO creative tests, mobile app pitch decks, and iOS UI prototypes.",
     anatomyIntro:
       "iOS App Store cards feature compact rounded containers with a bold title on the top left, date/nickname on the right, crisp gold stars, and multi-line review body with optional editorial or classic templates.",
     siblings: ["playstore", "steam"],
@@ -568,7 +569,7 @@ const SEEDS: Record<Platform, PlatformSeed> = {
       "Design Google Play-style review screenshots for app prototypes and store listing tests. Free mockup tool, runs in your browser.",
     h1: "Play Store Review Generator for Mockups & Screenshots",
     definition:
-      "A Google Play Store review mockup generator builds fictional Android app review cards — Material avatar, five-star rating row, review date, body copy, and \"Was this review helpful?\" counters — for Android UI prototypes and ASO experiments.",
+      "A Google Play Store review mockup generator builds fictional Android app review cards - Material avatar, five-star rating row, review date, body copy, and \"Was this review helpful?\" counters - for Android UI prototypes and ASO experiments.",
     anatomyIntro:
       "Google Play cards follow Material Design spacing: circular avatar beside user name, 5-star row paired with DD/MM/YY date, concise feedback body, and helpfulness counters underneath.",
     siblings: ["appstore", "testimonial"],
@@ -582,7 +583,7 @@ const SEEDS: Record<Platform, PlatformSeed> = {
       "Create G2-style B2B software review cards for SaaS landing pages and sales decks. Free testimonial mockup tool.",
     h1: "G2 Review Generator for Mockups & Screenshots",
     definition:
-      "A G2 review mockup generator creates fictional B2B SaaS review cards — Leader badges, verified-user tags, company size metadata, and structured Pros & Cons blocks — for SaaS landing pages, comparison tables, and enterprise sales decks.",
+      "A G2 review mockup generator creates fictional B2B SaaS review cards - Leader badges, verified-user tags, company size metadata, and structured Pros & Cons blocks - for SaaS landing pages, comparison tables, and enterprise sales decks.",
     anatomyIntro:
       "G2 cards pack rich B2B context into a structured frame: orange star ratings, Leader/High Performer badge, job role & company size, and \"What do you like best? / What do you dislike?\" sections.",
     siblings: ["capterra", "trustpilot"],
@@ -596,7 +597,7 @@ const SEEDS: Record<Platform, PlatformSeed> = {
       "Build Etsy-style shop review screenshots for seller page mockups and marketplace design tests. Free, customizable, no sign-up.",
     h1: "Etsy Review Generator for Mockups & Screenshots",
     definition:
-      "An Etsy review mockup generator creates fictional handmade-shop review cards — 5-star rating, buyer photo preview, item variation tag, and buyer name — for marketplace UI redesigns, craft brand pitch decks, and storefront wireframes.",
+      "An Etsy review mockup generator creates fictional handmade-shop review cards - 5-star rating, buyer photo preview, item variation tag, and buyer name - for marketplace UI redesigns, craft brand pitch decks, and storefront wireframes.",
     anatomyIntro:
       "Etsy shop reviews highlight visual craftsmanship: clean black stars, reviewer avatar and date, item purchased thumbnail, and warm buyer copy.",
     siblings: ["shopify", "amazon"],
@@ -610,7 +611,7 @@ const SEEDS: Record<Platform, PlatformSeed> = {
       "Create Walmart-style product review screenshots for retail and ecommerce design prototypes. Free in your browser.",
     h1: "Walmart Review Generator for Mockups & Screenshots",
     definition:
-      "A Walmart review mockup generator creates fictional retail product review cards — star rating, bold headline, verified-style label, review body, and helpful counters — for omnichannel retail prototypes and ecommerce merchandising decks.",
+      "A Walmart review mockup generator creates fictional retail product review cards - star rating, bold headline, verified-style label, review body, and helpful counters - for omnichannel retail prototypes and ecommerce merchandising decks.",
     anatomyIntro:
       "Walmart product cards pair clean star icons with bold review headlines, verified-style buyer badges, date stamps, and helpfulness thumbs counters.",
     siblings: ["amazon", "bestbuy"],
@@ -804,12 +805,12 @@ const SEEDS: Record<Platform, PlatformSeed> = {
   // ── Australia (AU) Review Platforms ──────────────────────────────────
   "google-au": {
     displayName: "Google AU",
-    seoTitle: "Google Review Mockup Generator Australia — Free Screenshot UI | ReviewCraft",
+    seoTitle: "Google Review Mockup Generator Australia - Free Screenshot UI | ReviewCraft",
     seoDescription:
-      "Create Australian Google review card mockups for Sydney, Melbourne & Brisbane local business websites and agency pitch decks. Custom stars, suburbs, avatars — free & private.",
+      "Create Australian Google review card mockups for Sydney, Melbourne & Brisbane local business websites and agency pitch decks. Custom stars, suburbs, avatars - free & private.",
     h1: "Google Review Generator Australia (Localised AU UI Mockup)",
     definition:
-      "An Australian Google review mockup generator localises the familiar Google Business Profile and Google Maps review card for Sydney, Melbourne, Brisbane, Perth, and Adelaide websites, tradie landing pages, and digital agency redesign proposals — before any live customer reviews are imported.",
+      "An Australian Google review mockup generator localises the familiar Google Business Profile and Google Maps review card for Sydney, Melbourne, Brisbane, Perth, and Adelaide websites, tradie landing pages, and digital agency redesign proposals - before any live customer reviews are imported.",
     anatomyIntro:
       "Australian Google review cards mirror global Maps styling with circular avatar, Local Guide (Australia) metadata, 5 gold stars, relative timing, and optional Food/Service sub-scores or business owner replies. Test Aussie suburb names, AUD price references, and mobile card wrapping in seconds.",
     examples: [
@@ -860,7 +861,7 @@ const SEEDS: Record<Platform, PlatformSeed> = {
   },
   productreview: {
     displayName: "ProductReview.com.au",
-    seoTitle: "ProductReview.com.au Mockup Generator — AU Consumer Review UI | ReviewCraft",
+    seoTitle: "ProductReview.com.au Mockup Generator - AU Consumer Review UI | ReviewCraft",
     seoDescription:
       "Create ProductReview.com.au-style consumer review card mockups for Australian retail websites and appliance UX prototypes. Stars, Verified Purchaser badge & helpful votes.",
     h1: "ProductReview.com.au Review Generator for AU Mockups",
@@ -873,12 +874,12 @@ const SEEDS: Record<Platform, PlatformSeed> = {
   },
   hipages: {
     displayName: "hipages",
-    seoTitle: "hipages Review Mockup Generator — Australian Tradie UI Card | ReviewCraft",
+    seoTitle: "hipages Review Mockup Generator - Australian Tradie UI Card | ReviewCraft",
     seoDescription:
       "Build hipages-style Australian tradie review mockups with Verified Hire badges, suburb tags, and star ratings for trade directory & contractor website wireframes.",
     h1: "hipages Review Generator for Australian Tradie Mockups",
     definition:
-      "A hipages review mockup generator creates fictional Australian tradesperson feedback cards — navy header bar, Verified Hire badge, suburb location tag, and star scores — ideal for plumber, electrician, and builder landing page wireframes.",
+      "A hipages review mockup generator creates fictional Australian tradesperson feedback cards - navy header bar, Verified Hire badge, suburb location tag, and star scores - ideal for plumber, electrician, and builder landing page wireframes.",
     anatomyIntro:
       "hipages reviews centre on job completion verification, Australian suburb trust cues, and straightforward homeowner summaries.",
     siblings: ["airtasker", "oneflare"],
@@ -886,7 +887,7 @@ const SEEDS: Record<Platform, PlatformSeed> = {
   },
   airtasker: {
     displayName: "Airtasker",
-    seoTitle: "Airtasker Review Mockup Generator — AU Task Marketplace UI | ReviewCraft",
+    seoTitle: "Airtasker Review Mockup Generator - AU Task Marketplace UI | ReviewCraft",
     seoDescription:
       "Design Airtasker-style Australian task completion review cards with Verified ID badges, completion rates, and task summaries for marketplace UX prototypes.",
     h1: "Airtasker Review Generator for Service Marketplace UI",
@@ -899,7 +900,7 @@ const SEEDS: Record<Platform, PlatformSeed> = {
   },
   oneflare: {
     displayName: "Oneflare",
-    seoTitle: "Oneflare Review Mockup Generator — AU Local Service Quote UI | ReviewCraft",
+    seoTitle: "Oneflare Review Mockup Generator - AU Local Service Quote UI | ReviewCraft",
     seoDescription:
       "Create Oneflare-style verified hire review mockups for Australian local service directories, tradie proposals, and business landing page wireframes.",
     h1: "Oneflare Review Generator for Australian Business Mockups",
@@ -912,7 +913,7 @@ const SEEDS: Record<Platform, PlatformSeed> = {
   },
   wordofmouth: {
     displayName: "Word of Mouth",
-    seoTitle: "Word of Mouth AU Review Mockup Generator — Local Business UI | ReviewCraft",
+    seoTitle: "Word of Mouth AU Review Mockup Generator - Local Business UI | ReviewCraft",
     seoDescription:
       "Generate Word of Mouth Australia local business review cards for café, clinic, and retail website wireframes and pitch decks.",
     h1: "Word of Mouth Review Generator for AU Directory Mockups",
@@ -926,12 +927,12 @@ const SEEDS: Record<Platform, PlatformSeed> = {
   // ── China (CN) / English Traveller & Cross-Border UX Review Platforms ─
   dianping: {
     displayName: "Dianping (大众点评)",
-    seoTitle: "Dianping Review Mockup Generator — Traveller & Dining UX UI | ReviewCraft",
+    seoTitle: "Dianping Review Mockup Generator - Traveller & Dining UX UI | ReviewCraft",
     seoDescription:
       "Create Meituan Dianping-style restaurant and local review card mockups with Taste, Ambience & Service sub-scores and per-capita RMB spend for international hospitality UX.",
     h1: "Dianping Review Generator for Hospitality & Travel UI Mockups",
     definition:
-      "A Dianping (大众点评) review mockup generator builds fictional restaurant and lifestyle review cards featuring VIP reviewer pills, per-capita ¥ spend, Taste / Ambience / Service sub-scores, and photo strips — designed for English-language traveller guides and hospitality UX prototypes.",
+      "A Dianping (大众点评) review mockup generator builds fictional restaurant and lifestyle review cards featuring VIP reviewer pills, per-capita ¥ spend, Taste / Ambience / Service sub-scores, and photo strips - designed for English-language traveller guides and hospitality UX prototypes.",
     anatomyIntro:
       "Dianping review cards pack rich dining context into a compact card: VIP level badge, Taste/Ambience/Service breakdowns, average spend per person, and dish thumbnails.",
     siblings: ["tripcom", "xiaohongshu"],
@@ -939,7 +940,7 @@ const SEEDS: Record<Platform, PlatformSeed> = {
   },
   tripcom: {
     displayName: "Trip.com",
-    seoTitle: "Trip.com Review Mockup Generator — Hotel & Travel UI Card | ReviewCraft",
+    seoTitle: "Trip.com Review Mockup Generator - Hotel & Travel UI Card | ReviewCraft",
     seoDescription:
       "Build Trip.com-style verified traveller hotel and attraction review cards with /5.0 score pills and stay sub-ratings for travel booking UX prototypes.",
     h1: "Trip.com Review Generator for Travel & Hotel Mockups",
@@ -952,12 +953,12 @@ const SEEDS: Record<Platform, PlatformSeed> = {
   },
   xiaohongshu: {
     displayName: "Xiaohongshu (RED)",
-    seoTitle: "Xiaohongshu RED Review Note Mockup Generator — Social UX UI | ReviewCraft",
+    seoTitle: "Xiaohongshu RED Review Note Mockup Generator - Social UX UI | ReviewCraft",
     seoDescription:
       "Design Xiaohongshu (Little Red Book) social product review note mockups with photo layout, hashtag pills, heart likes & bookmark saves for cross-border brand UX.",
     h1: "Xiaohongshu (RED) Note Mockup Generator for Brand UX",
     definition:
-      "A Xiaohongshu (RED / 小红书) review note mockup generator creates simulated social discovery posts featuring photo tiles, hashtags, likes, and bookmark saves — built for global brand presentations and cross-border social commerce wireframes.",
+      "A Xiaohongshu (RED / 小红书) review note mockup generator creates simulated social discovery posts featuring photo tiles, hashtags, likes, and bookmark saves - built for global brand presentations and cross-border social commerce wireframes.",
     anatomyIntro:
       "Xiaohongshu review notes lead with square visual thumbnails, catchy lifestyle titles, keyword hashtags, and bottom heart/bookmark engagement.",
     siblings: ["dianping", "taobao"],
@@ -965,7 +966,7 @@ const SEEDS: Record<Platform, PlatformSeed> = {
   },
   taobao: {
     displayName: "Taobao (淘宝)",
-    seoTitle: "Taobao Review Mockup Generator — Cross-Border E-Commerce UI | ReviewCraft",
+    seoTitle: "Taobao Review Mockup Generator - Cross-Border E-Commerce UI | ReviewCraft",
     seoDescription:
       "Create Taobao-style product review card mockups with SKU spec tags, verified buyer badges, and thumbnails for bilingual marketplace UX prototypes.",
     h1: "Taobao Review Generator for E-Commerce UI Prototypes",
@@ -978,7 +979,7 @@ const SEEDS: Record<Platform, PlatformSeed> = {
   },
   jd: {
     displayName: "JD.com (京东)",
-    seoTitle: "JD.com Review Mockup Generator — Verified Retail Card UI | ReviewCraft",
+    seoTitle: "JD.com Review Mockup Generator - Verified Retail Card UI | ReviewCraft",
     seoDescription:
       "Build JD.com-style product review card mockups with PLUS member tags, crimson 5-star scores, and SKU labels for retail UX prototypes.",
     h1: "JD.com Review Generator for Electronics & Retail Mockups",
@@ -993,6 +994,7 @@ const SEEDS: Record<Platform, PlatformSeed> = {
 
 export function getPlatformSeoContent(platform: Platform): PlatformSeoContent {
   const seed = SEEDS[platform];
+  const override = RICH_PLATFORM_SEO_OVERRIDES[platform];
   const slug = seed.slug || platform;
   const name = seed.displayName;
   const audienceLabel = seed.audienceLabel || "designers, product managers, and marketers";
@@ -1001,19 +1003,22 @@ export function getPlatformSeoContent(platform: Platform): PlatformSeoContent {
     slug,
     displayName: name,
     seoTitle:
+      override?.seoTitle ||
       seed.seoTitle ||
       `${name} Review Mockup Generator - Free ${name}-Style Review Screenshot Tool | ReviewCraft`,
     seoDescription:
+      override?.seoDescription ||
       seed.seoDescription ||
-      `Create ${name}-style review screenshots for UI mockups, landing pages and design presentations. Customize stars, name, avatar and text — free, no sign-up, in your browser.`,
-    h1: seed.h1 || `${name} Review Generator for Mockups & Screenshots`,
+      `Create ${name}-style review screenshots for UI mockups, landing pages and design presentations. Customize stars, name, avatar and text - free, no sign-up, in your browser.`,
+    h1: override?.h1 || seed.h1 || `${name} Review Generator for Mockups & Screenshots`,
     definition: seed.definition,
     anatomyIntro: seed.anatomyIntro,
-    anatomyParts: seed.anatomyParts || defaultAnatomyParts(name),
-    detailedUseCases: seed.detailedUseCases || defaultUseCases(name, audienceLabel),
-    howToSteps: defaultHowToSteps(name),
-    examples: seed.examples || defaultExamples(name, slug),
-    faqs: seed.faqs || defaultFaqs(name),
+    anatomyParts: override?.anatomyParts || seed.anatomyParts || defaultAnatomyParts(name),
+    detailedUseCases:
+      override?.useCases || seed.detailedUseCases || defaultUseCases(name, audienceLabel),
+    howToSteps: override?.howToSteps || defaultHowToSteps(name),
+    examples: override?.examples || seed.examples || defaultExamples(name, slug),
+    faqs: override?.faqs || seed.faqs || defaultFaqs(name),
     siblings: seed.siblings,
     guide: seed.guide,
   };

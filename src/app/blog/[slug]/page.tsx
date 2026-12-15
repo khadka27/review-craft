@@ -104,7 +104,7 @@ function renderContent(content: string) {
       continue;
     }
 
-    // bullet list — collect consecutive "- " lines
+    // bullet list - collect consecutive "- " lines
     if (line.startsWith("- ")) {
       const items: string[] = [];
       while (i < lines.length && lines[i].startsWith("- ")) {
@@ -124,7 +124,7 @@ function renderContent(content: string) {
       continue;
     }
 
-    // ordered list — collect consecutive "N. " lines
+    // ordered list - collect consecutive "N. " lines
     if (/^\d+\.\s/.test(line)) {
       const items: string[] = [];
       while (i < lines.length && /^\d+\.\s/.test(lines[i])) {
@@ -157,7 +157,7 @@ function renderContent(content: string) {
       continue;
     }
 
-    // blank line — skip
+    // blank line - skip
     if (line.trim() === "") {
       i++;
       continue;

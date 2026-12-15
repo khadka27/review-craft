@@ -4,9 +4,12 @@ import { useState, useEffect } from "react";
 import { BillData, BillPlatform } from "@/types/bill";
 import { BillForm } from "./BillForm";
 import { BillPreview } from "./BillPreview";
-import { Shield, Download, Copy, Loader2, Sparkles, Zap, Lock } from "lucide-react";
+import { Shield, Download, Copy, Loader2, Sparkles, Zap, Lock, ChevronRight } from "lucide-react";
 import { downloadComponentAsImage, copyComponentToClipboard } from "@/utils/export";
 import { CustomDropdown, DropdownOption } from "@/components/ui/CustomDropdown";
+import type { SeoPlatformContent } from "@/content/types";
+import { PlatformSeoSection, buildPlatformJsonLd } from "@/components/seo/PlatformSeoSection";
+import Link from "next/link";
 
 const exportFormatOptions: DropdownOption[] = [
   { value: "png", label: "PNG Image", badge: "HD" },
@@ -23,6 +26,7 @@ interface BillGeneratorPageProps {
   lockPlatform?: boolean;
   heroTitle?: string;
   heroDescription?: string;
+  seoContent?: SeoPlatformContent;
   extraContent?: React.ReactNode;
 }
 
@@ -126,7 +130,7 @@ const DEFAULT_MOCK_DATA: Record<BillPlatform, BillData> = {
 };
 
 const US_NAMES = [
-  "John Smith", "Emma Davis", "Michael Johnson", "Emily Watson", "Robert Miller", 
+  "John Smith", "Emma Davis", "Michael Johnson", "Emily Watson", "Robert Miller",
   "Sophia Martinez", "David Wilson", "Olivia Taylor", "William Anderson", "Isabella Thomas",
   "James Taylor", "Ava Robinson", "Joseph Harris", "Mia Clark", "Charles Lewis",
   "Amelia Walker", "Daniel Young", "Charlotte Allen", "Matthew King", "Abigail Scott",
@@ -142,6 +146,7 @@ export function BillGeneratorPage({
   lockPlatform = false,
   heroTitle = "E-Commerce Bill Generator",
   heroDescription = "Generate realistic e-commerce invoice screenshots for Amazon, Walmart, and custom supplement stores. Fully customize items, shipping dates, amounts, and tax rates.",
+  seoContent,
   extraContent,
 }: BillGeneratorPageProps) {
   const [billData, setBillData] = useState<BillData>(DEFAULT_MOCK_DATA[initialPlatform]);
@@ -152,7 +157,7 @@ export function BillGeneratorPage({
   // Sync state if initialPlatform changes and assign random names on mount/change to avoid hydration mismatch
   useEffect(() => {
     const randomName = getRandomUSName();
-    
+
     // Check local storage for custom logo overrides (scoped by platform)
     const savedLogo = typeof window !== "undefined" ? localStorage.getItem(`reviewcraft_bill_${initialPlatform}_logo_image`) : null;
     const savedName = typeof window !== "undefined" ? localStorage.getItem(`reviewcraft_bill_${initialPlatform}_logo_name`) : null;
@@ -229,7 +234,7 @@ export function BillGeneratorPage({
     if (updates.platform && updates.platform !== billData.platform) {
       const randomName = getRandomUSName();
       const nextPlatform = updates.platform;
-      
+
       const savedLogo = typeof window !== "undefined" ? localStorage.getItem(`reviewcraft_bill_${nextPlatform}_logo_image`) : null;
       const savedName = typeof window !== "undefined" ? localStorage.getItem(`reviewcraft_bill_${nextPlatform}_logo_name`) : null;
       const savedExt = typeof window !== "undefined" ? localStorage.getItem(`reviewcraft_bill_${nextPlatform}_logo_ext`) : null;
@@ -294,10 +299,33 @@ export function BillGeneratorPage({
       />
 
       <main className="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-6">
-        
+        {seoContent && buildPlatformJsonLd(seoContent).map((schema, i) => (
+          <script
+            key={i}
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+          />
+        ))}
+        {lockPlatform && (
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-3 flex items-center justify-center sm:justify-start gap-1.5 text-xs text-slate-400"
+          >
+            <Link href="/" className="hover:text-white transition-colors">
+              Home
+            </Link>
+            <ChevronRight size={13} />
+            <Link href="/bill-generator" className="hover:text-white transition-colors">
+              Sample Invoices
+            </Link>
+            <ChevronRight size={13} />
+            <span className="text-slate-200 font-medium">{platformName}</span>
+          </nav>
+        )}
+
         {/* ──────────── Hero ──────────── */}
         <div className="mb-6 text-center scroll-mt-24">
-          <div 
+          <div
             className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs sm:text-sm mb-3"
             style={{
               background: "rgba(37,99,235,0.1)",
@@ -306,24 +334,30 @@ export function BillGeneratorPage({
             }}
           >
             <Sparkles size={13} />
-            <span>Premium Invoice Mockup Studio</span>
+            <span>{seoContent ? "Educational Sample Invoice Layout" : "Premium Invoice Mockup Studio"}</span>
           </div>
 
           <h1
             className="text-2xl sm:text-4xl lg:text-5xl font-extrabold mb-3 leading-tight tracking-tight text-white"
           >
-            Generate{" "}
-            <span
-              style={{
-                background: "linear-gradient(90deg, #2563EB, #10B981)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-              }}
-            >
-              {platformName}
-            </span>{" "}
-            Invoices
+            {seoContent ? (
+              heroTitle
+            ) : (
+              <>
+                Generate{" "}
+                <span
+                  style={{
+                    background: "linear-gradient(90deg, #2563EB, #10B981)",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                    backgroundClip: "text",
+                  }}
+                >
+                  {platformName}
+                </span>{" "}
+                Invoices
+              </>
+            )}
           </h1>
 
           <p
@@ -355,7 +389,7 @@ export function BillGeneratorPage({
 
         {/* ──────────── 2-Column Grid Layout ──────────── */}
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
-          
+
           {/* ── LEFT Pane: Form Editor (5/12 width) ── */}
           <div
             className="xl:col-span-5 rounded-2xl overflow-hidden"
@@ -427,7 +461,7 @@ export function BillGeneratorPage({
                 </div>
               </div>
 
-              {/* Export Options & Button — unified balanced toolbar across all viewports */}
+              {/* Export Options & Button - unified balanced toolbar across all viewports */}
               <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-between gap-2 rounded-xl bg-[#0B0F14]/80 border border-[#1E293B] p-2">
                 <div className="col-span-2 sm:col-span-1 flex items-center gap-2">
                   <CustomDropdown
@@ -507,6 +541,8 @@ export function BillGeneratorPage({
             </div>
           </div>
         </div>
+
+        {seoContent && <PlatformSeoSection content={seoContent} surface="dark" />}
 
         {/* ──────────── Extra Guide Content ──────────── */}
         {extraContent && (

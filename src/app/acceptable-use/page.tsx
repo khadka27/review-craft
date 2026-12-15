@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import AdUnit from "@/components/AdUnit";
 
 export const metadata: Metadata = {
-  title: "Acceptable Use Policy — Prohibited Uses & Ethics Standards",
+  title: "Acceptable Use Policy - Prohibited Uses & Ethics Standards",
   description:
     "ReviewCraft Acceptable Use Policy detailing permitted design prototyping scenarios, anti-fraud standards, FTC compliance, and strict prohibitions on deceptive publishing.",
   openGraph: {
-    title: "Acceptable Use Policy — Prohibited Uses & Ethics Standards | ReviewCraft",
+    title: "Acceptable Use Policy - Prohibited Uses & Ethics Standards | ReviewCraft",
     description:
       "ReviewCraft Acceptable Use Policy detailing permitted design prototyping scenarios, anti-fraud standards, FTC compliance, and strict prohibitions on deceptive publishing.",
     url: "/acceptable-use",
