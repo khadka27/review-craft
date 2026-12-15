@@ -586,4 +586,97 @@ test.describe("Redesigned Editor Multi-Viewport Screenshot & UX Audit", () => {
       fullPage: false,
     });
   });
+
+  test("Premium About page: storytelling, interactive showcase, brand logos, FAQ & responsive audit", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/about", { waitUntil: "networkidle" });
+
+    // Hero & H1
+    const h1 = page.locator("h1").first();
+    await expect(h1).toBeVisible();
+    await expect(h1).toContainText("Great interfaces start with a better prototype.");
+
+    // Interactive Product Showcase tabs & viewport toggle
+    await expect(page.getByRole("tab", { name: "Review Card" })).toHaveAttribute(
+      "aria-selected",
+      "true"
+    );
+    await page.getByRole("tab", { name: "Messaging UI" }).click();
+    await expect(page.getByRole("tab", { name: "Messaging UI" })).toHaveAttribute(
+      "aria-selected",
+      "true"
+    );
+    await page.getByRole("button", { name: "390px", exact: true }).click();
+    await page.getByRole("tab", { name: "E-Commerce" }).click();
+
+    // FAQ accordion toggle
+    const faqBtn = page.getByRole("button", { name: "Who is ReviewCraft built for?" });
+    await faqBtn.click();
+    await expect(faqBtn).toHaveAttribute("aria-expanded", "true");
+
+    // Brand logo img integrity
+    const brandImgs = page.locator('img[src*="/brands/"]');
+    const imgCount = await brandImgs.count();
+    expect(imgCount).toBeGreaterThan(10);
+    const brokenLogos = await page.evaluate(() => {
+      return Array.from(document.querySelectorAll('img[src*="/brands/"]'))
+        .filter((img) => {
+          const el = img as HTMLImageElement;
+          return !el.complete || el.naturalWidth === 0;
+        })
+        .map((el) => el.getAttribute("src"));
+    });
+    expect(brokenLogos).toEqual([]);
+
+    // Core legal and product links present
+    for (const href of [
+      "/studio",
+      "/platforms",
+      "/guides",
+      "/acceptable-use",
+      "/privacy-policy",
+      "/contact",
+    ]) {
+      const linkCount = await page.locator(`a[href="${href}"]`).count();
+      expect(linkCount, `Expected link to ${href}`).toBeGreaterThan(0);
+    }
+
+    // Desktop 1440px horizontal overflow check + screenshot
+    const desktopOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 2
+    );
+    expect(desktopOverflow).toBeFalsy();
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "about-desktop.png"),
+      fullPage: false,
+    });
+
+    // Tablet 768px & small mobile 320px overflow checks
+    for (const vp of [
+      { width: 768, height: 1024 },
+      { width: 320, height: 568 },
+    ]) {
+      await page.setViewportSize(vp);
+      const ov = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth + 2
+      );
+      expect(ov, `Overflow at ${vp.width}px`).toBeFalsy();
+    }
+
+    // Mobile 390px screenshot & overflow check
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    const mobOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 2
+    );
+    expect(mobOverflow).toBeFalsy();
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "about-mobile.png"),
+      fullPage: false,
+    });
+  });
 });
