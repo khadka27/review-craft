@@ -1,5 +1,6 @@
 import { PaymentGeneratorPage } from "@/components/payment/PaymentGeneratorPage";
 import { PaymentPlatform, PaymentPageTheme } from "@/types/payment";
+import { PAYMENT_SEO_CONTENT } from "@/content/platforms/financial-education";
 import { PhonePeGuide } from "@/components/PhonePeGuide";
 import { PaytmGuide } from "@/components/PaytmGuide";
 import { StripeGuide } from "@/components/StripeGuide";
@@ -233,13 +234,16 @@ export function renderPaymentPlatformPage(platform: PaymentPlatform) {
     cashapp: <CashAppGuide />,
   };
 
+  const seoContent = PAYMENT_SEO_CONTENT[platform];
+
   return (
     <PaymentGeneratorPage
       initialPlatform={platform}
       lockPlatform
-      heroTitle={`${selectedPlatform.name} Receipt Generator`}
-      heroDescription={selectedPlatform.description}
+      heroTitle={seoContent?.h1 ?? `${selectedPlatform.name} Receipt Generator`}
+      heroDescription={seoContent?.heroDescription ?? selectedPlatform.description}
       theme={selectedPlatform.theme}
+      seoContent={seoContent}
       extraContent={guideMap[platform] ?? null}
     />
   );

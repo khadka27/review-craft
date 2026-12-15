@@ -17,6 +17,9 @@ const exportFormatOptions: DropdownOption[] = [
 import { useToast } from "@/components/ui/Toast";
 import AdUnit from "@/components/AdUnit";
 import { trackPaymentGenerate, trackExportDownload } from "@/utils/analytics";
+import type { SeoPlatformContent } from "@/content/types";
+import { PlatformSeoSection, buildPlatformJsonLd } from "@/components/seo/PlatformSeoSection";
+import Link from "next/link";
 
 interface PaymentGeneratorPageProps {
   initialPlatform?: PaymentPlatform;
@@ -28,6 +31,7 @@ interface PaymentGeneratorPageProps {
     heroGradient: string;
     heroDescriptionColor: string;
   };
+  seoContent?: SeoPlatformContent;
   extraContent?: React.ReactNode;
 }
 
@@ -100,6 +104,7 @@ export function PaymentGeneratorPage({
   heroTitle = "Payment Receipt Generator",
   heroDescription = "Create realistic payment receipts for PayID, Afterpay, Zip, Alipay, WeChat Pay, Stripe, and PayPal.",
   theme,
+  seoContent,
   extraContent,
 }: PaymentGeneratorPageProps) {
   const [paymentData, setPaymentData] = useState<TransactionData>(() =>
@@ -219,6 +224,29 @@ export function PaymentGeneratorPage({
       />
 
       <main className="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-6">
+        {seoContent && buildPlatformJsonLd(seoContent).map((schema, i) => (
+          <script
+            key={i}
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+          />
+        ))}
+        {lockPlatform && (
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-3 flex items-center justify-center sm:justify-start gap-1.5 text-xs text-slate-400"
+          >
+            <Link href="/" className="hover:text-white transition-colors">
+              Home
+            </Link>
+            <ChevronRight size={13} />
+            <Link href="/payment" className="hover:text-white transition-colors">
+              Payment Safety &amp; Sandboxes
+            </Link>
+            <ChevronRight size={13} />
+            <span className="text-slate-200 font-medium">{platformName}</span>
+          </nav>
+        )}
         {/* ──────────── Hero ──────────── */}
         <div className="mb-6 text-center scroll-mt-24">
           {/* Badge */}
@@ -230,7 +258,7 @@ export function PaymentGeneratorPage({
             }}
           >
             <Sparkles size={13} />
-            <span>Free Payment Receipt Generator</span>
+            <span>{seoContent ? "Payment Verification & UI Sandbox" : "Free Payment Receipt Generator"}</span>
           </div>
 
           {/* Title */}
@@ -238,18 +266,24 @@ export function PaymentGeneratorPage({
             className="text-2xl sm:text-4xl lg:text-5xl font-extrabold mb-3 leading-tight tracking-tight"
             style={{ color: "#F8FAFC" }}
           >
-            Generate{" "}
-            <span
-              style={{
-                background: "linear-gradient(90deg, #2563EB, #60a5fa)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-              }}
-            >
-              {platformName}
-            </span>{" "}
-            Receipts
+            {seoContent ? (
+              heroTitle
+            ) : (
+              <>
+                Generate{" "}
+                <span
+                  style={{
+                    background: "linear-gradient(90deg, #2563EB, #60a5fa)",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                    backgroundClip: "text",
+                  }}
+                >
+                  {platformName}
+                </span>{" "}
+                Receipts
+              </>
+            )}
           </h1>
 
           <p
@@ -503,6 +537,8 @@ export function PaymentGeneratorPage({
             </div>
           </div>
         </div>
+
+        {seoContent && <PlatformSeoSection content={seoContent} surface="dark" />}
 
         {/* ──────────── Extra Guide Content ──────────── */}
         {extraContent && (

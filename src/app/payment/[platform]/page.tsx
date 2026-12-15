@@ -1,5 +1,6 @@
 import { PaymentPlatform } from "@/types/payment";
 import { renderPaymentPlatformPage } from "../paymentPageFactory";
+import { PAYMENT_SEO_CONTENT } from "@/content/platforms/financial-education";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -180,26 +181,30 @@ const paymentMetadata: Record<PaymentPlatform, { title: string; description: str
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { platform } = await params;
-  const meta = paymentMetadata[platform as PaymentPlatform];
+  const content = PAYMENT_SEO_CONTENT[platform as PaymentPlatform];
+  const fallbackMeta = paymentMetadata[platform as PaymentPlatform];
 
-  if (!meta) {
+  if (!content && !fallbackMeta) {
     return { title: "Payment Not Found", robots: { index: false, follow: false } };
   }
 
+  const title = content?.seoTitle || fallbackMeta.title;
+  const description = content?.metaDescription || fallbackMeta.description;
+
   return {
-    title: { absolute: meta.title },
-    description: meta.description,
+    title: { absolute: title },
+    description,
     alternates: { canonical: `/payment/${platform}` },
     openGraph: {
-      title: meta.title,
-      description: meta.description,
+      title,
+      description,
       url: `/payment/${platform}`,
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title: meta.title,
-      description: meta.description,
+      title,
+      description,
     },
   };
 }
