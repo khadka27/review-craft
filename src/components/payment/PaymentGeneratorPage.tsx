@@ -381,11 +381,11 @@ export function PaymentGeneratorPage({
               </div>
               <div>
                 <p className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-rose-200">
-                  SIMULATED MOCKUP ONLY — Australian PayID &amp; Bank Scam Warning
+                  SIMULATED MOCKUP ONLY - Australian PayID &amp; Bank Scam Warning
                 </p>
                 <p className="mt-1 text-xs sm:text-sm text-rose-100/90 leading-relaxed">
                   Fake {platformName} transfer screenshots are a known scam pattern on Australian marketplaces. Every preview and export embeds a mandatory{" "}
-                  <strong>SIMULATED BANK MOCKUP</strong> banner. Never rely on a screenshot as proof of payment — always confirm cleared funds inside your own bank app.
+                  <strong>SIMULATED BANK MOCKUP</strong> banner. Never rely on a screenshot as proof of payment - always confirm cleared funds inside your own bank app.
                 </p>
               </div>
             </div>

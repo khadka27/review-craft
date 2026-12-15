@@ -397,11 +397,13 @@ export const ReviewPreview = ({
         <div
           id="review-preview"
           className={`w-full overflow-hidden rounded-xl border border-slate-200/80 bg-white ${
-            ["clutch", "bbb", "consumerreports", "g2", "capterra", "angi", "reddit"].includes(reviewData.platform)
-              ? (isMobileView ? "max-w-[390px]" : "max-w-full")
-              : isMobileView
-                ? "max-w-[390px]"
-                : "max-w-2xl"
+            hideControls
+              ? "max-w-full"
+              : ["clutch", "bbb", "consumerreports", "g2", "capterra", "angi", "reddit"].includes(reviewData.platform)
+                ? (isMobileView ? "max-w-[390px]" : "max-w-full")
+                : isMobileView
+                  ? "max-w-[390px]"
+                  : "max-w-2xl"
           }`}
           style={{
             margin: "0",

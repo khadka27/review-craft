@@ -704,6 +704,8 @@ export function ReviewGeneratorPage({
             canUndo={past.length > 0}
             canRedo={future.length > 0}
             viewportId="review-viewport-shell"
+            fitContentFrame
+            cardMaxWidth={760}
             activeTab={activeTab}
             onActiveTabChange={setActiveTab}
             onOpenPlatformSwitcher={() => setCommandOpen(true)}
@@ -721,7 +723,7 @@ export function ReviewGeneratorPage({
             renderTabPanel={renderTabPanel}
             readyAttr={hydrated}
           >
-            <div className="p-4 sm:p-6 pt-6 flex-1 flex items-start justify-center">
+            <div className="p-3 sm:p-5 flex-1 flex items-center justify-center">
               <ReviewPreview
                 reviewData={reviewData}
                 onRefresh={generateCompleteRandomReview}

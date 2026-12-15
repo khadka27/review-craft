@@ -1,4 +1,4 @@
-# ReviewCraft — SEO Content Architecture & Implementation Report
+# ReviewCraft - SEO Content Architecture & Implementation Report
 
 - **Reporting Window Analyzed:** November 15 – December 12, 2026 (`fakereviewgenerator.com-Performance-on-Search-2026-12-15`)
 - **Total Clicks:** 17,325 | **Total Impressions:** 70,717 | **Aggregate CTR:** 24.50% | **Mobile Clicks:** 16,116 (93.02%)

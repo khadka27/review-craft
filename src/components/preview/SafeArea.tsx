@@ -63,7 +63,7 @@ export const SafeArea: React.FC<SafeAreaProps> = ({
             {timeLabel}
           </span>
 
-          {/* Center Cutout (hardware bezel overlay — hidden during clean screenshot export) */}
+          {/* Center Cutout (hardware bezel overlay - hidden during clean screenshot export) */}
           {device.navigationStyle === "dynamic-island" && (
             <div
               aria-hidden="true"

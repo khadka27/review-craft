@@ -57,11 +57,10 @@ export const ExampleGallery: React.FC<ExampleGalleryProps> = ({
               role="tab"
               aria-selected={filter === tab.id}
               onClick={() => setFilter(tab.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
-                filter === tab.id
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${filter === tab.id
                   ? "bg-[#7C3AED] text-white"
                   : "text-[#52525B] hover:text-[#18181B]"
-              }`}
+                }`}
             >
               {tab.label}
             </button>
@@ -113,7 +112,7 @@ export const ExampleGallery: React.FC<ExampleGalleryProps> = ({
                 ))}
                 {ex.author && (
                   <p className="text-[11px] font-medium text-[#71717A] pt-1">
-                    — {ex.author} (Sample)
+                    - {ex.author} (Sample)
                   </p>
                 )}
               </div>

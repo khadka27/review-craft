@@ -238,7 +238,7 @@ export const EditorialArticleView: React.FC<EditorialArticleViewProps> = ({
                 <strong className="font-semibold text-[#111827]">
                   Prototyping &amp; Educational Scope:
                 </strong>{" "}
-                All UI patterns, sample metrics, and wireframe guides on ReviewCraft are intended for UI/UX prototyping, QA testing, and educational presentations — never to misrepresent real feedback or transactions.
+                All UI patterns, sample metrics, and wireframe guides on ReviewCraft are intended for UI/UX prototyping, QA testing, and educational presentations - never to misrepresent real feedback or transactions.
               </p>
             </div>
 

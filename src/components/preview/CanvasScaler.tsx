@@ -5,6 +5,7 @@ import React, { useEffect, useRef, useState } from "react";
 interface CanvasScalerProps {
   canvasWidth: number;
   canvasHeight: number;
+  autoHeight?: boolean;
   zoom?: number | "fit";
   padding?: number;
   className?: string;
@@ -20,6 +21,7 @@ interface CanvasScalerProps {
 export const CanvasScaler: React.FC<CanvasScalerProps> = ({
   canvasWidth,
   canvasHeight,
+  autoHeight = false,
   zoom = "fit",
   padding = 24,
   className = "",
@@ -27,6 +29,8 @@ export const CanvasScaler: React.FC<CanvasScalerProps> = ({
   children,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const innerRef = useRef<HTMLDivElement>(null);
+  const [measuredHeight, setMeasuredHeight] = useState<number>(canvasHeight);
   const [containerSize, setContainerSize] = useState<{ width: number; height: number }>({
     width: canvasWidth + padding * 2,
     height: canvasHeight + padding * 2,
@@ -49,14 +53,27 @@ export const CanvasScaler: React.FC<CanvasScalerProps> = ({
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (!autoHeight) return;
+    const inner = innerRef.current;
+    if (!inner) return;
+    const measure = () => {
+      const h = inner.offsetHeight;
+      if (h > 0) setMeasuredHeight(h);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(inner);
+    return () => observer.disconnect();
+  }, [autoHeight, canvasWidth]);
+
+  const effectiveHeight = autoHeight ? measuredHeight : canvasHeight;
   const availableWidth = Math.max(containerSize.width - padding * 2, 160);
   const availableHeight = Math.max(containerSize.height - padding * 2, 200);
 
-  const fitScale = Math.min(
-    availableWidth / canvasWidth,
-    availableHeight / canvasHeight,
-    1
-  );
+  const fitScale = autoHeight
+    ? Math.min(availableWidth / canvasWidth, 1)
+    : Math.min(availableWidth / canvasWidth, availableHeight / effectiveHeight, 1);
 
   const scale = zoom === "fit" ? fitScale : Math.max(0.2, Math.min(2, zoom));
 
@@ -65,7 +82,7 @@ export const CanvasScaler: React.FC<CanvasScalerProps> = ({
   }, [scale, onScaleChange]);
 
   const scaledWidth = Math.round(canvasWidth * scale);
-  const scaledHeight = Math.round(canvasHeight * scale);
+  const scaledHeight = Math.round(effectiveHeight * scale);
 
   return (
     <div
@@ -84,9 +101,10 @@ export const CanvasScaler: React.FC<CanvasScalerProps> = ({
         }}
       >
         <div
+          ref={innerRef}
           style={{
             width: `${canvasWidth}px`,
-            height: `${canvasHeight}px`,
+            height: autoHeight ? "auto" : `${canvasHeight}px`,
             transform: `scale(${scale})`,
             transformOrigin: "top left",
           }}

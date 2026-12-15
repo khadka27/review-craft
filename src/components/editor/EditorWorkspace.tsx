@@ -80,7 +80,7 @@ const DEFAULT_CHAT_MESSAGES: ChatMessage[] = [
   {
     id: "m2",
     sender: "me",
-    text: "Yes — bubble padding and dark contrast look crisp across 390px and 1440px!",
+    text: "Yes - bubble padding and dark contrast look crisp across 390px and 1440px!",
     timestamp: "09:42 AM",
     status: "read",
   },
@@ -308,7 +308,7 @@ export const EditorWorkspace: React.FC<{ initialPlatformId?: string }> = ({
         {platform.isFinancialSandbox && (
           <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 flex items-start gap-2 text-xs text-amber-900">
             <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-            <span> UI sandbox only — never use exports as payment proof.</span>
+            <span> UI sandbox only - never use exports as payment proof.</span>
           </div>
         )}
 
@@ -609,6 +609,8 @@ export const EditorWorkspace: React.FC<{ initialPlatformId?: string }> = ({
         canRedo={future.length > 0}
         exportElementId={isFullscreenApp ? "studio-logical-canvas" : undefined}
         viewportId="studio-logical-canvas"
+        fitContentFrame={!isFullscreenApp}
+        cardMaxWidth={!isFullscreenApp ? (platform.kind === "bill" ? 820 : 760) : undefined}
         disclosureLabel={
           platform.isFinancialSandbox
             ? "FICTIONAL FINANCIAL SANDBOX •  DEMO ONLY"

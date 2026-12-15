@@ -447,6 +447,8 @@ export function BillGeneratorPage({
             canUndo={past.length > 0}
             canRedo={future.length > 0}
             viewportId="bill-viewport-shell"
+            fitContentFrame
+            cardMaxWidth={820}
             activeTab={activeTab}
             onActiveTabChange={setActiveTab}
             onOpenPlatformSwitcher={() => setCommandOpen(true)}

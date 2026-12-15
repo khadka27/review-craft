@@ -169,7 +169,7 @@ const paymentPlatformMeta: Record<
   // ── Australia (AU) Rails & BNPL ──────────────────────────────────────
   payid: {
     name: "PayID",
-    description: "Create simulated Australian PayID NPP payment screen mockups for banking UX prototypes, fintech onboarding decks, and anti-scam training — clearly marked SIMULATED MOCKUP.",
+    description: "Create simulated Australian PayID NPP payment screen mockups for banking UX prototypes, fintech onboarding decks, and anti-scam training - clearly marked SIMULATED MOCKUP.",
     theme: { pageGradient: "bg-gradient-to-br from-teal-50 via-white to-cyan-50", heroGradient: "bg-gradient-to-r from-[#002B3D] to-[#006678]", heroDescriptionColor: "text-teal-100" },
   },
   afterpay: {

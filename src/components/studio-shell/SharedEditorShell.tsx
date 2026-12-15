@@ -52,6 +52,8 @@ interface SharedEditorShellProps {
   savedLabel?: string;
   exportElementId?: string;
   viewportId?: string;
+  fitContentFrame?: boolean;
+  cardMaxWidth?: number;
   disclosureLabel?: string;
   activeTab?: EditorTabId;
   onActiveTabChange?: (tab: EditorTabId) => void;
@@ -96,6 +98,8 @@ export const SharedEditorShell: React.FC<SharedEditorShellProps> = ({
   savedLabel = "Saved locally",
   exportElementId,
   viewportId,
+  fitContentFrame = false,
+  cardMaxWidth,
   disclosureLabel,
   activeTab: controlledTab,
   onActiveTabChange,
@@ -427,7 +431,7 @@ export const SharedEditorShell: React.FC<SharedEditorShellProps> = ({
           />
         )}
 
-        {/* Large Live Preview Workspace (remaining width — ~65-72% desktop) */}
+        {/* Large Live Preview Workspace (remaining width - ~65-72% desktop) */}
         <main
           aria-label="Live preview workspace"
           className="flex-1 min-w-0 relative flex flex-col justify-between bg-[#F4F5F7] rc-emerald-dot-grid overflow-hidden pb-28 lg:pb-4"
@@ -559,6 +563,8 @@ export const SharedEditorShell: React.FC<SharedEditorShellProps> = ({
                 zoom={zoom}
                 exportId={exportElementId}
                 viewportId={viewportId}
+                autoHeight={fitContentFrame}
+                maxLogicalWidth={cardMaxWidth}
                 showStatusBar={showStatusBar}
                 disclosureLabel={disclosureLabel}
                 onScaleChange={setEffectiveScale}

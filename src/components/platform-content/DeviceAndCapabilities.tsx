@@ -33,7 +33,7 @@ export const DeviceAndCapabilities: React.FC<DeviceAndCapabilitiesProps> = ({
     { label: "Transparent Export", value: "Available for PNG & WebP" },
     {
       label: "Local Browser Processing",
-      value: "Runs 100% locally — no server storage",
+      value: "Runs 100% locally - no server storage",
       supported: true,
     },
   ];

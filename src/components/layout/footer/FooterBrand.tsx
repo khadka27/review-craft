@@ -15,7 +15,8 @@ export const FooterBrand: React.FC = () => {
           alt="ReviewCraft"
           width={120}
           height={40}
-          className="h-8 w-auto"
+          unoptimized
+          className="h-8 w-auto brightness-0 invert"
         />
       </Link>
 

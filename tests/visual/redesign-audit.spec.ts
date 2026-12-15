@@ -185,14 +185,23 @@ test.describe("Redesigned Editor Multi-Viewport Screenshot & UX Audit", () => {
         });
       }
 
-      if (route === "/chat/messenger") {
-        await page.locator("#platform-anatomy-heading").scrollIntoViewIfNeeded();
+      if (route === "/platform/shopify") {
+        // Verify Desktop device mode renders crisp, readable review card without giant empty height
+        await page.getByRole("button", { name: "Desktop", exact: true }).click();
         await page.screenshot({
-          path: path.join(SCREENSHOT_DIR, "messenger-content-desktop.png"),
+          path: path.join(SCREENSHOT_DIR, "shopify-desktop-mode.png"),
           fullPage: false,
         });
       }
     }
+
+    // Verify Daraz Desktop mode (matches user feedback screenshot)
+    await page.goto("/platform/daraz", { waitUntil: "domcontentloaded" });
+    await page.getByRole("button", { name: "Desktop", exact: true }).click();
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "daraz-desktop-fixed.png"),
+      fullPage: false,
+    });
 
     // Mobile content verification on Amazon at 390px
     await page.setViewportSize({ width: 390, height: 844 });
@@ -212,7 +221,7 @@ test.describe("Redesigned Editor Multi-Viewport Screenshot & UX Audit", () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await page.goto("/about", { waitUntil: "domcontentloaded" });
     const acceptCookies = page.getByRole("button", { name: /Essential Only/i });
     await acceptCookies.waitFor({ state: "visible", timeout: 2500 }).catch(() => {});
     if (await acceptCookies.isVisible().catch(() => false)) {
@@ -229,8 +238,14 @@ test.describe("Redesigned Editor Multi-Viewport Screenshot & UX Audit", () => {
     });
     expect(hasInternalScrollbars).toBeFalsy();
 
-    // Expandable platform directory & Cookie settings check
     await expect(footer.getByText("Your next design starts here.")).toBeVisible();
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "footer-desktop.png"),
+      fullPage: false,
+    });
+
+    // Expandable platform directory & overflow check
     await footer.getByRole("button", { name: /Explore all platforms/i }).click();
     await expect(footer.getByText("Business reviews")).toBeVisible();
 
@@ -238,12 +253,6 @@ test.describe("Redesigned Editor Multi-Viewport Screenshot & UX Audit", () => {
       () => document.documentElement.scrollWidth > window.innerWidth + 2
     );
     expect(desktopOverflow).toBeFalsy();
-
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    await page.screenshot({
-      path: path.join(SCREENSHOT_DIR, "footer-desktop.png"),
-      fullPage: false,
-    });
 
     // Mobile 390px footer accordion & wordmark scaling
     await page.setViewportSize({ width: 390, height: 844 });

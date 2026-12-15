@@ -16,6 +16,8 @@ interface PreviewCanvasProps {
   zoom?: number | "fit";
   exportId?: string;
   viewportId?: string;
+  autoHeight?: boolean;
+  maxLogicalWidth?: number;
   showStatusBar?: boolean;
   showHomeIndicator?: boolean;
   disclosureLabel?: string;
@@ -43,12 +45,17 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({
   zoom = "fit",
   exportId,
   viewportId,
+  autoHeight = false,
+  maxLogicalWidth,
   showStatusBar = true,
   showHomeIndicator = true,
   disclosureLabel,
   onScaleChange,
   children,
 }) => {
+  const effectiveLogicalWidth = maxLogicalWidth
+    ? Math.min(device.logicalWidth, maxLogicalWidth)
+    : device.logicalWidth;
   const bezelPad =
     presentationMode === "device-framed"
       ? device.presentationFrame.bezelThickness * 2
@@ -56,7 +63,7 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({
   const chromeHeight =
     presentationMode === "device-framed" && device.category === "desktop" ? 24 : 0;
 
-  const canvasWidth = device.logicalWidth + bezelPad;
+  const canvasWidth = effectiveLogicalWidth + bezelPad;
   const canvasHeight = device.logicalHeight + bezelPad + chromeHeight;
 
   const palette = theme === "dark" && tokens.darkColors ? tokens.darkColors : tokens.colors;
@@ -65,12 +72,13 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({
     <div
       className={`w-full rounded-2xl border border-slate-200/80 ${BACKGROUND_CLASSES[canvasBackground]}`}
       style={{
-        minHeight: device.category === "desktop" ? "420px" : "560px",
+        minHeight: autoHeight ? "240px" : device.category === "desktop" ? "420px" : "560px",
       }}
     >
       <CanvasScaler
         canvasWidth={canvasWidth}
         canvasHeight={canvasHeight}
+        autoHeight={autoHeight}
         zoom={zoom}
         padding={20}
         onScaleChange={onScaleChange}
@@ -83,6 +91,8 @@ export const PreviewCanvas: React.FC<PreviewCanvasProps> = ({
           showHomeIndicator={showHomeIndicator}
           exportId={exportId}
           viewportId={viewportId}
+          logicalWidthOverride={effectiveLogicalWidth}
+          autoHeight={autoHeight}
         >
           <div
             className="rc-platform-scope w-full h-full flex flex-col justify-between overflow-y-auto"

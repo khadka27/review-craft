@@ -7,6 +7,8 @@ import type { PresentationMode } from "@/types/editor";
 interface DeviceFrameProps {
   device: DeviceConfig;
   presentationMode: PresentationMode;
+  logicalWidth?: number;
+  autoHeight?: boolean;
   children: React.ReactNode;
 }
 
@@ -17,15 +19,20 @@ interface DeviceFrameProps {
 export const DeviceFrame: React.FC<DeviceFrameProps> = ({
   device,
   presentationMode,
+  logicalWidth,
+  autoHeight = false,
   children,
 }) => {
+  const frameWidth = logicalWidth ?? device.logicalWidth;
+  const frameHeight = autoHeight ? "auto" : `${device.logicalHeight}px`;
+
   if (presentationMode === "screen-only") {
     return (
       <div
         className="overflow-hidden"
         style={{
-          width: `${device.logicalWidth}px`,
-          height: `${device.logicalHeight}px`,
+          width: `${frameWidth}px`,
+          height: frameHeight,
           borderRadius: device.category === "desktop" ? "8px" : "20px",
           boxShadow: "0 8px 28px rgba(15, 23, 42, 0.10)",
           border: "1px solid rgba(15, 23, 42, 0.12)",
@@ -64,15 +71,15 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = ({
           <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
           <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
           <span className="ml-2 text-[11px] font-medium text-slate-400">
-            {device.displayName} ({device.logicalWidth}×{device.logicalHeight})
+            {device.displayName} ({frameWidth}×{autoHeight ? "auto" : device.logicalHeight})
           </span>
         </div>
       )}
       <div
         className="overflow-hidden"
         style={{
-          width: `${device.logicalWidth}px`,
-          height: `${device.logicalHeight}px`,
+          width: `${frameWidth}px`,
+          height: frameHeight,
           borderRadius: isDesktop
             ? `0 0 ${Math.max(cornerRadius - bezelThickness, 6)}px ${Math.max(cornerRadius - bezelThickness, 6)}px`
             : `${Math.max(cornerRadius - bezelThickness, 14)}px`,

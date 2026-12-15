@@ -14,6 +14,8 @@ interface ViewportContainerProps {
   showHomeIndicator?: boolean;
   exportId?: string;
   viewportId?: string;
+  logicalWidthOverride?: number;
+  autoHeight?: boolean;
   children: React.ReactNode;
 }
 
@@ -30,18 +32,27 @@ export const ViewportContainer: React.FC<ViewportContainerProps> = ({
   showHomeIndicator = true,
   exportId,
   viewportId,
+  logicalWidthOverride,
+  autoHeight = false,
   children,
 }) => {
+  const effectiveWidth = logicalWidthOverride ?? device.logicalWidth;
+
   return (
-    <DeviceFrame device={device} presentationMode={presentationMode}>
+    <DeviceFrame
+      device={device}
+      presentationMode={presentationMode}
+      logicalWidth={effectiveWidth}
+      autoHeight={autoHeight}
+    >
       <div
         id={exportId ?? viewportId}
-        data-logical-width={device.logicalWidth}
-        data-logical-height={device.logicalHeight}
+        data-logical-width={effectiveWidth}
+        data-logical-height={autoHeight ? undefined : device.logicalHeight}
         data-device-id={device.id}
         style={{
-          width: `${device.logicalWidth}px`,
-          height: `${device.logicalHeight}px`,
+          width: `${effectiveWidth}px`,
+          height: autoHeight ? "auto" : `${device.logicalHeight}px`,
         }}
       >
         <SafeArea
