@@ -3,6 +3,8 @@ export type PlatformCategory =
   | "social-media"
   | "ecommerce"
   | "software"
+  | "employment"
+  | "local-services"
   | "travel"
   | "entertainment"
   | "messaging"

@@ -117,7 +117,22 @@ export type Platform =
   | "tripcom"
   | "xiaohongshu"
   | "taobao"
-  | "jd";
+  | "jd"
+  // Phase 1 & 2 Expansion Platforms
+  | "pinterest"
+  | "threads"
+  | "twitch"
+  | "bluesky"
+  | "glassdoor"
+  | "indeed"
+  | "temu"
+  | "shein"
+  | "target"
+  | "costco"
+  | "vinted"
+  | "product-hunt"
+  | "houzz"
+  | "reviews-io";
 
 export interface PlatformStyle {
   name: string;

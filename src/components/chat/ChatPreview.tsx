@@ -12,6 +12,10 @@ import { TelegramChat } from "./platforms/TelegramChat";
 import { TwitterChat } from "./platforms/TwitterChat";
 import { DiscordChat } from "./platforms/DiscordChat";
 import { IMessageChat } from "./platforms/IMessageChat";
+import { SignalChat } from "./platforms/SignalChat";
+import { SlackChat } from "./platforms/SlackChat";
+import { TeamsChat } from "./platforms/TeamsChat";
+import { SnapchatChat } from "./platforms/SnapchatChat";
 
 interface ChatPreviewProps {
   chatData: ChatData;
@@ -41,6 +45,14 @@ export const ChatPreview = ({ chatData, deviceId }: ChatPreviewProps) => {
         return <DiscordChat data={chatData} />;
       case "imessage":
         return <IMessageChat data={chatData} />;
+      case "signal":
+        return <SignalChat data={chatData} />;
+      case "slack":
+        return <SlackChat data={chatData} />;
+      case "microsoft-teams":
+        return <TeamsChat data={chatData} />;
+      case "snapchat":
+        return <SnapchatChat data={chatData} />;
       default:
         return (
           <div className="flex items-center justify-center h-[500px] bg-slate-100 rounded-xl border-2 border-dashed border-slate-300">

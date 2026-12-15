@@ -13,6 +13,10 @@ export async function generateStaticParams() {
     "twitter",
     "discord",
     "imessage",
+    "signal",
+    "slack",
+    "microsoft-teams",
+    "snapchat",
   ];
 
   return platforms.map((platform) => ({
@@ -58,6 +62,26 @@ const chatMetadata: Record<
     title: "iMessage Generator - iPhone Text Mockup Maker | ReviewCraft",
     description:
       "Generate iOS iMessage mockups with blue bubbles, read receipts and iPhone status bars for design and presentations. Free tool.",
+  },
+  signal: {
+    title: "Signal Chat UI Template - Private Messaging Mockup Tool | ReviewCraft",
+    description:
+      "Design Signal-style encrypted conversation layouts with disappearing timer headers, lock indicators, and responsive mobile bubbles.",
+  },
+  slack: {
+    title: "Slack Message Mockup Tool - Workplace Channel UI Designer | ReviewCraft",
+    description:
+      "Prototype Slack workspace channels, square-avatar message groups, reply rails, and emoji reactions for UX specs and developer docs.",
+  },
+  "microsoft-teams": {
+    title: "Microsoft Teams Chat Mockup Tool - Fluent UI Designer | ReviewCraft",
+    description:
+      "Design Microsoft Teams conversation layouts with Fluent UI message cards, status dots, tabs, and dark/light enterprise themes.",
+  },
+  snapchat: {
+    title: "Snapchat Chat Mockup Tool - Mobile Conversation Designer | ReviewCraft",
+    description:
+      "Create Snapchat-inspired vertical-rail conversation mockups, Bitmoji headers, and streak layouts for UI/UX testing.",
   },
 };
 
@@ -109,6 +133,10 @@ export default async function Page({ params }: PageProps) {
     "twitter",
     "discord",
     "imessage",
+    "signal",
+    "slack",
+    "microsoft-teams",
+    "snapchat",
   ];
 
   if (!validPlatforms.includes(platform)) {

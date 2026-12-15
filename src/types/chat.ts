@@ -5,7 +5,11 @@ export type ChatPlatform =
   | "telegram"
   | "discord"
   | "twitter"
-  | "imessage";
+  | "imessage"
+  | "signal"
+  | "slack"
+  | "microsoft-teams"
+  | "snapchat";
 
 export interface ChatMessageReply {
   senderName: string;

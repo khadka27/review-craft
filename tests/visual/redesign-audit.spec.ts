@@ -322,6 +322,10 @@ test.describe("Redesigned Editor Multi-Viewport Screenshot & UX Audit", () => {
     await page.locator("#platforms").scrollIntoViewIfNeeded();
     await page.waitForTimeout(300);
     await assertBrandImagesLoaded("#platforms");
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "brand-home-desktop.png"),
+      fullPage: false,
+    });
 
     // Scroll back to top & open Chat Platforms mega menu
     await page.evaluate(() => window.scrollTo(0, 0));

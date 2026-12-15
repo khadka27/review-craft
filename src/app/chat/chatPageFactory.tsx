@@ -82,13 +82,49 @@ const chatPlatformMeta: Record<
       heroDescriptionColor: "text-blue-100",
     },
   },
+  signal: {
+    name: "Signal",
+    description: "Design Signal private messaging interfaces with disappearing-message pills, lock indicators, and responsive bubbles.",
+    theme: {
+      pageGradient: "bg-gradient-to-br from-blue-50 via-white to-indigo-50",
+      heroGradient: "bg-gradient-to-r from-[#2c6bed] to-[#1e40af]",
+      heroDescriptionColor: "text-blue-100",
+    },
+  },
+  slack: {
+    name: "Slack",
+    description: "Prototype Slack workspace channels, square-avatar message threads, quote rails, and reaction pills for team UX specs.",
+    theme: {
+      pageGradient: "bg-gradient-to-br from-purple-50 via-white to-slate-50",
+      heroGradient: "bg-gradient-to-r from-[#4a154b] to-[#611f69]",
+      heroDescriptionColor: "text-purple-100",
+    },
+  },
+  "microsoft-teams": {
+    name: "Microsoft Teams",
+    description: "Build Microsoft Teams Fluent UI conversation cards with enterprise status dots, tabs, and light/dark themes.",
+    theme: {
+      pageGradient: "bg-gradient-to-br from-indigo-50 via-white to-slate-50",
+      heroGradient: "bg-gradient-to-r from-[#4f52b2] to-[#5b5fc7]",
+      heroDescriptionColor: "text-indigo-100",
+    },
+  },
+  snapchat: {
+    name: "Snapchat",
+    description: "Create Snapchat vertical color-rail chat mockups with bold sender indicators and streak badges.",
+    theme: {
+      pageGradient: "bg-gradient-to-br from-amber-50 via-white to-rose-50",
+      heroGradient: "bg-gradient-to-r from-[#0f172a] to-[#334155]",
+      heroDescriptionColor: "text-slate-200",
+    },
+  },
 };
 
 export function renderChatPlatformPage(platform: ChatPlatform) {
   const selectedPlatform = chatPlatformMeta[platform];
   const seoContent = MESSAGING_SEO_CONTENT[platform];
 
-  const guideMap: Record<ChatPlatform, React.ReactNode> = {
+  const guideMap: Partial<Record<ChatPlatform, React.ReactNode>> = {
     whatsapp: <WhatsappChatGuide />,
     messenger: <MessengerChatGuide />,
     instagram: <InstagramChatGuide />,
