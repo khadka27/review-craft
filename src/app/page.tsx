@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import HomePage from "./home/page";
+import { PLATFORM_REGISTRY } from "@/config/platforms";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Free Review UI Mockup & Testimonial Card Generator | ReviewCraft",
+    absolute: "ReviewCraft – Review, Chat & Social Media Mockup Generator",
   },
   description:
-    "Create realistic review UI mockups and testimonial cards for Google, Amazon, Trustpilot and 50+ platforms. Free, no sign-up, in your browser - for UI/UX design, QA testing, and demos.",
+    "Create customizable review, chat and social media interface mockups with ReviewCraft. Explore platform templates, responsive previews and visual design tools.",
   alternates: {
     canonical: "/",
     languages: {
@@ -21,119 +22,101 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Free Review UI Mockup & Testimonial Card Generator | ReviewCraft",
+    title: "ReviewCraft – Review, Chat & Social Media Mockup Generator",
     description:
-      "Create realistic review UI mockups and testimonial cards for Google, Amazon, Trustpilot and 50+ platforms. Free, no sign-up, in your browser - for UI/UX design, QA testing, and demos.",
+      "Create customizable review, chat and social media interface mockups with ReviewCraft. Explore platform templates, responsive previews and visual design tools.",
     url: "https://www.fakereviewgenerator.com",
     type: "website",
+    images: [
+      {
+        url: "/logo/logo.png",
+        width: 100,
+        height: 100,
+        alt: "ReviewCraft – Visual Interface Prototyping Workspace",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Free Review UI Mockup & Testimonial Card Generator | ReviewCraft",
+    title: "ReviewCraft – Review, Chat & Social Media Mockup Generator",
     description:
-      "Create realistic review UI mockups and testimonial cards for Google, Amazon, Trustpilot and 50+ platforms. Free, no sign-up, in your browser - for UI/UX design, QA testing, and demos.",
+      "Create customizable review, chat and social media interface mockups with ReviewCraft. Explore platform templates, responsive previews and visual design tools.",
   },
 };
 
-const faqSchema = {
+const FEATURED_SCHEMA_IDS = [
+  "google",
+  "amazon",
+  "trustpilot",
+  "chat-whatsapp",
+  "instagram",
+  "chat-discord",
+  "shopify",
+  "airbnb",
+];
+
+const homepageSchema = {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
+  "@graph": [
     {
-      "@type": "Question",
-      name: "What is a review UI mockup generator?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "ReviewCraft is a browser-based design tool that creates fictional, platform-style review cards and screenshots for UI/UX mockups, prototypes, QA testing, demos, and education. Generated samples are simulated and must never be posted as genuine customer feedback.",
+      "@type": "Organization",
+      "@id": "https://www.fakereviewgenerator.com/#organization",
+      name: "ReviewCraft",
+      url: "https://www.fakereviewgenerator.com/",
+      description:
+        "Independent browser-based visual prototyping and interface design mockup suite.",
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.fakereviewgenerator.com/#website",
+      url: "https://www.fakereviewgenerator.com/",
+      name: "ReviewCraft",
+      publisher: {
+        "@id": "https://www.fakereviewgenerator.com/#organization",
+      },
+      potentialAction: {
+        "@type": "SearchAction",
+        target: "https://www.fakereviewgenerator.com/platforms?q={search_term_string}",
+        "query-input": "required name=search_term_string",
       },
     },
     {
-      "@type": "Question",
-      name: "Is ReviewCraft free?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. The generator is free, needs no sign-up, and runs entirely in your browser.",
+      "@type": "WebApplication",
+      "@id": "https://www.fakereviewgenerator.com/#webapp",
+      name: "ReviewCraft – Review, Chat & Social Media Mockup Generator",
+      applicationCategory: "DesignApplication",
+      operatingSystem: "Web",
+      url: "https://www.fakereviewgenerator.com/",
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
       },
+      description: `Browser-based visual prototyping workspace supporting ${PLATFORM_REGISTRY.length} review, chat, social media, e-commerce, and interface design templates.`,
     },
     {
-      "@type": "Question",
-      name: "Is it legal to use a review generator?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Using one to design and test interfaces is a normal design practice. Posting generated reviews to live listings is prohibited by platform policies and by the FTC's fake-review rule in the United States.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Which platforms are supported?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "38 templates including Google, Amazon, Trustpilot, Yelp, Facebook, Airbnb, TripAdvisor, G2, Capterra, the App Store and Google Play, plus chat, payment and bill mockups.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Can I customize the name, rating and date?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes - name, username, avatar, stars, date, title, review text, images and engagement counts are all editable, with light and dark screen modes.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What formats can I export?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "PNG, JPEG and WEBP, with a simulation disclaimer embedded on preview, ready for Figma, slides and documents.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Is my data stored?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "No. Generation happens in your browser; the text and images you enter are not stored on our servers.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Is ReviewCraft affiliated with Google or Amazon?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "No. It is an independent tool; all platform names belong to their owners and are used descriptively.",
-      },
+      "@type": "ItemList",
+      name: "Featured ReviewCraft Interface Templates",
+      itemListElement: FEATURED_SCHEMA_IDS.map((id, idx) => {
+        const entry = PLATFORM_REGISTRY.find((p) => p.id === id);
+        return {
+          "@type": "ListItem",
+          position: idx + 1,
+          name: entry?.name ?? id,
+          url: `https://www.fakereviewgenerator.com${entry?.route ?? `/platform/${id}`}`,
+        };
+      }),
     },
   ],
-};
-
-const softwareSchema = {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "ReviewCraft - Review Mockup Generator",
-  applicationCategory: "DesignApplication",
-  operatingSystem: "Web",
-  url: "https://www.fakereviewgenerator.com/",
-  offers: {
-    "@type": "Offer",
-    price: "0",
-    priceCurrency: "USD",
-  },
-  description:
-    "Create realistic review screenshots for Google, Amazon, Trustpilot and 35+ platforms. Free, no sign-up, runs in your browser - for UI design, demos and presentations.",
 };
 
 export default function Page() {
   return (
     <>
       <Script
-        id="faq-schema"
+        id="homepage-structured-data"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-      <Script
-        id="software-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homepageSchema) }}
       />
       <HomePage />
     </>

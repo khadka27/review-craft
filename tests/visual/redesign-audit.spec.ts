@@ -842,4 +842,117 @@ test.describe("Redesigned Editor Multi-Viewport Screenshot & UX Audit", () => {
       fullPage: false,
     });
   });
+
+  test("Premium 21st.dev Homepage Redesign: hero, integrated studio, platform discovery, showcases, FAQ & multi-viewport audit", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/", { waitUntil: "networkidle" });
+
+    // Dismiss cookie banner if open so hero/generator captures cleanly
+    const essentialBtn = page.getByRole("button", { name: /Essential Only/i });
+    if (await essentialBtn.isVisible().catch(() => false)) {
+      await essentialBtn.click();
+    }
+
+    // 1. SEO H1, Title, JSON-LD & absence of typos
+    await expect(page).toHaveTitle("ReviewCraft – Review, Chat & Social Media Mockup Generator");
+    const h1 = page.locator("h1").first();
+    await expect(h1).toBeVisible();
+    await expect(h1).toContainText("Create Review, Chat & Social Media Mockups");
+
+    const schemaText = await page.locator('script[id="homepage-structured-data"]').textContent();
+    expect(schemaText).toContain("WebSite");
+    expect(schemaText).toContain("WebApplication");
+    expect(schemaText).toContain("ItemList");
+
+    // 2. Capture Desktop 1440px above-the-fold screenshot
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "homepage-after-desktop.png"),
+      fullPage: false,
+    });
+
+    // 3. Integrated Generator Workspace check
+    await expect(page.locator('[data-studio-ready="true"]')).toBeVisible();
+    await expect(page.getByRole("button", { name: "Export", exact: true })).toBeVisible();
+
+    // 4. Searchable Platform Discovery: alias search, typo search, category tabs & expand toggle
+    const discovery = page.locator("#platform-discovery");
+    const searchInput = discovery.getByRole("searchbox", {
+      name: "Search platforms, templates and tools",
+    });
+    await searchInput.fill("gpay");
+    await expect(discovery.getByRole("link", { name: /Google Pay Sandbox/i })).toBeVisible();
+    await searchInput.fill("trstpilot");
+    await expect(discovery.getByRole("link", { name: /Trustpilot/i })).toBeVisible();
+    await searchInput.fill("");
+
+    await discovery.getByRole("tab", { name: /Messaging/i }).click();
+    await expect(discovery.getByRole("link", { name: /WhatsApp Chat/i })).toBeVisible();
+    await discovery.getByRole("tab", { name: /All Platforms/i }).click();
+
+    // 5. Tabbed Interface Category Showcases
+    await page.getByRole("tab", { name: "Chat & Messaging" }).click();
+    await expect(page.getByText("Design conversations that feel intuitive.")).toBeVisible();
+    await page.getByRole("tab", { name: "Payments & Invoices" }).click();
+    await expect(page.getByText(/SIMULATED SANDBOX/i)).toBeVisible();
+
+    // 6. Accessible FAQ Accordion toggle
+    const faqBtn = page.getByRole("button", { name: "Which platforms are supported?" });
+    await faqBtn.click();
+    await expect(faqBtn).toHaveAttribute("aria-expanded", "true");
+
+    // 7. Brand logo integrity across Homepage
+    const brokenLogos = await page.evaluate(() =>
+      Array.from(document.querySelectorAll<HTMLImageElement>('img[src*="/brands/"]'))
+        .filter((img) => !img.complete || img.naturalWidth === 0)
+        .map((img) => img.getAttribute("src"))
+    );
+    expect(brokenLogos).toEqual([]);
+
+    // 8. Multi-viewport overflow & screenshot checks (320px through 2560px)
+    for (const vp of [
+      { width: 320, height: 568 },
+      { width: 375, height: 812 },
+      { width: 1024, height: 768 },
+      { width: 1280, height: 800 },
+      { width: 1920, height: 1080 },
+    ]) {
+      await page.setViewportSize(vp);
+      const ov = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth + 2
+      );
+      expect(ov, `Overflow at ${vp.width}px`).toBeFalsy();
+    }
+
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2)
+    ).toBeFalsy();
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "homepage-after-tablet.png"),
+      fullPage: false,
+    });
+
+    await page.setViewportSize({ width: 2560, height: 1440 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2)
+    ).toBeFalsy();
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "homepage-after-ultrawide.png"),
+      fullPage: false,
+    });
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2)
+    ).toBeFalsy();
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "homepage-after-mobile.png"),
+      fullPage: false,
+    });
+  });
 });

@@ -49,6 +49,9 @@ import AdUnit from "@/components/AdUnit";
 interface ReviewGeneratorPageProps {
   initialPlatform?: Platform;
   lockPlatform?: boolean;
+  hideHero?: boolean;
+  hideAds?: boolean;
+  containerMaxWidthClass?: string;
   pageViewName?: string;
   heroTitle?: string;
   heroDescription?: string;
@@ -114,9 +117,12 @@ const INDUSTRY_PRESETS: Record<
 export function ReviewGeneratorPage({
   initialPlatform = "reddit",
   lockPlatform = false,
+  hideHero = false,
+  hideAds = false,
+  containerMaxWidthClass = "max-w-7xl",
   pageViewName = "home_review_generator",
   heroTitle = "Create Review & Social Proof UI Mockups in Seconds",
-  heroDescription = "Design realistic interface prototypes for presentations, product demos, landing pages, usability testing, and  projects - without representing simulated content as genuine customer feedback.",
+  heroDescription = "Design realistic interface prototypes for presentations, product demos, landing pages, usability testing, and creative projects - without representing simulated content as genuine customer feedback.",
   theme,
   platformCategory,
   features,
@@ -593,7 +599,7 @@ export function ReviewGeneratorPage({
     : [];
 
   return (
-    <div className="min-h-screen bg-white text-[#18181B]">
+    <div className={hideHero ? "bg-white text-[#18181B]" : "min-h-screen bg-white text-[#18181B]"}>
       {platformSchemas.map((schema, idx) => (
         <script
           key={idx}
@@ -602,7 +608,14 @@ export function ReviewGeneratorPage({
         />
       ))}
 
-      <main id="generator-top" className="w-full max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
+      <main
+        id="generator-top"
+        className={`w-full ${containerMaxWidthClass} mx-auto ${
+          hideHero
+            ? "px-3 sm:px-6 lg:px-10 pt-2 pb-6 sm:pt-4 sm:pb-10"
+            : "px-3 sm:px-4 md:px-6 lg:px-8 py-4 sm:py-6 lg:py-8"
+        }`}
+      >
         {/* Visible Breadcrumbs on Platform Pages */}
         {seoContent && (
           <nav
@@ -630,27 +643,32 @@ export function ReviewGeneratorPage({
           </div>
         )}
 
-        <div className="text-center mb-4 sm:mb-6">
-          <div
-            className={`relative overflow-hidden ${activeTheme.heroGradient} rounded-lg sm:rounded-xl p-4 sm:p-6 lg:p-8 text-white mb-4 shadow-md`}
-          >
-            {/* Dark contrast scrim ensures readable text over bright brand gradients */}
+        {/* Legacy Hero Card (omitted when homepage provides typography-first HomeHero) */}
+        {!hideHero && (
+          <div className="text-center mb-4 sm:mb-6">
             <div
-              className={`absolute inset-0 pointer-events-none ${theme ? "bg-slate-950/40" : "bg-slate-950/15"}`}
-              aria-hidden="true"
-            />
-            <div className="relative z-10">
-              <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-2 sm:mb-3 lg:mb-4 leading-tight drop-shadow-sm">
-                {seoContent ? seoContent.h1 : heroTitle}
-              </h1>
-              <p
-                className="text-sm sm:text-base lg:text-lg text-white/95 max-w-3xl mx-auto leading-relaxed px-2 sm:px-0 drop-shadow-sm"
-              >
-                {seoContent ? seoContent.definition : heroDescription}
-              </p>
+              className={`relative overflow-hidden ${activeTheme.heroGradient} rounded-lg sm:rounded-xl p-4 sm:p-6 lg:p-8 text-white mb-4 shadow-md`}
+            >
+              {/* Dark contrast scrim ensures readable text over bright brand gradients */}
+              <div
+                className={`absolute inset-0 pointer-events-none ${theme ? "bg-slate-950/40" : "bg-slate-950/15"}`}
+                aria-hidden="true"
+              />
+              <div className="relative z-10">
+                <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-2 sm:mb-3 lg:mb-4 leading-tight drop-shadow-sm">
+                  {seoContent ? seoContent.h1 : heroTitle}
+                </h1>
+                <p
+                  className="text-sm sm:text-base lg:text-lg text-white/95 max-w-3xl mx-auto leading-relaxed px-2 sm:px-0 drop-shadow-sm"
+                >
+                  {seoContent ? seoContent.definition : heroDescription}
+                </p>
+              </div>
             </div>
           </div>
+        )}
 
+        <div className="mb-4 sm:mb-5">
           {/* Quick Presets, Accessibility QA & Shareable Preset Bar */}
           <div className="flex flex-wrap items-center justify-center gap-2 bg-white/80 backdrop-blur-sm border border-gray-200/80 rounded-xl px-3 py-2.5 shadow-sm">
             <span className="text-xs font-semibold text-gray-600 flex items-center gap-1 mr-1">
@@ -759,12 +777,16 @@ export function ReviewGeneratorPage({
           onCopyPng={handleCopyPng}
         />
 
-        {/* Below-the-Fold Adsterra Units */}
-        <AdUnit variant="banner" />
-        <AdUnit variant="banner-300x250" className="mt-4" />
+        {!hideAds && (
+          <>
+            {/* Below-the-Fold Adsterra Units */}
+            <AdUnit variant="banner" />
+            <AdUnit variant="banner-300x250" className="mt-4" />
 
-        {/* Adsterra 4:1 Native Banner */}
-        <AdUnit variant="native" className="mt-8" />
+            {/* Adsterra 4:1 Native Banner */}
+            <AdUnit variant="native" className="mt-8" />
+          </>
+        )}
 
         {/* Legacy / Homepage Extra Content (only rendered when seoContent is absent) */}
         {!seoContent && extraContent && (
