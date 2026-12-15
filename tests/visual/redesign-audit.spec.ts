@@ -679,4 +679,167 @@ test.describe("Redesigned Editor Multi-Viewport Screenshot & UX Audit", () => {
       fullPage: false,
     });
   });
+
+  test("Premium Contact & Support Center: dynamic categories, searchable platforms, /api/contact & responsive audit", async ({
+    page,
+    request,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/contact", { waitUntil: "networkidle" });
+
+    // 1. SEO H1, JSON-LD & absence of unverified claims
+    const h1 = page.locator("h1").first();
+    await expect(h1).toBeVisible();
+    await expect(h1).toContainText("Let's make something better.");
+    await expect(page.getByText("24–48 business hours")).toHaveCount(0);
+
+    const ldJsonText = await page.locator('script[type="application/ld+json"]').first().textContent();
+    expect(ldJsonText).toContain("ContactPage");
+    expect(ldJsonText).toContain("BreadcrumbList");
+
+    // 2. Capture clean desktop screenshot before modifying form state
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "contact-desktop.png"),
+      fullPage: false,
+    });
+
+    // 3. Verify all 8 interactive contact categories & dynamic fields
+    await page.getByRole("radio", { name: /Bug Report/i }).click();
+    await expect(page.locator("#stepsToReproduce")).toBeVisible();
+    await expect(page.locator("#actualBehavior")).toBeVisible();
+
+    await page.getByRole("radio", { name: /Feature Request/i }).click();
+    await expect(page.locator("#requestedFeature")).toBeVisible();
+
+    await page.getByRole("radio", { name: /Request a Platform/i }).click();
+    await expect(page.locator("#requestedPlatformName")).toBeVisible();
+    await expect(page.locator("#intendedUse")).toBeVisible();
+
+    await page.getByRole("radio", { name: /Design & Content Feedback/i }).click();
+    await expect(page.locator("#interfaceElement")).toBeVisible();
+
+    await page.getByRole("radio", { name: /Partnership & Business/i }).click();
+    await expect(page.locator("#organizationName")).toBeVisible();
+
+    await page.getByRole("radio", { name: /Privacy & Legal/i }).click();
+    await expect(page.locator("#legalInquiryType")).toBeVisible();
+
+    // 4. Searchable platform selector with aliases & fuzzy match
+    await page.getByRole("radio", { name: /Technical Support/i }).click();
+    const combo = page.locator("#contact-platform-select");
+    await combo.click();
+    const searchBox = page.getByRole("textbox", { name: "Search platforms" });
+    await searchBox.fill("gpay");
+    await expect(page.getByRole("option", { name: /Google Pay Sandbox/i })).toBeVisible();
+    await searchBox.fill("trstpilot");
+    await expect(page.getByRole("option", { name: /Trustpilot/i })).toBeVisible();
+    await page.getByRole("option", { name: /Trustpilot/i }).click();
+    await expect(combo).toContainText("Trustpilot");
+
+    // 5. Validation errors on incomplete submit & invalid email
+    await page.getByRole("button", { name: "Send message" }).click();
+    await expect(page.locator("#err-name")).toBeVisible();
+    await page.locator("#name").fill("Alex Rivera");
+    await page.locator("#email").fill("not-an-email");
+    await page.getByRole("button", { name: "Send message" }).click();
+    await expect(page.locator("#err-email")).toBeVisible();
+
+    // 6. Platform support link prefill
+    await page.getByRole("button", { name: /WhatsApp Chat/i }).click();
+    await expect(combo).toContainText("WhatsApp Chat");
+
+    // 7. Real backend /api/contact validation + magic byte rejection + valid multipart submit
+    const tinyPng = Buffer.from(
+      "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+      "base64"
+    );
+
+    const badMagicRes = await request.post("/api/contact", {
+      headers: { "x-forwarded-for": "198.51.100.21" },
+      multipart: {
+        name: "Test User",
+        email: "alex@example.com",
+        category: "technical-support",
+        subject: "Invalid image check",
+        message: "Testing magic byte validation with spoofed mime header.",
+        attachment: {
+          name: "spoof.png",
+          mimeType: "image/png",
+          buffer: Buffer.from("NOT_A_REAL_PNG_PAYLOAD"),
+        },
+      },
+    });
+    expect(badMagicRes.status()).toBe(400);
+
+    // Fill valid form in browser UI & upload genuine PNG screenshot
+    await page.locator("#name").fill("Alex Rivera");
+    await page.locator("#email").fill("alex.rivera@example.com");
+    await page.locator("#subject").fill("UI export check on mobile frame");
+    await page
+      .locator("#message")
+      .fill("Testing full end-to-end contact submission with valid PNG attachment.");
+    await page.locator('input[type="file"]').setInputFiles({
+      name: "ui-preview.png",
+      mimeType: "image/png",
+      buffer: tinyPng,
+    });
+    await expect(page.getByText("ui-preview.png")).toBeVisible();
+
+    await page.getByRole("button", { name: "Send message" }).click();
+    await expect(page.getByText("Your message has been received.")).toBeVisible();
+    await expect(page.getByText(/RC-[A-Z0-9]{8}/)).toBeVisible();
+
+    // Reset back to default form before FAQ & responsive audit
+    await page.getByRole("button", { name: "Send another message" }).click();
+
+    // 8. FAQ accordion & resource links check
+    const faqBtn = page.getByRole("button", { name: "Can I request a new platform?" });
+    await faqBtn.click();
+    await expect(faqBtn).toHaveAttribute("aria-expanded", "true");
+
+    for (const href of [
+      "/guides",
+      "/platforms",
+      "/about",
+      "/acceptable-use",
+      "/privacy-policy",
+      "/editorial-policy",
+    ]) {
+      expect(await page.locator(`a[href="${href}"]`).count()).toBeGreaterThan(0);
+    }
+
+    // 9. Brand logos check
+    const brokenLogos = await page.evaluate(() =>
+      Array.from(document.querySelectorAll<HTMLImageElement>('img[src*="/brands/"]'))
+        .filter((img) => !img.complete || img.naturalWidth === 0)
+        .map((img) => img.getAttribute("src"))
+    );
+    expect(brokenLogos).toEqual([]);
+
+    // 10. Multi-viewport overflow checks + 390px mobile screenshot
+    for (const vp of [
+      { width: 320, height: 568 },
+      { width: 375, height: 812 },
+      { width: 768, height: 1024 },
+      { width: 1280, height: 800 },
+      { width: 1920, height: 1080 },
+    ]) {
+      await page.setViewportSize(vp);
+      const ov = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth + 2
+      );
+      expect(ov, `Overflow at ${vp.width}px`).toBeFalsy();
+    }
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    const mobOv = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 2
+    );
+    expect(mobOv).toBeFalsy();
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "contact-mobile.png"),
+      fullPage: false,
+    });
+  });
 });
