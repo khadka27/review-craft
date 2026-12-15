@@ -18,7 +18,8 @@ import {
   PrivacySection,
   ResponsibleUseSection,
 } from "@/components/about/AboutTrustAndFaq";
-import { ABOUT_FAQ_DATA, AboutFaqAccordion } from "@/components/about/AboutFaqAccordion";
+import { AboutFaqAccordion } from "@/components/about/AboutFaqAccordion";
+import { ABOUT_FAQ_DATA } from "@/components/about/about-faq-data";
 import { PLATFORM_REGISTRY } from "@/config/platforms";
 import { CATEGORY_DIRECTORIES } from "@/config/category-directories";
 import { DEVICE_REGISTRY } from "@/config/devices";
