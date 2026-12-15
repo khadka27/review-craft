@@ -149,15 +149,17 @@ const DIRECTORY_CATEGORIES: {
   label: string;
   directoryHref: string;
 }[] = [
-  { category: "business-reviews", label: "Business reviews", directoryHref: "/#platforms" },
-  { category: "ecommerce", label: "E-commerce", directoryHref: "/platform/amazon" },
-  { category: "messaging", label: "Chat and messaging", directoryHref: "/chat" },
-  { category: "social-media", label: "Social media", directoryHref: "/platform/instagram" },
-  { category: "software", label: "Software", directoryHref: "/platform/g2" },
-  { category: "travel", label: "Travel", directoryHref: "/platform/airbnb" },
-  { category: "entertainment", label: "Entertainment", directoryHref: "/platform/steam" },
-  { category: "financial-sandbox", label: "Payment education", directoryHref: "/payment" },
-  { category: "invoices", label: "Sample invoices", directoryHref: "/bill-generator" },
+  { category: "business-reviews", label: "Business reviews", directoryHref: "/platforms/reviews" },
+  { category: "ecommerce", label: "E-commerce", directoryHref: "/platforms/ecommerce" },
+  { category: "messaging", label: "Chat and messaging", directoryHref: "/platforms/messaging" },
+  { category: "social-media", label: "Social media", directoryHref: "/platforms/social-media" },
+  { category: "employment", label: "Employment", directoryHref: "/platforms/employment" },
+  { category: "local-services", label: "Local services", directoryHref: "/platforms/local-services" },
+  { category: "software", label: "Software", directoryHref: "/platforms/software" },
+  { category: "travel", label: "Travel", directoryHref: "/platforms/travel" },
+  { category: "entertainment", label: "Entertainment", directoryHref: "/platforms/entertainment" },
+  { category: "financial-sandbox", label: "Payment education", directoryHref: "/platforms/payments" },
+  { category: "invoices", label: "Sample invoices", directoryHref: "/platforms/invoices" },
 ];
 
 export function buildFooterPlatformDirectory(): FooterDirectoryCategory[] {

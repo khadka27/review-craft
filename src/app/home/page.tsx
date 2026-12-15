@@ -514,6 +514,25 @@ const HomePage = () => {
       category: "reviews",
       region: "cn",
     },
+    // Phase 1 & 2 Expansion Platforms
+    { name: "Pinterest", subtitle: "Vertical 2:3 Pin & Board Preview", slug: "pinterest", category: "reviews" },
+    { name: "Threads", subtitle: "Meta Thread-Rail Post Prototype", slug: "threads", category: "reviews" },
+    { name: "Twitch", subtitle: "Stream Header & Chat Overlay UI", slug: "twitch", category: "reviews" },
+    { name: "Bluesky", subtitle: "Federated AT-Handle Feed Card", slug: "bluesky", category: "reviews" },
+    { name: "Glassdoor", subtitle: "Employer Pros/Cons Review Card", slug: "glassdoor", category: "reviews" },
+    { name: "Indeed", subtitle: "Workplace & Salary Range UI Card", slug: "indeed", category: "reviews" },
+    { name: "Temu", subtitle: "Deal & SKU Marketplace Review UI", slug: "temu", category: "reviews" },
+    { name: "SHEIN", subtitle: "Apparel Fit Gauge Review Layout", slug: "shein", category: "reviews" },
+    { name: "Target", subtitle: "Verified Purchaser Guest Review UI", slug: "target", category: "reviews" },
+    { name: "Costco", subtitle: "Warehouse Member Product Review UI", slug: "costco", category: "reviews" },
+    { name: "Vinted", subtitle: "Buyer Protection Recommerce Card", slug: "vinted", category: "reviews" },
+    { name: "Product Hunt", subtitle: "Launch Upvote & Maker Thread UI", slug: "product-hunt", category: "reviews" },
+    { name: "Houzz", subtitle: "Home Pro & Cost Bracket Review", slug: "houzz", category: "reviews" },
+    { name: "Reviews.io", subtitle: "Verified Buyer Trust Widget UI", slug: "reviews-io", category: "reviews" },
+    { name: "Signal", subtitle: "Private Encrypted Messaging UI", slug: "signal", category: "chats" },
+    { name: "Slack", subtitle: "Workplace Left-Rail Channel UI", slug: "slack", category: "chats" },
+    { name: "Microsoft Teams", subtitle: "Fluent UI Workspace Chat Card", slug: "microsoft-teams", category: "chats" },
+    { name: "Snapchat Chat", subtitle: "Vertical Color-Rail Chat Mockup", slug: "snapchat", category: "chats" },
   ];
   const usefulness = [
     {

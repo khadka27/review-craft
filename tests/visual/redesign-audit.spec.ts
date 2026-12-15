@@ -295,18 +295,28 @@ test.describe("Redesigned Editor Multi-Viewport Screenshot & UX Audit", () => {
     }
 
     const assertBrandImagesLoaded = async (scopeSelector: string) => {
-      const stats = await page.evaluate((sel) => {
+      await expect
+        .poll(
+          async () =>
+            page.evaluate((sel) => {
+              const root = document.querySelector(sel) || document;
+              const imgs = Array.from(root.querySelectorAll<HTMLImageElement>('img[src*="/brands/"]'));
+              return {
+                total: imgs.length,
+                broken: imgs
+                  .filter((img) => !img.complete || img.naturalWidth === 0)
+                  .map((img) => img.getAttribute("src")),
+              };
+            }, scopeSelector),
+          { timeout: 6000, message: `Waiting for all brand logos inside ${scopeSelector}` }
+        )
+        .toEqual(expect.objectContaining({ broken: [] }));
+
+      const count = await page.evaluate((sel) => {
         const root = document.querySelector(sel) || document;
-        const imgs = Array.from(root.querySelectorAll<HTMLImageElement>('img[src*="/brands/"]'));
-        return {
-          total: imgs.length,
-          broken: imgs
-            .filter((img) => !img.complete || img.naturalWidth === 0)
-            .map((img) => img.getAttribute("src")),
-        };
+        return root.querySelectorAll('img[src*="/brands/"]').length;
       }, scopeSelector);
-      expect(stats.total, `Expected brand logos inside ${scopeSelector}`).toBeGreaterThan(0);
-      expect(stats.broken, `Broken brand logos inside ${scopeSelector}`).toEqual([]);
+      expect(count, `Expected brand logos inside ${scopeSelector}`).toBeGreaterThan(0);
     };
 
     // 2. Desktop mega menus ("Chat Platforms" & "Review Mockups")
@@ -374,6 +384,129 @@ test.describe("Redesigned Editor Multi-Viewport Screenshot & UX Audit", () => {
     await assertBrandImagesLoaded("nav");
     await page.screenshot({
       path: path.join(SCREENSHOT_DIR, "brand-mobile-nav.png"),
+      fullPage: false,
+    });
+  });
+
+  test("verifies Phase 1 & 2 18 new platforms, category hubs, alias search, and sitemap coverage", async ({
+    page,
+    request,
+  }) => {
+    test.setTimeout(120_000);
+    const newRoutes = [
+      "/chat/signal",
+      "/chat/slack",
+      "/chat/microsoft-teams",
+      "/chat/snapchat",
+      "/platform/pinterest",
+      "/platform/threads",
+      "/platform/twitch",
+      "/platform/bluesky",
+      "/platform/glassdoor",
+      "/platform/indeed",
+      "/platform/temu",
+      "/platform/shein",
+      "/platform/target",
+      "/platform/costco",
+      "/platform/vinted",
+      "/platform/product-hunt",
+      "/platform/houzz",
+      "/platform/reviews-io",
+    ];
+
+    // Check sitemap includes category directories + Phase 1/2 routes
+    const smRes = await request.get("/sitemap.xml");
+    expect(smRes.status()).toBe(200);
+    const smXml = await smRes.text();
+    for (const expectedUrl of ["/platforms", "/platforms/social-media", "/chat/slack", "/platform/glassdoor", "/platform/pinterest"]) {
+      expect(smXml).toContain(expectedUrl);
+    }
+
+    await page.setViewportSize({ width: 1280, height: 800 });
+
+    // Check /platforms hub & sample category directory
+    for (const hubRoute of ["/platforms", "/platforms/social-media", "/platforms/employment"]) {
+      await page.goto(hubRoute, { waitUntil: "domcontentloaded" });
+      await expect(page.locator("h1").first()).toBeVisible();
+      await expect
+        .poll(
+          async () =>
+            page.evaluate(() =>
+              Array.from(document.querySelectorAll<HTMLImageElement>('img[src*="/brands/"]'))
+                .filter((img) => !img.complete || img.naturalWidth === 0)
+                .map((img) => img.src)
+            ),
+          { timeout: 6000 }
+        )
+        .toEqual([]);
+      if (hubRoute === "/platforms") {
+        await page.screenshot({
+          path: path.join(SCREENSHOT_DIR, "platforms-category-hub.png"),
+          fullPage: false,
+        });
+      }
+    }
+
+    // Check all 18 new platform routes render cleanly with zero overflow & capture key previews
+    const seenTitles = new Set<string>();
+    for (const route of newRoutes) {
+      await page.goto(route, { waitUntil: "domcontentloaded" });
+      await expect(page.locator('[data-studio-ready="true"]')).toBeVisible();
+      const title = await page.title();
+      expect(title.length).toBeGreaterThan(20);
+      expect(seenTitles.has(title)).toBeFalsy();
+      seenTitles.add(title);
+
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth + 2
+      );
+      expect(overflow, `Overflow on ${route}`).toBeFalsy();
+
+      if (route === "/chat/slack") {
+        await page.locator('[data-studio-ready="true"]').scrollIntoViewIfNeeded();
+        await page.screenshot({
+          path: path.join(SCREENSHOT_DIR, "phase1-slack-chat.png"),
+          fullPage: false,
+        });
+      }
+      if (route === "/chat/snapchat") {
+        await page.locator('[data-studio-ready="true"]').scrollIntoViewIfNeeded();
+        await page.screenshot({
+          path: path.join(SCREENSHOT_DIR, "phase1-snapchat-chat.png"),
+          fullPage: false,
+        });
+      }
+      if (route === "/platform/glassdoor") {
+        await page.locator('[data-studio-ready="true"]').scrollIntoViewIfNeeded();
+        await page.screenshot({
+          path: path.join(SCREENSHOT_DIR, "phase2-glassdoor-desktop.png"),
+          fullPage: false,
+        });
+      }
+    }
+
+    // Alias / fuzzy discovery check inside Studio platform switcher
+    await page.goto("/studio", { waitUntil: "domcontentloaded" });
+    await expect(page.locator('[data-studio-ready="true"]')).toBeVisible();
+    await page.getByRole("button", { name: "Switch platform" }).click();
+    const dialog = page.getByRole("dialog", { name: "Select platform template" });
+    const searchInput = dialog.getByRole("searchbox", { name: "Search platform templates" });
+    await searchInput.fill("ms teams");
+    await expect(dialog.getByText("Microsoft Teams Chat")).toBeVisible();
+    await searchInput.fill("bsky");
+    await expect(dialog.getByText("Bluesky").first()).toBeVisible();
+    await page.getByRole("button", { name: "Close platform switcher" }).click();
+
+    // Mobile 390px visual check on Pinterest Pin layout
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/platform/pinterest", { waitUntil: "domcontentloaded" });
+    await expect(page.locator('[data-studio-ready="true"]')).toBeVisible();
+    const pinMobOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 2
+    );
+    expect(pinMobOverflow).toBeFalsy();
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "phase2-pinterest-mobile.png"),
       fullPage: false,
     });
   });

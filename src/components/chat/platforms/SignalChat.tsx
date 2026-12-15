@@ -84,9 +84,11 @@ export const SignalChat: React.FC<{ data: ChatData }> = ({ data }) => {
                     replyTo={msg.replyTo}
                     backgroundColor={palette.outgoingBubble || "#2c6bed"}
                     textColor={palette.outgoingText || "#ffffff"}
+                    metaColor="rgba(255,255,255,0.78)"
+                    accentColor={palette.primary}
                     tickColor="#ffffff"
-                    borderRadius={tokens.radius.bubble || 18}
-                    compactNext={nextSame}
+                    bubbleRadius={tokens.radius.bubble || 18}
+                    groupedWithNext={nextSame}
                   />
                 ) : (
                   <IncomingMessage
@@ -97,9 +99,10 @@ export const SignalChat: React.FC<{ data: ChatData }> = ({ data }) => {
                     replyTo={msg.replyTo}
                     backgroundColor={palette.incomingBubble || "#e9eaee"}
                     textColor={palette.incomingText || "#1b1c1f"}
-                    subtextColor={palette.secondaryText}
-                    borderRadius={tokens.radius.bubble || 18}
-                    compactNext={nextSame}
+                    metaColor={palette.secondaryText}
+                    accentColor={palette.primary}
+                    bubbleRadius={tokens.radius.bubble || 18}
+                    groupedWithNext={nextSame}
                   />
                 )}
               </React.Fragment>
@@ -111,11 +114,12 @@ export const SignalChat: React.FC<{ data: ChatData }> = ({ data }) => {
       <MessageComposer
         placeholder="Signal message"
         backgroundColor={palette.surface}
-        inputBackgroundColor={palette.secondarySurface || "#e9eaee"}
+        inputBackground={palette.secondarySurface || "#e9eaee"}
         textColor={palette.text}
-        placeholderColor={palette.secondaryText}
+        iconColor={palette.secondaryText}
         accentColor={palette.primary}
         borderColor={palette.border}
+        mode="send"
       />
     </div>
   );

@@ -39,6 +39,11 @@ const REVIEW_CATEGORIES = [
       { name: "Walmart", href: "/platform/walmart", slug: "walmart" },
       { name: "Flipkart", href: "/platform/flipkart", slug: "flipkart" },
       { name: "Daraz", href: "/platform/daraz", slug: "daraz" },
+      { name: "Temu", href: "/platform/temu", slug: "temu" },
+      { name: "SHEIN", href: "/platform/shein", slug: "shein" },
+      { name: "Target", href: "/platform/target", slug: "target" },
+      { name: "Costco", href: "/platform/costco", slug: "costco" },
+      { name: "Vinted", href: "/platform/vinted", slug: "vinted" },
       { name: "Ecommerce Popular", href: "/platform/ecommerce", slug: "ecommerce" },
     ],
   },
@@ -55,6 +60,10 @@ const REVIEW_CATEGORIES = [
       { name: "Reddit", href: "/platform/reddit", slug: "reddit" },
       { name: "Discord", href: "/platform/discord", slug: "discord" },
       { name: "LinkedIn", href: "/platform/linkedin", slug: "linkedin" },
+      { name: "Pinterest", href: "/platform/pinterest", slug: "pinterest" },
+      { name: "Threads", href: "/platform/threads", slug: "threads" },
+      { name: "Twitch", href: "/platform/twitch", slug: "twitch" },
+      { name: "Bluesky", href: "/platform/bluesky", slug: "bluesky" },
     ],
   },
   {
@@ -99,6 +108,11 @@ const REVIEW_CATEGORIES = [
       { name: "G2 Reviews", href: "/platform/g2", slug: "g2" },
       { name: "Capterra Reviews", href: "/platform/capterra", slug: "capterra" },
       { name: "Angi Reviews", href: "/platform/angi", slug: "angi" },
+      { name: "Product Hunt", href: "/platform/product-hunt", slug: "product-hunt" },
+      { name: "Reviews.io", href: "/platform/reviews-io", slug: "reviews-io" },
+      { name: "Glassdoor", href: "/platform/glassdoor", slug: "glassdoor" },
+      { name: "Indeed", href: "/platform/indeed", slug: "indeed" },
+      { name: "Houzz", href: "/platform/houzz", slug: "houzz" },
     ],
   },
   {
@@ -126,7 +140,28 @@ const CHAT_PLATFORMS = [
   { name: "X / Twitter DMs", href: "/chat/twitter", slug: "twitter", description: "Direct message view" },
   { name: "Discord Chat", href: "/chat/discord", slug: "discord", description: "Server channel chat" },
   { name: "iMessage", href: "/chat/imessage", slug: "imessage", description: "Apple Messages UI" },
+  { name: "Signal", href: "/chat/signal", slug: "signal", description: "Private messaging UI" },
+  { name: "Slack", href: "/chat/slack", slug: "slack", description: "Team channel threads" },
+  { name: "Microsoft Teams", href: "/chat/microsoft-teams", slug: "microsoft-teams", description: "Fluent workspace chat" },
+  { name: "Snapchat Chat", href: "/chat/snapchat", slug: "snapchat", description: "Color-rail chat screen" },
 ];
+
+const NAV_ALIASES: Record<string, string[]> = {
+  twitter: ["x", "tweet"],
+  instagram: ["insta", "ig"],
+  "microsoft-teams": ["ms teams", "teams", "msteams"],
+  bluesky: ["bsky"],
+  snapchat: ["snap"],
+  "product-hunt": ["ph", "producthunt"],
+  "reviews-io": ["reviewsio"],
+};
+
+function matchesNavPlatform(p: { name: string; slug: string }, rawQuery: string): boolean {
+  const q = rawQuery.trim().toLowerCase();
+  if (!q) return true;
+  if (p.name.toLowerCase().includes(q) || p.slug.toLowerCase().includes(q)) return true;
+  return (NAV_ALIASES[p.slug] ?? []).some((a) => a.includes(q) || q.includes(a));
+}
 
 
 const PAYMENT_PLATFORMS = [
@@ -328,28 +363,28 @@ const Navbar = () => {
                         </button>
                       )}
                     </div>
-                    <span className="text-[11px] font-semibold text-slate-400">
-                      {REVIEW_CATEGORIES.reduce(
-                        (acc, c) =>
-                          acc +
-                          c.platforms.filter((p) =>
-                            !reviewNavQuery.trim()
-                              ? true
-                              : p.name.toLowerCase().includes(reviewNavQuery.toLowerCase()) ||
-                                p.slug.toLowerCase().includes(reviewNavQuery.toLowerCase()),
-                          ).length,
-                        0,
-                      )}{" "}
-                      platforms
+                    <span className="flex items-center gap-3 text-[11px] font-semibold text-slate-400">
+                      <span>
+                        {REVIEW_CATEGORIES.reduce(
+                          (acc, c) =>
+                            acc + c.platforms.filter((p) => matchesNavPlatform(p, reviewNavQuery)).length,
+                          0,
+                        )}{" "}
+                        platforms
+                      </span>
+                      <Link
+                        href="/platforms"
+                        onClick={() => setDesktopDropdown(null)}
+                        className="text-indigo-400 hover:text-indigo-300 transition-colors"
+                      >
+                        View all categories →
+                      </Link>
                     </span>
                   </div>
                   <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 max-h-[26rem] overflow-y-auto pr-1">
                     {REVIEW_CATEGORIES.map((category) => {
                       const matches = category.platforms.filter((p) =>
-                        !reviewNavQuery.trim()
-                          ? true
-                          : p.name.toLowerCase().includes(reviewNavQuery.toLowerCase()) ||
-                            p.slug.toLowerCase().includes(reviewNavQuery.toLowerCase()),
+                        matchesNavPlatform(p, reviewNavQuery),
                       );
                       if (matches.length === 0) return null;
                       return (
@@ -806,11 +841,7 @@ const Navbar = () => {
                       ...CHAT_PLATFORMS.map((p) => ({ name: p.name, href: p.href, slug: p.slug, kind: "Chat" })),
                       ...BILL_PLATFORMS.map((p) => ({ name: p.name, href: p.href, slug: p.slug, kind: "Bill" })),
                     ]
-                      .filter(
-                        (item) =>
-                          item.name.toLowerCase().includes(mobileNavQuery.toLowerCase()) ||
-                          item.slug.toLowerCase().includes(mobileNavQuery.toLowerCase()),
-                      )
+                      .filter((item) => matchesNavPlatform(item, mobileNavQuery))
                       .slice(0, 12)
                       .map((item) => (
                         <Link

@@ -1548,6 +1548,76 @@ const generateTitle = (platform: Platform): string => {
       "Easy invoice download and clean packaging",
       "Exceeds expectations for remote work setup",
     ],
+    pinterest: [
+      "Nordic workspace organization ideas for compact desks",
+      "Minimalist typography palette for editorial web design",
+      "Modern kitchen lighting layout & oak shelving inspiration",
+    ],
+    threads: [
+      "Why progressive disclosure beats 40 visible toggles in web apps",
+      "Quick breakdown of accessible star-rating contrast ratios",
+      "Design systems work best when defaults are opinionated",
+    ],
+    twitch: [
+      "Live React & Tailwind UI Prototyping Session",
+      "Designing High-Contrast Dark Mode Overlays for Streamers",
+      "Weekend Indie Game UI Critique & QA",
+    ],
+    bluesky: [
+      "Open social protocols make testing thread layouts refreshing",
+      "Shipping small design-token improvements across mobile breakpoints",
+      "Why alt text on every visual mockup screenshot matters",
+    ],
+    glassdoor: [
+      "Collaborative design team with strong engineering partnership",
+      "Transparent remote culture and manageable sprint cadence",
+      "Great mentorship early on, clear promotion rubrics",
+    ],
+    indeed: [
+      "Supportive shift supervisors and predictable scheduling",
+      "Solid hybrid flexibility and clear quarterly goals",
+      "Thorough onboarding playbook during the first 60 days",
+    ],
+    temu: [
+      "Compact cable organizer tray — sturdy clips and clean adhesive",
+      "Lightweight LED desk bar with zero flicker on camera",
+      "Handy Silicone travel bottles packed well for delivery",
+    ],
+    shein: [
+      "Relaxed linen-blend shirt — breathable weave and clean seams",
+      "Structured everyday tote holds a 14-inch laptop comfortably",
+      "High-waist wide trousers drape neatly with minimal creasing",
+    ],
+    target: [
+      "Quiet ceramic kettle that boils fast for morning tea",
+      "Heavyweight cotton throw blanket washes cleanly without pilling",
+      "Sleek countertop utensil caddy fits compact apartment drawers",
+    ],
+    costco: [
+      "Durable anodized cookware set — heats evenly on induction",
+      "Two-pack insulated stainless tumblers keep water cold all day",
+      "Quiet HEPA air purifier covers an entire open living room",
+    ],
+    vinted: [
+      "Vintage denim jacket in crisp condition — dispatched same day",
+      "Minimalist canvas backpack with clean zip and lining",
+      "Merino crewneck sweater packaged neatly in recycled sleeve",
+    ],
+    "product-hunt": [
+      "ReviewCraft Studio — Native-quality UI mockup workspace",
+      "TokenLens — Instant WCAG contrast inspector for Figma exports",
+      "SnapSpec — Structured mobile device frame previews for PRs",
+    ],
+    houzz: [
+      "Complete kitchen peninsula remodel & custom white oak cabinetry",
+      "Seamless bathroom tile renovation delivered right on budget",
+      "Architectural backyard patio lighting and pergola build",
+    ],
+    "reviews-io": [
+      "Order arrived next morning with clear courier tracking links",
+      "Responsive customer care replaced a chipped mug immediately",
+      "Zero plastic over-packaging and straightforward assembly guide",
+    ],
   };
 
   return titles[platform][Math.floor(Math.random() * titles[platform].length)];
@@ -1795,6 +1865,62 @@ const generateContent = (platform: Platform): string => {
     jd: [
       "Ordered late evening and JD courier delivered at 9:15 AM next morning. Factory seal intact, official warranty registered seamlessly, and rock-solid build quality.",
       "Reliable flagship store packaging with clean serial verification and quiet thermal performance under load.",
+    ],
+    pinterest: [
+      "Clean vertical 2:3 framing helps DIY guides and interior moodboards stay legible in multi-column masonry grids without cropping headlines.",
+      "Paired warm serif titles with concise two-line board notes so savers immediately see dimension tips before opening the destination link.",
+    ],
+    threads: [
+      "Testing conversational cadence in a Threads-style vertical rail makes multi-part design notes much easier to scan on mobile viewports.",
+      "Short paragraph breaks with one focused takeaway outperform dense walls of text when prototyping social announcements.",
+    ],
+    twitch: [
+      "High-contrast mod and subscriber badges keep busy live chat overlays readable over dark 1080p game capture frames.",
+      "Consistent username tinting lets viewers track moderator replies cleanly even during fast-moving developer streams.",
+    ],
+    bluesky: [
+      "Custom AT-Protocol domain handles and threaded replies benefit from generous line-height so technical threads stay comfortable on 390px screens.",
+      "Using crisp 16:9 preview cards keeps open feed announcements structured without crowding action counters.",
+    ],
+    glassdoor: [
+      "Product and engineering squads ship weekly with clear spec reviews, realistic deadlines, and supportive design critique sessions.",
+      "Compensation bands and remote equipment stipends are documented upfront, though cross-timezone handoffs benefit from stronger async notes.",
+    ],
+    indeed: [
+      "Scheduling stayed predictable throughout busy seasonal quarters, and paid training covered every workflow tool used on the floor.",
+      "Clear salary ranges on the job card matched final offer terms, with straightforward hybrid expectations after week two.",
+    ],
+    temu: [
+      "Clips hold USB-C and HDMI cords securely along the back edge of a standing desk, and adhesive backing seated cleanly on powder-coated steel.",
+      "Arrived in bundled pouch packaging ahead of the estimated delivery window; light color bar puts warm light across the keyboard.",
+    ],
+    shein: [
+      "True to size across the shoulders with a relaxed drape; mid-weight fabric felt comfortable out of the package after a quick steam.",
+      "Zipper runs smoothly along the side seam and inner lining keeps lighter shades opaque in daylight photos.",
+    ],
+    target: [
+      "Auto shut-off kicks in quietly without a loud beep, and the double-wall exterior stays cool enough to pour safely around kids.",
+      "Easy countertop pickup at our local store and holds heat nicely across two morning mugs.",
+    ],
+    costco: [
+      "Checked flatness on our induction range right out of the box—heats evenly across the full base and cleans easily by hand.",
+      "Bulk twin-pack pricing beats single retail by a wide margin, and silicone lid seals stayed tight in a commuter backpack.",
+    ],
+    vinted: [
+      "Shipped within three hours of checkout via locker drop-off. Zero loose threads or fading—matches every measurement listed in the description.",
+      "Clean garment condition and friendly seller updates through Buyer Protection tracking.",
+    ],
+    "product-hunt": [
+      "Built this browser workspace so product designers and QA engineers can preview pixel-accurate UI cards across 320px–1440px screens without Figma plugins.",
+      "Would love feedback from the Maker community on our keyboard command palette and dual-theme export crispness!",
+    ],
+    houzz: [
+      "The remodeling crew protected every hallway floor, kept plumbing milestones visible on weekly updates, and finished cabinet alignment within millimeter tolerance.",
+      "Architectural drawings matched final tile reveal cleanly with transparent change-order pricing.",
+    ],
+    "reviews-io": [
+      "Courier notification arrived the evening prior and replacement glassware shipped the same afternoon support received our photo note.",
+      "Consistent SKU quality across three repeat studio orders with clear recyclable box labeling.",
     ],
   };
 
@@ -2204,6 +2330,118 @@ export const platformStyles: Record<Platform, any> = {
     hasEngagement: true,
     maxLength: 420,
   },
+  pinterest: {
+    name: "Pinterest",
+    color: "#E60023",
+    icon: getPlatformIcon("pinterest"),
+    hasRating: false,
+    hasEngagement: true,
+    maxLength: 400,
+  },
+  threads: {
+    name: "Threads",
+    color: "#000000",
+    icon: getPlatformIcon("threads"),
+    hasRating: false,
+    hasEngagement: true,
+    maxLength: 500,
+  },
+  twitch: {
+    name: "Twitch",
+    color: "#9146FF",
+    icon: getPlatformIcon("twitch"),
+    hasRating: false,
+    hasEngagement: true,
+    maxLength: 400,
+  },
+  bluesky: {
+    name: "Bluesky",
+    color: "#1185FE",
+    icon: getPlatformIcon("bluesky"),
+    hasRating: false,
+    hasEngagement: true,
+    maxLength: 300,
+  },
+  glassdoor: {
+    name: "Glassdoor",
+    color: "#0CAA41",
+    icon: getPlatformIcon("glassdoor"),
+    hasRating: true,
+    hasEngagement: true,
+    maxLength: 600,
+  },
+  indeed: {
+    name: "Indeed",
+    color: "#2557A7",
+    icon: getPlatformIcon("indeed"),
+    hasRating: true,
+    hasEngagement: true,
+    maxLength: 600,
+  },
+  temu: {
+    name: "Temu",
+    color: "#FB7701",
+    icon: getPlatformIcon("temu"),
+    hasRating: true,
+    hasEngagement: true,
+    maxLength: 450,
+  },
+  shein: {
+    name: "SHEIN",
+    color: "#111111",
+    icon: getPlatformIcon("shein"),
+    hasRating: true,
+    hasEngagement: true,
+    maxLength: 450,
+  },
+  target: {
+    name: "Target",
+    color: "#CC0000",
+    icon: getPlatformIcon("target"),
+    hasRating: true,
+    hasEngagement: true,
+    maxLength: 500,
+  },
+  costco: {
+    name: "Costco",
+    color: "#005DAA",
+    icon: getPlatformIcon("costco"),
+    hasRating: true,
+    hasEngagement: true,
+    maxLength: 500,
+  },
+  vinted: {
+    name: "Vinted",
+    color: "#007782",
+    icon: getPlatformIcon("vinted"),
+    hasRating: true,
+    hasEngagement: false,
+    maxLength: 400,
+  },
+  "product-hunt": {
+    name: "Product Hunt",
+    color: "#DA552F",
+    icon: getPlatformIcon("product-hunt"),
+    hasRating: false,
+    hasEngagement: true,
+    maxLength: 500,
+  },
+  houzz: {
+    name: "Houzz",
+    color: "#4DBC15",
+    icon: getPlatformIcon("houzz"),
+    hasRating: true,
+    hasEngagement: true,
+    maxLength: 600,
+  },
+  "reviews-io": {
+    name: "Reviews.io",
+    color: "#00C48C",
+    icon: getPlatformIcon("reviews-io"),
+    hasRating: true,
+    hasEngagement: true,
+    maxLength: 500,
+  },
 };
 
 // Main function to generate review data with real API data
@@ -2299,6 +2537,15 @@ export const generateRandomReviewData = async (
       case "tripcom":
       case "taobao":
       case "jd":
+      case "glassdoor":
+      case "indeed":
+      case "temu":
+      case "shein":
+      case "target":
+      case "costco":
+      case "vinted":
+      case "houzz":
+      case "reviews-io":
         rating = Math.round((3.5 + Math.random() * 1.5) * 2) / 2; // 3.5-5 stars in 0.5 increments
         break;
       default:
@@ -2490,6 +2737,15 @@ export const generateRandomReviewDataSync = (
       case "tripcom":
       case "taobao":
       case "jd":
+      case "glassdoor":
+      case "indeed":
+      case "temu":
+      case "shein":
+      case "target":
+      case "costco":
+      case "vinted":
+      case "houzz":
+      case "reviews-io":
         rating = Math.round((3.5 + Math.random() * 1.5) * 2) / 2; // 3.5-5 stars in 0.5 increments
         break;
       default:

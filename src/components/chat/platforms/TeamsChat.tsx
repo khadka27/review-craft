@@ -119,7 +119,11 @@ export const TeamsChat: React.FC<{ data: ChatData }> = ({ data }) => {
                   </div>
                   {msg.reaction && (
                     <div className="mt-1">
-                      <ReactionGroup reaction={msg.reaction} />
+                      <ReactionGroup
+                        reaction={msg.reaction}
+                        backgroundColor={palette.surface}
+                        borderColor={palette.border}
+                      />
                     </div>
                   )}
                 </div>

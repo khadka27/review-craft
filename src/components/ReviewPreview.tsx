@@ -51,6 +51,21 @@ const TripcomReview = dynamic(() => import("./platforms/TripcomReview").then(m =
 const XiaohongshuReview = dynamic(() => import("./platforms/XiaohongshuReview").then(m => m.XiaohongshuReview), { ssr: true });
 const TaobaoReview = dynamic(() => import("./platforms/TaobaoReview").then(m => m.TaobaoReview), { ssr: true });
 const JDReview = dynamic(() => import("./platforms/JDReview").then(m => m.JDReview), { ssr: true });
+// Phase 1 & 2 Expansion Platforms
+const PinterestReview = dynamic(() => import("./platforms/ExpansionSocialPlatforms").then(m => m.PinterestReview), { ssr: true });
+const ThreadsReview = dynamic(() => import("./platforms/ExpansionSocialPlatforms").then(m => m.ThreadsReview), { ssr: true });
+const TwitchReview = dynamic(() => import("./platforms/ExpansionSocialPlatforms").then(m => m.TwitchReview), { ssr: true });
+const BlueskyReview = dynamic(() => import("./platforms/ExpansionSocialPlatforms").then(m => m.BlueskyReview), { ssr: true });
+const GlassdoorReview = dynamic(() => import("./platforms/ExpansionWorkplacePlatforms").then(m => m.GlassdoorReview), { ssr: true });
+const IndeedReview = dynamic(() => import("./platforms/ExpansionWorkplacePlatforms").then(m => m.IndeedReview), { ssr: true });
+const TemuReview = dynamic(() => import("./platforms/ExpansionCommercePlatforms").then(m => m.TemuReview), { ssr: true });
+const SHEINReview = dynamic(() => import("./platforms/ExpansionCommercePlatforms").then(m => m.SHEINReview), { ssr: true });
+const TargetReview = dynamic(() => import("./platforms/ExpansionCommercePlatforms").then(m => m.TargetReview), { ssr: true });
+const CostcoReview = dynamic(() => import("./platforms/ExpansionCommercePlatforms").then(m => m.CostcoReview), { ssr: true });
+const VintedReview = dynamic(() => import("./platforms/ExpansionCommercePlatforms").then(m => m.VintedReview), { ssr: true });
+const ProductHuntReview = dynamic(() => import("./platforms/ExpansionServiceB2BPlatforms").then(m => m.ProductHuntReview), { ssr: true });
+const HouzzReview = dynamic(() => import("./platforms/ExpansionServiceB2BPlatforms").then(m => m.HouzzReview), { ssr: true });
+const ReviewsIOReview = dynamic(() => import("./platforms/ExpansionServiceB2BPlatforms").then(m => m.ReviewsIOReview), { ssr: true });
 import { Download, Copy, RefreshCw, Loader2 } from "lucide-react";
 import {
   downloadReviewAsImage,
@@ -183,6 +198,34 @@ export const ReviewPreview = ({
         return <TaobaoReview {...props} />;
       case "jd":
         return <JDReview {...props} />;
+      case "pinterest":
+        return <PinterestReview {...props} />;
+      case "threads":
+        return <ThreadsReview {...props} />;
+      case "twitch":
+        return <TwitchReview {...props} />;
+      case "bluesky":
+        return <BlueskyReview {...props} />;
+      case "glassdoor":
+        return <GlassdoorReview {...props} />;
+      case "indeed":
+        return <IndeedReview {...props} />;
+      case "temu":
+        return <TemuReview {...props} />;
+      case "shein":
+        return <SHEINReview {...props} />;
+      case "target":
+        return <TargetReview {...props} />;
+      case "costco":
+        return <CostcoReview {...props} />;
+      case "vinted":
+        return <VintedReview {...props} />;
+      case "product-hunt":
+        return <ProductHuntReview {...props} />;
+      case "houzz":
+        return <HouzzReview {...props} />;
+      case "reviews-io":
+        return <ReviewsIOReview {...props} />;
       default:
         return <div>Platform not supported</div>;
     }

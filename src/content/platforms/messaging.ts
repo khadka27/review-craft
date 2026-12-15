@@ -967,4 +967,285 @@ export const MESSAGING_SEO_CONTENT: Record<ChatPlatform, SeoPlatformContent> = {
     ],
     lastReviewed: LAST_REVIEWED,
   },
+  signal: {
+    name: "Signal Chat UI Template",
+    slug: "signal",
+    kind: "messaging",
+    categoryLabel: "Chat Generators",
+    categoryRoute: "/chat",
+    canonicalPath: "/chat/signal",
+    seoTitle: "Signal Chat UI Template - Private Messaging Interface Design | ReviewCraft",
+    metaDescription:
+      "Prototype Signal-style mobile and desktop messaging screens with disappearing-timer banners, lock headers, and accessible blue/slate bubbles using sample copy.",
+    h1: "Signal Chat UI Template for Privacy-First Interface Design",
+    heroDescription:
+      "Design Signal-inspired conversation screens to test disappearing-message pills, safety banners, and crisp blue bubbles across light and dark modes.",
+    primaryTopic: "Encrypted Messaging Interface Architecture",
+    secondaryTopics: ["Disappearing Timer Pills", "WCAG Bubble Contrast", "Safe Area Layout"],
+    platformIntro: [
+      "Signal balances approachable iOS/Android conversation density with lightweight cryptographic trust cues—like compact disappearing-message headers and unintrusive safety banners—without overwhelming everyday chats.",
+      "ReviewCraft lets privacy-tool designers, educators, and product teams prototype Signal-like screens using fictional participants to evaluate banner height, bubble contrast (#2c6bed vs #e9eaee), and composer clearance before implementation.",
+    ],
+    howToSteps: [
+      { name: "Configure Participant & Timer Status", text: "Set a fictional display name and optional disappearing-message interval label in the status line." },
+      { name: "Add Incoming & Outgoing Turns", text: "Compose sequential messages, inline replies, and sample emoji reactions to inspect message grouping." },
+      { name: "Switch Light & Dark Themes", text: "Toggle between clean light paper (#ffffff) and Signal dark slate (#121214) to verify blue bubble legibility." },
+      { name: "Export Sharp Mockup PNG or WebP", text: "Download pixel-accurate frames at 1x–4x resolution with clear simulated demonstration labeling." },
+    ],
+    features: [
+      "Header with optional disappearing-message timer status",
+      "Centered privacy lock pill banner",
+      "Royal blue (#2c6bed) outgoing bubbles with crisp white ink",
+      "Inline reply preview bars and reaction pills",
+      "Full mobile 375px–440px and desktop viewport scaling",
+    ],
+    useCases: [
+      { title: "Privacy App UX Onboarding Flows", description: "Demonstrate key-verification and timer settings visually inside security training decks." },
+      { title: "Compact Header Overflow Testing", description: "Verify long contact names never push action icons out of 360px viewports." },
+    ],
+    examples: [
+      {
+        title: "Disappearing Timer UX Sample",
+        label: "Fictional Sample",
+        context: "Privacy Banner Layout",
+        lines: ["Nora Jenkins: Timer set to 1 week for design sprint notes.", "You: Confirmed — banner height looks clean above messages."],
+        note: "Tests pill badge centering over conversation stream.",
+      },
+    ],
+    Section: {
+      heading: "Balancing Trust Indicators Without Cluttering Conversation Density",
+      paragraphs: [
+        "When designing security-focused messaging apps, banners for disappearing timers and safety numbers must communicate status clearly at 11–12px without pushing the most recent message out of view on 390px mobile screens.",
+      ],
+      guidanceTitle: "Ethical Design Reminder",
+      guidancePoints: [
+        "Always mark simulated Signal mockups clearly when embedded in training or product specs.",
+        "Do not fabricate authentic-looking encrypted logs or impersonate real contacts.",
+      ],
+    },
+    relatedPlatforms: [
+      { name: "WhatsApp Chat Mockup Tool", href: "/chat/whatsapp", summary: "Compare Signal privacy headers against WhatsApp layout" },
+      { name: "Telegram Chat UI Tool", href: "/chat/telegram", summary: "Contrast Signal minimalism with Telegram channel chrome" },
+      { name: "iMessage Mockup Tool", href: "/chat/imessage", summary: "Audit iOS safe areas across Apple Messages" },
+    ],
+    relatedArticles: [
+      { name: "Messaging UI Patterns Compared", href: "/blog/messaging-ui-anatomy-signal-slack-teams-snapchat", summary: "Bubbles, workplace threads, and color rails compared." },
+      { name: "Mobile UI Dimensions Guide", href: "/guides/mobile-ui-dimensions-for-ios-and-android", summary: "iOS and Android safe-area measurements." },
+    ],
+    faqs: [
+      { q: "Does the Signal template support dark mode?", a: "Yes — switch seamlessly between light mode and Signal dark slate in the Design tab." },
+      { q: "Is any chat data uploaded to servers?", a: "No — all text, avatars, and image exports render locally inside your browser." },
+    ],
+    lastReviewed: LAST_REVIEWED,
+  },
+  slack: {
+    name: "Slack Message Mockup Tool",
+    slug: "slack",
+    kind: "messaging",
+    categoryLabel: "Chat Generators",
+    categoryRoute: "/chat",
+    canonicalPath: "/chat/slack",
+    seoTitle: "Slack Message Mockup Tool - Workplace Chat UI Designer | ReviewCraft",
+    metaDescription:
+      "Design Slack channel conversation layouts with rounded-square avatars, left-aligned message threads, quote rails, and emoji reaction chips for UX specs and docs.",
+    h1: "Slack Message Mockup Tool for Workplace Messaging UI",
+    heroDescription:
+      "Prototype Slack-style channel feeds, bot notification layouts, and threaded team conversations for developer documentation and SaaS product decks.",
+    primaryTopic: "Enterprise Workplace Chat UI",
+    secondaryTopics: ["Left-Aligned Message Streams", "Square Avatars", "Reaction Pill Anatomy"],
+    platformIntro: [
+      "Unlike consumer chat apps that separate left and right speech bubbles, Slack renders every participant along a unified left rail with 6px rounded-square avatars, bold display names, role tags, and horizontal emoji reaction bars.",
+      "ReviewCraft lets developer-tool writers, SaaS designers, and product managers test how Slack alerts, deployment digests, and thread replies read across desktop and mobile without polluting live company workspaces.",
+    ],
+    howToSteps: [
+      { name: "Name the Channel & Topic", text: "Enter a channel slug like #design-qa and configure participant names or APP/TEAM labels." },
+      { name: "Compose Left-Rail Messages", text: "Add turns, reply quote rails, image previews, and compact reaction emojis." },
+      { name: "Test Aubergine Light vs Dark Mode", text: "Audit how timestamps, links, and reaction pills read in Slack light and #1A1D21 dark workspaces." },
+      { name: "Export Documentation Assets", text: "Download crisp PNG or WebP assets for READMEs, integration docs, and pitch slides." },
+    ],
+    features: [
+      "Left-aligned message stream matching Slack thread hierarchy",
+      "6px rounded-square avatars with TEAM/sender badges",
+      "Quote reply indicator rail and reaction chip rows",
+      "Slack dark (#1a1d21) and crisp light themes",
+      "#007a5a green send action inside bordered composer",
+    ],
+    useCases: [
+      { title: "Webhook & Bot Notification Previews", description: "Mock up deploy alerts, PR digests, and support escalations for API landing pages." },
+      { title: "Technical Documentation Illustrations", description: "Ship clean, reproducible Slack workflow visuals without leaking internal company channels." },
+    ],
+    examples: [
+      {
+        title: "Design Critique Alert Thread",
+        label: "Fictional Sample",
+        context: "Channel Notification",
+        lines: ["DesignBot: Token audit passed — 0 contrast regressions on 390px viewports.", "You: Shipped PR #412 🚀"],
+        note: "Shows square avatar alignment and compact bot attribution.",
+      },
+    ],
+    Section: {
+      heading: "Workplace Chat Typography: Left-Rail Scanning Speed",
+      paragraphs: [
+        "Slack trades floating speech bubbles for flat vertical scanning so high-volume channels remain skimmable across 1280px–1440px monitors as well as compact 390px phones.",
+      ],
+      guidanceTitle: "Usage Integrity",
+      guidancePoints: [
+        "Use fictional team names and #sample channels when publishing product marketing graphics.",
+        "Never represent mocked Slack logs as authentic HR, financial, or incident records.",
+      ],
+    },
+    relatedPlatforms: [
+      { name: "Microsoft Teams Chat Tool", href: "/chat/microsoft-teams", summary: "Compare Slack left-rail rows against Teams Fluent cards" },
+      { name: "Discord Chat Mockup Tool", href: "/chat/discord", summary: "Explore community channel layout density" },
+      { name: "Product Hunt Launch Preview", href: "/platform/product-hunt", summary: "Pair developer tool launches with Slack alert mockups" },
+    ],
+    relatedArticles: [
+      { name: "Messaging UI Patterns Compared", href: "/blog/messaging-ui-anatomy-signal-slack-teams-snapchat", summary: "Slack, Teams, Signal, and Snapchat UX breakdowns." },
+    ],
+    faqs: [
+      { q: "Why does Slack not use left/right speech bubbles?", a: "Enterprise channels prioritize multi-person scanning speed along one left vertical axis rather than alternating 1-on-1 bubble tails." },
+      { q: "Can I preview Slack in dark mode?", a: "Yes, toggle Dark Mode in the Design panel to switch cleanly to #1a1d21 surfaces." },
+    ],
+    lastReviewed: LAST_REVIEWED,
+  },
+  "microsoft-teams": {
+    name: "Microsoft Teams Chat Mockup Tool",
+    slug: "microsoft-teams",
+    kind: "messaging",
+    categoryLabel: "Chat Generators",
+    categoryRoute: "/chat",
+    canonicalPath: "/chat/microsoft-teams",
+    seoTitle: "Microsoft Teams Chat Mockup Tool - Fluent UI Conversation Designer | ReviewCraft",
+    metaDescription:
+      "Design Microsoft Teams-inspired enterprise chat layouts featuring Fluent UI carded messages, purple #5b5fc7 accents, Chat/Files header tabs, and online status dots.",
+    h1: "Microsoft Teams Chat Mockup Tool for Fluent UI Design",
+    heroDescription:
+      "Prototype Microsoft Teams-style workspace chats, presence dots, and carded message bubbles to test enterprise UX flows in light and dark modes.",
+    primaryTopic: "Fluent UI Enterprise Messaging",
+    secondaryTopics: ["Carded Message Containers", "Tab Navigation", "Presence Dots"],
+    platformIntro: [
+      "Microsoft Teams combines Fluent Design System elevation, crisp 8px message cards, `#5B5FC7` indigo-violet accents, and persistent header tabs (Chat, Files, Organization) into a structured workplace feed.",
+      "Use ReviewCraft to test Teams app tab flows, adaptive card copy wrapping, and enterprise onboarding scripts cleanly across mobile and desktop canvas presets.",
+    ],
+    howToSteps: [
+      { name: "Set Contact & Online Status", text: "Configure sample colleague name, avatar, and Fluent presence badge." },
+      { name: "Compose Carded Messages", text: "Add incoming white cards and outgoing #e8ebfa Fluent lavender turns with inline replies." },
+      { name: "Inspect Light vs Dark Fluent Contrast", text: "Switch themes to test #292929 / #2b2d5b dark surfaces and #5b5fc7 accent links." },
+      { name: "Export Crisp Visual Specs", text: "Download PNG or WebP images ready for Jira specs, IT training slides, and case studies." },
+    ],
+    features: [
+      "Fluent header bar with Chat / Files / Organization tabs",
+      "Online green status ring on circular participant avatar",
+      "8px rounded Fluent incoming (#ffffff) and outgoing (#e8ebfa) cards",
+      "Dark Fluent theme (#1f1f1f / #2b2d5b) toggle",
+      "Mobile & Desktop responsive canvas scaling",
+    ],
+    useCases: [
+      { title: "Enterprise Integration & Bot Prototypes", description: "Preview how Microsoft 365 notifications and Adaptive Cards fit within standard chat width." },
+      { title: "IT & Remote Work Onboarding Playbooks", description: "Illustrate team etiquette and support handoffs with clean fictional scenarios." },
+    ],
+    examples: [
+      {
+        title: "Sprint Handoff Card",
+        label: "Fictional Sample",
+        context: "Fluent Light Surface",
+        lines: ["Priya Sharma: Shared updated Q1 accessibility checklist in Files.", "You: Reviewing tokens on 1280px now!"],
+        note: "Illustrates card padding and sender timestamp placement.",
+      },
+    ],
+    Section: {
+      heading: "Fluent UI Elevation vs Flat Channels: Teams vs Slack",
+      paragraphs: [
+        "Whereas Slack keeps messages flat against a unified background, Microsoft Teams frames each turn inside an elevated card with 1px subtle borders in light mode and lavender `#e8ebfa` fills for outgoing messages.",
+      ],
+      guidanceTitle: "Usage & Brand Notice",
+      guidancePoints: [
+        "All outputs carry clear simulated demonstration labels and are independent of Microsoft Corporation.",
+        "Never use simulated Teams messages to fabricate internal approvals or workplace communications.",
+      ],
+    },
+    relatedPlatforms: [
+      { name: "Slack Message Mockup Tool", href: "/chat/slack", summary: "Compare Fluent Teams cards against Slack left-rail threads" },
+      { name: "Signal Chat UI Template", href: "/chat/signal", summary: "Explore minimalist privacy-first mobile messaging" },
+      { name: "Glassdoor Review UI Mockup", href: "/platform/glassdoor", summary: "Design workplace feedback & employer profile layouts" },
+    ],
+    relatedArticles: [
+      { name: "Messaging UI Patterns Compared", href: "/blog/messaging-ui-anatomy-signal-slack-teams-snapchat", summary: "Detailed breakdown of Signal, Slack, Teams, and Snapchat UIs." },
+    ],
+    faqs: [
+      { q: "Does the Teams mockup include Chat and Files header tabs?", a: "Yes, the Fluent top bar renders Chat (underlined active), Files, and Organization tabs." },
+      { q: "Can I test Microsoft Teams layouts at desktop width?", a: "Yes — switch to Laptop 1280px or Desktop 1440px in the Device tab." },
+    ],
+    lastReviewed: LAST_REVIEWED,
+  },
+  snapchat: {
+    name: "Snapchat Chat Mockup Tool",
+    slug: "snapchat",
+    kind: "messaging",
+    categoryLabel: "Chat Generators",
+    categoryRoute: "/chat",
+    canonicalPath: "/chat/snapchat",
+    seoTitle: "Snapchat Chat Mockup Tool – Mobile Conversation Designer | ReviewCraft",
+    metaDescription:
+      "Design Snapchat-inspired vertical color-rail chat mockups with ME/contact crimson & blue accents, streak counters, and mobile safe areas for UI/UX prototyping.",
+    h1: "Snapchat Chat Mockup Tool for Mobile Conversation Design",
+    heroDescription:
+      "Create Snapchat-inspired vertical color-rail message layouts, Bitmoji headers, and streak counters to test social messaging UX in your browser.",
+    primaryTopic: "Bubble-Free Vertical Color-Rail Chat UI",
+    secondaryTopics: ["Crimson vs Snap Blue Rails", "Streak Metadata", "Pill Camera Composer"],
+    platformIntro: [
+      "Snapchat stands out among social messengers by skipping rounded speech bubbles altogether: each sender is identified by an uppercase colored name (`ME` in `#F23C57` crimson, contacts in `#0FADFF` sky blue) paired with a crisp 2.5px vertical left border rail.",
+      "ReviewCraft lets mobile UI designers, educators, and social media strategists prototype Snapchat-style conversation screens cleanly using fictional profiles to evaluate rail contrast, streak badge placement, and bottom composer ergonomics.",
+    ],
+    howToSteps: [
+      { name: "Set Contact Name & Streak Pill", text: "Customize the fictional participant name, avatar, and status line in the top bar." },
+      { name: "Build Vertical Rail Turns", text: "Alternate ME (#f23c57 red rail) and Contact (#0fadff blue rail) messages, quotes, and media previews." },
+      { name: "Preview Mobile Screen Dimensions", text: "Inspect vertical wrapping and composer clearance across 375px, 390px, and 430px phone presets." },
+      { name: "Export Crisp Mockup Image", text: "Download PNG or WebP images locally without watermarks obstructing the center layout." },
+    ],
+    features: [
+      "Bubble-free vertical left color-rail formatting (#f23c57 vs #0fadff)",
+      "Bold uppercase sender tags matching Snapchat chat typography",
+      "Header with circular avatar, streak badge, and rounded call pill",
+      "Bottom pill composer with camera icon and Snap yellow #fffc00 accent",
+      "Supports light and dark surfaces across iOS & Android frames",
+    ],
+    useCases: [
+      { title: "Social Messaging UI Pattern Comparison", description: "Contrast Snapchat's unboxed color-rail rhythm against classic WhatsApp or iMessage bubbles in UX decks." },
+      { title: "Digital Literacy & Safety Education", description: "Create clear, fictional classroom slides illustrating online communication design without using real teens' accounts." },
+    ],
+    examples: [
+      {
+        title: "Vertical Color-Rail Demo",
+        label: "Fictional Sample",
+        context: "390px Mobile Frame",
+        lines: ["CONTACT: Did you test the vertical rail color contrast in dark mode?", "ME: Yes! Kept #0fadff blue and #f23c57 red legible on both surfaces."],
+        note: "Shows uppercase sender headers + 2.5px colored left border.",
+      },
+    ],
+    Section: {
+      heading: "Why Vertical Color Rails Work Differently From Speech Bubbles",
+      paragraphs: [
+        "Removing left/right bubble containers gives full screen width to text and media attachments while relying strictly on color coding and uppercase attribution lines to separate speakers.",
+      ],
+      guidanceTitle: "Safety & Simulation Guidelines",
+      guidancePoints: [
+        "Never use simulated Snapchat screens for harassment, impersonation, or deceptive social proof.",
+        "Always disclose simulated sample copy in educational or design case studies.",
+      ],
+    },
+    relatedPlatforms: [
+      { name: "Instagram DM Generator", href: "/chat/instagram", summary: "Compare Snapchat rails against Instagram DM bubbles" },
+      { name: "Pinterest Pin Preview Tool", href: "/platform/pinterest", summary: "Explore visual-first mobile card prototyping" },
+      { name: "Threads Post Mockup", href: "/platform/threads", summary: "Design vertical thread-rail social posts" },
+    ],
+    relatedArticles: [
+      { name: "Messaging UI Patterns Compared", href: "/blog/messaging-ui-anatomy-signal-slack-teams-snapchat", summary: "Side-by-side breakdown of Signal, Slack, Teams, and Snapchat UIs." },
+    ],
+    faqs: [
+      { q: "Why does Snapchat use colored left lines instead of speech bubbles?", a: "Vertical color bars let text span edge-to-edge on narrow phone screens while separating speakers by crimson and blue hues." },
+      { q: "Can I preview Snapchat chat on iPhone and Android frames?", a: "Yes — switch devices inside the Device tab to inspect 375px–440px presets." },
+    ],
+    lastReviewed: LAST_REVIEWED,
+  },
 };

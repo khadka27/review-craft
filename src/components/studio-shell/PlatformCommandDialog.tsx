@@ -16,6 +16,20 @@ interface PlatformCommandDialogProps {
   onSelectPlatform: (entry: PlatformRegistryEntry) => void;
 }
 
+const SEARCH_ALIASES: Record<string, string[]> = {
+  twitter: ["x", "tweet", "x dm"],
+  instagram: ["insta", "ig"],
+  "microsoft-teams": ["ms teams", "teams", "msteams"],
+  "chat-microsoft-teams": ["ms teams", "teams", "msteams"],
+  bluesky: ["bsky"],
+  snapchat: ["snap"],
+  "chat-snapchat": ["snap"],
+  "product-hunt": ["ph", "producthunt"],
+  "reviews-io": ["reviewsio"],
+  googlepay: ["gpay"],
+  "payment-googlepay": ["gpay"],
+};
+
 export const PlatformCommandDialog: React.FC<PlatformCommandDialogProps> = ({
   open,
   currentPlatformId,
@@ -44,11 +58,13 @@ export const PlatformCommandDialog: React.FC<PlatformCommandDialogProps> = ({
     return PLATFORM_REGISTRY.filter((item) => {
       if (category !== "all" && item.category !== category) return false;
       if (!q) return true;
+      const aliases = SEARCH_ALIASES[item.id] ?? [];
       return (
         item.name.toLowerCase().includes(q) ||
         item.id.toLowerCase().includes(q) ||
         item.summary.toLowerCase().includes(q) ||
-        CATEGORY_LABELS[item.category].toLowerCase().includes(q)
+        CATEGORY_LABELS[item.category].toLowerCase().includes(q) ||
+        aliases.some((alias) => alias.includes(q) || q.includes(alias))
       );
     });
   }, [query, category]);

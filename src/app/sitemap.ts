@@ -4,6 +4,7 @@ import { getPlatformSeoContent } from "@/lib/platform-seo-data";
 import type { Platform } from "@/types/review";
 import { BLOG_POSTS } from "@/lib/blog-data";
 import { GUIDES } from "@/lib/guides-data";
+import { CATEGORY_DIRECTORIES } from "@/config/category-directories";
 
 const baseUrl = "https://www.fakereviewgenerator.com";
 
@@ -15,6 +16,10 @@ const chatPlatforms = [
   "twitter",
   "discord",
   "imessage",
+  "signal",
+  "slack",
+  "microsoft-teams",
+  "snapchat",
 ];
 
 // Canonical payment pages only (duplicate variants 301-redirect in next.config.js)
@@ -66,6 +71,13 @@ const PRIORITY_US_PLATFORMS = new Set([
   "trustpilot",
   "yelp",
   "testimonial",
+  "pinterest",
+  "threads",
+  "glassdoor",
+  "indeed",
+  "target",
+  "product-hunt",
+  "houzz",
 ]);
 
 const REGIONAL_HREFLANG = {
@@ -292,8 +304,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   );
 
+  const categoryRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}/platforms`,
+      lastModified: new Date("2026-12-15"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    ...CATEGORY_DIRECTORIES.map((dir) => ({
+      url: `${baseUrl}/platforms/${dir.slug}`,
+      lastModified: new Date("2026-12-15"),
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    })),
+  ];
+
   return [
     ...staticRoutes,
+    ...categoryRoutes,
     ...chatRoutes,
     ...paymentRoutes,
     ...billRoutes,

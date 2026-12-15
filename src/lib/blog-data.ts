@@ -489,4 +489,170 @@ For Canadian SaaS companies and digital agencies, review sections must satisfy t
 Open the [Canada Prototyping Hub](/ca) or test live edge-case lengths in our [Review UI Testing workspace](/review-ui-testing).
     `,
   },
+  {
+    slug: "messaging-ui-anatomy-signal-slack-teams-snapchat",
+    title: "Messaging UI Patterns Compared: Bubbles, Workspace Threads & Vertical Rails",
+    description:
+      "How Signal, Slack, Microsoft Teams, and Snapchat structure conversation spacing, sender attribution, and mobile legibility differently.",
+    category: "UI/UX",
+    publishedAt: "2026-12-15",
+    readTime: "7 min read",
+    coverImage: "/blog/featured-1.png",
+    tags: ["Signal", "Slack", "Microsoft Teams", "Snapchat", "Messaging UX"],
+    author: {
+      name: "Abishek Khadka",
+      role: "Lead Product Designer",
+      avatar: "/logo/logo.png",
+    },
+    keyTakeaways: [
+      "Consumer chat apps (Signal) pair rounded speech bubbles with minimal disappearing-timer header pills.",
+      "Workplace messengers (Slack, Microsoft Teams) flatten or card messages to accelerate rapid multi-speaker scanning.",
+      "Snapchat removes speech bubbles altogether in favor of vertical 2.5px crimson and sky-blue speaker rails.",
+    ],
+    relatedTools: [
+      { name: "Signal Chat UI Template", href: "/chat/signal" },
+      { name: "Slack Message Mockup Tool", href: "/chat/slack" },
+      { name: "Microsoft Teams Mockup Tool", href: "/chat/microsoft-teams" },
+      { name: "Snapchat Chat Mockup Tool", href: "/chat/snapchat" },
+    ],
+    content: `
+Designing a messaging UI is never one-size-fits-all. Depending on whether users are coordinating a team launch or replying quickly on mobile, message layout diverges across three distinct archetypes:
+
+### 1. Bubble-First Private Messengers (Signal)
+Signal relies on classic directional bubbles (\`18px\` radius) with bold royal-blue \`#2c6bed\` outgoing fills and clean centered privacy lock banners. Keep header badges concise so they stay readable at 375px.
+
+### 2. Left-Rail & Carded Team Threads (Slack vs Microsoft Teams)
+Slack anchors every message against a shared left rail with 6px rounded-square avatars and inline reaction chips. Microsoft Teams introduces subtle Fluent elevation cards and \`Chat / Files\` header navigation.
+
+### 3. Vertical Color Rails (Snapchat)
+By dropping rounded boxes and separating speakers via \`2.5px\` red (\`#f23c57\`) vs blue (\`#0fadff\`) left borders, Snapchat maximizes horizontal copy width on compact screens.
+    `,
+  },
+  {
+    slug: "pinterest-threads-bluesky-social-card-aspect-ratios",
+    title: "Social UI Dimensions Guide: Pinterest Pins, Threads & Bluesky Feed Cards",
+    description:
+      "Design tips for aspect ratios, vertical thread connectors, and custom federated handles across modern social interfaces.",
+    category: "Design",
+    publishedAt: "2026-12-15",
+    readTime: "6 min read",
+    coverImage: "/blog/featured-2.png",
+    tags: ["Pinterest", "Threads", "Bluesky", "Social UI"],
+    author: {
+      name: "ReviewCraft Design Team",
+      role: "Interface Architecture",
+      avatar: "/logo/logo.png",
+    },
+    keyTakeaways: [
+      "Pinterest cards pair visual-first media containers with top-right Save CTA buttons and board badges.",
+      "Threads connects sequential conversation cards along a vertical grey line anchored beneath 36px avatars.",
+      "Bluesky interfaces must reserve horizontal headroom for longer domain-based handles like @name.bsky.social.",
+    ],
+    relatedTools: [
+      { name: "Pinterest Pin Preview Tool", href: "/platform/pinterest" },
+      { name: "Threads Post Mockup", href: "/platform/threads" },
+      { name: "Bluesky Post Preview", href: "/platform/bluesky" },
+    ],
+    content: `
+Modern social feeds balance visual impact with clear attribution across narrow mobile cards.
+
+- **Pinterest:** Lead with uncluttered photography and keep overlay badges to two corners (a top-right \`Save\` pill and bottom-left board tag).
+- **Threads:** Use \`1.42\` line-height and clean \`2px\` vertical rails to cue thread continuity cleanly.
+- **Bluesky:** Truncate long federated handles gracefully next to relative timestamps so layout columns never break horizontally.
+    `,
+  },
+  {
+    slug: "workplace-review-ui-glassdoor-indeed-design",
+    title: "Designing Workplace & Salary UI Cards: Lessons from Glassdoor & Indeed",
+    description:
+      "How Pros/Cons structures, salary range chips, and sub-rating pills make employer feedback cards scannable for job seekers.",
+    category: "UI/UX",
+    publishedAt: "2026-12-15",
+    readTime: "6 min read",
+    coverImage: "/blog/featured-3.png",
+    tags: ["Glassdoor", "Indeed", "Employment UX"],
+    author: {
+      name: "ReviewCraft Design Team",
+      role: "Product UX",
+      avatar: "/logo/logo.png",
+    },
+    keyTakeaways: [
+      "Breaking employer reviews into Pros and Cons sections improves scannability over dense narrative blocks.",
+      "Compact compensation and hybrid-schedule badges belong directly below the job headline.",
+      "Synthetic workplace prototypes should always be labeled cleanly and never presented as real employee records.",
+    ],
+    relatedTools: [
+      { name: "Glassdoor Review UI Mockup", href: "/platform/glassdoor" },
+      { name: "Indeed Job & Feedback Mockup", href: "/platform/indeed" },
+    ],
+    content: `
+Candidate-facing employment portals handle dense comparative metadata—pay bands, shift schedules, location chips, and balanced Pros/Cons commentary.
+
+1. **Balance Sentiment Visually:** Glassdoor separates Pros and Cons clearly so positive and critical points carry equal hierarchy.
+2. **Surface Compensation Early:** Indeed pairs compensation ranges and city labels upfront so applicants filter relevance immediately.
+    `,
+  },
+  {
+    slug: "ecommerce-size-fit-rating-bars-temu-shein-target",
+    title: "E-Commerce Feedback Patterns: Apparel Fit Gauges & Verification Badges",
+    description:
+      "Compare how Temu, SHEIN, Target, Costco, and Vinted present sizing telemetry, buyer protection tags, and verification badges.",
+    category: "E-Commerce",
+    publishedAt: "2026-12-15",
+    readTime: "7 min read",
+    coverImage: "/blog/featured-1.png",
+    tags: ["Temu", "SHEIN", "Target", "Costco", "Vinted"],
+    author: {
+      name: "ReviewCraft E-Commerce UX",
+      role: "Conversion & Accessibility",
+      avatar: "/logo/logo.png",
+    },
+    keyTakeaways: [
+      "Apparel platforms like SHEIN boost confidence with Overall Fit and buyer height metadata inside the review card.",
+      "Recommerce apps like Vinted pair condition tags with Buyer Protection badges.",
+      "Retail stores like Target and Costco combine clear Verified Purchaser tags with recommendation checks and Yes/No votes.",
+    ],
+    relatedTools: [
+      { name: "SHEIN Fashion Review Layout", href: "/platform/shein" },
+      { name: "Temu Product Card Mockup", href: "/platform/temu" },
+      { name: "Target Guest Review Mockup", href: "/platform/target" },
+      { name: "Vinted Listing Feedback Mockup", href: "/platform/vinted" },
+    ],
+    content: `
+E-commerce review cards are no longer plain star ratings plus text—vertical-specific metadata helps shoppers decide faster without reading dozens of comments.
+
+- **Apparel Fit:** SHEIN includes \`Overall Fit\` and \`Size Bought\` rows right above buyer text.
+- **Recommerce Trust:** Vinted surfaces \`Buyer Protection\` and garment condition upfront.
+- **Verified Retail:** Target and Costco anchor credibility through \`Would recommend\` and member badges alongside crisp photo rows.
+    `,
+  },
+  {
+    slug: "launch-and-service-review-cards-product-hunt-houzz",
+    title: "Launch Votes & Project Cost Metadata: Designing Product Hunt & Houzz Cards",
+    description:
+      "How B2B software launches and residential service portfolios structure upvote counts, maker replies, and project cost ranges.",
+    category: "Marketing",
+    publishedAt: "2026-12-15",
+    readTime: "5 min read",
+    coverImage: "/blog/featured-2.png",
+    tags: ["Product Hunt", "Houzz", "Reviews.io", "SaaS UI"],
+    author: {
+      name: "ReviewCraft Product Team",
+      role: "SaaS & Directory UI",
+      avatar: "/logo/logo.png",
+    },
+    keyTakeaways: [
+      "Product Hunt pairs a right-aligned upvote count with short topic tags and highlighted Maker discussion blocks.",
+      "Home-service platforms like Houzz reduce quote mismatch by displaying Project Date and Cost Range inside reviews.",
+    ],
+    relatedTools: [
+      { name: "Product Hunt Launch Preview", href: "/platform/product-hunt" },
+      { name: "Houzz Pro Review Mockup", href: "/platform/houzz" },
+      { name: "Reviews.io Widget Mockup", href: "/platform/reviews-io" },
+    ],
+    content: `
+High-consideration software and home remodeling decisions rely on contextual signals far more than generic 5-star totals.
+In our interactive [Product Hunt Launch Preview](/platform/product-hunt), notice how the concise tagline and right-aligned upvote box communicate traction cleanly before reading comments—while [Houzz Pro Reviews](/platform/houzz) surface project budget brackets directly below the client attribution line.
+    `,
+  },
 ];

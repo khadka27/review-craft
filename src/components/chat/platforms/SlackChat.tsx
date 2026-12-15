@@ -124,7 +124,11 @@ export const SlackChat: React.FC<{ data: ChatData }> = ({ data }) => {
 
                   {msg.reaction && (
                     <div className="mt-1.5">
-                      <ReactionGroup reaction={msg.reaction} />
+                      <ReactionGroup
+                        reaction={msg.reaction}
+                        backgroundColor={palette.secondarySurface || "#f0f0f2"}
+                        borderColor={palette.border}
+                      />
                     </div>
                   )}
                 </div>

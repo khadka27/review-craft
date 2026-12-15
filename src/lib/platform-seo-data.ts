@@ -990,6 +990,293 @@ const SEEDS: Record<Platform, PlatformSeed> = {
     siblings: ["taobao", "amazon"],
     guide: { slug: "customer-feedback-ui", title: "How to Structure User Feedback Components in SaaS" },
   },
+  // ── Phase 1 & 2 Expansion Platforms ──────────────────────────────────
+  pinterest: {
+    displayName: "Pinterest",
+    seoTitle: "Pinterest Pin Preview Tool – Design and Preview Pins | ReviewCraft",
+    seoDescription:
+      "Preview vertical Pinterest Pin cards with crimson Save CTA pills, board labels, pinner handles, and crisp aspect ratio framing for design presentations.",
+    h1: "Pinterest Pin Preview Tool for Visual Card & Board Design",
+    definition:
+      "A Pinterest Pin preview tool renders vertical discovery cards featuring rich media framing, board classification pills, crimson #E60023 Save buttons, and concise headline/description wrapping—helping designers audit Pin legibility before publishing.",
+    anatomyIntro:
+      "Pinterest Pin cards lead visually with a tall image container anchored by top-right Save action pills, concise bold headlines, and a pinner attribution bar.",
+    detailedUseCases: [
+      { title: "Masonry Grid Headline Auditing", description: "Verify two-line Pin titles and board tags remain readable cleanly below vertical imagery." },
+      { title: "Creative Campaign Mockups", description: "Preview social graphic aspect ratios alongside realistic Save counts and creator attribution." },
+    ],
+    faqs: [
+      { q: "What makes Pinterest cards unique compared to Instagram?", a: "Pinterest prioritizes top-level Save CTA buttons, descriptive board tags, and vertical discovery cards over like-only social engagement." },
+      { q: "Can I upload my own vertical Pin graphic?", a: "Yes — upload an image in the Media panel or add a URL to preview how it crops inside the Pin container." },
+    ],
+    siblings: ["instagram", "tiktok"],
+    guide: { slug: "pinterest-threads-bluesky-social-card-aspect-ratios", title: "Social UI Dimensions Guide: Pinterest, Threads & Bluesky" },
+  },
+  threads: {
+    displayName: "Threads",
+    seoTitle: "Threads Post Mockup – Social Post Preview Tool | ReviewCraft",
+    seoDescription:
+      "Create clean Meta Threads post mockups with vertical thread rails, verified blue badges, and minimal reply/repost counters for UI prototyping.",
+    h1: "Threads Post Mockup & Thread Rail Preview Tool",
+    definition:
+      "A Threads post mockup generator recreates Meta Threads' minimalist conversational layout featuring left vertical thread connectors, crisp monochrome contrast, verified handle badges, and compact reply/repost/like counters.",
+    anatomyIntro:
+      "Threads posts connect avatars vertically using a subtle grey thread rail beside concise 500-character body text and minimal monochrome action icons.",
+    detailedUseCases: [
+      { title: "Conversational Social Thread Testing", description: "Preview how announcement hooks wrap inside light and dark Threads surfaces before scheduling campaigns." },
+      { title: "Mobile Typography & Rail Alignment QA", description: "Inspect 36px avatar alignment and vertical connector spacing at 390px phone widths." },
+    ],
+    faqs: [
+      { q: "Does the Threads mockup include the vertical thread line?", a: "Yes — the vertical connector rail extends automatically beneath the avatar alongside the post body." },
+      { q: "Can I preview dark mode on Threads?", a: "Yes, toggle Dark theme in the Design panel to inspect #101010 dark card contrast." },
+    ],
+    siblings: ["twitter", "bluesky"],
+    guide: { slug: "pinterest-threads-bluesky-social-card-aspect-ratios", title: "Social UI Dimensions Guide: Pinterest, Threads & Bluesky" },
+  },
+  twitch: {
+    displayName: "Twitch",
+    seoTitle: "Twitch Chat Overlay Generator – Customize Stream Chat UI | ReviewCraft",
+    seoDescription:
+      "Design dark-mode Twitch stream headers and live chat overlays with LIVE badges, MOD/VIP tags, and accessible username colors.",
+    h1: "Twitch Chat Overlay & Live Stream Card Generator",
+    definition:
+      "A Twitch chat overlay generator simulates dark #0E0E10 creator stream panels paired with LIVE crimson tags, category metadata, viewer counts, and high-contrast MOD/VIP chat badge formatting for overlay UI designers.",
+    anatomyIntro:
+      "Twitch stream UI pairs a compact broadcaster header (`LIVE` indicator, game/category subtitle, viewer count) directly with a dense color-coded chat stream.",
+    detailedUseCases: [
+      { title: "OBS Overlay & Theme Contrast QA", description: "Check MOD green, VIP purple, and subscriber handle contrast over dark #0E0E10 surfaces." },
+      { title: "Creator Tool & Bot Documentation", description: "Illustrate Twitch chat commands and alert flows cleanly using synthetic chatters." },
+    ],
+    faqs: [
+      { q: "Why are Twitch usernames color-coded?", a: "High-contrast colors differentiate moderators, VIPs, and regulars at a glance inside fast-scrolling live streams." },
+      { q: "Does it export sharp transparent-ready dark cards?", a: "Yes — export high-DPI PNG or WebP images cleanly from the Export dialog." },
+    ],
+    siblings: ["discord", "youtube"],
+    guide: { slug: "review-interface-accessibility", title: "Accessible Review & Social UI: WCAG Contrast Standards" },
+  },
+  bluesky: {
+    displayName: "Bluesky",
+    seoTitle: "Bluesky Post Preview – Decentralized Social Card UI | ReviewCraft",
+    seoDescription:
+      "Preview Bluesky feed cards with @handle.bsky.social attribution, sky-blue accents, media attachments, and reply/repost bars.",
+    h1: "Bluesky Post Preview & Social UI Design Tool",
+    definition:
+      "A Bluesky post preview generator models bsky.app's open-protocol microblog card with custom `.bsky.social` domain handles, crisp 42px avatars, `#1185FE` sky-blue accents, and uncluttered engagement counters.",
+    anatomyIntro:
+      "Bluesky post cards highlight custom federated handles alongside generous body line-height and four clean bottom action counters.",
+    detailedUseCases: [
+      { title: "Developer & Open-Social UI Wireframes", description: "Test how long AT-Protocol domain handles truncate beside relative timestamps on mobile." },
+      { title: "Social Launch Visuals", description: "Draft clean announcement cards without touching live federated feeds." },
+    ],
+    faqs: [
+      { q: "Does Bluesky format handles with .bsky.social?", a: "Yes — handles automatically display in the .bsky.social convention used across the feed." },
+      { q: "Can I attach sample preview images?", a: "Yes, upload or link sample screenshots inside the Media panel." },
+    ],
+    siblings: ["threads", "twitter"],
+    guide: { slug: "pinterest-threads-bluesky-social-card-aspect-ratios", title: "Social UI Dimensions Guide: Pinterest, Threads & Bluesky" },
+  },
+  glassdoor: {
+    displayName: "Glassdoor",
+    seoTitle: "Glassdoor Review UI Mockup – Employer Feedback Layout | ReviewCraft",
+    seoDescription:
+      "Prototype Glassdoor-style workplace feedback cards with emerald green star ratings, employee status, and structured Pros/Cons blocks.",
+    h1: "Glassdoor Review UI Mockup for Employer Branding Design",
+    definition:
+      "A Glassdoor review UI mockup generator recreates structured workplace review modules featuring #0CAA41 emerald stars, current/former employee role labels, Recommend/Outlook chips, and separate Pros & Cons blocks for careers-page UX prototyping.",
+    anatomyIntro:
+      "Employer review cards separate sentiment cleanly into overall emerald stars, job tenure metadata, Pros (+), and balanced Cons (-) sections.",
+    detailedUseCases: [
+      { title: "Careers Page & HR SaaS Wireframing", description: "Prototype how transparent employee feedback embeds inside recruiting portals using clearly labeled sample text." },
+      { title: "Long Pros/Cons Scannability Testing", description: "Audit vertical card rhythm when both Pros and Cons hold multi-line copy." },
+    ],
+    faqs: [
+      { q: "Should sample Glassdoor mockups ever be published as real employee testimonials?", a: "No — always use clearly labeled fictional company samples purely inside design mockups and QA environments." },
+      { q: "Can I customize the Pros and Cons text?", a: "Yes, edit the headline and content fields in the Content tab to populate balanced workplace UI previews." },
+    ],
+    siblings: ["indeed", "linkedin"],
+    guide: { slug: "workplace-review-ui-glassdoor-indeed-design", title: "Designing Workplace & Salary UI Cards: Glassdoor vs Indeed" },
+  },
+  indeed: {
+    displayName: "Indeed",
+    seoTitle: "Indeed Job & Employer Feedback Mockup Tool | ReviewCraft",
+    seoDescription:
+      "Design Indeed-inspired employer review and salary badge mockups featuring pay-range chips, location labels, and Yes/No helpfulness bars.",
+    h1: "Indeed Employer & Job Feedback UI Mockup Tool",
+    definition:
+      "An Indeed UI mockup generator models employer feedback and job-listing metadata—highlighting salary range chips, location and schedule pills, plum/cobalt rating cues, and crisp helpfulness votes for HR tech prototypes.",
+    anatomyIntro:
+      "Indeed cards surface compensation and role location upfront in scannable grey chips directly above the workplace feedback narrative.",
+    detailedUseCases: [
+      { title: "Job Board & ATS Interface Design", description: "Prototype how salary bands and schedule tags stack above employer review summaries on mobile screens." },
+      { title: "Contrast Auditing on Compact Badges", description: "Verify salary and location pills remain accessible at 12px caption sizes." },
+    ],
+    faqs: [
+      { q: "Does the Indeed mockup display salary band chips?", a: "Yes — compensation and shift/location chips appear directly beneath the review headline." },
+      { q: "Can I switch between desktop and mobile job card widths?", a: "Yes, use the Device panel to preview across 375px–1440px screens." },
+    ],
+    siblings: ["glassdoor", "linkedin"],
+    guide: { slug: "workplace-review-ui-glassdoor-indeed-design", title: "Designing Workplace & Salary UI Cards: Glassdoor vs Indeed" },
+  },
+  temu: {
+    displayName: "Temu",
+    seoTitle: "Temu Product Card Mockup – E-Commerce UI Designer | ReviewCraft",
+    seoDescription:
+      "Build Temu-style marketplace review cards with orange rating stars, deal badges, item variation pills, and photo strips for mobile commerce prototyping.",
+    h1: "Temu Product Review Card Mockup for E-Commerce UX",
+    definition:
+      "A Temu product review card mockup simulates mobile-first marketplace feedback layouts featuring warm `#FB7701` orange stars, verified-purchase pills, deal/variation metadata chips, and user photo thumbnails.",
+    anatomyIntro:
+      "Temu review cards pack SKU variations and promotional context cleanly beside orange star rows and compact customer media galleries.",
+    detailedUseCases: [
+      { title: "Mobile Deal Marketplace Prototyping", description: "Test orange badge hierarchy and multi-variation labels on narrow 360px–390px viewports." },
+      { title: "Product Thumbnail Wrap QA", description: "Verify attached customer photos align cleanly beneath review copy." },
+    ],
+    faqs: [
+      { q: "Are Temu mockups suitable for live store listings?", a: "No — exported cards are simulated UI prototypes strictly for UX design, decks, and testing." },
+      { q: "Can I upload sample product photos?", a: "Yes, attach sample product photos in the Media tab or Image controls." },
+    ],
+    siblings: ["shein", "aliexpress"],
+    guide: { slug: "ecommerce-size-fit-rating-bars-temu-shein-target", title: "E-Commerce Feedback Patterns: Fit Gauges & Verification Badges" },
+  },
+  shein: {
+    displayName: "SHEIN",
+    seoTitle: "SHEIN Fashion Review Layout Preview – Fit & Sizing UI | ReviewCraft",
+    seoDescription:
+      "Design SHEIN-inspired apparel review cards with Overall Fit indicators, buyer measurements, size bought tags, and clean monochrome typography.",
+    h1: "SHEIN Fashion Review Layout & Sizing UI Preview",
+    definition:
+      "A SHEIN fashion review layout mockup recreates apparel feedback components including crisp monochrome typography, `Overall Fit: True to Size` gauge rows, buyer height specs, and size-bought metadata for fashion e-commerce UX.",
+    anatomyIntro:
+      "Apparel review cards depend heavily on sizing telemetry—pairing fit assessment bars (`Small / True to Size / Large`) with garment specs and outfit photos.",
+    detailedUseCases: [
+      { title: "Apparel Sizing Widget UX Research", description: "Prototype how fit feedback strips reduce return-rate friction inside mobile PDP drawers." },
+      { title: "Minimal Monochrome Card Prototyping", description: "Test light-gray spec callouts against high-contrast black headings." },
+    ],
+    faqs: [
+      { q: "Does the SHEIN card show sizing fit details?", a: "Yes — an Overall Fit bar displaying size bought and sample buyer measurements sits directly above the review copy." },
+      { q: "Can I attach outfit gallery thumbnails?", a: "Yes, add sample images to inspect square apparel thumbnails inside the card." },
+    ],
+    siblings: ["vinted", "temu"],
+    guide: { slug: "ecommerce-size-fit-rating-bars-temu-shein-target", title: "E-Commerce Feedback Patterns: Fit Gauges & Verification Badges" },
+  },
+  target: {
+    displayName: "Target",
+    seoTitle: "Target Product Card & Guest Review UI Mockup | ReviewCraft",
+    seoDescription:
+      "Design Target-style verified purchaser review cards with bullseye red styling, Would Recommend checkmarks, and accessible rating controls.",
+    h1: "Target Guest Review Card UI Mockup & Rating Designer",
+    definition:
+      "A Target guest review mockup generator models US big-box retail feedback modules—combining `Verified Purchaser` badges, green `Would recommend` indicators, crisp star rows, and helpfulness counters for retail PDP prototyping.",
+    anatomyIntro:
+      "Target guest review cards balance trust badges (`Verified Purchaser`) and explicit binary recommendation (`Would recommend`) cleanly above concise buyer commentary.",
+    detailedUseCases: [
+      { title: "US Retail PDP Redesign Mockups", description: "Compare how Verified Purchaser seals and recommendation checks read alongside product thumbnails." },
+      { title: "Accessibility Contrast Checks", description: "Verify crimson badges and amber star rows pass WCAG contrast on white cards." },
+    ],
+    faqs: [
+      { q: "Does Target include a 'Would recommend' state?", a: "Yes — the card renders the emerald Would recommend checkmark indicator cleanly beneath the reviewer header." },
+      { q: "Can I preview 1-star to 5-star Target ratings?", a: "Yes, adjust the Rating slider from 1 to 5 stars at any time." },
+    ],
+    siblings: ["walmart", "costco"],
+    guide: { slug: "ecommerce-size-fit-rating-bars-temu-shein-target", title: "E-Commerce Feedback Patterns: Fit Gauges & Verification Badges" },
+  },
+  costco: {
+    displayName: "Costco",
+    seoTitle: "Costco Warehouse Member Review UI Mockup Tool | ReviewCraft",
+    seoDescription:
+      "Create Costco-inspired warehouse member review cards with blue trust badges, concise copy hierarchy, and Yes/No helpfulness bars.",
+    h1: "Costco Member Review UI Mockup for Wholesale E-Commerce",
+    definition:
+      "A Costco member review mockup recreates wholesale club product evaluation cards—featuring `#005DAA` warehouse-member badges, cobalt rating stars, structured titles, and Yes/No helpfulness controls.",
+    anatomyIntro:
+      "Warehouse review cards focus on durability and bulk value—highlighting member badges above straightforward Yes/No helpful vote buttons.",
+    detailedUseCases: [
+      { title: "Wholesale & Appliance PDP Testing", description: "Test how multi-paragraph durability reviews and helpfulness counts wrap across desktop grids." },
+    ],
+    faqs: [
+      { q: "Does Costco include Yes/No helpful vote buttons?", a: "Yes — the footer displays Yes and No vote pill counters matching wholesale review patterns." },
+    ],
+    siblings: ["target", "walmart"],
+    guide: { slug: "review-mockups", title: "The Complete Guide to Designing Review UI Mockups" },
+  },
+  vinted: {
+    displayName: "Vinted",
+    seoTitle: "Vinted Listing & Feedback UI Mockup – Recommerce Designer | ReviewCraft",
+    seoDescription:
+      "Design Vinted secondhand marketplace feedback cards featuring Buyer Protection badges, condition/size pills, and teal brand accents.",
+    h1: "Vinted Marketplace Listing & Member Feedback UI Mockup",
+    definition:
+      "A Vinted UI mockup generator models European/UK recommerce item & buyer feedback cards—highlighting `#007782` teal accents, Buyer Protection tags, item condition/size chips, and transaction ratings for circular-fashion UX design.",
+    anatomyIntro:
+      "Secondhand marketplace cards pair item metadata (size, condition, sample price) and Buyer Protection signals directly with member transaction feedback.",
+    detailedUseCases: [
+      { title: "UK & EU Recommerce UX Prototyping", description: "Test condition pills (`Very Good`) and Buyer Protection badges in mobile P2P marketplace apps." },
+    ],
+    faqs: [
+      { q: "Does the Vinted card show item condition and Buyer Protection?", a: "Yes — both pills render cleanly in Vinted's signature teal highlight bar." },
+    ],
+    siblings: ["etsy", "shein"],
+    guide: { slug: "ecommerce-size-fit-rating-bars-temu-shein-target", title: "E-Commerce Feedback Patterns: Fit Gauges & Verification Badges" },
+  },
+  "product-hunt": {
+    displayName: "Product Hunt",
+    seoTitle: "Product Hunt Launch Preview – Product Page & Upvote Designer | ReviewCraft",
+    seoDescription:
+      "Preview Product Hunt launch cards and Maker discussion threads with signature vermilion upvote counters, topic pills, and clean SaaS typography.",
+    h1: "Product Hunt Launch Card & Maker Thread Preview Tool",
+    definition:
+      "A Product Hunt launch preview tool lets SaaS founders and product designers prototype launch tiles, test 60-character tagline truncation, preview `#DA552F` upvote counters, and audit Maker intro comments before launch day.",
+    anatomyIntro:
+      "Product Hunt launch rows center on a punchy tagline, category topic chips, right-aligned vermilion upvote counter, and highlighted Maker discussion card.",
+    detailedUseCases: [
+      { title: "Launch Day Tagline & Icon Testing", description: "Check how your product name, tagline, and 2 topic tags balance horizontally alongside the upvote tile." },
+      { title: "Maker First-Comment Formatting QA", description: "Draft and visually review your Maker introduction post before launch." },
+    ],
+    faqs: [
+      { q: "Does the Product Hunt card include the upvote counter?", a: "Yes — the right-aligned #DA552F upvote tile scales dynamically from your engagement count." },
+      { q: "Can I customize the MAKER badge and tagline?", a: "Yes, toggle Verified for the MAKER pill and customize the title and body copy freely." },
+    ],
+    siblings: ["g2", "capterra"],
+    guide: { slug: "launch-and-service-review-cards-product-hunt-houzz", title: "Launch Votes & Project Cost Metadata: Product Hunt & Houzz" },
+  },
+  houzz: {
+    displayName: "Houzz",
+    seoTitle: "Houzz Profile & Home Project Review UI Mockup | ReviewCraft",
+    seoDescription:
+      "Design Houzz pro review cards featuring client relationship labels, project dates, cost range badges, and renovation photo galleries.",
+    h1: "Houzz Pro & Home Improvement Review Card Generator",
+    definition:
+      "A Houzz review mockup generator models residential remodeling and interior-design pro review cards—including `Relationship: Client` metadata, project date, estimated cost bracket pills, and project photo thumbnails.",
+    anatomyIntro:
+      "Home-service portfolio reviews rely on scope transparency—pairing cost range and location pills with before/after project photography.",
+    detailedUseCases: [
+      { title: "Interior Design & Contractor Portfolio Mockups", description: "Preview how client review quotes and renovation project costs align on agency landing pages." },
+    ],
+    faqs: [
+      { q: "Can I display project cost and date on the Houzz card?", a: "Yes — Project Date and Project Cost range pills are built right into the header and metadata strip." },
+    ],
+    siblings: ["angi", "hipages"],
+    guide: { slug: "launch-and-service-review-cards-product-hunt-houzz", title: "Launch Votes & Project Cost Metadata: Product Hunt & Houzz" },
+  },
+  "reviews-io": {
+    displayName: "Reviews.io",
+    seoTitle: "Reviews.io Verified Feedback Widget UI Mockup Tool | ReviewCraft",
+    seoDescription:
+      "Prototype Reviews.io customer feedback widgets featuring #00C48C emerald rating squares, Verified Buyer shields, product SKUs, and company replies.",
+    h1: "Reviews.io Verified Customer Review Widget UI Mockup",
+    definition:
+      "A Reviews.io mockup generator reproduces high-converting DTC e-commerce feedback cards with crisp `#00C48C` emerald star tiles, Verified Buyer shield tags, SKU variant labels, and indented company reply blocks.",
+    anatomyIntro:
+      "Reviews.io cards combine bold emerald star blocks with SKU attribution and structured merchant response threads.",
+    detailedUseCases: [
+      { title: "DTC Brand Social Proof Prototyping", description: "Evaluate how emerald Reviews.io widgets sit inside Shopify/headless storefront sections before script integration." },
+    ],
+    faqs: [
+      { q: "Can I toggle the Company Response block on Reviews.io?", a: "Yes — toggle the Verified / Response switch to preview indented merchant replies." },
+    ],
+    siblings: ["trustpilot", "shopify"],
+    guide: { slug: "review-mockups", title: "The Complete Guide to Designing Review UI Mockups" },
+  },
 };
 
 export function getPlatformSeoContent(platform: Platform): PlatformSeoContent {
