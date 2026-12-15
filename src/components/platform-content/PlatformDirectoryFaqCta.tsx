@@ -6,6 +6,7 @@ import Image from "next/image";
 import { ChevronRight, ArrowUp, Plus, Minus, ArrowRight } from "lucide-react";
 import type { NormalizedPlatformContent } from "@/lib/platform-content-adapter";
 import { trackOutboundTemplateClick } from "@/utils/analytics";
+import { PlatformLogo } from "@/components/shared/PlatformLogo";
 import { SectionContainer, SectionHeading } from "./SectionPrimitives";
 
 export const RelatedToolsSection: React.FC<{ content: NormalizedPlatformContent }> = ({
@@ -23,28 +24,40 @@ export const RelatedToolsSection: React.FC<{ content: NormalizedPlatformContent 
       />
 
       <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {content.relatedTools.slice(0, 6).map((tool) => (
-          <Link
-            key={tool.href}
-            href={tool.href}
-            onClick={() =>
-              trackOutboundTemplateClick(`platform_${content.slug}`, tool.name)
-            }
-            className="group rounded-xl border border-[#E4E4E7] bg-white p-5 hover:border-[#7C3AED] transition-colors flex flex-col justify-between gap-3"
-          >
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-1.5">
-                <h3 className="text-sm font-semibold text-[#18181B] group-hover:text-[#7C3AED] transition-colors">
-                  {tool.name}
-                </h3>
-                <ChevronRight className="w-4 h-4 text-[#71717A] group-hover:text-[#7C3AED] shrink-0 transition-colors" />
+        {content.relatedTools.slice(0, 6).map((tool) => {
+          const toolSlug = tool.href.split("/").filter(Boolean).pop() ?? tool.name;
+          return (
+            <Link
+              key={tool.href}
+              href={tool.href}
+              onClick={() =>
+                trackOutboundTemplateClick(`platform_${content.slug}`, tool.name)
+              }
+              className="group rounded-xl border border-[#E4E4E7] bg-white p-5 hover:border-[#7C3AED] transition-colors flex flex-col justify-between gap-3"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2.5 mb-2">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <PlatformLogo
+                      platform={toolSlug}
+                      size={28}
+                      theme="light"
+                      withContainer
+                      decorative
+                    />
+                    <h3 className="text-sm font-semibold text-[#18181B] group-hover:text-[#7C3AED] transition-colors truncate">
+                      {tool.name}
+                    </h3>
+                  </div>
+                  <ChevronRight className="w-4 h-4 text-[#71717A] group-hover:text-[#7C3AED] shrink-0 transition-colors" />
+                </div>
+                <p className="text-xs sm:text-[13px] text-[#52525B] leading-relaxed line-clamp-2">
+                  {tool.summary}
+                </p>
               </div>
-              <p className="text-xs sm:text-[13px] text-[#52525B] leading-relaxed line-clamp-2">
-                {tool.summary}
-              </p>
-            </div>
-          </Link>
-        ))}
+            </Link>
+          );
+        })}
       </div>
     </SectionContainer>
   );

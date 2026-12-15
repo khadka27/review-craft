@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { getPlatformIcon } from "@/components/SocialMediaIcons";
+import { PlatformLogo } from "@/components/shared/PlatformLogo";
 import { trackPageView, trackOutboundTemplateClick } from "@/utils/analytics";
 import { ReviewGeneratorPage } from "@/components/ReviewGeneratorPage";
 import AdUnit from "@/components/AdUnit";
@@ -21,9 +21,6 @@ import {
   Rocket,
   Component,
   ArrowUp,
-  MessageCircle,
-  Send,
-  MessageSquare,
   Search,
   X,
 } from "lucide-react";
@@ -53,41 +50,16 @@ const getPlatformHref = (platform: SupportedPlatformCard) => {
 };
 
 const renderPlatformCardIcon = (platform: SupportedPlatformCard) => {
-  const icon = getPlatformIcon(platform.slug.replace("-bill", ""), 26);
-  if (icon) return icon;
-
-  if (platform.category === "invoices") {
-    return <FileText size={26} className="text-emerald-600" />;
-  }
-  if (platform.slug === "whatsapp") {
-    return (
-      <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500 text-white">
-        <MessageCircle size={16} />
-      </span>
-    );
-  }
-  if (platform.slug === "messenger") {
-    return (
-      <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-tr from-blue-600 to-fuchsia-500 text-white">
-        <MessageCircle size={16} />
-      </span>
-    );
-  }
-  if (platform.slug === "telegram") {
-    return (
-      <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-sky-500 text-white">
-        <Send size={15} />
-      </span>
-    );
-  }
-  if (platform.slug === "imessage") {
-    return (
-      <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-green-500 text-white">
-        <MessageSquare size={15} />
-      </span>
-    );
-  }
-  return <MessageCircle size={26} className="text-indigo-600" />;
+  const slug = platform.slug.replace(/-bill$/, "");
+  return (
+    <PlatformLogo
+      platform={slug === "custom" ? "supplement" : slug}
+      size={40}
+      theme="light"
+      withContainer
+      decorative
+    />
+  );
 };
 
 const HomePage = () => {
@@ -832,8 +804,14 @@ const HomePage = () => {
                   onClick={() => trackOutboundTemplateClick("homepage_popular_us", item.slug)}
                   className="flex items-center gap-2.5 rounded-xl border border-gray-200 bg-gray-50/70 px-3.5 py-2.5 hover:border-indigo-300 hover:bg-indigo-50/40 transition-colors"
                 >
-                  <span className="shrink-0 text-gray-900">
-                    {getPlatformIcon(item.slug, 20)}
+                  <span className="shrink-0">
+                    <PlatformLogo
+                      platform={item.slug}
+                      size={28}
+                      theme="light"
+                      withContainer
+                      decorative
+                    />
                   </span>
                   <div className="min-w-0">
                     <div className="text-sm font-semibold text-gray-950 truncate">{item.name}</div>

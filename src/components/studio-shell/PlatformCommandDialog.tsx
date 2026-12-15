@@ -5,6 +5,7 @@ import { Search, X, ArrowRight, Clock, Sparkles, AlertTriangle } from "lucide-re
 import { CATEGORY_LABELS, PLATFORM_REGISTRY } from "@/config/platforms";
 import type { PlatformCategory, PlatformRegistryEntry } from "@/types/platform";
 import { COMMAND_CATEGORY_TABS, POPULAR_PLATFORM_IDS } from "./tokens";
+import { PlatformLogo } from "@/components/shared/PlatformLogo";
 
 interface PlatformCommandDialogProps {
   open: boolean;
@@ -240,15 +241,13 @@ export const PlatformCommandDialog: React.FC<PlatformCommandDialogProps> = ({
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <span
-                      className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${
-                        isCurrent
-                          ? "bg-[#059669] text-white"
-                          : "bg-[#F4F5F7] text-[#111827] border border-[#E2E8F0]"
-                      }`}
-                    >
-                      {entry.name.slice(0, 2).toUpperCase()}
-                    </span>
+                    <PlatformLogo
+                      platform={entry.id}
+                      size={32}
+                      theme="light"
+                      withContainer
+                      decorative
+                    />
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <span className="text-sm font-semibold text-[#111827] truncate">

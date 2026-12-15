@@ -187,6 +187,7 @@ test.describe("Redesigned Editor Multi-Viewport Screenshot & UX Audit", () => {
 
       if (route === "/platform/shopify") {
         // Verify Desktop device mode renders crisp, readable review card without giant empty height
+        await page.locator('[data-studio-ready="true"]').scrollIntoViewIfNeeded();
         await page.getByRole("button", { name: "Desktop", exact: true }).click();
         await page.screenshot({
           path: path.join(SCREENSHOT_DIR, "shopify-desktop-mode.png"),
@@ -197,6 +198,8 @@ test.describe("Redesigned Editor Multi-Viewport Screenshot & UX Audit", () => {
 
     // Verify Daraz Desktop mode (matches user feedback screenshot)
     await page.goto("/platform/daraz", { waitUntil: "domcontentloaded" });
+    await expect(page.locator('[data-studio-ready="true"]')).toBeVisible();
+    await page.locator('[data-studio-ready="true"]').scrollIntoViewIfNeeded();
     await page.getByRole("button", { name: "Desktop", exact: true }).click();
     await page.screenshot({
       path: path.join(SCREENSHOT_DIR, "daraz-desktop-fixed.png"),
@@ -206,6 +209,7 @@ test.describe("Redesigned Editor Multi-Viewport Screenshot & UX Audit", () => {
     // Mobile content verification on Amazon at 390px
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/platform/amazon", { waitUntil: "domcontentloaded" });
+    await expect(page.locator("#platform-anatomy-heading")).toBeVisible();
     await page.locator("#platform-anatomy-heading").scrollIntoViewIfNeeded();
     const mobOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth + 2
@@ -269,6 +273,103 @@ test.describe("Redesigned Editor Multi-Viewport Screenshot & UX Audit", () => {
 
     await page.screenshot({
       path: path.join(SCREENSHOT_DIR, "footer-mobile.png"),
+      fullPage: false,
+    });
+  });
+
+  test("verifies authentic local brand logos across mega menus, directory, studio dialog, home, and mobile nav", async ({
+    page,
+  }) => {
+    // 1. Static asset integrity check: every /brands/* path in registry exists on disk
+    const brandsTs = fs.readFileSync(
+      path.join(process.cwd(), "src/config/platform-brands.ts"),
+      "utf8"
+    );
+    const assetPaths = Array.from(
+      new Set([...brandsTs.matchAll(/["'](\/brands\/[^"']+)["']/g)].map((m) => m[1]))
+    );
+    expect(assetPaths.length).toBeGreaterThan(50);
+    for (const relPath of assetPaths) {
+      const diskPath = path.join(process.cwd(), "public", relPath.replace(/^\/+/, ""));
+      expect(fs.existsSync(diskPath), `Missing brand asset on disk: ${diskPath}`).toBeTruthy();
+    }
+
+    const assertBrandImagesLoaded = async (scopeSelector: string) => {
+      const stats = await page.evaluate((sel) => {
+        const root = document.querySelector(sel) || document;
+        const imgs = Array.from(root.querySelectorAll<HTMLImageElement>('img[src*="/brands/"]'));
+        return {
+          total: imgs.length,
+          broken: imgs
+            .filter((img) => !img.complete || img.naturalWidth === 0)
+            .map((img) => img.getAttribute("src")),
+        };
+      }, scopeSelector);
+      expect(stats.total, `Expected brand logos inside ${scopeSelector}`).toBeGreaterThan(0);
+      expect(stats.broken, `Broken brand logos inside ${scopeSelector}`).toEqual([]);
+    };
+
+    // 2. Desktop mega menus ("Chat Platforms" & "Review Mockups")
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/home", { waitUntil: "domcontentloaded" });
+    const acceptCookies = page.getByRole("button", { name: /Essential Only/i });
+    await acceptCookies.waitFor({ state: "visible", timeout: 2500 }).catch(() => {});
+    if (await acceptCookies.isVisible().catch(() => false)) {
+      await acceptCookies.click();
+    }
+
+    // Check Homepage Platform Grid & Popular USA logos
+    await page.locator("#platforms").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
+    await assertBrandImagesLoaded("#platforms");
+
+    // Scroll back to top & open Chat Platforms mega menu
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.getByRole("button", { name: "Chat Platforms" }).click();
+    await page.waitForTimeout(250);
+    await assertBrandImagesLoaded("nav");
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "brand-megamenu-desktop.png"),
+      fullPage: false,
+    });
+
+    // Open Review Mockups mega menu and verify all category logos
+    await page.getByRole("button", { name: "Review Mockups" }).click();
+    await page.waitForTimeout(250);
+    await assertBrandImagesLoaded("nav");
+
+    // Open Payment Mockups mega menu and verify all regional payment logos
+    await page.getByRole("button", { name: "Payment Mockups" }).click();
+    await page.waitForTimeout(250);
+    await assertBrandImagesLoaded("nav");
+
+    // 3. Payment Directory page (/payment)
+    await page.goto("/payment", { waitUntil: "domcontentloaded" });
+    await page.waitForTimeout(400);
+    await assertBrandImagesLoaded("main");
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "brand-directory-desktop.png"),
+      fullPage: false,
+    });
+
+    // 4. Studio Platform Command Dialog (/studio)
+    await page.goto("/studio", { waitUntil: "domcontentloaded" });
+    await expect(page.locator('[data-studio-ready="true"]')).toBeVisible();
+    await page.getByRole("button", { name: "Switch platform" }).click();
+    await expect(page.getByRole("dialog", { name: "Select platform template" })).toBeVisible();
+    await page.waitForTimeout(250);
+    await assertBrandImagesLoaded('[role="dialog"]');
+    await page.getByRole("button", { name: "Close platform switcher" }).click();
+
+    // 5. Mobile navigation drawer (390px)
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/home", { waitUntil: "domcontentloaded" });
+    await page.getByRole("button", { name: "Open main menu" }).click();
+    await page.getByRole("button", { name: "Chat Platforms" }).click();
+    await page.waitForTimeout(250);
+    await assertBrandImagesLoaded("nav");
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "brand-mobile-nav.png"),
       fullPage: false,
     });
   });

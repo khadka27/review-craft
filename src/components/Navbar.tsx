@@ -9,199 +9,19 @@ import {
   ChevronDownIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
-import { MessageSquare, Sparkles, ShieldCheck, LogOut, User, Search, X } from "lucide-react";
+import { Sparkles, ShieldCheck, LogOut, User, Search, X } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
-import { getPlatformIcon } from "@/components/SocialMediaIcons";
+import { PlatformLogo } from "@/components/shared/PlatformLogo";
 
-const getBrandIcon = (slug: string, size = 18) => {
-  const iconStyle = { width: size, height: size };
-  
-  if (slug === "whatsapp") {
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="text-[#25D366]" style={iconStyle}>
-        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.717-1.456L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.97C16.39 1.97 13.916 .94 11.29 1.04C5.86 1.04 1.432 5.41 1.43 10.84c-.001 1.7.453 3.36 1.314 4.84l-.997 3.637 3.737-.978-.127-.088zm12.311-6.633c-.332-.165-1.962-.968-2.266-1.077-.303-.11-.524-.165-.744.165-.22.33-.852 1.077-1.044 1.297-.193.22-.386.242-.718.077-.332-.165-1.4-.516-2.667-1.644-1.002-.893-1.684-1.997-1.882-2.33-.197-.33-.02-.508.145-.671.15-.147.332-.385.498-.578.166-.193.22-.33.33-.55.11-.22.055-.413-.028-.578-.083-.165-.744-1.79-1.018-2.45-.268-.644-.54-.555-.74-.565-.19-.01-.41-.01-.62-.01-.21 0-.55.08-.84.4-.29.32-1.1 1.08-1.1 2.63 0 1.55 1.13 3.05 1.28 3.26.16.2 2.2 3.36 5.33 4.71.74.32 1.33.51 1.78.65.75.24 1.43.2 1.97.12.6-.09 1.96-.8 2.24-1.58.28-.77.28-1.44.2-1.58-.08-.14-.29-.22-.62-.39z"/>
-      </svg>
-    );
-  }
-  if (slug === "telegram") {
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="text-[#0088cc]" style={iconStyle}>
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.48.94-4.19 2.77-.4.27-.76.4-1.08.39-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.37.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .24z"/>
-      </svg>
-    );
-  }
-  if (slug === "messenger") {
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="text-[#00B2FF]" style={iconStyle}>
-        <path d="M12 2C6.36 2 2 6.13 2 11.23c0 2.9 1.39 5.48 3.57 7.15.19.15.3.38.3.62l-.08 1.9c-.02.5.47.88.94.68l2.12-.91c.18-.08.38-.09.56-.03A10.45 10.45 0 0012 20.46c5.64 0 10-4.13 10-9.23S17.64 2 12 2zm1.09 11.45l-2.09-2.23a.41.41 0 00-.59 0l-4.08 4.09c-.31.31-.72-.12-.47-.47l4.08-4.09a.41.41 0 000-.59l-2.09-2.23c-.22-.24-.13-.62.2-.62h.01l2.09 2.23a.41.41 0 00.59 0l4.08-4.09c.31-.31.72.12.47.47l-4.08 4.09a.41.41 0 000 .59l2.09 2.23c.22.24.13.62-.2.62z"/>
-      </svg>
-    );
-  }
-  if (slug === "imessage") {
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="text-[#34C759]" style={iconStyle}>
-        <path d="M12 2C6.48 2 2 6.02 2 11c0 2.2 1.05 4.2 2.82 5.61-.17.84-.62 2.31-.83 3.03-.09.31-.02.55.23.47.44-.15 2.92-1.25 4.31-2.02C9.52 18.37 10.74 18.5 12 18.5c5.52 0 10-4.02 10-9S17.52 2 12 2z"/>
-      </svg>
-    );
-  }
-  if (slug === "aliexpress") {
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="text-[#E62E04]" style={iconStyle}>
-        <path d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm4.5 10c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5 1.67 1.5 2.5-.67.5-1.5.5zm-9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5 1.67 1.5 2.5-.67.5-1.5.5z" />
-      </svg>
-    );
-  }
-  if (slug === "alibaba") {
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="text-[#FF6A00]" style={iconStyle}>
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.5 14h-7c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1h7c.55 0 1 .45 1 1v4c0 .55-.45 1-1 1zm-4.5-3.5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5-.67-1.5-1.5-1.5z" />
-      </svg>
-    );
-  }
-  if (slug === "bestbuy") {
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="text-[#FFF200]" style={iconStyle}>
-        <path d="M21.4 11.6l-9-9c-.4-.4-.9-.6-1.4-.6H3c-1.1 0-2 .9-2 2v8c0 .5.2 1 .6 1.4l9 9c.4.4.9.6 1.4.6s1-.2 1.4-.6l8-8c.8-.8.8-2 0-2.8zM5.5 7C4.7 7 4 6.3 4 5.5S4.7 4 5.5 4 7 4.7 7 5.5 6.3 7 5.5 7z" />
-      </svg>
-    );
-  }
-  if (slug === "ebay") {
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" style={iconStyle}>
-        <text x="0" y="18" fontStyle="normal" fontWeight="bold" fontSize="18" fontFamily="sans-serif">
-          <tspan fill="#E53238">e</tspan>
-          <tspan fill="#0064D2">b</tspan>
-          <tspan fill="#F5AF02">a</tspan>
-          <tspan fill="#86B817">y</tspan>
-        </text>
-      </svg>
-    );
-  }
-  if (slug === "etsy") {
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="text-[#D5641C]" style={iconStyle}>
-        <rect width="24" height="24" rx="4" />
-        <text x="6" y="17" fill="white" fontWeight="bold" fontSize="16" fontFamily="serif">E</text>
-      </svg>
-    );
-  }
-  if (slug === "shopify") {
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="text-[#96BF48]" style={iconStyle}>
-        <path d="M19 6h-3c0-2.21-1.79-4-4-4S8 3.79 8 6H5c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-2c1.1 0 2 .9 2 2H10c0-1.1.9-2 2-2zm5 12h-2c0-1.66-1.34-3-3-3s-3 1.34-3 3H7c0-2.76 2.24-5 5-5s5 2.24 5 5z" />
-      </svg>
-    );
-  }
-  if (slug === "walmart") {
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="text-[#FFC220]" style={iconStyle}>
-        <rect x="11" y="2" width="2" height="6" rx="1" transform="rotate(0 12 12)" />
-        <rect x="11" y="2" width="2" height="6" rx="1" transform="rotate(60 12 12)" />
-        <rect x="11" y="2" width="2" height="6" rx="1" transform="rotate(120 12 12)" />
-        <rect x="11" y="2" width="2" height="6" rx="1" transform="rotate(180 12 12)" />
-        <rect x="11" y="2" width="2" height="6" rx="1" transform="rotate(240 12 12)" />
-        <rect x="11" y="2" width="2" height="6" rx="1" transform="rotate(300 12 12)" />
-      </svg>
-    );
-  }
-  if (slug === "flipkart") {
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="text-[#2874F0]" style={iconStyle}>
-        <rect width="24" height="24" rx="4" />
-        <path fill="#FFE11B" d="M17 9h-3c0-1.5-1-2.5-2.5-2.5S9 7.5 9 9H6v9h11V9zm-5-1.5c.8 0 1.5.7 1.5 1.5h-3c0-.8.7-1.5 1.5-1.5z" />
-        <text x="10" y="16" fill="white" fontWeight="bold" fontSize="10" fontFamily="sans-serif">f</text>
-      </svg>
-    );
-  }
-  if (slug === "daraz") {
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="text-[#FF5000]" style={iconStyle}>
-        <path d="M12 2L2 7l10 5 10-5-10-5zm0 10L2 7v10l10 5 10-5V7l-10 5z" />
-      </svg>
-    );
-  }
-  if (slug === "ecommerce") {
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="text-amber-400" style={iconStyle}>
-        <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" />
-      </svg>
-    );
-  }
-  if (slug === "tripadvisor") {
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="text-[#00AF87]" style={iconStyle}>
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5zm-10 0C5.62 13.5 4.5 12.38 4.5 11s1.12-2.5 2.5-2.5S9.5 9.62 9.5 11s-1.12 2.5-2.5 2.5zM12 18c-2.33 0-4.31-1.37-5.18-3.35h10.36c-.87 1.98-2.85 3.35-5.18 3.35z" />
-      </svg>
-    );
-  }
-  if (slug === "airbnb") {
-    return (
-      <svg viewBox="0 0 32 32" fill="currentColor" className="text-[#FF5A5F]" style={iconStyle}>
-        <path d="M16 1c-2.008 0-3.916 1.179-5.11 3.161L3.064 17.009c-2.124 3.513-2.124 7.844 0 11.357C4.195 30.221 6.103 31 8.11 31c1.474 0 2.94-.482 4.148-1.45L16 26.541l3.742 3.009c1.208.968 2.674 1.45 4.148 1.45 2.007 0 3.915-.779 5.046-2.634 2.124-3.513 2.124-7.844 0-11.357L21.11 4.161C19.916 2.179 18.008 1 16 1zm0 3c1.237 0 2.45.748 3.238 2.051l7.828 12.929c1.439 2.378 1.439 5.3 0 7.678-.718 1.186-1.921 1.792-3.148 1.792-.931 0-1.85-.304-2.617-.918L16 23.364l-5.301 4.268c-.767.614-1.686.918-2.617.918-1.227 0-2.43-.606-3.148-1.792-1.439-2.378-1.439-5.3 0-7.678l7.828-12.929C13.55 4.748 14.763 4 16 4zm0 6c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 2c1.103 0 2 .897 2 2s-.897 2-2 2-2-.897-2-2 .897-2 2-2z" />
-      </svg>
-    );
-  }
-  if (slug === "booking") {
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="text-[#003580]" style={iconStyle}>
-        <rect width="24" height="24" rx="4" />
-        <path fill="white" d="M6 6h4.5c1.4 0 2.3.8 2.3 2 0 .9-.6 1.6-1.4 1.8.9.2 1.6.9 1.6 2.1 0 1.5-1.1 2.1-2.5 2.1H6V6zm2 2.2v1.8h2.3c.5 0 .8-.2.8-.8s-.3-1-1-1H8zm0 3.8v2.4h2.5c.5 0 .9-.2.9-1s-.4-1.4-1.2-1.4H8zM16 14a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" />
-      </svg>
-    );
-  }
-  if (slug === "playstore") {
-    return (
-      <svg viewBox="0 0 24 24" fill="none" style={iconStyle}>
-        <path d="M3.2 2.1C3.1 2.3 3 2.7 3 3.1V20.9c0 .4.1.8.2 1L12.4 12 3.2 2.1z" fill="#34A853" />
-        <path d="M15.8 8.6L3.2 2.1C3.2 2.1 3.2 2.1 3.2 2.1c.3-.2.8-.2 1.3.1l11.3 6.4 0 0z" fill="#4285F4" />
-        <path d="M12.4 12L3.2 21.9c.5.3 1 .3 1.3.1l11.3-6.4 0 0L12.4 12z" fill="#EA4335" />
-        <path d="M20.7 11.4l-4.9-2.8 0 0L12.4 12l3.4 3.4 4.9-2.8c.6-.3.9-.9.9-1.3 0-.4-.3-1-.9-1.3z" fill="#FBBC05" />
-      </svg>
-    );
-  }
-  if (slug === "fiverr") {
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="text-[#1DBF73]" style={iconStyle}>
-        <rect width="24" height="24" rx="4" />
-        <text x="4" y="17" fill="white" fontWeight="bold" fontSize="13" fontFamily="sans-serif">fi</text>
-      </svg>
-    );
-  }
-  if (slug === "testimonial") {
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="text-violet-400" style={iconStyle}>
-        <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z" />
-      </svg>
-    );
-  }
-  if (slug === "generic-1-star" || slug === "generic1star") {
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="text-red-500" style={iconStyle}>
-        <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-      </svg>
-    );
-  }
-  if (slug === "generic-5-star" || slug === "generic5star") {
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="text-[#FFC72C]" style={iconStyle}>
-        <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-      </svg>
-    );
-  }
-  if (slug === "supplement") {
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="text-teal-400" style={iconStyle}>
-        <path d="M16 2h-8c-1.1 0-2 .9-2 2v2h12V4c0-1.1-.9-2-2-2zm2 6H6v12c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V8zm-6 10c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z" />
-      </svg>
-    );
-  }
-
-  // Fall back to getPlatformIcon if available
-  const existing = getPlatformIcon(slug, size);
-  if (existing) return existing;
-
-  return <MessageSquare className="text-slate-400" style={iconStyle} />;
-};
+const getBrandIcon = (slug: string, size = 24, withContainer = true) => (
+  <PlatformLogo
+    platform={slug}
+    size={size}
+    theme="dark"
+    withContainer={withContainer}
+    decorative
+  />
+);
 
 const REVIEW_CATEGORIES = [
   {
@@ -299,13 +119,13 @@ const REVIEW_CATEGORIES = [
 ];
 
 const CHAT_PLATFORMS = [
-  { name: "WhatsApp", href: "/chat/whatsapp", slug: "whatsapp", description: "WhatsApp bubble chat screenshot mockup" },
-  { name: "Messenger", href: "/chat/messenger", slug: "messenger", description: "Meta Messenger bubble conversation mockup" },
-  { name: "Instagram DMs", href: "/chat/instagram", slug: "instagram", description: "Instagram direct message screens" },
-  { name: "Telegram", href: "/chat/telegram", slug: "telegram", description: "Telegram message layout style templates" },
-  { name: "Twitter / X DMs", href: "/chat/twitter", slug: "twitter", description: "Twitter DM interface preview screen" },
-  { name: "Discord Chat", href: "/chat/discord", slug: "discord", description: "Discord server channel chat feeds layout" },
-  { name: "iMessage", href: "/chat/imessage", slug: "imessage", description: "iOS standard text message bubble mockup" },
+  { name: "WhatsApp", href: "/chat/whatsapp", slug: "whatsapp", description: "Messaging interface" },
+  { name: "Messenger", href: "/chat/messenger", slug: "messenger", description: "Conversation UI" },
+  { name: "Instagram DMs", href: "/chat/instagram", slug: "instagram", description: "Direct messages" },
+  { name: "Telegram", href: "/chat/telegram", slug: "telegram", description: "Channel & group chat" },
+  { name: "X / Twitter DMs", href: "/chat/twitter", slug: "twitter", description: "Direct message view" },
+  { name: "Discord Chat", href: "/chat/discord", slug: "discord", description: "Server channel chat" },
+  { name: "iMessage", href: "/chat/imessage", slug: "imessage", description: "Apple Messages UI" },
 ];
 
 
@@ -545,14 +365,14 @@ const Navbar = () => {
                               <li key={platform.slug}>
                                 <Link
                                   href={platform.href}
-                                  className="group/item flex items-center gap-2 rounded-lg px-2 py-1.5 text-xs sm:text-sm text-slate-300 hover:bg-slate-800/60 hover:text-white transition-all duration-200"
+                                  className="group/item flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-xs sm:text-sm text-slate-300 hover:bg-slate-800/60 hover:text-white transition-all duration-200"
                                   onClick={() => {
                                     setDesktopDropdown(null);
                                     setReviewNavQuery("");
                                   }}
                                 >
-                                  <span className="flex items-center justify-center shrink-0 w-6 h-6 rounded-md bg-slate-800/80 border border-slate-700/30 group-hover/item:bg-slate-700/80 group-hover/item:border-slate-600 transition-colors">
-                                    {getBrandIcon(platform.slug, 14)}
+                                  <span className="flex items-center justify-center shrink-0">
+                                    {getBrandIcon(platform.slug, 24)}
                                   </span>
                                   <span className="truncate">{platform.name}</span>
                                 </Link>
@@ -594,21 +414,21 @@ const Navbar = () => {
               </button>
 
               {desktopDropdown === "chats" && (
-                <div className="absolute left-0 top-full mt-2 w-[30rem] max-w-[calc(100vw-14rem)] rounded-2xl border border-slate-800 bg-[#111827] p-4 shadow-2xl overflow-hidden z-50">
-                  <div className="grid grid-cols-2 gap-2">
+                <div className="absolute left-0 top-full mt-2 w-[34rem] max-w-[calc(100vw-8rem)] rounded-2xl border border-slate-800 bg-[#111827] p-4 shadow-2xl overflow-hidden z-50">
+                  <div className="grid grid-cols-2 gap-2.5">
                     {CHAT_PLATFORMS.map((platform) => (
                       <Link
                         key={platform.slug}
                         href={platform.href}
-                        className="group/item flex gap-3 rounded-xl p-2.5 hover:bg-slate-800/60 transition-all duration-200"
+                        className="group/item flex min-h-[64px] items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-slate-800/70 transition-all duration-200"
                         onClick={() => setDesktopDropdown(null)}
                       >
-                        <div className="flex items-center justify-center shrink-0 w-8 h-8 rounded-xl bg-slate-800/80 border border-slate-700/30 group-hover/item:bg-slate-700/80 group-hover/item:border-slate-600 transition-colors">
-                          {getBrandIcon(platform.slug, 16)}
+                        <div className="flex items-center justify-center shrink-0 w-10 h-10">
+                          {getBrandIcon(platform.slug, 32)}
                         </div>
                         <div className="min-w-0 text-left">
-                          <div className="text-sm font-semibold text-slate-200 group-hover/item:text-white transition-colors">{platform.name}</div>
-                          <div className="text-[11px] text-slate-400 truncate mt-0.5 group-hover/item:text-slate-300 transition-colors">{platform.description}</div>
+                          <div className="text-sm font-semibold text-slate-100 group-hover/item:text-white transition-colors truncate">{platform.name}</div>
+                          <div className="text-xs text-slate-400 truncate mt-0.5 group-hover/item:text-slate-300 transition-colors">{platform.description}</div>
                         </div>
                       </Link>
                     ))}
@@ -715,14 +535,14 @@ const Navbar = () => {
                                   <Link
                                     key={platform.slug}
                                     href={platform.href}
-                                    className="group/p flex items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-slate-700/50 transition-all duration-150"
+                                    className="group/p flex items-center gap-2.5 rounded-lg px-2 py-1.5 hover:bg-slate-700/50 transition-all duration-150"
                                     onClick={() => {
                                       setDesktopDropdown(null);
                                       setPaymentNavQuery("");
                                     }}
                                   >
-                                    <div className="shrink-0 w-7 h-7 rounded-lg bg-slate-800/80 border border-slate-700/50 flex items-center justify-center overflow-hidden shadow-sm group-hover/p:border-slate-500 transition-colors">
-                                      {getBrandIcon(platform.slug, 16)}
+                                    <div className="shrink-0 flex items-center justify-center">
+                                      {getBrandIcon(platform.slug, 26)}
                                     </div>
                                     <span className="text-[12.5px] font-semibold text-slate-300 group-hover/p:text-white transition-colors truncate">
                                       {platform.name}
@@ -775,21 +595,21 @@ const Navbar = () => {
               </button>
 
               {desktopDropdown === "bills" && (
-                <div className="absolute right-0 lg:left-0 top-full mt-2 w-[32rem] max-w-[calc(100vw-14rem)] rounded-2xl border border-slate-800 bg-[#111827] p-4 shadow-2xl overflow-hidden z-50">
-                  <div className="grid grid-cols-2 gap-2">
+                <div className="absolute right-0 lg:left-0 top-full mt-2 w-[34rem] max-w-[calc(100vw-8rem)] rounded-2xl border border-slate-800 bg-[#111827] p-4 shadow-2xl overflow-hidden z-50">
+                  <div className="grid grid-cols-2 gap-2.5">
                     {BILL_PLATFORMS.map((platform) => (
                       <Link
                         key={platform.slug}
                         href={platform.href}
-                        className="group/item flex gap-3 rounded-xl p-2.5 hover:bg-slate-800/60 transition-all duration-200"
+                        className="group/item flex min-h-[64px] items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-slate-800/70 transition-all duration-200"
                         onClick={() => setDesktopDropdown(null)}
                       >
-                        <div className="flex items-center justify-center shrink-0 w-8 h-8 rounded-xl bg-slate-800/80 border border-slate-700/30 group-hover/item:bg-slate-700/80 group-hover/item:border-slate-600 transition-colors">
-                          {getBrandIcon(platform.slug, 16)}
+                        <div className="flex items-center justify-center shrink-0 w-10 h-10">
+                          {getBrandIcon(platform.slug, 32)}
                         </div>
                         <div className="min-w-0 text-left">
-                          <div className="text-sm font-semibold text-slate-200 group-hover/item:text-white transition-colors">{platform.name}</div>
-                          <div className="text-[11px] text-slate-400 truncate mt-0.5 group-hover/item:text-slate-300 transition-colors">{platform.description}</div>
+                          <div className="text-sm font-semibold text-slate-100 group-hover/item:text-white transition-colors truncate">{platform.name}</div>
+                          <div className="text-xs text-slate-400 truncate mt-0.5 group-hover/item:text-slate-300 transition-colors">{platform.description}</div>
                         </div>
                       </Link>
                     ))}
@@ -1003,7 +823,7 @@ const Navbar = () => {
                           className="flex items-center justify-between px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-slate-800"
                         >
                           <span className="flex items-center gap-2.5 min-w-0">
-                            {getBrandIcon(item.slug, 15)}
+                            {getBrandIcon(item.slug, 20)}
                             <span className="truncate">{item.name}</span>
                           </span>
                           <span className="text-[10px] uppercase tracking-wider text-indigo-300 bg-indigo-500/15 px-2 py-0.5 rounded-full shrink-0">
@@ -1055,7 +875,7 @@ const Navbar = () => {
                                 setMobileReviewsOpen(false);
                               }}
                             >
-                              <span className="shrink-0">{getBrandIcon(platform.slug, 12)}</span>
+                              <span className="shrink-0">{getBrandIcon(platform.slug, 20)}</span>
                               <span>{platform.name}</span>
                             </Link>
                           ))}
@@ -1099,7 +919,7 @@ const Navbar = () => {
                           setMobileChatsOpen(false);
                         }}
                       >
-                        <span className="shrink-0">{getBrandIcon(platform.slug, 14)}</span>
+                        <span className="shrink-0">{getBrandIcon(platform.slug, 22)}</span>
                         <span>{platform.name}</span>
                       </Link>
                     ))}
@@ -1140,7 +960,7 @@ const Navbar = () => {
                           setMobilePaymentsOpen(false);
                         }}
                       >
-                        <span className="shrink-0">{getBrandIcon(platform.slug, 14)}</span>
+                        <span className="shrink-0">{getBrandIcon(platform.slug, 22)}</span>
                         <span>{platform.name}</span>
                       </Link>
                     ))}
@@ -1181,7 +1001,7 @@ const Navbar = () => {
                           setMobileBillsOpen(false);
                         }}
                       >
-                        <span className="shrink-0">{getBrandIcon(platform.slug, 14)}</span>
+                        <span className="shrink-0">{getBrandIcon(platform.slug, 22)}</span>
                         <span>{platform.name}</span>
                       </Link>
                     ))}

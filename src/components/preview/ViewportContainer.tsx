@@ -48,7 +48,7 @@ export const ViewportContainer: React.FC<ViewportContainerProps> = ({
       <div
         id={exportId ?? viewportId}
         data-logical-width={effectiveWidth}
-        data-logical-height={autoHeight ? undefined : device.logicalHeight}
+        data-logical-height={device.logicalHeight}
         data-device-id={device.id}
         style={{
           width: `${effectiveWidth}px`,

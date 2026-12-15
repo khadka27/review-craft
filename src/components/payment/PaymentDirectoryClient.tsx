@@ -2,8 +2,8 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { getPlatformIcon } from "@/components/SocialMediaIcons";
-import { Search, X, CreditCard, ChevronRight, Globe, ShieldAlert } from "lucide-react";
+import { PlatformLogo } from "@/components/shared/PlatformLogo";
+import { Search, X, ChevronRight, Globe, ShieldAlert } from "lucide-react";
 
 export interface PaymentPlatformInfo {
   name: string;
@@ -159,10 +159,14 @@ export function PaymentDirectoryClient({
               <div className="p-5 relative z-10 flex flex-col h-full min-h-[205px] justify-between">
                 <div>
                   <div className="flex justify-between items-start mb-3">
-                    <div className="w-11 h-11 rounded-xl bg-[#0B0F14] border border-[#1E293B] flex items-center justify-center text-white overflow-hidden group-hover:scale-105 transition-transform duration-300">
-                      {getPlatformIcon(platform.slug, 26) || (
-                        <CreditCard className="w-5 h-5 text-blue-400" />
-                      )}
+                    <div className="flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300">
+                      <PlatformLogo
+                        platform={platform.slug}
+                        size={42}
+                        theme="dark"
+                        withContainer
+                        decorative
+                      />
                     </div>
                     <div className="flex flex-col items-end gap-1">
                       {platform.badge && (

@@ -1,5 +1,6 @@
 import React from "react";
 import { Apple } from "lucide-react";
+import { PlatformLogo } from "@/components/shared/PlatformLogo";
 
 interface IconProps {
   size?: number;
@@ -468,80 +469,14 @@ const STATIC_ICON_FACTORIES: Record<
 };
 
 export const getPlatformIcon = (platform: string, size = 20) => {
-  const iconProps = { size, className: "inline-block" };
-
-  const staticIconFactory = STATIC_ICON_FACTORIES[platform];
-  if (staticIconFactory) {
-    return staticIconFactory(iconProps);
-  }
-
-  switch (platform) {
-    case "reddit":
-      return <RedditIcon {...iconProps} />;
-    case "twitter":
-      return <TwitterIcon {...iconProps} />;
-    case "instagram":
-      return <InstagramIcon {...iconProps} />;
-    case "facebook":
-      return <FacebookIcon {...iconProps} />;
-    case "google":
-      return <GoogleIcon {...iconProps} />;
-    case "trustpilot":
-      return <TrustpilotIcon {...iconProps} />;
-    case "yelp":
-      return <YelpIcon {...iconProps} />;
-    case "amazon":
-      return <AmazonIcon {...iconProps} />;
-    case "youtube":
-      return <YoutubeIcon {...iconProps} />;
-    case "linkedin":
-      return <LinkedinIcon {...iconProps} />;
-    case "tiktok":
-      return <TiktokIcon {...iconProps} />;
-    case "discord":
-      return <DiscordIcon {...iconProps} />;
-    case "steam":
-      return <SteamIcon {...iconProps} />;
-    case "imdb":
-      return <ImdbIcon {...iconProps} />;
-    case "airbnb":
-      return <YelpIcon {...iconProps} />;
-    case "tripadvisor":
-      return <TrustpilotIcon {...iconProps} />;
-    case "shopify":
-      return <AmazonIcon {...iconProps} />;
-    case "playstore":
-      return <GoogleIcon {...iconProps} />;
-    case "fiverr":
-      return <LinkedinIcon {...iconProps} />;
-    case "booking":
-      return <TrustpilotIcon {...iconProps} />;
-    case "ecommerce":
-      return <AmazonIcon {...iconProps} />;
-    case "testimonial":
-      return <LinkedinIcon {...iconProps} />;
-    case "generic5star":
-    case "generic-5-star":
-      return <TrustpilotIcon {...iconProps} />;
-    case "generic1star":
-    case "generic-1-star":
-      return <YelpIcon {...iconProps} />;
-    case "clutch":
-      return <ClutchIcon {...iconProps} />;
-    case "bbb":
-      return <BBBIcon {...iconProps} />;
-    case "consumerreports":
-      return <ConsumerReportsIcon {...iconProps} />;
-    case "g2":
-      return <G2Icon {...iconProps} />;
-    case "capterra":
-      return <CapterraIcon {...iconProps} />;
-    case "angi":
-      return <AngiIcon {...iconProps} />;
-    default:
-      return null;
-  }
+  if (!platform) return null;
+  return <PlatformLogo platform={platform} size={size} theme="auto" decorative className="inline-block" />;
 };
+
+/* Legacy switch retained only for named receipt components below;
+   all dynamic lookups resolve through centralized PlatformLogo. */
+const _unusedFactoryRef = STATIC_ICON_FACTORIES;
+void _unusedFactoryRef;
 
 export const ClutchIcon = ({ size = 20, className = "" }: IconProps) => (
   <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
