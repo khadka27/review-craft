@@ -19,8 +19,12 @@ export const UpiReceipt = ({ data }: { data: TransactionData }) => {
       {/* UPI Header */}
       <div className="bg-gradient-to-r from-indigo-600 to-blue-700 p-4 pt-9 pb-5 flex justify-between items-center shadow-lg">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center backdrop-blur-sm">
-            <span className="text-lg font-black text-white">₹</span>
+          <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center p-1.5 shadow-sm">
+            <img
+              src="/brands/payments/upi.svg"
+              alt="UPI"
+              className="w-full h-full object-contain"
+            />
           </div>
           <div>
             <div className="text-white font-bold text-lg">BHIM UPI</div>

@@ -46,8 +46,14 @@ export const PhonePeNewReceipt = ({ data }: { data: TransactionData }) => {
       {/* ── Header ── */}
       <div style={{ background: "linear-gradient(135deg,#5f259f 0%,#7b2cbf 100%)", padding: "32px 16px 14px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <div style={{ width: 34, height: 34, background: "white", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <span style={{ fontSize: 16, fontWeight: 900, color: "#5f259f", fontFamily: "serif" }}>Pe</span>
+          <div style={{ width: 34, height: 34, background: "white", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", padding: 4 }}>
+            <img
+              src="/brands/payments/phonepe.svg"
+              alt="PhonePe"
+              width={26}
+              height={26}
+              style={{ width: 26, height: 26, objectFit: "contain" }}
+            />
           </div>
           <span style={{ color: "white", fontWeight: 800, fontSize: 18, letterSpacing: -0.3 }}>PhonePe</span>
         </div>

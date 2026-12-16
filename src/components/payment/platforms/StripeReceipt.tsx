@@ -12,12 +12,15 @@ export const StripeReceipt = ({ data }: { data: TransactionData }) => {
 
       {/* ── Stripe purple gradient top ── */}
       <div style={{ background: "linear-gradient(135deg, #635bff 0%, #0a2540 100%)", padding: "34px 24px 20px" }}>
-        {/* Stripe "S" logo */}
-        <div style={{ marginBottom: 16 }}>
-          <svg width="44" height="44" viewBox="0 0 44 44">
-            <rect width="44" height="44" rx="8" fill="rgba(255,255,255,0.15)" />
-            <text x="10" y="32" fontSize="26" fontWeight="900" fill="white" fontFamily="Arial">S</text>
-          </svg>
+        {/* Official Stripe SVG mark */}
+        <div style={{ marginBottom: 16, display: "inline-flex", alignItems: "center", justifyContent: "center", background: "white", borderRadius: 8, padding: "6px 10px" }}>
+          <img
+            src="/brands/payments/stripe.svg"
+            alt="Stripe"
+            width={62}
+            height={26}
+            style={{ width: 62, height: 26, objectFit: "contain" }}
+          />
         </div>
         <p style={{ color: "rgba(255,255,255,0.7)", fontSize: 12, margin: "0 0 4px", letterSpacing: 0.5 }}>Stripe, Inc.</p>
         <p style={{ color: "white", fontSize: 18, fontWeight: 600, margin: "0 0 6px" }}>Payment receipt</p>

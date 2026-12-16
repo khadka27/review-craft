@@ -26,13 +26,15 @@ export const CashAppReceipt = ({ data }: { data: TransactionData }) => {
       {/* ── Header ── */}
       <div style={{ padding: "32px 20px 10px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          {/* Cash App logo - "$" in white box */}
-          <div style={{ width: 34, height: 34, background: "white", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-              <path d="M12 1v2M12 21v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M1 12h2M21 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="#00D64F" strokeWidth="2.5" strokeLinecap="round"/>
-              <text x="7" y="17" fontSize="12" fontWeight="900" fill="#00D64F" fontFamily="Arial">$</text>
-            </svg>
-            <span style={{ color: "#00D64F", fontWeight: 900, fontSize: 18, lineHeight: 1 }}>$</span>
+          {/* Official Cash App SVG mark */}
+          <div style={{ width: 34, height: 34, background: "white", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", padding: 3 }}>
+            <img
+              src="/brands/payments/cashapp.svg"
+              alt="Cash App"
+              width={28}
+              height={28}
+              style={{ width: 28, height: 28, objectFit: "contain" }}
+            />
           </div>
           <span style={{ color: "white", fontWeight: 900, fontSize: 20, letterSpacing: -0.5 }}>Cash App</span>
         </div>

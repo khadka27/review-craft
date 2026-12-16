@@ -49,8 +49,12 @@ export const PhonePeReceipt = ({ data }: { data: TransactionData }) => {
               {data.timestamp || "18 Aug 2026, 10:44 AM"}
             </div>
           </div>
-          <div className="w-8 h-8 rounded-full bg-[#5f259f] flex items-center justify-center text-white font-extrabold text-xs shadow-sm flex-shrink-0">
-            पे
+          <div className="w-9 h-9 rounded-full bg-white flex items-center justify-center p-1 shadow-sm flex-shrink-0">
+            <img
+              src="/brands/payments/phonepe.svg"
+              alt="PhonePe"
+              className="w-full h-full object-contain"
+            />
           </div>
         </div>
 

@@ -53,11 +53,14 @@ export const VenmoReceipt = ({ data }: { data: TransactionData }) => {
 
       {/* ── Venmo blue header ── */}
       <div style={{ background: "#008CFF", padding: "32px 16px 14px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <div style={{ width: 28, height: 28, background: "white", borderRadius: 7, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 1px 3px rgba(0,0,0,0.1)" }}>
-            <span style={{ color: "#008CFF", fontWeight: 900, fontSize: 17, lineHeight: 1 }}>V</span>
-          </div>
-          <span style={{ color: "white", fontWeight: 700, fontSize: 18, letterSpacing: -0.3 }}>venmo</span>
+        <div style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", background: "white", borderRadius: 8, padding: "5px 10px", boxShadow: "0 1px 3px rgba(0,0,0,0.1)" }}>
+          <img
+            src="/brands/payments/venmo.svg"
+            alt="Venmo"
+            width={72}
+            height={20}
+            style={{ width: 72, height: 20, objectFit: "contain" }}
+          />
         </div>
         <MoreHorizontalIcon size={22} color="rgba(255,255,255,0.95)" />
       </div>

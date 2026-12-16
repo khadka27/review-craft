@@ -46,9 +46,14 @@ export const PaytmReceipt = ({ data }: { data: TransactionData }) => {
 
       {/* ── Paytm Top Nav ── */}
       <div style={{ backgroundColor: "#002970", padding: "32px 16px 14px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <div style={{ fontSize: 22, fontWeight: 900, fontFamily: "Arial, sans-serif", letterSpacing: "-0.5px", display: "flex", alignItems: "center" }}>
-          <span style={{ color: "#00baf2" }}>Pay</span>
-          <span style={{ color: "white" }}>tm</span>
+        <div style={{ backgroundColor: "white", borderRadius: 8, padding: "4px 10px", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+          <img
+            src="/brands/payments/paytm.svg"
+            alt="Paytm"
+            width={56}
+            height={20}
+            style={{ width: 56, height: 20, objectFit: "contain" }}
+          />
         </div>
         <div style={{ width: 28, height: 28, borderRadius: "50%", background: "rgba(255,255,255,0.15)", display: "flex", alignItems: "center", justifyContent: "center" }}>
           <XIcon size={16} color="white" />
