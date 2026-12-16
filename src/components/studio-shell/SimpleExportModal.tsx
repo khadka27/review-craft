@@ -81,6 +81,9 @@ export const SimpleExportModal: React.FC<SimpleExportModalProps> = ({
       format: "png",
       pixelRatio: 1,
       disclosureMode: isFinancialSandbox ? "footer" : disclosureMode,
+      disclosureText: isFinancialSandbox
+        ? "FICTIONAL FINANCIAL SANDBOX • DEMO ONLY"
+        : undefined,
     })
       .then((res) => {
         if (active) {

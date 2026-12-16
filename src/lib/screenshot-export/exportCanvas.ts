@@ -150,14 +150,24 @@ async function prepareLogicalClone(
     options.disclosureMode === "footer" &&
     !clone.querySelector('[data-disclosure-bar="true"]')
   ) {
+    clone.style.height = "auto";
+    if (attrHeight > 0) {
+      clone.style.minHeight = `${logicalHeight}px`;
+    }
+    clone.style.display = "flex";
+    clone.style.flexDirection = "column";
+
     const footer = document.createElement("div");
+    footer.setAttribute("data-disclosure-bar", "true");
     footer.style.width = "100%";
-    footer.style.padding = "6px 12px";
+    footer.style.flexShrink = "0";
+    footer.style.padding = "7px 12px";
     footer.style.backgroundColor = "#f1f5f9";
     footer.style.color = "#475569";
     footer.style.borderTop = "1px solid #cbd5e1";
     footer.style.fontSize = "10px";
     footer.style.fontWeight = "600";
+    footer.style.letterSpacing = "0.02em";
     footer.style.textAlign = "center";
     footer.textContent = options.disclosureText;
     clone.appendChild(footer);
@@ -334,7 +344,13 @@ export async function exportCanvasToFile(request: CanvasExportRequest): Promise<
 
 export async function copyCanvasToClipboard(
   elementId: string,
-  options: { includeExif?: boolean; isMobile?: boolean; pixelRatio?: 1 | 2 | 3 | 4 } = {}
+  options: {
+    includeExif?: boolean;
+    isMobile?: boolean;
+    pixelRatio?: 1 | 2 | 3 | 4;
+    disclosureMode?: DisclosureMode;
+    disclosureText?: string;
+  } = {}
 ): Promise<boolean> {
   try {
     const result = await renderLogicalCanvasDataUrl({
@@ -343,7 +359,8 @@ export async function copyCanvasToClipboard(
       pixelRatio: options.pixelRatio ?? 2,
       includeExif: options.includeExif,
       isMobile: options.isMobile,
-      disclosureMode: "clean",
+      disclosureMode: options.disclosureMode ?? "clean",
+      disclosureText: options.disclosureText,
     });
 
     const res = await fetch(result.dataUrl);

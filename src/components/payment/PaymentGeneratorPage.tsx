@@ -160,8 +160,9 @@ export function PaymentGeneratorPage({
         transparentBackground: config.transparentBackground,
         customWidth: config.customWidth,
         customHeight: config.customHeight,
-        disclosureMode: config.disclosureMode,
-        disclosureText: "FICTIONAL FINANCIAL SANDBOX •  DEMO ONLY",
+        disclosureMode:
+          config.disclosureMode === "clean" ? "footer" : config.disclosureMode,
+        disclosureText: "FICTIONAL FINANCIAL SANDBOX • DEMO ONLY",
         includeExif: config.includeExif,
         isMobile: true,
       });
@@ -176,6 +177,8 @@ export function PaymentGeneratorPage({
     const ok = await copyCanvasToClipboard("payment-receipt-capture", {
       isMobile: true,
       pixelRatio: 2,
+      disclosureMode: "footer",
+      disclosureText: "FICTIONAL FINANCIAL SANDBOX • DEMO ONLY",
     });
     if (ok) success("Copied PNG to clipboard!");
     else toastError("Clipboard access denied.");
@@ -406,7 +409,6 @@ export function PaymentGeneratorPage({
             canUndo={past.length > 0}
             canRedo={future.length > 0}
             exportElementId="payment-receipt-capture"
-            disclosureLabel="FICTIONAL FINANCIAL SANDBOX •  DEMO ONLY"
             activeTab={activeTab}
             onActiveTabChange={setActiveTab}
             onOpenPlatformSwitcher={() => setCommandOpen(true)}
