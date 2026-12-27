@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { detectLocaleFromPathname } from "@/lib/seo/i18n-routes";
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const locale = detectLocaleFromPathname(req.nextUrl.pathname);
   const requestHeaders = new Headers(req.headers);
   requestHeaders.set("x-rc-locale", locale);

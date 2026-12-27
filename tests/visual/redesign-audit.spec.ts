@@ -280,6 +280,7 @@ test.describe("Redesigned Editor Multi-Viewport Screenshot & UX Audit", () => {
   test("verifies authentic local brand logos across mega menus, directory, studio dialog, home, and mobile nav", async ({
     page,
   }) => {
+    test.setTimeout(90_000);
     // 1. Static asset integrity check: every /brands/* path in registry exists on disk
     const brandsTs = fs.readFileSync(
       path.join(process.cwd(), "src/config/platform-brands.ts"),
@@ -377,7 +378,8 @@ test.describe("Redesigned Editor Multi-Viewport Screenshot & UX Audit", () => {
 
     // 5. Mobile navigation drawer (390px)
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/home", { waitUntil: "domcontentloaded" });
+    await page.goto("/home", { waitUntil: "networkidle" });
+    await expect(page.locator('[data-studio-ready="true"]')).toBeVisible();
     await page.getByRole("button", { name: "Open main menu" }).click();
     await page.getByRole("button", { name: "Chat Platforms" }).click();
     await page.waitForTimeout(250);
