@@ -3,8 +3,8 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
-import { AdsterraSmartlink } from "@/components/AdUnit";
 import { FOOTER_LEGAL_LINKS } from "@/config/footer-navigation";
+import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 
 export const FooterLegalBar: React.FC = () => {
   const currentYear = new Date().getFullYear();
@@ -25,9 +25,12 @@ export const FooterLegalBar: React.FC = () => {
 
       {/* Bottom Utility Row */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 text-[12.5px] text-[#85858F]">
-        <span suppressHydrationWarning={true}>
-          © {currentYear} ReviewCraft. All rights reserved.
-        </span>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+          <span suppressHydrationWarning={true}>
+            © {currentYear} ReviewCraft. All rights reserved.
+          </span>
+          <LanguageSwitcher />
+        </div>
 
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           {FOOTER_LEGAL_LINKS.map((link) => (
@@ -47,8 +50,6 @@ export const FooterLegalBar: React.FC = () => {
           >
             Cookie settings
           </button>
-
-          <AdsterraSmartlink className="text-[#A1A1AA] hover:text-[#FAFAFA] no-underline text-[12.5px]" />
 
           <button
             type="button"

@@ -1,27 +1,42 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ShieldCheck, BookOpen, Scale, CheckCircle2, Globe } from "lucide-react";
-import AdUnit from "@/components/AdUnit";
+import { buildCanonicalUrl, safeJsonLd } from "@/lib/seo/site";
 
 export const metadata: Metadata = {
   title: "Editorial Policy & Review Integrity Standards | ReviewCraft",
   description:
-    "How ReviewCraft designs  UI/UX prototyping documentation, verifies FTC, UK CMA, Canadian, and Australian ACCC compliance guidance, and separates simulated design mockups from deceptive practices.",
+    "How ReviewCraft designs UI/UX prototyping documentation, verifies FTC, UK CMA, Canadian, and Australian ACCC compliance guidance, and separates simulated design mockups from deceptive practices.",
   openGraph: {
     title: "Editorial Policy & Review Integrity Standards | ReviewCraft",
     description:
       "ReviewCraft editorial standards covering accurate UX documentation, accessibility QA, and international consumer-protection alignment.",
-    url: "/editorial-policy",
+    url: buildCanonicalUrl("/editorial-policy"),
     type: "website",
   },
   alternates: {
-    canonical: "/editorial-policy",
+    canonical: buildCanonicalUrl("/editorial-policy"),
   },
 };
 
 export default function EditorialPolicyPage() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${buildCanonicalUrl("/editorial-policy")}#webpage`,
+    url: buildCanonicalUrl("/editorial-policy"),
+    name: "Editorial Policy & Review Integrity Standards",
+    description:
+      "Editorial quality, UX accuracy, accessibility QA, and anti-deception standards published by ReviewCraft.",
+    isPartOf: { "@id": `${buildCanonicalUrl("/")}#website` },
+  };
+
   return (
     <div className="min-h-screen bg-[#F8FAFC] py-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }}
+      />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 font-semibold text-xs uppercase tracking-wider mb-4">
@@ -31,11 +46,9 @@ export default function EditorialPolicyPage() {
             Editorial Policy &amp; Review Integrity Standards
           </h1>
           <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
-            How ReviewCraft researches, writes, updates, and safeguards UI/UX prototyping tools and  guides for designers, developers, and educators.
+            How ReviewCraft researches, writes, updates, and safeguards UI/UX prototyping tools and ethical design guides for designers, developers, and educators.
           </p>
         </div>
-
-        <AdUnit variant="banner" />
 
         <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 sm:p-10 space-y-8 text-gray-700 leading-7">
           <section>
@@ -45,7 +58,7 @@ export default function EditorialPolicyPage() {
             </h2>
             <p className="mb-3">
               Every template, example gallery, and article on ReviewCraft is created strictly for{" "}
-              <strong>UI/UX wireframing, frontend component testing, accessibility QA, client presentations, and  training</strong>. We explicitly reject publishing simulated feedback onto live merchant profiles, app stores, marketplace listings, or consumer directories.
+              <strong>UI/UX wireframing, frontend component testing, accessibility QA, client presentations, and ethical training</strong>. We explicitly reject publishing simulated feedback onto live merchant profiles, app stores, marketplace listings, or consumer directories.
             </p>
             <p>
               To preserve clarity for product teams across international jurisdictions, our guides reference primary regulatory guidance rather than vague summaries:
@@ -89,8 +102,8 @@ export default function EditorialPolicyPage() {
                   desc: "Templates describe layout anatomy objectively without claiming affiliation with Google, Amazon, Meta, Trustpilot, or payment networks.",
                 },
                 {
-                  title: "Scheduled Content Audits",
-                  desc: "Each guide displays an explicit revision date and is updated when UI patterns or regulatory guidance changes.",
+                  title: "Meaningful Freshness Policy",
+                  desc: "Each guide displays an explicit revision date and is updated only when UI patterns, accessibility guidance, or consumer rules materially change—never via synthetic date bumping.",
                 },
               ].map((item) => (
                 <div key={item.title} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
@@ -136,8 +149,6 @@ export default function EditorialPolicyPage() {
             </p>
           </section>
         </div>
-
-        <AdUnit variant="native" className="mt-8" />
       </div>
     </div>
   );

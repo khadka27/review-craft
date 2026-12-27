@@ -3,7 +3,6 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight, ArrowUpDown } from "lucide-react";
-import AdUnit from "@/components/AdUnit";
 import { PlatformLogo } from "@/components/shared/PlatformLogo";
 import { ArticleSearch, matchesEditorialQuery, type EditorialHubItem } from "./ArticleSearch";
 import { ArticleCard, FeaturedArticle } from "./ArticleCards";
@@ -126,9 +125,6 @@ export const EditorialDirectoryHub: React.FC<EditorialDirectoryHubProps> = ({
 
       {/* Main Content Container */}
       <main className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
-        {/* Ad Slot clearly separated above articles */}
-        <AdUnit variant="banner" />
-
         {/* Horizontal Category Navigation + Sort */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E4E4E7] pb-3">
           <div
@@ -321,8 +317,6 @@ export const EditorialDirectoryHub: React.FC<EditorialDirectoryHubProps> = ({
             ))}
           </div>
         </section>
-
-        <AdUnit variant="native" />
       </main>
     </div>
   );

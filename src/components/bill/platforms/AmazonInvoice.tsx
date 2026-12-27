@@ -43,7 +43,7 @@ export const AmazonInvoice = ({ data }: AmazonInvoiceProps) => {
       {/* Header section */}
       <div className="flex justify-between items-start border-b border-gray-300 pb-4 mb-4">
         <div>
-          <h1 className="text-xl font-bold text-gray-800">Final Details for Order #{data.orderId}</h1>
+          <h2 className="text-xl font-bold text-gray-800">Final Details for Order #{data.orderId}</h2>
           <p className="text-gray-500 text-xs mt-1">Print this page for your records.</p>
         </div>
         <div className="flex flex-col items-end">

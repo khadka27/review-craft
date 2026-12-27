@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { GUIDES } from "@/lib/guides-data";
 import { EditorialDirectoryHub } from "@/components/editorial/hub/EditorialDirectoryHub";
 import type { EditorialHubItem } from "@/components/editorial/hub/ArticleSearch";
+import { getSiteOrigin, safeJsonLd } from "@/lib/seo/site";
 
 export const metadata: Metadata = {
   title: "UI Design Guides – Review Mockups, Chat UI & Accessibility | ReviewCraft",
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 export default function GuidesHubPage() {
-  const canonicalBase = "https://www.fakereviewgenerator.com";
+  const canonicalBase = getSiteOrigin();
 
   const hubItems: EditorialHubItem[] = GUIDES.map((g, idx) => ({
     slug: g.slug,
@@ -75,7 +76,7 @@ export default function GuidesHubPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
       <EditorialDirectoryHub
         breadcrumbLabel="Guides"

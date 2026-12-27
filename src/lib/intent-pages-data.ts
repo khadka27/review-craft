@@ -12,11 +12,14 @@ export interface IntentPageConfig {
   slug: IntentSlug;
   initialPlatform: Platform;
   lockPlatform?: boolean;
+  initialSample?: Partial<ReviewData>;
   seoTitle: string;
   seoDescription: string;
   badge: string;
   h1: string;
   heroDescription: string;
+  steps?: { title: string; detail: string }[];
+  designTip?: string;
   overviewHeading: string;
   overviewParagraphs: string[];
   checklistHeading: string;
@@ -25,17 +28,47 @@ export interface IntentPageConfig {
   faqs: { q: string; a: string }[];
 }
 
+import type { ReviewData } from "@/types/review";
+
 export const INTENT_PAGES: Record<IntentSlug, IntentPageConfig> = {
   "review-card-generator": {
     slug: "review-card-generator",
-    initialPlatform: "google",
-    seoTitle: "Review Card Generator - Free Customer Feedback UI Mockups | ReviewCraft",
+    initialPlatform: "ecommerce",
+    initialSample: {
+      id: "sample-review-card-long",
+      name: "Alexandria Hayes (Sample)",
+      username: "alexandria.qa",
+      title: "Sample: Compact travel keyboard holds up well during long QA sprints",
+      content:
+        "Fictional product feedback sample for testing multi-line wrapping: scissor switches feel consistent across long writing sessions, Bluetooth pairing stays steady between laptop and tablet, and matte keycaps resist smudges without glare under bright studio lighting.",
+      rating: 4,
+      likes: 18,
+      replies: 2,
+      shares: 1,
+    },
+    seoTitle: "Review Card Generator for Web and Mobile | ReviewCraft",
     seoDescription:
-      "Design realistic customer review card mockups in seconds. Customise avatars, star ratings, titles, badges, and mobile/desktop layouts for Figma, React, and decks.",
+      "Design neutral review cards and customer feedback mockups for web, mobile, and Figma wireframes. Test names, star ratings, and multi-line text wrapping cleanly.",
     badge: "UI Component Prototyping",
-    h1: "Review Card Generator for Web, Mobile & Figma Mockups",
+    h1: "Design a review card for web or mobile",
     heroDescription:
-      "Create clean, realistic customer review cards across 50+ UI styles in your browser. Ideal for landing page wireframes, React component QA, and client presentations.",
+      "Build neutral, customizable review card mockups in your browser to test reviewer names, star ratings, timestamps, and multi-line text wrapping across desktop and mobile frames.",
+    steps: [
+      {
+        title: "Customize sample fields in Content",
+        detail: "Edit the reviewer name, headline, star rating, and long/short feedback copy.",
+      },
+      {
+        title: "Test themes & breakpoints in Device",
+        detail: "Toggle Light/Dark mode and switch between Mobile (390px) and Desktop frames.",
+      },
+      {
+        title: "Download clean exports",
+        detail: "Open Export to save PNG, JPEG, or WebP prototypes for wireframes or QA reviews.",
+      },
+    ],
+    designTip:
+      "Always pair star icons with a numeric rating (e.g. 4.0 / 5) and test hyphenated surnames at 320px width to catch header overflow early.",
     overviewHeading: "Why Build Review Cards Before Live Reviews Arrive?",
     overviewParagraphs: [
       "Using generic Lorem ipsum placeholders hides real wrapping issues inside review cards: overflowing reviewer names, cramped rating badges on 390px screens, and unpredictable vertical card heights when customer photos are present.",
@@ -61,9 +94,9 @@ export const INTENT_PAGES: Record<IntentSlug, IntentPageConfig> = {
       },
     ],
     relatedLinks: [
-      { label: "Review UI Design & Testing Pillar", href: "/guides/review-ui-design-testing-guide", tag: "Pillar Guide" },
-      { label: "Build a Review Card in React", href: "/guides/build-review-card-component-react", tag: "React Guide" },
-      { label: "Customer Review Card: 20 UX Patterns", href: "/guides/customer-review-card-ux-patterns", tag: "UX Patterns" },
+      { label: "How to Test a Review Card on Mobile", href: "/guides/how-to-test-a-review-card-on-mobile", tag: "Mobile QA" },
+      { label: "Sample Review Text for UI Testing", href: "/guides/sample-review-text-for-ui-testing", tag: "Fixtures" },
+      { label: "Review Card QA Matrix", href: "/review-design-system", tag: "Design System" },
     ],
     faqs: [
       {
@@ -84,13 +117,41 @@ export const INTENT_PAGES: Record<IntentSlug, IntentPageConfig> = {
     slug: "google-review-mockup",
     initialPlatform: "google",
     lockPlatform: true,
-    seoTitle: "Google Review Mockup Generator - Local Business & Maps UI | ReviewCraft",
+    initialSample: {
+      id: "sample-google-cafe",
+      name: "Hannah Reid (Sample)",
+      username: "Local Guide · Fictional Sample",
+      title: "",
+      content:
+        "Fictional café sample: Stopped into Corner Roastery & Bakehouse before the morning train—bright window seating, quick espresso counter service, and fresh cardamom buns.",
+      rating: 5,
+      likes: 6,
+      replies: 1,
+      shares: 0,
+    },
+    seoTitle: "Google Review Mockup Generator | ReviewCraft",
     seoDescription:
-      "Create Google-style review card mockups for local service wireframes, agency pitch decks, and mobile Maps UI testing. Free browser-based PNG/JPEG export.",
+      "Preview a fictional Maps-style Google review card for local service wireframes, agency mockups, and mobile UI layout testing. Free in your browser.",
     badge: "Google Maps & GBP UI",
-    h1: "Google Review Mockup Generator for Wireframes & Agency Decks",
+    h1: "Preview a Google-style review card",
     heroDescription:
-      "Prototype authentic Google Business Profile & Maps review cards with Local Guide tags, star ratings, photo strips, and mobile/desktop framing-for UX design and demos.",
+      "Customize a clearly fictional Maps-style local business review card with Local Guide metadata, star ratings, optional photo thumbnails, and light or dark mode previews.",
+    steps: [
+      {
+        title: "Adjust local business sample details",
+        detail: "Update the reviewer name, Local Guide line, and short place-visit summary.",
+      },
+      {
+        title: "Toggle single card or rating badge",
+        detail: "Inspect spacing in single-review mode or compact summary widget mode.",
+      },
+      {
+        title: "Verify mobile framing & export",
+        detail: "Check 390px phone wrapping and export clean PNG, JPEG, or WebP prototypes.",
+      },
+    ],
+    designTip:
+      "Maps-style reviews omit separate headlines—verify the 5-star row sits cleanly between reviewer metadata and the opening sentence on 390px viewports.",
     overviewHeading: "Prototyping Google Business Profile Card Layouts",
     overviewParagraphs: [
       "Google review cards omit separate headlines and open directly with reviewer identity, Local Guide metadata, five gold stars, relative timing, and multi-line review body-making accurate vertical spacing crucial on local service websites.",
@@ -138,13 +199,42 @@ export const INTENT_PAGES: Record<IntentSlug, IntentPageConfig> = {
   "testimonial-card-generator": {
     slug: "testimonial-card-generator",
     initialPlatform: "testimonial",
-    seoTitle: "Testimonial Card Generator - SaaS Social Proof UI Mockups | ReviewCraft",
+    lockPlatform: true,
+    initialSample: {
+      id: "sample-testimonial-saas",
+      name: "Maya Patel (Sample)",
+      username: "Product Operations Lead, Northwind Ops",
+      title: "Sample: Cleaner pricing page handoffs",
+      content:
+        "\"Replacing placeholder text with realistic two-line customer quotes helped our team balance card heights across our three-column SaaS pricing grid.\"",
+      rating: 5,
+      likes: 0,
+      replies: 0,
+      shares: 0,
+    },
+    seoTitle: "Testimonial Card Generator for Landing Pages | ReviewCraft",
     seoDescription:
-      "Build clean B2B SaaS & agency testimonial card mockups for pricing pages, hero banners, and Figma wireframes. Editable avatars, roles, quotes & star cards.",
+      "Design brand-neutral testimonial cards with quote, role attribution, and high-contrast typography for SaaS landing pages and wireframes.",
     badge: "SaaS & Agency Wireframing",
-    h1: "Testimonial Card Generator for SaaS Pricing & Landing Pages",
+    h1: "Design a testimonial card for a landing page",
     heroDescription:
-      "Design polished brand-neutral customer testimonial cards and 5-star praise blocks to prototype pricing pages, hero social proof sections, and client case study layouts.",
+      "Prototype a clean quote, author role, and attribution card for SaaS pricing pages, hero proof sections, and UI design systems without third-party platform chrome.",
+    steps: [
+      {
+        title: "Enter quote & role attribution",
+        detail: "Edit the sample two-line quote, author name, and role/company subtitle in Content.",
+      },
+      {
+        title: "Inspect dark & light contrast",
+        detail: "Preview subtitle legibility against white and dark surfaces using Design mode.",
+      },
+      {
+        title: "Export for Figma or React QA",
+        detail: "Download high-resolution PNG/WebP assets or compare grid heights visually.",
+      },
+    ],
+    designTip:
+      "Keep SaaS landing page quotes around 20–35 words so 3-column desktop grids stay visually aligned without oversized vertical gaps.",
     overviewHeading: "Clean Social Proof Architecture Without Third-Party Noise",
     overviewParagraphs: [
       "SaaS marketing sites and B2B agencies frequently prefer brand-neutral testimonial cards that match their own Tailwind or Figma design tokens cleanly without third-party platform chrome.",
@@ -170,9 +260,9 @@ export const INTENT_PAGES: Record<IntentSlug, IntentPageConfig> = {
       },
     ],
     relatedLinks: [
-      { label: "Ethical Social Proof Guidelines", href: "/guides/ethical-social-proof", tag: "Compliance" },
+      { label: "Design a SaaS Testimonial Section", href: "/guides/how-to-design-a-saas-testimonial-section", tag: "SaaS UI" },
       { label: "Simulated Reviews Safely in Prototypes", href: "/guides/simulated-reviews-ui-prototypes", tag: "Safety Guide" },
-      { label: "Social Proof Design Principles", href: "/guides/social-proof-design", tag: "UI Hierarchy" },
+      { label: "Ethical Social Proof Guidelines", href: "/guides/ethical-social-proof", tag: "Compliance" },
     ],
     faqs: [
       {

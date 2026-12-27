@@ -1,14 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import Script from "next/script";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ToastProvider } from "@/components/ui/Toast";
 import { AuthProvider } from "@/components/auth/AuthProvider";
-import AdsterraScript from "@/components/auth/AdsterraScript";
 import ConsentBanner from "@/components/ConsentBanner";
 import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/auth";
+import { getSiteOrigin, getVerificationMetadata } from "@/lib/seo/site";
+import { DEFAULT_LOCALE, SITE_LOCALES, type SiteLocale } from "@/lib/seo/i18n-routes";
 import "./globals.css";
 
 const inter = Inter({
@@ -26,14 +27,18 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
+const siteOrigin = getSiteOrigin();
+const verificationMeta = getVerificationMetadata();
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.fakereviewgenerator.com"),
+  metadataBase: new URL(siteOrigin),
   title: {
-    default: "Review Mockup & Social Proof UI Prototype Generator | ReviewCraft",
+    default: "Review Mockup Generator for UI Design | ReviewCraft",
     template: "%s | ReviewCraft",
   },
   description:
-    "Design realistic review interface mockups, social proof prototypes, and feedback component visuals for UI/UX testing, client presentations, product demos, and  projects.",
+    "Build fictional review cards and testimonial layouts for prototypes, client presentations and UI tests directly in your browser.",
+  ...(verificationMeta ? { verification: verificationMeta } : {}),
   keywords: [
     "review UI mockup generator",
     "Google review mockup generator",
@@ -85,13 +90,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Review Mockup & Social Proof UI Prototype Generator | ReviewCraft",
+    title: "Review Mockup Generator for UI Design | ReviewCraft",
     description:
-      "Design realistic review interface mockups and social proof prototypes for UI design, client presentations, and  projects.",
+      "Build fictional review cards and testimonial layouts for prototypes, client presentations and UI tests.",
     images: ["/logo/logo.png"],
-  },
-  alternates: {
-    canonical: "/",
   },
 };
 
@@ -101,9 +103,11 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const gaId = process.env.NEXT_PUBLIC_GA_ID || "G-JF87FG7JXT";
-  const popunderSrc =
-    process.env.NEXT_PUBLIC_ADSTERRA_POPUNDER_SRC ||
-    "https://abscloud.org/1/c0ba800ff5ac25e684fb042595b19e27";
+
+  // Resolve current route locale set by middleware for accurate <html lang>
+  const headerStore = await headers();
+  const rawLocale = headerStore.get("x-rc-locale") as SiteLocale | null;
+  const htmlLang = rawLocale && SITE_LOCALES[rawLocale]?.published ? rawLocale : DEFAULT_LOCALE;
 
   // Check personal admin authentication status from session cookie on the server
   const cookieStore = await cookies();
@@ -113,7 +117,7 @@ export default async function RootLayout({
 
   return (
     <html
-      lang="en"
+      lang={htmlLang}
       data-ad-free={isAuthenticated ? "true" : undefined}
       className={isAuthenticated ? "ad-free-mode" : ""}
     >
@@ -139,15 +143,6 @@ export default async function RootLayout({
             }),
           }}
         />
-
-        {/* Adsterra Popunder (right before </head>, suppressed in Personal Ad-Free Mode) */}
-        {!isAuthenticated && popunderSrc && (
-          <script
-            async
-            data-cfasync="false"
-            src={popunderSrc}
-          />
-        )}
       </head>
       <body className={inter.className} suppressHydrationWarning={true}>
         <AuthProvider
@@ -189,9 +184,6 @@ export default async function RootLayout({
 
             {/* US Consent Banner / Consent Mode v2 */}
             <ConsentBanner />
-
-            {/* Adsterra Social Bar right above closing </body> (suppressed in Personal Ad-Free Mode) */}
-            <AdsterraScript />
           </ToastProvider>
         </AuthProvider>
       </body>

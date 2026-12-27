@@ -24,7 +24,6 @@ import type { ExportOptionsConfig, PresentationMode } from "@/types/editor";
 import type { SeoPlatformContent } from "@/content/types";
 import { PlatformSeoSection, buildPlatformJsonLd } from "@/components/seo/PlatformSeoSection";
 import { useToast } from "@/components/ui/Toast";
-import AdUnit from "@/components/AdUnit";
 import { trackChatGenerate, trackExportDownload, trackOutboundTemplateClick } from "@/utils/analytics";
 import { WhatsAppChat } from "./platforms/WhatsAppChat";
 import { MessengerChat } from "./platforms/MessengerChat";
@@ -408,12 +407,6 @@ export function ChatGeneratorPage({
         onExport={handleExport}
         onCopyPng={handleCopy}
       />
-
-      {/* Below-the-Fold Adsterra Placements */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <AdUnit variant="native" className="mb-6" />
-        <AdUnit variant="banner-300x250" />
-      </div>
 
       {seoContent && (
         <PlatformSeoSection

@@ -38,23 +38,45 @@ import {
   trackPlatformSwitch,
   trackGenerateReview,
   trackCustomizeReview,
-  trackOutboundTemplateClick,
+  trackEditorStart,
+  trackSampleLoaded,
+  trackExportDownload,
 } from "@/utils/analytics";
+import { buildCanonicalUrl, safeJsonLd } from "@/lib/seo/site";
 import { adaptReviewSeoContent } from "@/lib/platform-content-adapter";
 import { PlatformContent } from "@/components/platform-content/PlatformContent";
 import type { PlatformSeoContent } from "@/lib/platform-seo-data";
 import { useToast } from "@/components/ui/Toast";
-import AdUnit from "@/components/AdUnit";
+
+export interface EditorUiLabels {
+  fillSample?: string;
+  randomize?: string;
+  authorName?: string;
+  usernameRole?: string;
+  rating?: string;
+  headlineTitle?: string;
+  bodyLabel?: string;
+  likes?: string;
+  replies?: string;
+  shares?: string;
+  loadExample?: string;
+  largeTextQa?: string;
+  sharePreset?: string;
+  templateBadge?: string;
+}
 
 interface ReviewGeneratorPageProps {
   initialPlatform?: Platform;
   lockPlatform?: boolean;
   hideHero?: boolean;
-  hideAds?: boolean;
   containerMaxWidthClass?: string;
   pageViewName?: string;
   heroTitle?: string;
   heroDescription?: string;
+  initialReviewData?: Partial<ReviewData>;
+  draftStorageKey?: string;
+  localeCode?: string;
+  uiLabels?: EditorUiLabels;
   theme?: {
     pageGradient: string;
     heroGradient: string;
@@ -118,11 +140,14 @@ export function ReviewGeneratorPage({
   initialPlatform = "reddit",
   lockPlatform = false,
   hideHero = false,
-  hideAds = false,
   containerMaxWidthClass = "max-w-7xl",
   pageViewName = "home_review_generator",
   heroTitle = "Create Review & Social Proof UI Mockups in Seconds",
   heroDescription = "Design realistic interface prototypes for presentations, product demos, landing pages, usability testing, and creative projects - without representing simulated content as genuine customer feedback.",
+  initialReviewData,
+  draftStorageKey,
+  localeCode = "en",
+  uiLabels,
   theme,
   platformCategory,
   features,
@@ -144,32 +169,39 @@ export function ReviewGeneratorPage({
   const [past, setPast] = useState<ReviewData[]>([]);
   const [future, setFuture] = useState<ReviewData[]>([]);
 
-  const [reviewData, setReviewData] = useState<ReviewData>({
-    id: "initial-review-1",
-    name: "Alex Vance",
-    username: "alexvance",
-    avatar: "/images/default-avatar.svg",
-    gender: "random",
+  const baseInitialState: ReviewData = {
+    id: initialReviewData?.id || "initial-review-1",
+    name: initialReviewData?.name || "Alex Vance",
+    username: initialReviewData?.username || "alexvance",
+    avatar: initialReviewData?.avatar ?? "/images/default-avatar.svg",
+    gender: initialReviewData?.gender || "random",
     platform: initialPlatform,
-    title: "Outstanding design and build quality",
+    title:
+      initialReviewData?.title !== undefined
+        ? initialReviewData.title
+        : "Outstanding design and build quality",
     content:
+      initialReviewData?.content ||
       "The review mockup generator works seamlessly for prototyping product landing pages and client feedback presentations.",
-    rating: 5,
-    date: new Date("2026-11-26T14:30:00Z"),
-    likes: 42,
-    replies: 7,
-    shares: 3,
-    verified: true,
-    deviceViewMode: "desktop",
+    rating: initialReviewData?.rating ?? 5,
+    date: initialReviewData?.date || new Date("2026-11-26T14:30:00Z"),
+    likes: initialReviewData?.likes ?? 42,
+    replies: initialReviewData?.replies ?? 7,
+    shares: initialReviewData?.shares ?? 3,
+    verified: initialReviewData?.verified ?? true,
+    deviceViewMode: initialReviewData?.deviceViewMode || "desktop",
     facebookContentType: "post",
     facebookViewMode: "desktop",
     appstoreTemplate: "editorial",
-  });
+  };
+
+  const [reviewData, setReviewData] = useState<ReviewData>(baseInitialState);
 
   const previousPlatformRef = useRef<Platform>(initialPlatform);
+  const hasUserEditedRef = useRef(false);
   const lastCustomizeTrackRef = useRef<Record<string, number>>({});
 
-  // Hydrate shareable state from URL query params if present
+  // Hydrate URL query parameters first, otherwise restore saved draft without overwriting user presets
   useEffect(() => {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
@@ -190,8 +222,36 @@ export function ReviewGeneratorPage({
 
     if (Object.keys(updates).length > 0) {
       setReviewData((prev) => ({ ...prev, ...updates }));
+      return;
     }
-  }, [lockPlatform]);
+
+    if (draftStorageKey) {
+      try {
+        const saved = window.localStorage.getItem(draftStorageKey);
+        if (saved) {
+          const parsed = JSON.parse(saved) as Partial<ReviewData> & { date?: string };
+          setReviewData((prev) => ({
+            ...prev,
+            ...parsed,
+            platform: lockPlatform ? initialPlatform : (parsed.platform ?? prev.platform),
+            date: parsed.date ? new Date(parsed.date) : prev.date,
+          }));
+        }
+      } catch {
+        // Ignore corrupted draft data cleanly
+      }
+    }
+  }, [lockPlatform, draftStorageKey, initialPlatform]);
+
+  // Persist drafts only after a real user edit so default samples stay clean on initial visit
+  useEffect(() => {
+    if (!draftStorageKey || !hasUserEditedRef.current || typeof window === "undefined") return;
+    try {
+      window.localStorage.setItem(draftStorageKey, JSON.stringify(reviewData));
+    } catch {
+      // Ignore storage quota errors cleanly
+    }
+  }, [draftStorageKey, reviewData]);
 
   const generateCompleteRandomReview = async () => {
     const randomData = await generateRandomReviewData(reviewData.platform);
@@ -217,6 +277,10 @@ export function ReviewGeneratorPage({
   }, []);
 
   const updateReviewData = (updates: Partial<ReviewData>) => {
+    if (!hasUserEditedRef.current) {
+      hasUserEditedRef.current = true;
+      trackEditorStart(reviewData.platform, localeCode);
+    }
     setPast((p) => [...p.slice(-15), reviewData]);
     setFuture([]);
     setReviewData((prev) => ({ ...prev, ...updates }));
@@ -264,6 +328,7 @@ export function ReviewGeneratorPage({
         includeExif: config.includeExif,
         isMobile: (reviewData.deviceViewMode || "desktop") === "mobile",
       });
+      trackExportDownload(reviewData.platform, config.format, localeCode);
       success(`Downloaded ${config.format.toUpperCase()} mockup cleanly!`);
     } catch {
       toastError("Failed to export review screenshot.");
@@ -346,19 +411,23 @@ export function ReviewGeneratorPage({
     return (
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <span className="text-xs text-[#64748B]">Fill with fictional sample</span>
+          <span className="text-xs text-[#64748B]">
+            {uiLabels?.fillSample || "Fill with fictional sample"}
+          </span>
           <button
             type="button"
             onClick={generateCompleteRandomReview}
             className="inline-flex items-center gap-1 text-xs font-semibold text-[#059669] hover:underline"
           >
             <RefreshCw className="w-3.5 h-3.5" />
-            <span>Randomize</span>
+            <span>{uiLabels?.randomize || "Randomize"}</span>
           </button>
         </div>
 
         <div>
-          <FieldLabel htmlFor="rev-author-name">Reviewer / Author Name</FieldLabel>
+          <FieldLabel htmlFor="rev-author-name">
+            {uiLabels?.authorName || "Reviewer / Author Name"}
+          </FieldLabel>
           <input
             id="rev-author-name"
             type="text"
@@ -369,7 +438,9 @@ export function ReviewGeneratorPage({
         </div>
 
         <div>
-          <FieldLabel htmlFor="rev-username">Username / Role</FieldLabel>
+          <FieldLabel htmlFor="rev-username">
+            {uiLabels?.usernameRole || "Username / Role"}
+          </FieldLabel>
           <input
             id="rev-username"
             type="text"
@@ -382,7 +453,7 @@ export function ReviewGeneratorPage({
         {currentEntry?.hasRatings !== false && (
           <div>
             <div className="flex justify-between text-[13px] font-medium text-[#111827] mb-1.5">
-              <span>Rating</span>
+              <span>{uiLabels?.rating || "Rating"}</span>
               <span>{reviewData.rating} / 5</span>
             </div>
             <input
@@ -398,7 +469,9 @@ export function ReviewGeneratorPage({
         )}
 
         <div>
-          <FieldLabel htmlFor="rev-title">Headline / Title</FieldLabel>
+          <FieldLabel htmlFor="rev-title">
+            {uiLabels?.headlineTitle || "Headline / Title"}
+          </FieldLabel>
           <input
             id="rev-title"
             type="text"
@@ -409,7 +482,9 @@ export function ReviewGeneratorPage({
         </div>
 
         <div>
-          <FieldLabel htmlFor="rev-body">Review / Post Body</FieldLabel>
+          <FieldLabel htmlFor="rev-body">
+            {uiLabels?.bodyLabel || "Review / Post Body"}
+          </FieldLabel>
           <textarea
             id="rev-body"
             rows={4}
@@ -421,7 +496,7 @@ export function ReviewGeneratorPage({
 
         <div className="grid grid-cols-3 gap-2 border-t border-[#E2E8F0] pt-3">
           <div>
-            <FieldLabel htmlFor="rev-likes">Likes</FieldLabel>
+            <FieldLabel htmlFor="rev-likes">{uiLabels?.likes || "Likes"}</FieldLabel>
             <input
               id="rev-likes"
               type="number"
@@ -432,7 +507,7 @@ export function ReviewGeneratorPage({
             />
           </div>
           <div>
-            <FieldLabel htmlFor="rev-replies">Replies</FieldLabel>
+            <FieldLabel htmlFor="rev-replies">{uiLabels?.replies || "Replies"}</FieldLabel>
             <input
               id="rev-replies"
               type="number"
@@ -443,7 +518,7 @@ export function ReviewGeneratorPage({
             />
           </div>
           <div>
-            <FieldLabel htmlFor="rev-shares">Shares</FieldLabel>
+            <FieldLabel htmlFor="rev-shares">{uiLabels?.shares || "Shares"}</FieldLabel>
             <input
               id="rev-shares"
               type="number"
@@ -461,6 +536,7 @@ export function ReviewGeneratorPage({
   const applyPreset = (presetKey: keyof typeof INDUSTRY_PRESETS) => {
     const preset = INDUSTRY_PRESETS[presetKey];
     if (!preset) return;
+    hasUserEditedRef.current = true;
     setReviewData((prev) => ({
       ...prev,
       name: preset.name,
@@ -469,11 +545,7 @@ export function ReviewGeneratorPage({
       content: preset.content,
       rating: preset.rating,
     }));
-    trackGenerateReview(
-      reviewData.platform,
-      preset.rating,
-      reviewData.deviceViewMode || "desktop"
-    );
+    trackSampleLoaded(reviewData.platform, String(presetKey), localeCode);
     success(`Loaded ${preset.label} mockup example`);
   };
 
@@ -523,10 +595,9 @@ export function ReviewGeneratorPage({
   };
 
   const canonicalPath = seoContent ? `/platform/${seoContent.slug}` : "/";
-  const canonicalUrl = `https://www.fakereviewgenerator.com${canonicalPath}`;
-  const effectiveFaqs = seoContent?.faqs || faqs || [];
+  const canonicalUrl = buildCanonicalUrl(canonicalPath);
 
-  // Structured data for platform pages (SoftwareApplication, BreadcrumbList, HowTo, FAQPage)
+  // Structured data for platform pages (SoftwareApplication, BreadcrumbList)
   const platformSchemas = seoContent
     ? [
       {
@@ -551,13 +622,13 @@ export function ReviewGeneratorPage({
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://www.fakereviewgenerator.com/",
+            item: buildCanonicalUrl("/"),
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "Platforms",
-            item: "https://www.fakereviewgenerator.com/#platforms",
+            item: buildCanonicalUrl("/platforms"),
           },
           {
             "@type": "ListItem",
@@ -567,34 +638,6 @@ export function ReviewGeneratorPage({
           },
         ],
       },
-      {
-        "@context": "https://schema.org",
-        "@type": "HowTo",
-        name: `How to Create a ${seoContent.displayName} Review Mockup`,
-        description: seoContent.definition,
-        step: seoContent.howToSteps.map((step, idx) => ({
-          "@type": "HowToStep",
-          position: idx + 1,
-          name: step.name,
-          text: step.text,
-        })),
-      },
-      ...(effectiveFaqs.length > 0
-        ? [
-          {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: effectiveFaqs.map((item) => ({
-              "@type": "Question",
-              name: item.q,
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: item.a,
-              },
-            })),
-          },
-        ]
-        : []),
     ]
     : [];
 
@@ -604,7 +647,7 @@ export function ReviewGeneratorPage({
         <script
           key={idx}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }}
         />
       ))}
 
@@ -776,17 +819,6 @@ export function ReviewGeneratorPage({
           onExport={handleExportFile}
           onCopyPng={handleCopyPng}
         />
-
-        {!hideAds && (
-          <>
-            {/* Below-the-Fold Adsterra Units */}
-            <AdUnit variant="banner" />
-            <AdUnit variant="banner-300x250" className="mt-4" />
-
-            {/* Adsterra 4:1 Native Banner */}
-            <AdUnit variant="native" className="mt-8" />
-          </>
-        )}
 
         {/* Legacy / Homepage Extra Content (only rendered when seoContent is absent) */}
         {!seoContent && extraContent && (

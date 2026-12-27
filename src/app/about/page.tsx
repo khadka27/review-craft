@@ -1,6 +1,5 @@
 import React from "react";
 import type { Metadata } from "next";
-import AdUnit from "@/components/AdUnit";
 import {
   AboutHero,
   PlatformCapabilities,
@@ -19,8 +18,8 @@ import {
   ResponsibleUseSection,
 } from "@/components/about/AboutTrustAndFaq";
 import { AboutFaqAccordion } from "@/components/about/AboutFaqAccordion";
-import { ABOUT_FAQ_DATA } from "@/components/about/about-faq-data";
 import { PLATFORM_REGISTRY } from "@/config/platforms";
+import { buildCanonicalUrl, safeJsonLd } from "@/lib/seo/site";
 import { CATEGORY_DIRECTORIES } from "@/config/category-directories";
 import { DEVICE_REGISTRY } from "@/config/devices";
 import { GUIDES } from "@/lib/guides-data";
@@ -110,26 +109,15 @@ export default function AboutPage() {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://www.fakereviewgenerator.com/",
+            item: buildCanonicalUrl("/"),
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "About",
-            item: "https://www.fakereviewgenerator.com/about",
+            item: buildCanonicalUrl("/about"),
           },
         ],
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: ABOUT_FAQ_DATA.map((item) => ({
-          "@type": "Question",
-          name: item.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: item.textAnswer,
-          },
-        })),
       },
     ],
   };
@@ -138,7 +126,7 @@ export default function AboutPage() {
     <div id="about" className="min-h-screen bg-white text-zinc-900">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
 
       <AboutHero />
@@ -153,13 +141,6 @@ export default function AboutPage() {
       <PrivacySection />
       <AboutResources guides={featuredGuides} />
       <AboutFaqAccordion />
-
-      <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-10">
-        <div className="flex flex-col items-center gap-6">
-          <AdUnit variant="banner" />
-          <AdUnit variant="native" />
-        </div>
-      </div>
 
       <AboutCTA />
     </div>

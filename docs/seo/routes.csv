@@ -1,0 +1,47 @@
+route,status,indexable,canonical,locale,template_type,notes
+/,200,index,https://www.fakereviewgenerator.com/,en,home,Primary US/UK landing + embedded studio
+/home,301,redirect,https://www.fakereviewgenerator.com/,en,redirect,Permanent 301 to /
+/platforms,200,index,https://www.fakereviewgenerator.com/platforms,en,directory,All category directories
+/platforms/reviews,200,index,https://www.fakereviewgenerator.com/platforms/reviews,en,directory,Business review templates + hreflang cluster
+/platforms/business-reviews,301,redirect,https://www.fakereviewgenerator.com/platforms/reviews,en,redirect,Permanent 301 alias to /platforms/reviews
+/review-card-generator,200,index,https://www.fakereviewgenerator.com/review-card-generator,en,intent-tool,General UI review card workbench + hreflang cluster
+/google-review-mockup,200,index,https://www.fakereviewgenerator.com/google-review-mockup,en,intent-tool,Google local card mockup workbench + hreflang cluster
+/testimonial-card-generator,200,index,https://www.fakereviewgenerator.com/testimonial-card-generator,en,intent-tool,SaaS testimonial card workbench + hreflang cluster
+/star-rating-component-generator,200,index,https://www.fakereviewgenerator.com/star-rating-component-generator,en,intent-tool,Half-star WCAG rating UI workbench
+/review-ui-testing,200,index,https://www.fakereviewgenerator.com/review-ui-testing,en,intent-tool,QA edge-case stress testing workbench
+/review-design-system,200,index,https://www.fakereviewgenerator.com/review-design-system,en,intent-tool,Design system spec + 320/390/768 responsive matrix
+/ai-generator,200,index,https://www.fakereviewgenerator.com/ai-generator,en,tool,AI sample copy generator
+/studio,200,index,https://www.fakereviewgenerator.com/studio,en,tool,Unified studio route (canonical normalized to www)
+/guides,200,index,https://www.fakereviewgenerator.com/guides,en,editorial-hub,Practical UI/accessibility design guides
+/guides/how-to-test-a-review-card-on-mobile,200,index,https://www.fakereviewgenerator.com/guides/how-to-test-a-review-card-on-mobile,en,guide,320px/390px/768px mobile layout QA guide
+/guides/how-to-design-a-saas-testimonial-section,200,index,https://www.fakereviewgenerator.com/guides/how-to-design-a-saas-testimonial-section,en,guide,SaaS testimonial layout & typography hierarchy
+/guides/sample-review-text-for-ui-testing,200,index,https://www.fakereviewgenerator.com/guides/sample-review-text-for-ui-testing,en,guide,Deterministic short/medium/long test copy bank
+/blog,200,index,https://www.fakereviewgenerator.com/blog,en,editorial-hub,Journal hub
+/about,200,index,https://www.fakereviewgenerator.com/about,en,company,About ReviewCraft (FAQPage JSON-LD removed)
+/contact,200,index,https://www.fakereviewgenerator.com/contact,en,company,Contact & support center (FAQPage JSON-LD removed)
+/us,200,index,https://www.fakereviewgenerator.com/us,en-US,regional-hub,United States hub + FTC compliance focus
+/gb,200,index,https://www.fakereviewgenerator.com/gb,en-GB,regional-hub,United Kingdom hub + DMCCA compliance focus
+/ca,200,index,https://www.fakereviewgenerator.com/ca,en-CA,regional-hub,Canada hub
+/au,200,index,https://www.fakereviewgenerator.com/au,en-AU,regional-hub,Australia hub
+/de,200,index,https://www.fakereviewgenerator.com/de,de,localized-home,German home
+/de/platforms/reviews,200,index,https://www.fakereviewgenerator.com/de/platforms/reviews,de,localized-directory,German reviews directory
+/de/review-card-generator,200,index,https://www.fakereviewgenerator.com/de/review-card-generator,de,localized-tool,German review card generator
+/de/google-review-mockup,200,index,https://www.fakereviewgenerator.com/de/google-review-mockup,de,localized-tool,German Google review mockup tool
+/de/testimonial-card-generator,200,index,https://www.fakereviewgenerator.com/de/testimonial-card-generator,de,localized-tool,German testimonial generator
+/fr,200,index,https://www.fakereviewgenerator.com/fr,fr,localized-home,French home
+/fr/platforms/reviews,200,index,https://www.fakereviewgenerator.com/fr/platforms/reviews,fr,localized-directory,French reviews directory
+/fr/review-card-generator,200,index,https://www.fakereviewgenerator.com/fr/review-card-generator,fr,localized-tool,French review card generator
+/fr/google-review-mockup,200,index,https://www.fakereviewgenerator.com/fr/google-review-mockup,fr,localized-tool,French Google review mockup tool
+/fr/testimonial-card-generator,200,index,https://www.fakereviewgenerator.com/fr/testimonial-card-generator,fr,localized-tool,French testimonial generator
+/es,200,index,https://www.fakereviewgenerator.com/es,es,localized-home,Spanish home
+/es/platforms/reviews,200,index,https://www.fakereviewgenerator.com/es/platforms/reviews,es,localized-directory,Spanish reviews directory
+/es/review-card-generator,200,index,https://www.fakereviewgenerator.com/es/review-card-generator,es,localized-tool,Spanish review card generator
+/es/google-review-mockup,200,index,https://www.fakereviewgenerator.com/es/google-review-mockup,es,localized-tool,Spanish Google review mockup tool
+/es/testimonial-card-generator,200,index,https://www.fakereviewgenerator.com/es/testimonial-card-generator,es,localized-tool,Spanish testimonial generator
+/it,200,index,https://www.fakereviewgenerator.com/it,it,localized-home,Italian home
+/it/platforms/reviews,200,index,https://www.fakereviewgenerator.com/it/platforms/reviews,it,localized-directory,Italian reviews directory
+/it/review-card-generator,200,index,https://www.fakereviewgenerator.com/it/review-card-generator,it,localized-tool,Italian review card generator
+/it/google-review-mockup,200,index,https://www.fakereviewgenerator.com/it/google-review-mockup,it,localized-tool,Italian Google review mockup tool
+/it/testimonial-card-generator,200,index,https://www.fakereviewgenerator.com/it/testimonial-card-generator,it,localized-tool,Italian testimonial generator
+/login,200,noindex,none,en,auth,Noindex + Disallow in robots.txt
+/render-card,200,noindex,none,en,internal-render,Noindex + Disallow in robots.txt

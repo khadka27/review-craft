@@ -1,3 +1,8 @@
+import crypto from "crypto";
+import fs from "fs";
+import path from "path";
+import { getSiteOrigin } from "@/lib/seo/site";
+
 export interface IndexNowPayload {
   host: string;
   key: string;
@@ -5,37 +10,91 @@ export interface IndexNowPayload {
   urlList: string[];
 }
 
+export interface IndexNowManifest {
+  version: 1;
+  updatedAt: string;
+  entries: Record<string, string>;
+}
+
+export interface IndexNowSubmissionOptions {
+  dryRun?: boolean;
+  force?: boolean;
+  lastModifiedByUrl?: Record<string, string>;
+  manifestPath?: string;
+  maxRetries?: number;
+  retryDelayMs?: number;
+  timeoutMs?: number;
+  fetchFn?: typeof fetch;
+}
+
 export interface IndexNowResult {
   success: boolean;
+  dryRun: boolean;
   status: number;
   message: string;
   submittedCount: number;
+  skippedCount: number;
+  rejectedUrls: string[];
   submittedUrls: string[];
 }
 
-const DEFAULT_BASE_URL = "https://www.fakereviewgenerator.com";
+const DEFAULT_MANIFEST_PATH = path.resolve(
+  process.cwd(),
+  "docs/seo/.indexnow-manifest.json"
+);
+
+export function isIndexNowEnabled(): boolean {
+  return process.env.INDEXNOW_ENABLED === "true";
+}
+
+export function getIndexNowKey(): string {
+  return process.env.INDEXNOW_KEY || "38aa8c7cc8ef47458e867463400dcc6e";
+}
 
 /**
- * Normalizes a URL or path to a full canonical URL matching the configured site domain.
+ * Strictly validates and normalizes a URL for IndexNow submission.
+ * Rejects empty values, query strings, fragments, and off-domain URLs.
  */
-export function normalizeUrl(urlOrPath: string, baseUrl: string = DEFAULT_BASE_URL): string | null {
+export function normalizeUrl(
+  urlOrPath: string,
+  baseUrl: string = getSiteOrigin()
+): string | null {
   try {
     const trimmed = urlOrPath.trim();
     if (!trimmed) return null;
 
+    const baseParsed = new URL(baseUrl);
     let parsed: URL;
-    if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
+    if (/^https?:\/\//i.test(trimmed)) {
       parsed = new URL(trimmed);
+    } else if (trimmed.startsWith("/")) {
+      parsed = new URL(trimmed, baseParsed);
     } else {
-      parsed = new URL(trimmed.startsWith("/") ? trimmed : `/${trimmed}`, baseUrl);
+      return null;
     }
 
-    const baseParsed = new URL(baseUrl);
-    // Align host (handling www vs non-www if matching primary domain)
-    if (parsed.hostname.replace(/^www\./, "") === baseParsed.hostname.replace(/^www\./, "")) {
-      parsed.protocol = baseParsed.protocol;
-      parsed.hostname = baseParsed.hostname;
-      parsed.port = baseParsed.port;
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+      return null;
+    }
+
+    // Reject query strings and hash fragments to keep IndexNow payloads strictly canonical.
+    if (parsed.search || parsed.hash) {
+      return null;
+    }
+
+    // Only accept exact domain (with optional www normalization against baseParsed).
+    const hostBare = parsed.hostname.replace(/^www\./, "").toLowerCase();
+    const baseBare = baseParsed.hostname.replace(/^www\./, "").toLowerCase();
+    if (hostBare !== baseBare) {
+      return null;
+    }
+
+    parsed.protocol = baseParsed.protocol;
+    parsed.hostname = baseParsed.hostname;
+    parsed.port = baseParsed.port;
+
+    if (parsed.pathname.length > 1 && parsed.pathname.endsWith("/")) {
+      parsed.pathname = parsed.pathname.replace(/\/+$/, "");
     }
 
     return parsed.toString();
@@ -44,54 +103,200 @@ export function normalizeUrl(urlOrPath: string, baseUrl: string = DEFAULT_BASE_U
   }
 }
 
-/**
- * Submits a list of URLs to the IndexNow API for instant search engine discovery (Bing, Yandex, etc.).
- *
- * @param urls Array of absolute URLs or relative paths to submit.
- * @returns IndexNowResult detailing status and count of submitted URLs.
- */
-export async function submitToIndexNow(urls: string[]): Promise<IndexNowResult> {
-  const apiKey = process.env.INDEXNOW_KEY || "38aa8c7cc8ef47458e867463400dcc6e";
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_BASE_URL;
+export function computeUrlSignature(url: string, lastModified = ""): string {
+  return crypto
+    .createHash("sha256")
+    .update(`${url}|${lastModified}`)
+    .digest("hex")
+    .slice(0, 16);
+}
 
-  if (!apiKey) {
-    throw new Error("INDEXNOW_KEY environment variable is not defined.");
+export function loadIndexNowManifest(
+  manifestPath: string = DEFAULT_MANIFEST_PATH
+): IndexNowManifest {
+  try {
+    if (fs.existsSync(manifestPath)) {
+      const raw = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+      if (raw && typeof raw.entries === "object") {
+        return {
+          version: 1,
+          updatedAt: String(raw.updatedAt || ""),
+          entries: raw.entries,
+        };
+      }
+    }
+  } catch {
+    // Fall back cleanly to empty manifest if corrupted.
   }
+  return { version: 1, updatedAt: "", entries: {} };
+}
+
+export function saveIndexNowManifest(
+  manifest: IndexNowManifest,
+  manifestPath: string = DEFAULT_MANIFEST_PATH
+): void {
+  fs.mkdirSync(path.dirname(manifestPath), { recursive: true });
+  fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
+}
+
+export function diffIndexNowUrls(
+  urls: string[],
+  manifest: IndexNowManifest,
+  lastModifiedByUrl: Record<string, string> = {},
+  force = false
+): { changedUrls: string[]; unchangedUrls: string[] } {
+  const changedUrls: string[] = [];
+  const unchangedUrls: string[] = [];
+
+  for (const url of urls) {
+    const signature = computeUrlSignature(url, lastModifiedByUrl[url] || "");
+    if (!force && manifest.entries[url] === signature) {
+      unchangedUrls.push(url);
+    } else {
+      changedUrls.push(url);
+    }
+  }
+
+  return { changedUrls, unchangedUrls };
+}
+
+async function sleep(ms: number): Promise<void> {
+  await new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function postBatchWithRetry(
+  payload: IndexNowPayload,
+  fetchFn: typeof fetch,
+  maxRetries: number,
+  retryDelayMs: number,
+  timeoutMs: number
+): Promise<number> {
+  let attempt = 0;
+
+  while (true) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+    try {
+      const response = await fetchFn("https://api.indexnow.org/indexnow", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+        },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      });
+
+      if (response.status === 200 || response.status === 202) {
+        return response.status;
+      }
+
+      const retryable = response.status === 429 || response.status >= 500;
+      if (retryable && attempt < maxRetries) {
+        const delay = retryDelayMs * Math.pow(2, attempt);
+        attempt += 1;
+        await sleep(delay);
+        continue;
+      }
+
+      const errorText = await response.text().catch(() => "Unknown error");
+      throw new Error(
+        `IndexNow API error (HTTP ${response.status}): ${errorText || response.statusText}`
+      );
+    } catch (error) {
+      const isAbortOrNetwork =
+        error instanceof Error &&
+        !/^IndexNow API error \(HTTP [4][0-8]\d\)/.test(error.message) &&
+        !/^IndexNow API error \(HTTP 49\d\)/.test(error.message);
+      if (isAbortOrNetwork && attempt < maxRetries) {
+        const delay = retryDelayMs * Math.pow(2, attempt);
+        attempt += 1;
+        await sleep(delay);
+        continue;
+      }
+      throw error;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+}
+
+/**
+ * Validates, deduplicates, diffs, and optionally submits canonical URLs to IndexNow.
+ * Defaults to dryRun unless INDEXNOW_ENABLED=true or dryRun: false is explicitly set.
+ */
+export async function submitToIndexNow(
+  urls: string[],
+  options: IndexNowSubmissionOptions = {}
+): Promise<IndexNowResult> {
+  const apiKey = getIndexNowKey();
+  const siteUrl = getSiteOrigin();
+  const dryRun = options.dryRun ?? !isIndexNowEnabled();
+  const force = options.force ?? false;
+  const maxRetries = options.maxRetries ?? 2;
+  const retryDelayMs = options.retryDelayMs ?? 400;
+  const timeoutMs = options.timeoutMs ?? 10000;
+  const fetchFn = options.fetchFn ?? fetch;
+  const manifestPath = options.manifestPath ?? DEFAULT_MANIFEST_PATH;
+  const lastModifiedByUrl = options.lastModifiedByUrl ?? {};
 
   const hostUrl = new URL(siteUrl);
   const host = hostUrl.hostname;
-  const keyLocation = `${siteUrl.replace(/\/+$/, "")}/${apiKey}.txt`;
+  const keyLocation = `${siteUrl}/${apiKey}.txt`;
 
-  // Normalize and deduplicate URLs
-  const cleanedUrls = Array.from(
-    new Set(
-      urls
-        .map((u) => normalizeUrl(u, siteUrl))
-        .filter((u): u is string => Boolean(u) && new URL(u!).hostname === host)
-    )
+  const validSet = new Set<string>();
+  const rejectedUrls: string[] = [];
+
+  for (const rawUrl of urls) {
+    const normalized = normalizeUrl(rawUrl, siteUrl);
+    if (!normalized) {
+      rejectedUrls.push(rawUrl);
+    } else {
+      validSet.add(normalized);
+    }
+  }
+
+  const normalizedUrls = Array.from(validSet);
+  const manifest = loadIndexNowManifest(manifestPath);
+  const { changedUrls, unchangedUrls } = diffIndexNowUrls(
+    normalizedUrls,
+    manifest,
+    lastModifiedByUrl,
+    force
   );
 
-  if (cleanedUrls.length === 0) {
+  if (changedUrls.length === 0) {
     return {
       success: true,
+      dryRun,
       status: 200,
-      message: "No valid URLs matching the host domain to submit.",
+      message: "No new or changed canonical URLs to submit.",
       submittedCount: 0,
+      skippedCount: unchangedUrls.length,
+      rejectedUrls,
       submittedUrls: [],
     };
   }
 
-  // IndexNow API accepts up to 10,000 URLs per batch
-  const BATCH_SIZE = 10000;
-  const batches = [];
-  for (let i = 0; i < cleanedUrls.length; i += BATCH_SIZE) {
-    batches.push(cleanedUrls.slice(i, i + BATCH_SIZE));
+  if (dryRun) {
+    return {
+      success: true,
+      dryRun: true,
+      status: 0,
+      message: `Dry-run complete: ${changedUrls.length} URL(s) queued, 0 network requests sent.`,
+      submittedCount: 0,
+      skippedCount: unchangedUrls.length,
+      rejectedUrls,
+      submittedUrls: changedUrls,
+    };
   }
 
+  const BATCH_SIZE = 10000;
   let totalSubmitted = 0;
   let lastStatus = 200;
 
-  for (const batch of batches) {
+  for (let i = 0; i < changedUrls.length; i += BATCH_SIZE) {
+    const batch = changedUrls.slice(i, i + BATCH_SIZE);
     const payload: IndexNowPayload = {
       host,
       key: apiKey,
@@ -99,35 +304,40 @@ export async function submitToIndexNow(urls: string[]): Promise<IndexNowResult> 
       urlList: batch,
     };
 
-    const response = await fetch("https://api.indexnow.org/indexnow", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json; charset=utf-8",
-      },
-      body: JSON.stringify(payload),
-    });
-
-    lastStatus = response.status;
-
-    // IndexNow responds with 200 (OK) or 202 (Accepted) on success
-    if (response.status !== 200 && response.status !== 202) {
-      const errorText = await response.text().catch(() => "Unknown error");
-      throw new Error(
-        `IndexNow API error (HTTP ${response.status}): ${errorText || response.statusText}`
-      );
-    }
-
+    lastStatus = await postBatchWithRetry(
+      payload,
+      fetchFn,
+      maxRetries,
+      retryDelayMs,
+      timeoutMs
+    );
     totalSubmitted += batch.length;
   }
 
+  const updatedEntries = { ...manifest.entries };
+  for (const url of changedUrls) {
+    updatedEntries[url] = computeUrlSignature(url, lastModifiedByUrl[url] || "");
+  }
+  saveIndexNowManifest(
+    {
+      version: 1,
+      updatedAt: new Date().toISOString(),
+      entries: updatedEntries,
+    },
+    manifestPath
+  );
+
   return {
     success: true,
+    dryRun: false,
     status: lastStatus,
     message:
       lastStatus === 200
         ? "URLs submitted and processed successfully."
         : "URLs submitted and accepted for processing.",
     submittedCount: totalSubmitted,
-    submittedUrls: cleanedUrls,
+    skippedCount: unchangedUrls.length,
+    rejectedUrls,
+    submittedUrls: changedUrls,
   };
 }

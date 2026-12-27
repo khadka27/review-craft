@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import React from "react";
 import Link from "next/link";
 import { Sparkles, CreditCard, Globe } from "lucide-react";
-import AdUnit from "@/components/AdUnit";
 import {
   PaymentDirectoryClient,
   PaymentPlatformInfo,
@@ -471,9 +470,6 @@ export default function PaymentPlatformsPage() {
           </div>
         </div>
 
-        {/* Adsterra 468x60 Banner */}
-        <AdUnit variant="banner" />
-
         {/* Live Search + Filterable Platforms Grid */}
         <PaymentDirectoryClient platforms={PAYMENT_PLATFORMS} />
 
@@ -536,9 +532,6 @@ export default function PaymentPlatformsPage() {
             </table>
           </div>
         </div>
-
-        {/* Adsterra 4:1 Native Banner */}
-        <AdUnit variant="native" surface="card" className="mb-12" />
 
         {/* Disclaimer */}
         <div className="bg-[#111827] border border-yellow-500/10 rounded-2xl p-6">

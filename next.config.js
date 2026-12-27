@@ -110,7 +110,7 @@ const nextConfig = {
   // Environment variables
   env: {
     SITE_NAME: 'ReviewCraft',
-    SITE_DESCRIPTION: 'AI-Powered Social Media Review Generator for  Purposes'
+    SITE_DESCRIPTION: 'Browser-Based UI Mockup & Social Proof Prototyping Workspace'
   },
 
   // Compression
@@ -127,6 +127,11 @@ const nextConfig = {
       {
         source: '/home',
         destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/platforms/business-reviews',
+        destination: '/platforms/reviews',
         permanent: true,
       },
       {

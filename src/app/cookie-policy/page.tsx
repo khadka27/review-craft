@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import AdUnit from "@/components/AdUnit";
 
 export const metadata: Metadata = {
   title: "Cookie Policy - Tracking Technologies & Ad Choices",
@@ -28,9 +27,6 @@ export default function CookiePolicyPage() {
           <p className="text-lg text-gray-600">Last updated: 06/14/2026</p>
         </div>
 
-        {/* Adsterra 468x60 Banner */}
-        <AdUnit variant="banner" />
-
         <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-8">
           <div className="space-y-8 text-gray-700 leading-7">
             <p className="text-lg">
@@ -55,13 +51,6 @@ export default function CookiePolicyPage() {
                   be switched off in our system.
                 </li>
                 <li>
-                  <strong>Advertising cookies:</strong> We use Adsterra and
-                  third-party advertising partners to display advertisements.
-                  These partners may use cookies and similar identifiers to
-                  serve relevant ads, cap ad frequency, and measure ad
-                  effectiveness.
-                </li>
-                <li>
                   <strong>Analytics cookies:</strong> We may use Google Analytics
                   (which sets cookies) to collect aggregated, anonymised data about
                   Site traffic and user interactions.
@@ -74,18 +63,9 @@ export default function CookiePolicyPage() {
                 Third-Party Cookies
               </h2>
               <p>
-                Our advertising partners, such as Adsterra, may set their own
-                cookies through our Site. We do not control these cookies. For
-                detailed information on how Adsterra handles data, visit{" "}
-                <a
-                  href="https://adsterra.com/privacy-policy/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-blue-600 hover:underline"
-                >
-                  Adsterra’s Privacy Policy
-                </a>
-                .
+                We currently do not run third-party advertising networks on the Site.
+                Where third-party analytics scripts are enabled, you can control or
+                disable them at any time through our Cookie Consent Banner.
               </p>
             </section>
 
@@ -156,8 +136,6 @@ export default function CookiePolicyPage() {
           </div>
         </div>
 
-        {/* Adsterra 4:1 Native Banner */}
-        <AdUnit variant="native" className="mt-8" />
       </div>
     </div>
   );

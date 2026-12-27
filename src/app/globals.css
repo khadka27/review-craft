@@ -129,11 +129,9 @@ footer {
   animation: slideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Ad-Free Personal Mode Suppression (Prevents any stray ad scripts or accidental clicks) */
+/* Clean layout helper retained for authenticated sessions */
 [data-ad-free="true"] .ad-unit-wrapper,
-[data-ad-free="true"] [data-adsterra],
-.ad-free-mode .ad-unit-wrapper,
-.ad-free-mode [data-adsterra] {
+.ad-free-mode .ad-unit-wrapper {
   display: none !important;
   visibility: hidden !important;
   pointer-events: none !important;

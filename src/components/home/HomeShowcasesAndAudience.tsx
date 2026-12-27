@@ -94,7 +94,7 @@ export const HomeCategoryShowcases: React.FC = () => {
                 </p>
                 <div className="pt-2">
                   <Link
-                    href="/platforms/business-reviews"
+                    href="/platforms/reviews"
                     className="inline-flex items-center gap-2 rounded-xl bg-zinc-950 px-4 py-2.5 text-sm font-semibold text-white hover:bg-zinc-800"
                   >
                     Explore Review Tools

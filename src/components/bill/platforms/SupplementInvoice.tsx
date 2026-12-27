@@ -61,9 +61,9 @@ export const SupplementInvoice = ({ data }: SupplementInvoiceProps) => {
               </div>
             )}
             <div>
-              <h1 className="text-xl font-extrabold text-emerald-800 tracking-tight flex items-center gap-0">
+              <h2 className="text-xl font-extrabold text-emerald-800 tracking-tight flex items-center gap-0">
                 {renderLogo()}
-              </h1>
+              </h2>
               <p className="text-xs text-gray-500 mt-0.5 font-semibold">Premium Products & Custom Order Invoice</p>
             </div>
           </div>
@@ -453,10 +453,10 @@ export const SupplementInvoice = ({ data }: SupplementInvoiceProps) => {
                   className="max-h-10 max-w-[120px] object-contain bg-white rounded p-1 border border-slate-100"
                 />
               )}
-              <h1 className="text-2xl font-black tracking-tight flex items-center gap-0">
+              <h2 className="text-2xl font-black tracking-tight flex items-center gap-0">
                 <span>{main}</span>
                 <span className="text-[#38bdf8]">{ext}</span>
-              </h1>
+              </h2>
             </div>
             <p className="text-xs text-slate-300 mt-1 font-medium tracking-wide uppercase font-semibold">Transaction Invoice</p>
           </div>

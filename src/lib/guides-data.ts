@@ -850,7 +850,164 @@ Modern consumer protection agencies enforce strict penalties against fabricated 
 
 For regional UX hubs, explore our [US Guide](/us), [UK Guide](/gb), [Canada Guide](/ca), and [Australia Guide](/au).
 `
+  },
+  {
+    slug: "how-to-test-a-review-card-on-mobile",
+    title: "How to Test a Review Card on Mobile (320px, 390px & 768px QA)",
+    seoTitle: "How to Test a Review Card on Mobile Breakpoints | ReviewCraft",
+    seoDescription:
+      "Compare the same fictional review text across 320px, 390px, and 768px viewports to catch header clipping, rating overflow, and mobile wrapping regressions.",
+    category: "UI/UX Prototyping",
+    description:
+      "Step-by-step responsive QA guide testing identical sample review copy at 320px, 390px, and 768px breakpoints before launch.",
+    readTime: "7 min read",
+    date: "2026-12-27",
+    lastUpdated: "2026-12-27",
+    author: {
+      name: "ReviewCraft QA Engineering",
+      role: "Frontend Accessibility & Responsive Systems",
+    },
+    relatedTools: [
+      { name: "Review Card Editor", href: "/review-card-generator", slug: "review-card-generator" },
+      { name: "Design System Test Matrix", href: "/review-design-system", slug: "review-design-system" },
+      { name: "Review UI Testing Sandbox", href: "/review-ui-testing", slug: "review-ui-testing" },
+    ],
+    content: `
+# How to Test a Review Card on Mobile (320px, 390px & 768px QA)
+
+Most testimonial and review card bugs only surface on real mobile viewports. Long customer names push metadata off-screen, date stamps wrap awkwardly onto three narrow lines, and 5-star bars clip when containers omit \`min-w-0\`.
+
+Test your layout with the exact same sample string across three widths in the [Review Card Generator](/review-card-generator) or inspect live side-by-side containers in our [Review Design System Matrix](/review-design-system).
+
+---
+
+## 1. Test String Fixture Across Breakpoints
+
+Use one fixed fictional sample across all breakpoints rather than inventing short copy on mobile:
+
+- **Sample Author:** \`Alexandria Montgomery-Hayes\`
+- **Sample Quote:** \`Compact travel ergonomics hold up nicely across tight tray tables, though the hinge tension feels noticeably stiffer after extended typing sessions.\`
+
+### What Breaks at Each Width
+1. **320px (Small Phone Edge):** Header row combining avatar + hyphenated surname + verified badge + timestamp routinely overflows horizontally unless flex children define \`min-w-0\` and \`flex-wrap\`.
+2. **390px (Primary Mobile Traffic):** Body line measure settles around 38–44 characters; check that \`line-height\` stays at least \`1.55\` and action counters retain \`44px\` tap spacing.
+3. **768px (Tablet Split Grid):** Two-column testimonial cards expose mismatched height alignment when one sample includes a title and another is quote-only.
+
+---
+
+## 2. Mobile Review Card QA Checklist
+
+- Add \`min-w-0\` on flex text columns inside header rows so long names wrap cleanly instead of widening the parent card.
+- Ensure star SVG rows have \`shrink-0\` so narrow text never squashes individual stars.
+- Verify missing avatar URLs fall back cleanly to high-contrast initial circles.
+- Test German (\`Bewertungsdetails\`), French (\`Vérifié\`), Spanish, and Italian labels before shipping multilingual templates.
+
+Open this exact workflow inside [Review Card Generator](/review-card-generator) to export side-by-side screenshots for your QA checklist.
+`
+  },
+  {
+    slug: "how-to-design-a-saas-testimonial-section",
+    title: "How to Design a Testimonial Section for a SaaS Landing Page",
+    seoTitle: "Design a SaaS Testimonial Section That Prototypes Cleanly | ReviewCraft",
+    seoDescription:
+      "Compare short scannable quotes against extended customer stories, refine role attribution contrast, and prototype SaaS testimonial cards in ReviewCraft.",
+    category: "Design Systems",
+    description:
+      "Compare concise 2-line quotes vs detailed testimonials, balance role attribution contrast, and test grid harmony cleanly.",
+    readTime: "8 min read",
+    date: "2026-12-27",
+    lastUpdated: "2026-12-27",
+    author: {
+      name: "ReviewCraft Design Team",
+      role: "UI/UX & Product Design Specialist",
+    },
+    relatedTools: [
+      { name: "Testimonial Card Generator", href: "/testimonial-card-generator", slug: "testimonial-card-generator" },
+      { name: "Review Design System", href: "/review-design-system", slug: "review-design-system" },
+      { name: "Ethical Social Proof Guide", href: "/guides/ethical-social-proof", slug: "ethical-social-proof" },
+    ],
+    content: `
+# How to Design a Testimonial Section for a SaaS Landing Page
+
+SaaS pricing and feature pages rely heavily on customer quote blocks, yet wireframes regularly break when real interview quotes arrive longer or differently shaped than initial mockups.
+
+Prototype quote balance and attribution contrast directly in our brand-neutral [Testimonial Card Generator](/testimonial-card-generator).
+
+---
+
+## 1. Comparing Short Quotes vs Extended Stories
+
+| Variant | Target Length | Best Placement | Layout Watchout |
+|---|---|---|---|
+| **Short Hero Quote** | 18–28 words | Below primary CTA or pricing tiers | Keep attribution subtle so CTA remains primary |
+| **Detailed Case Card** | 45–75 words | Multi-column social proof band | Cap card copy at 4 lines or align card heights via CSS Grid |
+
+---
+
+## 2. Attribution Hierarchy & Contrast Rules
+
+- **Author Name:** \`14px–15px\`, semibold \`#18181B\` on light cards (at least \`7:1\` contrast).
+- **Role & Organization:** \`12.5px–13px\` \`#52525B\` (ensure \`>= 4.5:1\` contrast; avoid pale \`#A1A1AA\` text on white).
+- **Brand Neutrality:** Omit external platform badges on first-party SaaS quotes unless linking directly to verified third-party customer stories.
+- **Compliance Reminder:** Always swap fictional wireframe quotes for verified, consented customer interviews prior to production launch.
+
+Launch the [Testimonial Card Generator](/testimonial-card-generator) to preview a two-line SaaS quote with role attribution now.
+`
+  },
+  {
+    slug: "sample-review-text-for-ui-testing",
+    title: "Sample Review Text for UI Testing: Short, Long & Multilingual Strings",
+    seoTitle: "Sample Review Text for UI Testing & QA Fixtures | ReviewCraft",
+    seoDescription:
+      "Copy ready-labeled short, long, multilingual, and edge-case sample review text strings for frontend tests, Storybook fixtures, and responsive UI QA.",
+    category: "Software & B2B",
+    description:
+      "Original short, long, multilingual, and boundary-case sample review strings for automated tests and visual QA—strictly labeled for testing.",
+    readTime: "6 min read",
+    date: "2026-12-27",
+    lastUpdated: "2026-12-27",
+    author: {
+      name: "ReviewCraft QA Engineering",
+      role: "Frontend Accessibility & Responsive Systems",
+    },
+    relatedTools: [
+      { name: "AI Sample Text Generator", href: "/ai-generator", slug: "ai-generator" },
+      { name: "Review Card Editor", href: "/review-card-generator", slug: "review-card-generator" },
+      { name: "Review UI Testing Sandbox", href: "/review-ui-testing", slug: "review-ui-testing" },
+    ],
+    content: `
+# Sample Review Text for UI Testing: Short, Long & Multilingual Strings
+
+Hardcoding identical five-word placeholder reviews hides truncation bugs, RTL/diacritic vertical clipping, and button wrapping regressions. Below are original test fixtures clearly marked as **fictional QA samples**—use them to test component bounds or generate fresh variations inside our [Sample Review Text Generator](/ai-generator).
+
+---
+
+## 1. Boundary Test Strings (Sample Fixtures)
+
+- **Ultra-Short Sample (Mobile Minimum Height):**
+  \`Sample: Clear setup and sturdy frame.\`
+- **Multi-Line Product Sample (Truncation & 4-Line Check):**
+  \`Sample: Unboxed the desk stand in ten minutes and adjusted the tilt tension twice before settling on a comfortable reading angle. Rubber feet hold firmly on painted wood without leaving marks.\`
+- **Long Unbroken Token Edge Case:**
+  \`Sample: Tracking ref https://example.com/orders/2026-qa-layout-verification-long-slug-test and SKU-99887766554433221100.\`
+- **Multilingual Samples (German / French / Spanish / Italian):**
+  - **DE:** \`Beispiel: Klare Typografie, schnelle Bedienung und saubere Zeilenumbrüche auf schmalen Bildschirmen.\`
+  - **FR:** \`Exemple : Présentation lisible avec des contrastes élevés et des marges régulières sur mobile.\`
+  - **ES:** \`Ejemplo: Diseño limpio con espaciado equilibrado y buena legibilidad en pantallas pequeñas.\`
+  - **IT:** \`Esempio: Impaginazione ordinata, testi chiari e spaziatura coerente su smartphone.\`
+
+---
+
+## 2. Try Strings in Interactive Editors
+
+Paste any sample string above directly into the [Review Card Generator](/review-card-generator) to inspect 320px/390px rendering, or open the [Sample Review Text Generator](/ai-generator) to synthesize topic-specific placeholder datasets for Storybook and Playwright tests.
+`
   }
 ];
 
-export const GUIDES: GuidePost[] = [...CORE_GUIDES, ...SUPPORTING_SEO_GUIDES];
+const SEEN_GUIDE_SLUGS = new Set<string>();
+export const GUIDES: GuidePost[] = [...CORE_GUIDES, ...SUPPORTING_SEO_GUIDES].filter((g) => {
+  if (SEEN_GUIDE_SLUGS.has(g.slug)) return false;
+  SEEN_GUIDE_SLUGS.add(g.slug);
+  return true;
+});

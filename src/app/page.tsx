@@ -2,30 +2,28 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import HomePage from "./home/page";
 import { PLATFORM_REGISTRY } from "@/config/platforms";
+import { buildCanonicalUrl, safeJsonLd } from "@/lib/seo/site";
+import { buildHreflangLanguages } from "@/lib/seo/i18n-routes";
 
 export const revalidate = 3600;
 
+const HOME_TITLE = "Review Mockup Generator for UI Design | ReviewCraft";
+const HOME_DESCRIPTION =
+  "Build fictional review cards and testimonial layouts for prototypes, client presentations and UI tests. Choose a template and preview your design in ReviewCraft.";
+
 export const metadata: Metadata = {
   title: {
-    absolute: "ReviewCraft – Review, Chat & Social Media Mockup Generator",
+    absolute: HOME_TITLE,
   },
-  description:
-    "Create customizable review, chat and social media interface mockups with ReviewCraft. Explore platform templates, responsive previews and visual design tools.",
+  description: HOME_DESCRIPTION,
   alternates: {
-    canonical: "/",
-    languages: {
-      "en-US": "https://www.fakereviewgenerator.com/us",
-      "en-GB": "https://www.fakereviewgenerator.com/gb",
-      "en-CA": "https://www.fakereviewgenerator.com/ca",
-      "en-AU": "https://www.fakereviewgenerator.com/au",
-      "x-default": "https://www.fakereviewgenerator.com/",
-    },
+    canonical: buildCanonicalUrl("/"),
+    languages: buildHreflangLanguages("home"),
   },
   openGraph: {
-    title: "ReviewCraft – Review, Chat & Social Media Mockup Generator",
-    description:
-      "Create customizable review, chat and social media interface mockups with ReviewCraft. Explore platform templates, responsive previews and visual design tools.",
-    url: "https://www.fakereviewgenerator.com",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    url: buildCanonicalUrl("/"),
     type: "website",
     images: [
       {
@@ -38,9 +36,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ReviewCraft – Review, Chat & Social Media Mockup Generator",
-    description:
-      "Create customizable review, chat and social media interface mockups with ReviewCraft. Explore platform templates, responsive previews and visual design tools.",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
   },
 };
 
@@ -60,33 +57,33 @@ const homepageSchema = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://www.fakereviewgenerator.com/#organization",
+      "@id": `${buildCanonicalUrl("/")}#organization`,
       name: "ReviewCraft",
-      url: "https://www.fakereviewgenerator.com/",
+      url: buildCanonicalUrl("/"),
+      logo: {
+        "@type": "ImageObject",
+        url: buildCanonicalUrl("/logo/logo.png"),
+      },
       description:
         "Independent browser-based visual prototyping and interface design mockup suite.",
     },
     {
       "@type": "WebSite",
-      "@id": "https://www.fakereviewgenerator.com/#website",
-      url: "https://www.fakereviewgenerator.com/",
+      "@id": `${buildCanonicalUrl("/")}#website`,
+      url: buildCanonicalUrl("/"),
       name: "ReviewCraft",
+      inLanguage: "en",
       publisher: {
-        "@id": "https://www.fakereviewgenerator.com/#organization",
-      },
-      potentialAction: {
-        "@type": "SearchAction",
-        target: "https://www.fakereviewgenerator.com/platforms?q={search_term_string}",
-        "query-input": "required name=search_term_string",
+        "@id": `${buildCanonicalUrl("/")}#organization`,
       },
     },
     {
       "@type": "WebApplication",
-      "@id": "https://www.fakereviewgenerator.com/#webapp",
-      name: "ReviewCraft – Review, Chat & Social Media Mockup Generator",
+      "@id": `${buildCanonicalUrl("/")}#webapp`,
+      name: HOME_TITLE,
       applicationCategory: "DesignApplication",
       operatingSystem: "Web",
-      url: "https://www.fakereviewgenerator.com/",
+      url: buildCanonicalUrl("/"),
       offers: {
         "@type": "Offer",
         price: "0",
@@ -103,7 +100,7 @@ const homepageSchema = {
           "@type": "ListItem",
           position: idx + 1,
           name: entry?.name ?? id,
-          url: `https://www.fakereviewgenerator.com${entry?.route ?? `/platform/${id}`}`,
+          url: buildCanonicalUrl(entry?.route ?? `/platform/${id}`),
         };
       }),
     },
@@ -116,7 +113,7 @@ export default function Page() {
       <Script
         id="homepage-structured-data"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(homepageSchema) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(homepageSchema) }}
       />
       <HomePage />
     </>

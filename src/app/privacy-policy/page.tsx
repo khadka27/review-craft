@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import AdUnit from "@/components/AdUnit";
 
 export const metadata: Metadata = {
   title: "Privacy Policy - Data Protection, GDPR & Cookie Disclosures",
@@ -27,9 +26,6 @@ export default function PrivacyPolicyPage() {
           </h1>
           <p className="text-lg text-gray-600">Last updated: {new Date().getFullYear()}-{String(new Date().getMonth() + 1).padStart(2, '0')}-{String(new Date().getDate()).padStart(2, '0')}</p>
         </div>
-
-        {/* Adsterra 468x60 Banner */}
-        <AdUnit variant="banner" />
 
         <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-8">
           <div className="space-y-8 text-gray-700 leading-7">
@@ -104,8 +100,7 @@ export default function PrivacyPolicyPage() {
                 We use the collected information for the following purposes:
               </p>
               <ul className="list-disc pl-6 space-y-2">
-                <li>To provide, operate, and maintain the fake review generator tool</li>
-                <li>To serve advertisements (via third-party ad partners such as Adsterra)</li>
+                <li>To provide, operate, and maintain the review mockup tool</li>
                 <li>To analyse usage and improve our Site (e.g., through aggregated analytics)</li>
                 <li>To detect, prevent, and address technical issues or misuse (such as spamming)</li>
                 <li>To communicate with you if you contact us</li>
@@ -119,24 +114,14 @@ export default function PrivacyPolicyPage() {
               </h2>
               <div className="space-y-4">
                 <p>
-                  We use Adsterra and third-party advertising networks to display
-                  advertisements. These third-party vendors may use cookies, web
-                  beacons, or similar technologies to serve ads based on your
-                  visits to our Site or other websites.
+                  We currently do not serve third-party display advertising networks on the Site. If
+                  any analytics cookies are enabled, they follow the consent preferences below.
                 </p>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>
-                    <strong>Advertising cookies & identifiers:</strong> Adsterra
-                    and its advertising partners may use cookies or device
-                    identifiers to deliver relevant ads, measure ad performance,
-                    and prevent fraudulent traffic.
-                  </li>
-                  <li>
-                    <strong>Opt-out:</strong> You can opt out of personalised
-                    advertising by visiting www.aboutads.info or{" "}
-                    www.youronlinechoices.eu. You can also manage cookie
-                    preferences through our consent banner (if available) or your
-                    browser settings.
+                    <strong>Opt-out:</strong> You can manage cookie or analytics
+                    preferences anytime through our consent banner or your browser
+                    settings.
                   </li>
                   <li>
                     <strong>Other cookies:</strong> We may use essential session cookies
@@ -193,12 +178,6 @@ export default function PrivacyPolicyPage() {
                 we may share information with:
               </p>
               <ul className="list-disc pl-6 space-y-2">
-                <li>
-                  <strong>Adsterra and other ad partners:</strong> For serving
-                  advertisements and measuring campaign performance. This may
-                  involve sharing cookie identifiers, IP addresses, and browsing
-                  data with our advertising partners.
-                </li>
                 <li>
                   <strong>Analytics providers:</strong> We may use Google Analytics or
                   similar services that collect anonymised usage data.
@@ -490,8 +469,6 @@ export default function PrivacyPolicyPage() {
           </div>
         </div>
 
-        {/* Adsterra 4:1 Native Banner */}
-        <AdUnit variant="native" className="mt-8" />
       </div>
     </div>
   );

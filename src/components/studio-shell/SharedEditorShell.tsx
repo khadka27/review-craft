@@ -245,9 +245,9 @@ export const SharedEditorShell: React.FC<SharedEditorShellProps> = ({
             RC
           </div>
           {appTitle && (
-            <h1 className="text-xs sm:text-sm font-bold text-[#111827] whitespace-nowrap">
+            <span className="text-xs sm:text-sm font-bold text-[#111827] whitespace-nowrap">
               {appTitle}
-            </h1>
+            </span>
           )}
           <button
             type="button"

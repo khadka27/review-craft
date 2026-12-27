@@ -153,7 +153,7 @@ function LoginFormContent() {
                       <span className="text-[9px] bg-emerald-400/30 text-emerald-200 border border-emerald-400/40 px-2 py-0.5 rounded-full font-bold">ONLINE</span>
                     </div>
                     <p className="mt-1 text-emerald-200/90 leading-relaxed">
-                      Signed in as <span className="font-bold text-white">{username}</span>. All Adsterra ads, banners, and ad scripts are completely blocked.
+                      Signed in as <span className="font-bold text-white">{username}</span>. Studio session is active without external ad scripts.
                     </p>
                   </div>
                 </div>

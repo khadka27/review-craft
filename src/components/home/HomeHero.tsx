@@ -1,9 +1,38 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 import { HomeHeroMarquee } from "./HomeHeroMarquee";
 
-export const HomeHero: React.FC = () => {
+export interface HomeHeroCopy {
+  eyebrow: string;
+  disclaimerPill: string;
+  h1: string;
+  description: string;
+  primaryCta: string;
+  primaryHref: string;
+  secondaryCta: string;
+  secondaryHref: string;
+  studioJumpLabel: string;
+  footerNote: string;
+}
+
+const DEFAULT_HERO_COPY: HomeHeroCopy = {
+  eyebrow: "Your creative workspace",
+  disclaimerPill: "Simulated prototypes for design & testing only",
+  h1: "Create review mockups for your next design",
+  description:
+    "Build fictional review cards and testimonial layouts for prototypes, client presentations and UI tests. Choose a template and preview your design in ReviewCraft.",
+  primaryCta: "Create a review card",
+  primaryHref: "/review-card-generator",
+  secondaryCta: "Browse templates",
+  secondaryHref: "/platforms/reviews",
+  studioJumpLabel: "Start customizing below ↓",
+  footerNote: "Browser-based tools · Free to get started · No installation required",
+};
+
+export const HomeHero: React.FC<{ copy?: Partial<HomeHeroCopy> }> = ({ copy }) => {
+  const c = { ...DEFAULT_HERO_COPY, ...copy };
+
   return (
     <section
       aria-labelledby="home-hero-heading"
@@ -30,11 +59,11 @@ export const HomeHero: React.FC = () => {
           <div className="lg:col-span-7 flex flex-col items-start text-left">
             <div className="mb-4 flex flex-wrap items-center gap-2.5">
               <span className="inline-flex items-center rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-violet-700">
-                Your creative workspace
+                {c.eyebrow}
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-[11px] font-medium text-zinc-600">
                 <ShieldCheck className="h-3.5 w-3.5 text-violet-600" aria-hidden="true" />
-                Simulated prototypes for design &amp; testing only
+                {c.disclaimerPill}
               </span>
             </div>
 
@@ -45,41 +74,37 @@ export const HomeHero: React.FC = () => {
                 fontSize: "clamp(2.25rem, 4.1vw, 4.1rem)",
               }}
             >
-              Create Review, Chat &amp; Social Media Mockups
+              {c.h1}
             </h1>
 
             <p className="mt-4 max-w-[660px] text-[15.5px] leading-[1.68] text-zinc-600 sm:text-[17.5px]">
-              Explore customizable platform-inspired interfaces, design visual prototypes, preview
-              responsive layouts and create high-quality design demonstrations directly in your
-              browser.
+              {c.description}
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <a
-                href="#generator-top"
+              <Link
+                href={c.primaryHref}
                 className="inline-flex h-11 sm:h-12 items-center gap-2 rounded-xl bg-violet-600 px-5 sm:px-6 text-sm font-semibold text-white transition-colors hover:bg-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2"
               >
-                Start Creating
-                <ArrowDown className="h-4 w-4" aria-hidden="true" />
-              </a>
-              <a
-                href="#platform-discovery"
+                {c.primaryCta}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href={c.secondaryHref}
                 className="inline-flex h-11 sm:h-12 items-center gap-2 rounded-xl border border-zinc-200 bg-white px-5 sm:px-6 text-sm font-semibold text-zinc-900 transition-colors hover:border-zinc-300 hover:bg-zinc-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
               >
-                Explore Platforms
+                {c.secondaryCta}
                 <ArrowRight className="h-4 w-4 text-zinc-500" aria-hidden="true" />
-              </a>
-              <Link
-                href="/platforms"
+              </Link>
+              <a
+                href="#generator-top"
                 className="inline-flex h-11 items-center px-2 text-sm font-medium text-zinc-600 transition-colors hover:text-violet-700"
               >
-                View Directory →
-              </Link>
+                {c.studioJumpLabel}
+              </a>
             </div>
 
-            <p className="mt-4 text-xs font-medium text-zinc-500">
-              Browser-based tools · Free to get started · No installation required
-            </p>
+            <p className="mt-4 text-xs font-medium text-zinc-500">{c.footerNote}</p>
           </div>
 
           {/* Right column: Interactive SVG Path Marquee with popular Chat & Review SVGs */}

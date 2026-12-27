@@ -23,7 +23,6 @@ import type { SeoPlatformContent } from "@/content/types";
 import { PlatformSeoSection, buildPlatformJsonLd } from "@/components/seo/PlatformSeoSection";
 import Link from "next/link";
 import { useToast } from "@/components/ui/Toast";
-import AdUnit from "@/components/AdUnit";
 import { trackBillGenerate, trackExportDownload } from "@/utils/analytics";
 
 interface BillGeneratorPageProps {
@@ -430,9 +429,6 @@ export function BillGeneratorPage({
           </div>
         </div>
 
-        {/* Adsterra 468x60 Banner */}
-        <AdUnit variant="banner" />
-
         {/* Unified Preview-First Emerald Workspace */}
         <div className="rounded-xl overflow-hidden border border-[#E2E8F0] shadow-xl bg-white mb-10">
           <SharedEditorShell
@@ -534,10 +530,6 @@ export function BillGeneratorPage({
           onCopyPng={handleCopy}
         />
 
-        {/* Adsterra 4:1 Native Banner + Mid Banner */}
-        <AdUnit variant="native" surface="card" className="mt-10" />
-        <AdUnit variant="banner-300x250" className="mt-6" />
-        <AdUnit variant="banner-468x60" minViewportWidth={520} className="mt-4" />
       </main>
 
       {seoContent && (

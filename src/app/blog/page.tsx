@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { BLOG_POSTS } from "@/lib/blog-data";
 import { EditorialDirectoryHub } from "@/components/editorial/hub/EditorialDirectoryHub";
 import type { EditorialHubItem } from "@/components/editorial/hub/ArticleSearch";
+import { getSiteOrigin, safeJsonLd } from "@/lib/seo/site";
 
 export const metadata: Metadata = {
   title: "ReviewCraft Journal – UI Design, Social Proof & Platform Insights",
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPage() {
-  const canonicalBase = "https://www.fakereviewgenerator.com";
+  const canonicalBase = getSiteOrigin();
 
   const hubItems: EditorialHubItem[] = BLOG_POSTS.map((post) => ({
     slug: post.slug,
@@ -65,7 +66,7 @@ export default function BlogPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
       <EditorialDirectoryHub
         breadcrumbLabel="Blog"

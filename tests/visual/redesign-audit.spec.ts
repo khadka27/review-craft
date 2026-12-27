@@ -856,10 +856,10 @@ test.describe("Redesigned Editor Multi-Viewport Screenshot & UX Audit", () => {
     }
 
     // 1. SEO H1, Title, JSON-LD & absence of typos
-    await expect(page).toHaveTitle("ReviewCraft – Review, Chat & Social Media Mockup Generator");
+    await expect(page).toHaveTitle("Review Mockup Generator for UI Design | ReviewCraft");
     const h1 = page.locator("h1").first();
     await expect(h1).toBeVisible();
-    await expect(h1).toContainText("Create Review, Chat & Social Media Mockups");
+    await expect(h1).toContainText("Create review mockups for your next design");
 
     const schemaText = await page.locator('script[id="homepage-structured-data"]').textContent();
     expect(schemaText).toContain("WebSite");
@@ -954,5 +954,58 @@ test.describe("Redesigned Editor Multi-Viewport Screenshot & UX Audit", () => {
       path: path.join(SCREENSHOT_DIR, "homepage-after-mobile.png"),
       fullPage: false,
     });
+  });
+
+  test("SEO Localization, Language Switcher & Design System Matrix visual audit", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+
+    // 1. Design System responsive matrix at /review-design-system
+    await page.goto("/review-design-system", { waitUntil: "networkidle" });
+    const essentialBtn = page.getByRole("button", { name: /Essential Only/i });
+    if (await essentialBtn.isVisible().catch(() => false)) {
+      await essentialBtn.click();
+    }
+    await expect(page.locator("#responsive-test-matrix")).toBeVisible();
+    await page
+      .locator("#responsive-test-matrix")
+      .getByRole("tab", { name: "German Long Labels (DE)" })
+      .click();
+    await expect(
+      page.locator("#responsive-test-matrix").getByText("Maximilian Donaudampfschiffahrt").first()
+    ).toBeVisible();
+    await page.locator("#responsive-test-matrix").scrollIntoViewIfNeeded();
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "seo-design-matrix-desktop.png"),
+      fullPage: false,
+    });
+
+    // 2. German localized landing page & mobile overflow check
+    await page.goto("/de", { waitUntil: "networkidle" });
+    await expect(page.locator("html")).toHaveAttribute("lang", "de");
+    await expect(page.locator("h1").first()).toContainText("Eine Bewertungskarte für dein Design erstellen");
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "seo-de-home-desktop.png"),
+      fullPage: false,
+    });
+
+    for (const width of [320, 390, 768]) {
+      await page.setViewportSize({ width, height: 844 });
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth + 2
+      );
+      expect(overflow, `Horizontal overflow on /de at ${width}px`).toBeFalsy();
+    }
+
+    // 3. LanguageSwitcher navigation from /de -> /fr
+    await page.setViewportSize({ width: 1280, height: 800 });
+    const frSwitch = page.getByRole("navigation", { name: "Language switcher" }).getByRole("link", {
+      name: "Français",
+    });
+    await frSwitch.scrollIntoViewIfNeeded();
+    await frSwitch.click();
+    await page.waitForURL("**/fr");
+    await expect(page.locator("html")).toHaveAttribute("lang", "fr");
   });
 });

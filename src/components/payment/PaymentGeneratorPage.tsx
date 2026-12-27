@@ -20,7 +20,6 @@ import type { EditorTabId } from "@/components/studio-shell/tokens";
 import type { ExportOptionsConfig, PresentationMode } from "@/types/editor";
 import { Shield, ShieldAlert, Sparkles, Zap, Lock, ChevronRight } from "lucide-react";
 import { useToast } from "@/components/ui/Toast";
-import AdUnit from "@/components/AdUnit";
 import { trackPaymentGenerate, trackExportDownload } from "@/utils/analytics";
 import type { SeoPlatformContent } from "@/content/types";
 import { PlatformSeoSection, buildPlatformJsonLd } from "@/components/seo/PlatformSeoSection";
@@ -369,9 +368,6 @@ export function PaymentGeneratorPage({
           </div>
         </div>
 
-        {/* Adsterra 468x60 Banner */}
-        <AdUnit variant="banner" />
-
         {/* Extra Prominent PayID / AU Bank Scam-Prevention Banner */}
         {isAuBankScamAlert && (
           <div
@@ -568,10 +564,6 @@ export function PaymentGeneratorPage({
           onCopyPng={handleCopy}
         />
 
-        {/* Adsterra 4:1 Native Banner + Responsive Mid Banner */}
-        <AdUnit variant="native" surface="card" className="mt-10" />
-        <AdUnit variant="banner-300x250" className="mt-6" />
-        <AdUnit variant="banner-468x60" minViewportWidth={520} className="mt-4" />
       </main>
 
       {seoContent && (

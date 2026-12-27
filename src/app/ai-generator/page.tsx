@@ -1,41 +1,42 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import AIReviewGeneratorPage from "@/components/ai-generator/AIReviewGeneratorPage";
+import { buildCanonicalUrl, safeJsonLd } from "@/lib/seo/site";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "AI Review Generator - AI-Assisted Review Mockups | ReviewCraft",
+    absolute: "Sample Review Text Generator for UI Testing | ReviewCraft",
   },
   description:
-    "Use AI assistance to draft review mockup text faster, then shape it into platform-style screenshots for design and testing. Free tool.",
+    "Generate fictional sample review copy in short, medium, and long lengths for UI testing, layout QA, and Figma wireframes—strictly labeled for design use.",
   alternates: {
-    canonical: "/ai-generator",
+    canonical: buildCanonicalUrl("/ai-generator"),
   },
   openGraph: {
-    title: "AI Review Generator - AI-Assisted Review Mockups | ReviewCraft",
+    title: "Sample Review Text Generator for UI Testing | ReviewCraft",
     description:
-      "Use AI assistance to draft review mockup text faster, then shape it into platform-style screenshots for design and testing. Free tool.",
-    url: "/ai-generator",
+      "Generate fictional sample review copy in varied lengths for UI layout testing and preview directly inside ReviewCraft.",
+    url: buildCanonicalUrl("/ai-generator"),
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI Review Generator - AI-Assisted Review Mockups | ReviewCraft",
+    title: "Sample Review Text Generator for UI Testing | ReviewCraft",
     description:
-      "Use AI assistance to draft review mockup text faster, then shape it into platform-style screenshots for design and testing. Free tool.",
+      "Generate fictional sample review copy in varied lengths for UI layout testing and preview directly inside ReviewCraft.",
   },
 };
 
 const aiAppSchema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "AI Review Generator - ReviewCraft",
+  name: "Sample Review Text Generator for UI Testing - ReviewCraft",
   applicationCategory: "DesignApplication",
   operatingSystem: "Web",
-  url: "https://www.fakereviewgenerator.com/ai-generator",
+  url: buildCanonicalUrl("/ai-generator"),
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   description:
-    "Use AI assistance to draft review mockup text faster, then shape it into platform-style screenshots for design and testing.",
+    "Browser-based sample review copy generator for UI layout testing, Storybook fixtures, and Figma prototypes.",
 };
 
 export default function AIGeneratorPage() {
@@ -44,7 +45,7 @@ export default function AIGeneratorPage() {
       <Script
         id="ai-generator-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(aiAppSchema) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(aiAppSchema) }}
       />
       <AIReviewGeneratorPage />
     </>

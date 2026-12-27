@@ -1,21 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronRight, CheckCircle2, ArrowRight, BookOpen } from "lucide-react";
+import { ChevronRight, CheckCircle2, ArrowRight, BookOpen, Lightbulb } from "lucide-react";
 import { ReviewGeneratorPage } from "@/components/ReviewGeneratorPage";
 import { INTENT_PAGES, type IntentSlug } from "@/lib/intent-pages-data";
+import { buildCanonicalUrl, safeJsonLd } from "@/lib/seo/site";
+import { buildHreflangLanguages, resolveContentIdFromPath } from "@/lib/seo/i18n-routes";
+import { DesignSystemTestMatrix } from "@/components/seo/DesignSystemTestMatrix";
 
 export function getIntentPageMetadata(slug: IntentSlug): Metadata {
   const page = INTENT_PAGES[slug];
+  const canonicalPath = `/${page.slug}`;
+  const contentId = resolveContentIdFromPath(canonicalPath);
+
   return {
     title: { absolute: page.seoTitle },
     description: page.seoDescription,
     alternates: {
-      canonical: `/${page.slug}`,
+      canonical: buildCanonicalUrl(canonicalPath),
+      ...(contentId ? { languages: buildHreflangLanguages(contentId) } : {}),
     },
     openGraph: {
       title: page.seoTitle,
       description: page.seoDescription,
-      url: `/${page.slug}`,
+      url: buildCanonicalUrl(canonicalPath),
       type: "website",
     },
     twitter: {
@@ -28,7 +35,7 @@ export function getIntentPageMetadata(slug: IntentSlug): Metadata {
 
 export function IntentLandingPage({ slug }: { slug: IntentSlug }) {
   const page = INTENT_PAGES[slug];
-  const canonicalUrl = `https://www.fakereviewgenerator.com/${page.slug}`;
+  const canonicalUrl = buildCanonicalUrl(`/${page.slug}`);
 
   const schemas = [
     {
@@ -45,18 +52,9 @@ export function IntentLandingPage({ slug }: { slug: IntentSlug }) {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://www.fakereviewgenerator.com/" },
+        { "@type": "ListItem", position: 1, name: "Home", item: buildCanonicalUrl("/") },
         { "@type": "ListItem", position: 2, name: page.badge, item: canonicalUrl },
       ],
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: page.faqs.map((faq) => ({
-        "@type": "Question",
-        name: faq.q,
-        acceptedAnswer: { "@type": "Answer", text: faq.a },
-      })),
     },
   ];
 
@@ -68,7 +66,7 @@ export function IntentLandingPage({ slug }: { slug: IntentSlug }) {
         <script
           key={i}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }}
         />
       ))}
 
@@ -91,11 +89,45 @@ export function IntentLandingPage({ slug }: { slug: IntentSlug }) {
       <ReviewGeneratorPage
         initialPlatform={page.initialPlatform}
         lockPlatform={page.lockPlatform}
+        initialReviewData={page.initialSample}
+        draftStorageKey={`rc_draft_${page.slug}`}
         pageViewName={`intent_${page.slug}`}
         heroTitle={page.h1}
         heroDescription={page.heroDescription}
         extraContent={
           <div className="mt-10 space-y-10">
+            {slug === "review-design-system" && <DesignSystemTestMatrix />}
+
+            {page.steps && page.steps.length > 0 && (
+              <section className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-sm">
+                <h2 className="text-2xl font-bold text-gray-950 mb-5">
+                  How to prototype with this tool
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {page.steps.map((step, idx) => (
+                    <div
+                      key={step.title}
+                      className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-1.5"
+                    >
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-700">
+                        Step {idx + 1}
+                      </span>
+                      <h3 className="font-bold text-gray-950 text-sm sm:text-base">{step.title}</h3>
+                      <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">{step.detail}</p>
+                    </div>
+                  ))}
+                </div>
+                {page.designTip && (
+                  <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-indigo-200 bg-indigo-50/70 p-4 text-xs sm:text-sm text-indigo-950">
+                    <Lightbulb className="h-4 w-4 shrink-0 text-indigo-700 mt-0.5" aria-hidden="true" />
+                    <p>
+                      <strong>Design &amp; QA tip:</strong> {page.designTip}
+                    </p>
+                  </div>
+                )}
+              </section>
+            )}
+
             {/* Overview */}
             <section className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-sm">
               <h2 className="text-2xl font-bold text-gray-950 mb-4">
@@ -171,6 +203,24 @@ export function IntentLandingPage({ slug }: { slug: IntentSlug }) {
                   </div>
                 ))}
               </div>
+            </section>
+
+            {/* Editorial & Methodology Integrity Note (E-E-A-T) */}
+            <section className="bg-slate-50 rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <h2 className="text-sm font-bold text-gray-950">
+                  Editorial &amp; Prototyping Verification Standards
+                </h2>
+                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  ReviewCraft templates use clearly labeled fictional fixtures for UI/UX prototyping, WCAG contrast QA, and ethical demos.
+                </p>
+              </div>
+              <Link
+                href="/editorial-policy"
+                className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-gray-800 hover:border-indigo-400 hover:text-indigo-700 transition-colors"
+              >
+                Read Editorial Policy <ArrowRight size={13} />
+              </Link>
             </section>
 
             {/* Explore Sibling Intent Tools */}

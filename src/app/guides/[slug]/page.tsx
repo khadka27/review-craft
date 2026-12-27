@@ -5,6 +5,7 @@ import {
   EditorialArticleView,
   type EditorialArticleItem,
 } from "@/components/editorial/EditorialArticleView";
+import { safeJsonLd } from "@/lib/seo/site";
 
 interface GuidePageProps {
   params: Promise<{ slug: string }>;
@@ -17,7 +18,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: GuidePageProps): Promise<Metadata> {
   const { slug } = await params;
   const guide = GUIDES.find((g) => g.slug === slug);
-  if (!guide) return { title: "Guide Not Found" };
+  if (!guide) notFound();
 
   const metaTitle = guide.seoTitle || `${guide.title} | ReviewCraft`;
   const metaDesc = guide.seoDescription || guide.description;
@@ -141,11 +142,11 @@ export default async function GuideSinglePage({ params }: GuidePageProps) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(articleSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema) }}
       />
       <EditorialArticleView
         article={toEditorialItem(guide)}

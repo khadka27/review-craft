@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight, ShieldAlert, Globe, ArrowRight, CheckCircle2, MapPin } from "lucide-react";
-import AdUnit from "@/components/AdUnit";
-import {
-  HREFLANG_ALTERNATES,
-  REGIONAL_HUBS,
-  type RegionCode,
-} from "@/lib/regional-seo-data";
+import { HREFLANG_ALTERNATES, REGIONAL_HUBS, type RegionCode } from "@/lib/regional-seo-data";
+import { buildCanonicalUrl, safeJsonLd } from "@/lib/seo/site";
 
 export function getRegionalMetadata(code: RegionCode): Metadata {
   const hub = REGIONAL_HUBS[code];
@@ -33,7 +29,7 @@ export function getRegionalMetadata(code: RegionCode): Metadata {
 
 export function RegionalHubPage({ code }: { code: RegionCode }) {
   const hub = REGIONAL_HUBS[code];
-  const canonicalUrl = `https://www.fakereviewgenerator.com/${hub.code}`;
+  const canonicalUrl = buildCanonicalUrl(`/${hub.code}`);
 
   const schemas = [
     {
@@ -48,18 +44,9 @@ export function RegionalHubPage({ code }: { code: RegionCode }) {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://www.fakereviewgenerator.com/" },
+        { "@type": "ListItem", position: 1, name: "Home", item: buildCanonicalUrl("/") },
         { "@type": "ListItem", position: 2, name: hub.countryName, item: canonicalUrl },
       ],
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: hub.faqs.map((faq) => ({
-        "@type": "Question",
-        name: faq.q,
-        acceptedAnswer: { "@type": "Answer", text: faq.a },
-      })),
     },
   ];
 
@@ -77,7 +64,7 @@ export function RegionalHubPage({ code }: { code: RegionCode }) {
         <script
           key={i}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }}
         />
       ))}
 
@@ -137,8 +124,6 @@ export function RegionalHubPage({ code }: { code: RegionCode }) {
             </Link>
           </div>
         </header>
-
-        <AdUnit variant="banner" />
 
         {/* Regulatory Compliance + Accessibility Cards */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -223,8 +208,6 @@ export function RegionalHubPage({ code }: { code: RegionCode }) {
             ))}
           </div>
         </section>
-
-        <AdUnit variant="native" />
 
         {/* Regional FAQs */}
         <section className="rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 shadow-xs">

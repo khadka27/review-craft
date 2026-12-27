@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import AdUnit from "@/components/AdUnit";
 
 export const metadata: Metadata = {
   title: "Legal Disclaimer - Simulated Content & Platform Non-Affiliation",
@@ -30,9 +29,6 @@ export default function DisclaimerPage() {
             Last updated: 06/14/2026
           </p>
         </div>
-
-        {/* Adsterra 468x60 Banner */}
-        <AdUnit variant="banner" />
 
         {/* Main Content */}
         <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-8">
@@ -186,8 +182,6 @@ export default function DisclaimerPage() {
           </div>
         </div>
 
-        {/* Adsterra 4:1 Native Banner */}
-        <AdUnit variant="native" className="mt-8" />
       </div>
     </div>
   );

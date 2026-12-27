@@ -26,10 +26,7 @@ export async function generateMetadata({
   const platform = platformStr as Platform;
 
   if (!platformMeta[platform]) {
-    return {
-      title: "Platform Not Found",
-      robots: { index: false, follow: false },
-    };
+    notFound();
   }
 
   return getPlatformMetadata(platform);

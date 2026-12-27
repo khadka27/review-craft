@@ -6,6 +6,8 @@ import {
   CATEGORY_DIRECTORIES,
   getCategoryDirectoryBySlug,
 } from "@/config/category-directories";
+import { buildCanonicalUrl, safeJsonLd } from "@/lib/seo/site";
+import { buildHreflangLanguages } from "@/lib/seo/i18n-routes";
 import { PLATFORM_REGISTRY } from "@/config/platforms";
 import { PlatformLogo } from "@/components/shared/PlatformLogo";
 
@@ -26,20 +28,24 @@ export async function generateMetadata({
   const dir = getCategoryDirectoryBySlug(category);
 
   if (!dir) {
-    return {
-      title: "Category Not Found",
-      robots: { index: false, follow: false },
-    };
+    notFound();
   }
+
+  const isReviewsDir = dir.slug === "reviews";
 
   return {
     title: { absolute: dir.seoTitle },
     description: dir.metaDescription,
-    alternates: { canonical: `/platforms/${dir.slug}` },
+    alternates: {
+      canonical: buildCanonicalUrl(`/platforms/${dir.slug}`),
+      ...(isReviewsDir
+        ? { languages: buildHreflangLanguages("reviews-directory") }
+        : {}),
+    },
     openGraph: {
       title: dir.seoTitle,
       description: dir.metaDescription,
-      url: `/platforms/${dir.slug}`,
+      url: buildCanonicalUrl(`/platforms/${dir.slug}`),
       type: "website",
     },
   };

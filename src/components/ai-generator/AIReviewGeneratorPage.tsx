@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from "react";
 import LottiePlayer from "@/components/ui/LottiePlayer";
-import AdUnit from "@/components/AdUnit";
 import ISO6391 from "iso-639-1";
 import { 
   Trash2, 
@@ -474,15 +473,29 @@ export default function AIReviewGeneratorPage() {
             AI Content Studio
           </div>
           <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white mt-1">
-            AI Review <span className="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">Generator</span>
+            Generate fictional reviews for{" "}
+            <span className="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">
+              UI tests
+            </span>
           </h1>
           <p className="mt-1.5 text-sm sm:text-base text-slate-300 max-w-2xl">
-            Generate realistic, platform-agnostic review mockup copy and content variations for design &amp; QA
+            Draft clearly fictional review text in varied lengths for responsive QA, Storybook fixtures, and Figma wireframes—then open any sample directly inside our visual editors.
           </p>
+          <div className="mt-3 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs font-semibold">
+            <a
+              href="/review-card-generator"
+              className="text-emerald-400 hover:text-emerald-300 hover:underline"
+            >
+              Open Review Card Editor →
+            </a>
+            <a
+              href="/guides/sample-review-text-for-ui-testing"
+              className="text-slate-300 hover:text-white hover:underline"
+            >
+              Read Sample Review Text QA Guide →
+            </a>
+          </div>
         </div>
-
-        {/* Adsterra 468x60 Banner */}
-        <AdUnit variant="banner" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           
@@ -1079,10 +1092,6 @@ export default function AIReviewGeneratorPage() {
           </div>
         </div>
 
-        {/* Adsterra 4:1 Native Banner + Mid Banner */}
-        <AdUnit variant="native" surface="card" className="mt-10" />
-        <AdUnit variant="banner-300x250" className="mt-6" />
-        <AdUnit variant="banner-468x60" minViewportWidth={520} className="mt-4" />
       </div>
     </div>
   );

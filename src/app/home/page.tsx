@@ -1,5 +1,4 @@
 import React from "react";
-import AdUnit from "@/components/AdUnit";
 import { ReviewGeneratorPage } from "@/components/ReviewGeneratorPage";
 import { HomeHero } from "@/components/home/HomeHero";
 import { HomeViewTracker } from "@/components/home/HomeViewTracker";
@@ -32,7 +31,7 @@ export default function HomePage() {
       <div id="generator-workspace" className="scroll-mt-16">
         <ReviewGeneratorPage
           hideHero
-          hideAds
+          draftStorageKey="rc_draft_home"
           containerMaxWidthClass="max-w-[1440px]"
           pageViewName="home_generator_workspace"
         />
@@ -40,15 +39,6 @@ export default function HomePage() {
 
       {/* 3 & 4. Featured Platforms + Searchable Platform Discovery */}
       <HomePlatformDiscovery />
-
-      {/* Non-intrusive Adsterra Banner Slot between discovery and feature bento */}
-      <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-10">
-        <div className="flex flex-col items-center gap-4">
-          <AdUnit variant="banner-468x60" minViewportWidth={520} />
-          <AdUnit variant="banner-320x50" maxViewportWidth={519} />
-          <AdUnit variant="banner-300x250" />
-        </div>
-      </div>
 
       {/* 5. Product Capabilities Bento Grid */}
       <HomeBentoGrid />
@@ -73,11 +63,6 @@ export default function HomePage() {
 
       {/* 13. Accessible FAQ Accordion */}
       <HomeFaqAccordion />
-
-      {/* Non-intrusive Native Ad Slot before Final CTA */}
-      <div className="mx-auto max-w-[1440px] px-4 pt-8 sm:px-6 lg:px-10">
-        <AdUnit variant="native" />
-      </div>
 
       {/* 14. Restrained Final Conversion Section */}
       <HomeFinalCTA />

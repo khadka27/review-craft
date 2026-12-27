@@ -5,8 +5,10 @@ import type { Platform } from "@/types/review";
 import { BLOG_POSTS } from "@/lib/blog-data";
 import { GUIDES } from "@/lib/guides-data";
 import { CATEGORY_DIRECTORIES } from "@/config/category-directories";
+import { getPublishedLocalizedUrls } from "@/lib/seo/i18n-routes";
+import { getSiteOrigin } from "@/lib/seo/site";
 
-const baseUrl = "https://www.fakereviewgenerator.com";
+const baseUrl = getSiteOrigin();
 
 const chatPlatforms = [
   "whatsapp",
@@ -80,52 +82,37 @@ const PRIORITY_US_PLATFORMS = new Set([
   "houzz",
 ]);
 
-const REGIONAL_HREFLANG = {
-  languages: {
-    "en-US": `${baseUrl}/us`,
-    "en-GB": `${baseUrl}/gb`,
-    "en-CA": `${baseUrl}/ca`,
-    "en-AU": `${baseUrl}/au`,
-    "x-default": `${baseUrl}/`,
-  },
-};
-
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}/`,
-      lastModified: new Date("2026-12-15"),
+      lastModified: new Date("2026-12-27"),
       changeFrequency: "weekly",
       priority: 1,
-      alternates: REGIONAL_HREFLANG,
     },
     {
       url: `${baseUrl}/us`,
       lastModified: new Date("2026-12-15"),
       changeFrequency: "weekly",
       priority: 0.9,
-      alternates: REGIONAL_HREFLANG,
     },
     {
       url: `${baseUrl}/gb`,
       lastModified: new Date("2026-12-15"),
       changeFrequency: "weekly",
       priority: 0.9,
-      alternates: REGIONAL_HREFLANG,
     },
     {
       url: `${baseUrl}/ca`,
       lastModified: new Date("2026-12-15"),
       changeFrequency: "weekly",
       priority: 0.9,
-      alternates: REGIONAL_HREFLANG,
     },
     {
       url: `${baseUrl}/au`,
       lastModified: new Date("2026-12-15"),
       changeFrequency: "weekly",
       priority: 0.9,
-      alternates: REGIONAL_HREFLANG,
     },
     {
       url: `${baseUrl}/review-card-generator`,
@@ -319,8 +306,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
-  return [
+  const localizedRoutes: MetadataRoute.Sitemap = getPublishedLocalizedUrls().map(
+    (entry) => ({
+      url: entry.url,
+      lastModified: new Date("2026-12-27"),
+      changeFrequency: "weekly",
+      priority: entry.contentId === "home" ? 0.9 : 0.85,
+    })
+  );
+
+  const combined: MetadataRoute.Sitemap = [
     ...staticRoutes,
+    ...localizedRoutes,
     ...categoryRoutes,
     ...chatRoutes,
     ...paymentRoutes,
@@ -329,4 +326,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...blogRoutes,
     ...platformRoutes,
   ];
+
+  // Deduplicate URLs deterministically while preserving insertion priority.
+  const deduped = new Map<string, MetadataRoute.Sitemap[number]>();
+  for (const item of combined) {
+    if (!deduped.has(item.url)) {
+      deduped.set(item.url, item);
+    }
+  }
+  return Array.from(deduped.values());
 }

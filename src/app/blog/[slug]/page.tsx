@@ -5,6 +5,7 @@ import {
   EditorialArticleView,
   type EditorialArticleItem,
 } from "@/components/editorial/EditorialArticleView";
+import { safeJsonLd } from "@/lib/seo/site";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -17,7 +18,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = BLOG_POSTS.find((p) => p.slug === slug);
-  if (!post) return { title: "Post Not Found" };
+  if (!post) notFound();
   return {
     title: post.title,
     description: post.description,
@@ -131,11 +132,11 @@ export default async function BlogPostPage({ params }: Props) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(articleJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}
       />
       <EditorialArticleView
         article={toEditorialItem(post)}

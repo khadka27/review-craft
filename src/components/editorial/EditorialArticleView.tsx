@@ -13,7 +13,6 @@ import {
   Sparkles,
   Tag,
 } from "lucide-react";
-import AdUnit from "@/components/AdUnit";
 import { GuideReadTracker, TrackedToolLink } from "@/components/GuideReadTracker";
 import { extractTocHeadings, getEditorialAccent } from "@/lib/editorial-markdown";
 import { ReadingProgressBar } from "./ReadingProgressBar";
@@ -199,11 +198,6 @@ export const EditorialArticleView: React.FC<EditorialArticleViewProps> = ({
           </div>
         </div>
       </header>
-
-      {/* Non-intrusive Top Ad Slot separated from editorial prose */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-        <AdUnit variant="banner" />
-      </div>
 
       {/* Three-Column Desktop Reading Workspace (Center Prose first in DOM for mobile/SEO, Left Notion TOC via CSS order) */}
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
@@ -445,8 +439,6 @@ export const EditorialArticleView: React.FC<EditorialArticleViewProps> = ({
       {/* Article Footer: Ad Slot + Related Articles */}
       <footer className="border-t border-[#E2E8F0] bg-[#F8FAFC] py-12 sm:py-14">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <AdUnit variant="native" />
-
           {recommendedItems.length > 0 && (
             <section>
               <div className="flex items-center justify-between gap-4 mb-6">
